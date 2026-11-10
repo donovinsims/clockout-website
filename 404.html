@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Clockout</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+  <style>
+    .tsl-404 { min-height: 100vh; display: flex; flex-direction: column; }
+    .tsl-404_header { padding-block: 1.25rem; border-bottom: 1px solid rgba(11,11,13,.085); }
+    .tsl-404_header .tsl-nav_container { max-width: 82rem; margin-inline: auto; padding-inline: clamp(1rem,3cqw,3rem); }
+    .tsl-404_header .tsl-nav_inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; }
+    .tsl-404_back { color: #47474E; font-size: .875rem; font-weight: 500; text-decoration: none; }
+    .tsl-404_back:hover { color: #0B0B0D; }
+    .tsl-404_main { width: min(52rem, 100% - 2rem); margin: 0 auto; padding-block: clamp(3rem, 10vw, 8rem); flex: 1; }
+    .tsl-404_eyebrow { color: #66666F; font-family: "Martian Mono", ui-monospace, monospace; font-size: .6875rem; line-height: 1.4; letter-spacing: .04em; text-transform: uppercase; }
+    .tsl-404 h1 { font-family: "Fraunces", "Iowan Old Style", serif; font-size: clamp(4rem, 16vw, 10rem); font-weight: 360; line-height: .82; letter-spacing: -.05em; margin: 1rem 0 1.5rem; }
+    .tsl-404 p { color: #47474E; font-size: 1.0625rem; line-height: 1.65; max-width: 34rem; margin: 0 0 1.75rem; }
+    .tsl-404_actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .tsl-404_footer { padding: 1.5rem 1rem; border-top: 1px solid rgba(11,11,13,.085); text-align: center; }
+    .tsl-404_footer a { color: #47474E; font-size: .875rem; }
+  </style>
+</head>
+<body class="tsl-404">
+  <a class="tsl-skip" href="#main">Skip to content</a>
+  <header class="tsl-nav tsl-404_header">
+    <div class="tsl-nav_container">
+      <div class="tsl-nav_inner">
+        <a class="tsl-logo" aria-label="Clockout home" href="/">
+          <svg viewBox="0 0 22 22" fill="none" aria-hidden="true"><path class="lt" d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1"></path><path d="M2.8 6.25v11l8.2 4.75 8.2-4.75v-11" stroke="#0B0B0D" stroke-width="1"></path><path d="M11 11v11" stroke="#0B0B0D" stroke-width="1"></path></svg>
+          Clockout
+        </a>
+        <a class="tsl-404_back" href="/">Back to home →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main" tabindex="-1" class="tsl-404_main">
+    <p class="tsl-404_eyebrow">404 · Wrong turn</p>
+    <h1>That page isn’t here.</h1>
+    <p>The link may be old, or the page may have moved. The useful things are still a click away.</p>
+    <div class="tsl-404_actions">
+      <a class="tsl-btn" href="/contact">Start a free look</a>
+      <a class="tsl-btn is-secondary" href="/blog">Read the notes</a>
+    </div>
+  </main>
+
+  <footer class="tsl-404_footer">
+    <a href="/">Clockout</a> · <a href="/services">Services</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a>
+  </footer>
+</body>
+</html>

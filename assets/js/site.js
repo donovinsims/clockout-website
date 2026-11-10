@@ -694,10 +694,26 @@
   /* ---------- tally embeds ---------- */
   function setupTallyEmbeds() {
     if (!document.querySelectorAll('iframe[data-tally-src]').length) return;
+
+    // Tally's loader only assigns the frame's src from an IntersectionObserver
+    // callback. That never fires in a background tab or while printing, which
+    // leaves the form as a blank panel, so load any still-empty frame directly.
+    function loadPending() {
+      if (!document.querySelectorAll('iframe[data-tally-src]:not([src])').length) return;
+      var createObserver = window.IntersectionObserver;
+      window.IntersectionObserver = undefined;
+      try {
+        window.Tally.loadEmbeds();
+      } finally {
+        window.IntersectionObserver = createObserver;
+      }
+    }
+
     var tries = 0;
     function load() {
       if (window.Tally && typeof window.Tally.loadEmbeds === 'function') {
         window.Tally.loadEmbeds();
+        window.setTimeout(loadPending, 400);
         return;
       }
       if (++tries > 40) return;

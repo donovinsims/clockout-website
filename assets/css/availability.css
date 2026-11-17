@@ -1,0 +1,32 @@
+.availability-announcement {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  padding: .625rem 1rem;
+  background: #2337ff;
+  color: #fff;
+  font: 500 .875rem/1.4 "Inter Tight", system-ui, sans-serif;
+}
+.availability-dismissed .availability-announcement { display: none; }
+.availability-announcement p { margin: 0; text-align: center; }
+.availability-announcement button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.availability-announcement button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+/* These pages have only the desktop navigation variant, which Framer hides on tablets. */
+@media (min-width: 810px) and (max-width: 1279.98px) {
+  body:not(.tsl-article) .framer-1rkfs53-container > .ssr-variant.hidden-nmunra { display: block !important; }
+}

@@ -242,3 +242,5 @@ button:focus-visible .tsl-btn{outline:2px solid #2337FF;outline-offset:3px}butto
 @media (max-width:767px){.tsl-vox_coord{display:none}} @container (max-width:767px){.tsl-vox_coord{display:none}}
 
 .tsl-top{display:block;box-sizing:border-box;width:100%;padding:1.125rem 1.5rem;color:#66666F;text-decoration:none;transition:color .2s}.tsl-top:hover{color:#0B0B0D}
+/* Separate the privacy copy from the phone action. */
+#privacy + .framer-13d7j77-container { margin-top: 24px; }

@@ -30,3 +30,5 @@
 @media (min-width: 810px) and (max-width: 1279.98px) {
   body:not(.tsl-article) .framer-1rkfs53-container > .ssr-variant.hidden-nmunra { display: block !important; }
 }
+/* Load the contact spacing with the announcement stylesheet, including for returning visitors. */
+#privacy + .framer-13d7j77-container { margin-top: 24px; }

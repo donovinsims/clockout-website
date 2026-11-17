@@ -5,3 +5,4 @@
 @media(prefers-reduced-motion:reduce){.co-cube,.co-letter-block{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 /* Extracted Framer variant wrappers must not hide the shared footer. */
 .ssr-variant:has(> .co-footer){display:block!important;width:100%!important}.co-footer{position:relative!important;height:auto!important;flex:none!important}
+.co-scene,.co-wordmark{touch-action:pan-y;cursor:pointer}.co-scene:focus-visible,.co-wordmark:focus-visible{outline:2px solid #2337ff;outline-offset:-4px}

@@ -788,6 +788,37 @@
       }
     }
 
+    // An adblocker can stop Tally's script entirely. That leaves the frame as a
+    // blank 600px panel, so replace it with a route to a real person instead.
+    function showRecovery(frame) {
+      var embed = frame.closest('.tsl-tally-embed');
+      if (!embed || embed.getAttribute('data-tally-recovered') === '1') return;
+      embed.setAttribute('data-tally-recovered', '1');
+      frame.style.display = 'none';
+      var note = document.createElement('div');
+      note.className = 'tsl-tally-recovery';
+      note.setAttribute('role', 'status');
+      note.appendChild(document.createTextNode("The interactive form couldn't load. Reach Donovin directly at "));
+      var phone = document.createElement('a');
+      phone.href = 'tel:6087131651';
+      phone.textContent = '(608) 713-1651';
+      note.appendChild(phone);
+      note.appendChild(document.createTextNode(' or '));
+      var mail = document.createElement('a');
+      mail.href = 'mailto:donovin@clockout.us?subject=Bottle%20Neck%20Inquiry';
+      mail.textContent = 'donovin@clockout.us';
+      note.appendChild(mail);
+      note.appendChild(document.createTextNode('.'));
+      embed.parentNode.insertBefore(note, embed.nextSibling);
+    }
+
+    function recoverBlocked() {
+      document.querySelectorAll('iframe[data-tally-src]').forEach(function (frame) {
+        if (frame.getAttribute('src')) return;
+        showRecovery(frame);
+      });
+    }
+
     var tries = 0;
     function load() {
       if (window.Tally && typeof window.Tally.loadEmbeds === 'function') {
@@ -795,7 +826,10 @@
         window.setTimeout(loadPending, 400);
         return;
       }
-      if (++tries > 40) return;
+      if (++tries > 40) {
+        recoverBlocked();
+        return;
+      }
       window.setTimeout(load, 150);
     }
     load();

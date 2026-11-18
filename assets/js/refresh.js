@@ -29,30 +29,32 @@
     });
     active.set(node, animations);
   }
+  // Reduced motion keeps the cubes a static graphic: no button role, no tab stop.
+  function setInteractive(node, on) {
+    if (!on) {
+      node.removeAttribute('role');
+      node.removeAttribute('tabindex');
+      node.removeAttribute('aria-label');
+      return;
+    }
+    node.setAttribute('role', 'button');
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('aria-label', node.classList.contains('co-wordmark') ? 'Animate the Clockout cubes' : 'Animate cube illustration');
+  }
   nodes.forEach(function (node) {
     node.addEventListener('pointerdown', function (event) {
       if (event.button !== 0) return;
       press(node, event.clientX);
     });
-    // Preserve native links, including modifier keys and opening a new tab.
-    // A short delay lets a normal tap show its response before navigation.
+    // Native links navigate immediately; the press wave is feedback only.
     var link = node.closest('a[href]');
     if (link) {
-      link.addEventListener('click', function (event) {
-        if (reduce.matches || event.defaultPrevented || event.button !== 0 ||
-            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-            link.target === '_blank' || event.detail === 0 || !node.contains(event.target)) return;
-        event.preventDefault();
-        setTimeout(function () { window.location.assign(link.href); }, 420);
-      });
       link.addEventListener('keydown', function (event) {
         if (event.key === 'Enter') press(node);
       });
     } else {
       node.removeAttribute('aria-hidden');
-      node.setAttribute('role', 'button');
-      node.setAttribute('tabindex', '0');
-      node.setAttribute('aria-label', node.classList.contains('co-wordmark') ? 'Animate the Clockout cubes' : 'Animate cube illustration');
+      setInteractive(node, !reduce.matches);
       node.addEventListener('keydown', function (event) {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
@@ -61,6 +63,9 @@
     }
   });
   reduce.addEventListener('change', function () {
+    nodes.forEach(function (node) {
+      if (!node.closest('a[href]')) setInteractive(node, !reduce.matches);
+    });
     if (reduce.matches) nodes.forEach(settle);
   });
   if (reduce.matches || !('IntersectionObserver' in window)) return;

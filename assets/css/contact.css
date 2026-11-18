@@ -244,3 +244,8 @@ button:focus-visible .tsl-btn{outline:2px solid #2337FF;outline-offset:3px}butto
 .tsl-top{display:block;box-sizing:border-box;width:100%;padding:1.125rem 1.5rem;color:#66666F;text-decoration:none;transition:color .2s}.tsl-top:hover{color:#0B0B0D}
 /* Separate the privacy copy from the phone action. */
 #privacy + .framer-13d7j77-container { margin-top: 24px; }
+
+/* Tally blocked or timed out: the empty frame collapses and gives way to direct contact. */
+.tsl-tally-embed[data-tally-recovered="1"] { min-height: 0; }
+.tsl-tally-recovery { margin: 0; padding: 20px 24px; border: 1px solid rgba(11,11,13,.14); border-radius: 12px; background: #F5F5F3; color: #0B0B0D; font: 400 15px/1.6 "Inter Tight", system-ui, sans-serif; }
+.tsl-tally-recovery a { color: #2337FF; text-underline-offset: 2px; }

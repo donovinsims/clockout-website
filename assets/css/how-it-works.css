@@ -240,3 +240,140 @@ button:focus-visible .tsl-btn{outline:2px solid #2337FF;outline-offset:3px}butto
 @media (max-width:767px){.tsl-vox_coord{display:none}} @container (max-width:767px){.tsl-vox_coord{display:none}}
 
 .tsl-top{display:block;box-sizing:border-box;width:100%;padding:1.125rem 1.5rem;color:#66666F;text-decoration:none;transition:color .2s}.tsl-top:hover{color:#0B0B0D}
+
+/* Responsive pricing card overrides (tablet & mobile) */
+@media (max-width: 1279.98px) {
+  .framer-HfdvW.framer-1fuvdd7,
+  .framer-HfdvW[data-framer-name="Monthly"] {
+    width: 100% !important;
+    max-width: 716px !important;
+    margin-inline: auto !important;
+  }
+
+  .framer-HfdvW .framer-19mh199,
+  .framer-HfdvW [data-framer-name="Plans"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    grid-auto-rows: auto !important;
+    gap: 24px !important;
+    width: 100% !important;
+  }
+
+  .framer-HfdvW .framer-pbbd8g,
+  .framer-HfdvW .framer-jyf23n,
+  .framer-HfdvW .framer-d9z9de,
+  .framer-HfdvW [data-tsl-card] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  .framer-HfdvW .framer-1ggxbhb,
+  .framer-HfdvW .framer-nlx81e,
+  .framer-HfdvW .framer-qszuv9,
+  .framer-HfdvW [data-framer-name="Plan Head"] {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: 8px 12px !important;
+    width: 100% !important;
+  }
+
+  .framer-HfdvW .framer-1qcwzox,
+  .framer-HfdvW .framer-f2dqi0,
+  .framer-HfdvW .framer-9amt5o,
+  .framer-HfdvW [data-framer-name="Name"] {
+    min-width: 0 !important;
+  }
+
+  .framer-HfdvW .framer-eybc6b,
+  .framer-HfdvW [data-framer-name="Badge"] {
+    min-width: 0 !important;
+  }
+
+  .framer-HfdvW .framer-eybc6b p,
+  .framer-HfdvW [data-framer-name="Badge"] p {
+    white-space: normal !important;
+  }
+
+  .framer-HfdvW .framer-cklg63,
+  .framer-HfdvW .framer-49yxj9,
+  .framer-HfdvW .framer-6l6p39,
+  .framer-HfdvW [data-framer-name="Price"] {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .framer-HfdvW .framer-1lxrx0c,
+  .framer-HfdvW .framer-1k88kc2,
+  .framer-HfdvW [data-framer-name="Unit"] {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .framer-HfdvW .framer-1aotvv9,
+  .framer-HfdvW .framer-1g61wa9,
+  .framer-HfdvW .framer-zujmf5,
+  .framer-HfdvW [data-framer-name="Description"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .framer-HfdvW .framer-1aotvv9 p,
+  .framer-HfdvW .framer-1g61wa9 p,
+  .framer-HfdvW .framer-zujmf5 p,
+  .framer-HfdvW [data-framer-name="Description"] p {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .framer-HfdvW .framer-1eugggu-container,
+  .framer-HfdvW .framer-r4lp8d-container,
+  .framer-HfdvW .framer-181nzth-container {
+    width: 100% !important;
+  }
+
+  .framer-HfdvW .tsl-btn.is-full {
+    width: calc(100% - 6px) !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    min-height: 2.75rem !important;
+    height: auto !important;
+    padding-block: .625rem !important;
+    padding-inline: 1rem !important;
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .framer-HfdvW.framer-1fuvdd7,
+  .framer-HfdvW[data-framer-name="Monthly"] {
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .framer-HfdvW .framer-pbbd8g,
+  .framer-HfdvW .framer-jyf23n,
+  .framer-HfdvW .framer-d9z9de,
+  .framer-HfdvW [data-tsl-card] {
+    padding: 24px !important;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .framer-HfdvW .framer-pbbd8g,
+  .framer-HfdvW .framer-jyf23n,
+  .framer-HfdvW .framer-d9z9de,
+  .framer-HfdvW [data-tsl-card] {
+    padding: 24px 18px !important;
+  }
+}

@@ -146,3 +146,13 @@ h1 {
   outline: none;
 }
 
+/* Mobile form fields: keep every input above the 44px comfortable touch target. */
+.tsl-form input:not([type="checkbox"]):not([type="radio"]),
+.tsl-form select,
+.tsl-form textarea,
+form[data-framer-form] input:not([type="checkbox"]):not([type="radio"]),
+form[data-framer-form] select,
+form[data-framer-form] textarea {
+  min-height: 44px !important;
+}
+

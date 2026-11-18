@@ -121,13 +121,12 @@
         panels.forEach(function (panel) {
           panel.classList.remove('is-on');
           panel.setAttribute('aria-hidden', 'true');
+          panel.querySelectorAll('.tsl-dd_link').forEach(function (link) { link.tabIndex = -1; });
         });
       }
 
       items.forEach(function (item) {
         var key = item.getAttribute('data-item');
-        item.addEventListener('mouseenter', function () { open(key); });
-        item.addEventListener('focus', function () { open(key); });
         item.addEventListener('click', function () {
           if (openKey === key) close(); else open(key);
         });
@@ -146,34 +145,87 @@
       }
 
       nav.addEventListener('mouseleave', function () {
-        closeTimer = setTimeout(close, 180);
+        closeTimer = setTimeout(function () {
+          if (!nav.contains(document.activeElement)) close();
+        }, 180);
+      });
+      nav.addEventListener('focusout', function () {
+        setTimeout(function () { if (!nav.contains(document.activeElement)) close(); }, 0);
       });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') close();
+        if (e.key === 'Escape') {
+          if (toggle && nav.classList.contains('is-open')) {
+            setMobileOpen(false);
+            toggle.focus();
+          } else if (openKey) {
+            var active = items.find(function (item) { return item.getAttribute('data-item') === openKey; });
+            close();
+            if (active) active.focus();
+          }
+          return;
+        }
+
+        if (e.key === 'Tab' && nav.classList.contains('is-open')) {
+          var focusables = Array.prototype.slice.call(
+            nav.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')
+          ).filter(function (el) {
+            return el.offsetParent !== null || el.offsetWidth > 0 || el.offsetHeight > 0;
+          });
+          if (focusables.length > 0) {
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
       });
       document.addEventListener('click', function (e) {
         if (!nav.contains(e.target)) close();
       });
 
       /* mobile panel */
-      if (toggle) {
-        toggle.addEventListener('click', function () {
-          var isOpen = nav.classList.toggle('is-open');
+      var panel = nav.querySelector('.tsl-nav_panel');
+      var mobile = window.matchMedia('(max-width: 809.98px)');
+      function syncMobilePanel() {
+        if (!mobile.matches && nav.classList.contains('is-open')) {
+          setMobileOpen(false);
+        }
+        if (panel) {
+          var isInert = mobile.matches && !nav.classList.contains('is-open');
+          panel.inert = isInert;
+          panel.setAttribute('aria-hidden', isInert ? 'true' : 'false');
+        }
+      }
+      function setMobileOpen(isOpen) {
+        nav.classList.toggle('is-open', isOpen);
+        if (toggle) {
           toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
           toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-          if (!isOpen) {
-            nav.querySelectorAll('.tsl-dd_mrow').forEach(function (row) {
-              row.setAttribute('aria-expanded', 'false');
-              var list = row.nextElementSibling;
-              if (list) {
-                list.classList.remove('is-open');
-                list.setAttribute('aria-hidden', 'true');
-              }
-            });
+        }
+        document.body.style.overflow = (isOpen && mobile.matches) ? 'hidden' : '';
+        syncMobilePanel();
+        if (!isOpen) nav.querySelectorAll('.tsl-dd_mrow').forEach(function (row) {
+          row.setAttribute('aria-expanded', 'false');
+          var list = row.nextElementSibling;
+          if (list) {
+            list.classList.remove('is-open');
+            list.setAttribute('aria-hidden', 'true');
+            list.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
           }
         });
       }
+      if (toggle) {
+        toggle.addEventListener('click', function () { setMobileOpen(!nav.classList.contains('is-open')); });
+        setMobileOpen(false);
+        mobile.addEventListener('change', syncMobilePanel);
+      }
+      close();
 
       nav.querySelectorAll('.tsl-dd_mrow').forEach(function (row) {
         row.addEventListener('click', function () {
@@ -190,12 +242,10 @@
         });
       });
 
-      var panel = nav.querySelector('.tsl-nav_panel');
       if (panel) {
         panel.addEventListener('click', function (e) {
           if (e.target.closest('a') && window.innerWidth < 810) {
-            nav.classList.remove('is-open');
-            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            if (toggle) setMobileOpen(false);
           }
         });
       }
@@ -506,14 +556,43 @@
         Array.prototype.forEach.call(group.querySelectorAll(':scope > [data-framer-name="Row"]'), function (row) {
           row.setAttribute('role', 'row');
           Array.prototype.forEach.call(row.querySelectorAll(':scope > [data-framer-name^="Cell"]'), function (cell, i) {
-            var kind = cell.getAttribute('data-framer-name');
             cell.setAttribute('role', i === 0 ? 'rowheader' : 'cell');
             cell.setAttribute('aria-colindex', String(i + 1));
-            if (kind === 'Cell Yes') cell.setAttribute('aria-label', 'Included');
-            if (kind === 'Cell No') cell.setAttribute('aria-label', 'Not included');
+            var value = cell.textContent.trim();
+            if (value === '✓') cell.setAttribute('aria-label', 'Included');
+            if (value === '—') cell.setAttribute('aria-label', 'Not included');
           });
         });
       });
+
+      // Build mobile summaries from the same cells used by the desktop table.
+      var headings = head ? Array.prototype.slice.call(head.children).slice(1).map(function (cell) { return cell.textContent.trim(); }) : [];
+      var summaries = document.createElement('div');
+      summaries.className = 'tsl-comparison-mobile';
+      headings.forEach(function (heading, index) {
+        var section = document.createElement('section');
+        var title = document.createElement('h3');
+        var list = document.createElement('dl');
+        title.textContent = heading;
+        section.appendChild(title);
+        table.querySelectorAll('[data-framer-name="Group Body"] > [data-framer-name="Row"]').forEach(function (row) {
+          var cells = row.querySelectorAll(':scope > [data-framer-name^="Cell"]');
+          if (!cells[index + 1]) return;
+          var term = document.createElement('dt');
+          var value = document.createElement('dd');
+          term.textContent = cells[0].textContent.trim();
+          var text = cells[index + 1].textContent.trim();
+          value.textContent = text === '✓' ? 'Included' : text === '—' ? 'Not included' : text;
+          list.appendChild(term);
+          list.appendChild(value);
+        });
+        section.appendChild(list);
+        summaries.appendChild(section);
+      });
+      if (headings.length) {
+        table.classList.add('tsl-comparison-desktop');
+        table.parentNode.insertBefore(summaries, table.nextSibling);
+      }
     });
   }
 
@@ -742,6 +821,14 @@
 
     document.documentElement.style.scrollBehavior = 'smooth';
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      if (a.classList.contains('tsl-skip')) {
+        a.addEventListener('keydown', function (ke) {
+          if (ke.key === ' ') {
+            ke.preventDefault();
+            a.click();
+          }
+        });
+      }
       a.addEventListener('click', function (e) {
         var id = a.getAttribute('href');
         if (!id || id === '#') return;
@@ -749,7 +836,27 @@
         try { target = document.querySelector(id); } catch (err) { target = null; }
         if (!target) return;
         e.preventDefault();
-        if (a.classList.contains('tsl-skip')) target.focus({ preventScroll: true });
+        if (a.classList.contains('tsl-skip')) {
+          var content = document.querySelector('h1') || document.querySelector('main:not(#main)') || target;
+          if (content) {
+            content.setAttribute('tabindex', '-1');
+            content.focus({ preventScroll: true });
+            content.scrollIntoView({
+              behavior: !reduceMotion ? 'smooth' : 'auto',
+              block: 'start'
+            });
+            return;
+          }
+        }
+        if (a.classList.contains('tsl-toc_link')) {
+          if (history.pushState) {
+            history.pushState(null, '', id);
+          } else {
+            window.location.hash = id;
+          }
+          target.setAttribute('tabindex', '-1');
+          target.focus({ preventScroll: true });
+        }
         scrollToAnchor(id, true);
       });
     });
@@ -773,6 +880,21 @@
     }
   }
 
+  /* ---------- accessibility enhancements ---------- */
+  function setupA11y() {
+    // Newsletter & email inputs: add autocomplete="email"
+    document.querySelectorAll('input[type="email"], input[name="email"]').forEach(function (input) {
+      if (!input.getAttribute('autocomplete')) {
+        input.setAttribute('autocomplete', 'email');
+      }
+    });
+
+    // Communities-served section: correct aria-label
+    document.querySelectorAll('[aria-label="Customer logos"]').forEach(function (el) {
+      el.setAttribute('aria-label', 'Communities served');
+    });
+  }
+
   function boot() {
     setupReveals();
     setupNav();
@@ -785,6 +907,7 @@
     setupForms();
     setupTallyEmbeds();
     setupAnchors();
+    setupA11y();
   }
 
   if (document.readyState === 'loading') {

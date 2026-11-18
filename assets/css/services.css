@@ -240,10 +240,8 @@ html body { background: var(--token-ab35d6a7-d1c1-484c-99cc-8662484faed6, rgb(25
 .tsl-in_head,.tsl-in_row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 4.5rem;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid rgba(11,11,13,.085)}
 .tsl-in_head{font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:.6875rem;line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5;color:#66666F;padding-block:.625rem}
 .tsl-in_head span:last-child{text-align:right}
-.tsl-in_row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 4.5rem;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid rgba(11,11,13,.085);cursor:pointer;font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:.875rem;line-height:130%;transition:background-color .2s;text-align:left;width:100%}
-.tsl-in_row:hover{background:#F5F5F3}
+.tsl-in_row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 4.5rem;gap:1rem;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid rgba(11,11,13,.085);font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:.875rem;line-height:130%;text-align:left;width:100%}
 .tsl-in_row.is-active{background:#2337FF14}
-.tsl-in_row:focus-visible{outline:2px solid #2337FF;outline-offset:-2px}
 .tsl-in_name{display:flex;gap:.625rem;align-items:center;min-width:0}
 .tsl-in_name span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tsl-in_tag{font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:.6875rem;line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5;display:inline-flex;align-items:center;height:1.375rem;padding-inline:.4375rem;border:1px solid rgba(11,11,13,.22);color:#47474E;flex:none}
@@ -312,3 +310,16 @@ button:focus-visible .tsl-btn{outline:2px solid #2337FF;outline-offset:3px}butto
 @media (max-width:767px){.tsl-vox_coord{display:none}} @container (max-width:767px){.tsl-vox_coord{display:none}}
 
 .tsl-top{display:block;box-sizing:border-box;width:100%;padding:1.125rem 1.5rem;color:#66666F;text-decoration:none;transition:color .2s}.tsl-top:hover{color:#0B0B0D}
+
+/* The job timeline is a static example, so stack it before the detail column gets too narrow. */
+@media (max-width: 809.98px) {
+  .tsl-in{grid-template-columns:minmax(0,1fr)}
+  .tsl-in_rows{border-right:0;border-bottom:1px solid rgba(11,11,13,.085)}
+  .tsl-in_head{display:none}
+  .tsl-in_row{grid-template-columns:minmax(0,1fr) 4rem;gap:.25rem 1rem;padding:.875rem 1rem}
+  .tsl-in_track{grid-column:1/-1;grid-row:2}
+  .tsl-in_name span:last-child{white-space:normal;overflow:visible;text-overflow:clip}
+  .tsl-in_axis{padding-inline:1rem}
+  .tsl-in_detail{padding:1rem}
+  .tsl-in_code{white-space:pre-wrap;word-break:break-word}
+}

@@ -756,7 +756,6 @@
           lines.push(key.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + ': ' + value);
         });
         var isNewsletter = !!form.querySelector('input[type="email"]') && !form.querySelector('textarea');
-        var subject = isNewsletter ? 'Newsletter signup — clockout.us' : 'Free look request — clockout.us';
         var status = form.querySelector('.tsl-form-status');
         if (!status) {
           status = document.createElement('p');
@@ -764,6 +763,34 @@
           status.setAttribute('role', 'status');
           form.appendChild(status);
         }
+
+        if (isNewsletter) {
+          // Newsletter signups go to Sequenzy via the Clockout bridge
+          // Worker (the Worker holds the API key; the browser never sees
+          // it). Sequenzy adds the address to the Newsletter Subscribers
+          // list with double opt-in and applies the newsletter tag.
+          var emailInput = form.querySelector('input[type="email"]');
+          var email = ((emailInput && emailInput.value) || '').trim();
+          var submitBtn = form.querySelector('button');
+          if (submitBtn) submitBtn.disabled = true;
+          status.textContent = 'Signing you up…';
+          fetch('https://whop-kit-bridge.emaildonovin.workers.dev/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email })
+          }).then(function (res) {
+            if (!res.ok) throw new Error('subscribe failed: ' + res.status);
+            form.reset();
+            status.textContent = 'You\'re in — check your inbox to confirm.';
+          }).catch(function () {
+            status.textContent = 'Something went wrong — write to ' + inbox + ' and I\'ll add you.';
+          }).finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
+          return;
+        }
+
+        var subject = 'Free look request — clockout.us';
         status.textContent = 'Opening your email app — if nothing happens, write to ' + inbox + '.';
         window.location.href = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       });

@@ -1,7 +1,24 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "",
-  "installCommand": "",
-  "outputDirectory": "."
+  "rewrites": [
+    {
+      "source": "/contact",
+      "destination": "/subpages/contact.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/subpages/about.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/subpages/services.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/subpages/how-it-works.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/subpages/privacy.html"
+    }
+  ]
 }

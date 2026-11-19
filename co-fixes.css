@@ -1,0 +1,128 @@
+/* Clockout — prompt-v2 implementation layer for the Framer export.
+   Shared patches + custom blocks, styled to the site system:
+   Fraunces / Inter Tight / Martian Mono, blue #2337FF, ink #0B0B0D, white cards. */
+
+:root{
+  --co-blue:#2337FF; --co-ink:#0B0B0D; --co-ink2:#47474E; --co-muted:#66666F;
+  --co-line:rgba(11,11,13,.12); --co-wash:rgba(35,55,255,.08); --co-paper:#fff;
+}
+.co-hidden{display:none!important}
+
+/* ---------- availability banner ---------- */
+.co-banner{position:relative;z-index:60;background:var(--co-ink);color:#fff;
+  font-family:"Martian Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 44px 10px 16px;text-align:center}
+.co-banner .co-banner-dot{width:7px;height:7px;background:var(--co-blue);flex:none}
+.co-banner button{position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:0;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:6px}
+body.co-privacy-page .co-banner{background:#fff;color:var(--co-ink);border-bottom:1px solid var(--co-line)}
+body.co-privacy-page .co-banner button{color:var(--co-ink)}
+
+/* ---------- generic custom block ---------- */
+.co-block{font-family:"Inter Tight",Inter,sans-serif;color:var(--co-ink);max-width:1312px;margin:0 auto}
+.co-eyebrow{font-family:"Martian Mono",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--co-muted);display:flex;align-items:center;gap:8px}
+.co-eyebrow::before{content:"";width:7px;height:7px;background:var(--co-blue);flex:none}
+
+/* ---------- calculator (home math) ---------- */
+.co-calc{background:var(--co-paper);border:1px solid var(--co-line);padding:28px;margin:24px auto;max-width:1312px}
+.co-calc-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:24px;align-items:end}
+.co-calc label{font-family:"Martian Mono",monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--co-muted);display:block;margin-bottom:8px}
+.co-calc input{width:100%;font-family:"Inter Tight",sans-serif;font-size:20px;padding:12px 14px;
+  border:1px solid var(--co-line);border-radius:0;background:#fff;color:var(--co-ink)}
+.co-calc input:focus{outline:2px solid var(--co-blue);outline-offset:1px}
+.co-calc-result{font-family:Fraunces,serif;font-size:34px;line-height:1.1}
+.co-calc-result small{display:block;font-family:"Martian Mono",monospace;font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--co-muted);margin-top:6px}
+.co-calc-note{font-size:14px;color:var(--co-ink2);margin-top:18px;line-height:1.55;max-width:75ch}
+.co-calc-wait{font-size:16px;color:var(--co-ink);margin-top:10px;line-height:1.55;max-width:75ch}
+@media(max-width:809px){.co-calc-grid{grid-template-columns:1fr}.co-calc-result{font-size:28px}}
+
+/* ---------- stats strip (dark sections) ---------- */
+.co-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1312px;margin:0 auto}
+.co-stats .co-stat{padding:26px 24px;border-left:1px solid rgba(255,255,255,.18)}
+.co-stats .co-stat:first-child{border-left:0}
+.co-stats .co-stat-num{font-family:Fraunces,serif;font-size:56px;line-height:1;color:#fff;
+  font-variant-numeric:tabular-nums}
+.co-stats .co-stat-label{font-family:"Martian Mono",monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:#B9B9C0;margin-top:10px;line-height:1.6}
+.co-stats.co-stats-light .co-stat{border-left-color:var(--co-line)}
+.co-stats.co-stats-light .co-stat-num{color:var(--co-ink)}
+.co-stats.co-stats-light .co-stat-label{color:var(--co-muted)}
+@media(max-width:809px){.co-stats{grid-template-columns:1fr}.co-stats .co-stat{border-left:0;border-top:1px solid rgba(255,255,255,.18)}}
+
+/* ---------- measurement baselines ---------- */
+.co-baselines{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1312px;margin:20px auto 0}
+.co-baseline{border:1px solid rgba(255,255,255,.18);padding:20px}
+.co-baseline h4{font-family:"Inter Tight",sans-serif;font-size:17px;margin:0 0 8px;color:#fff}
+.co-baseline p{font-size:14px;line-height:1.55;color:#C9C9CF;margin:0}
+.co-measure-tag{font-family:"Martian Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:#B9B9C0;margin-top:16px}
+@media(max-width:809px){.co-baselines{grid-template-columns:1fr}}
+
+/* ---------- pill ---------- */
+.co-pill{display:inline-flex;align-items:center;gap:7px;background:var(--co-blue);color:#fff;
+  font-family:"Martian Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;white-space:nowrap}
+.co-pill::before{content:"";width:6px;height:6px;background:#fff;flex:none}
+.co-tag{display:inline-block;font-family:"Martian Mono",monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--co-ink);border:1px solid var(--co-line);padding:6px 10px;background:var(--co-wash)}
+
+/* ---------- records stepper ---------- */
+.co-stepper-nav{display:flex;align-items:center;gap:14px;margin:16px 0 22px;position:relative;z-index:6;clear:both;font-family:"Martian Mono",monospace;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.co-stepper-nav button{font:inherit;background:var(--co-ink);color:#fff;border:0;padding:9px 14px;cursor:pointer}
+.co-stepper-nav button:disabled{opacity:.35;cursor:default}
+.co-stepper-nav .co-dots{display:flex;gap:6px}
+.co-stepper-nav .co-dots i{width:8px;height:8px;background:var(--co-line);display:block}
+.co-stepper-nav .co-dots i.on{background:var(--co-blue)}
+.co-step-active{outline:2px solid var(--co-blue);outline-offset:3px;background:var(--co-wash)}
+
+/* ---------- contact sequence ---------- */
+.co-next{border:1px solid var(--co-line);background:#fff;padding:22px;margin-top:16px}
+.co-next h3{font-family:Fraunces,serif;font-size:22px;margin:0 0 14px}
+.co-next ol{list-style:none;margin:0;padding:0}
+.co-next li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--co-line);font-size:15px;line-height:1.5}
+.co-next li:first-child{border-top:0}
+.co-next li b{font-family:"Martian Mono",monospace;font-size:11px;color:var(--co-blue);padding-top:3px}
+.co-next p{font-size:14px;color:var(--co-ink2);line-height:1.55;margin:14px 0 0}
+.co-prefline{font-size:15px;margin-top:14px}
+.co-prefline a{color:var(--co-blue)}
+
+/* ---------- about background ---------- */
+.co-about{display:grid;grid-template-columns:minmax(280px,460px) 1fr;gap:32px;max-width:1312px;margin:0 auto;align-items:start}
+.co-about img{width:100%;height:auto;display:block;border:1px solid var(--co-line)}
+.co-about .co-about-body h3{font-family:Fraunces,serif;font-size:28px;margin:0 0 14px;line-height:1.2}
+.co-about .co-about-body p{font-size:16px;line-height:1.6;color:var(--co-ink2);max-width:68ch}
+.co-about .co-direct{font-family:"Martian Mono",monospace;font-size:12px;letter-spacing:.08em;margin-top:18px;line-height:2}
+.co-about .co-direct a{color:var(--co-blue);text-decoration:none}
+@media(max-width:809px){.co-about{grid-template-columns:1fr}}
+.co-stepnote{font-size:15px!important;line-height:1.55!important;color:var(--co-ink2)!important;max-width:60ch}
+
+/* ---------- bottleneck ledger (how it works) ---------- */
+.co-ledger{border:1px solid var(--co-line);background:#fff;max-width:1312px;margin:24px auto;padding:0}
+.co-ledger-head{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:18px 22px;border-bottom:1px solid var(--co-line);flex-wrap:wrap}
+.co-ledger-head h3{font-family:Fraunces,serif;font-size:24px;margin:0}
+.co-ledger table{width:100%;border-collapse:collapse;font-size:15px}
+.co-ledger th{font-family:"Martian Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--co-muted);text-align:left;padding:12px 22px;border-bottom:1px solid var(--co-line)}
+.co-ledger td{padding:16px 22px;border-bottom:1px solid var(--co-line);vertical-align:top;line-height:1.5}
+.co-ledger tr:last-child td{border-bottom:0}
+.co-ledger td.co-order{font-family:Fraunces,serif;font-size:22px;color:var(--co-blue);font-variant-numeric:tabular-nums}
+.co-ledger tr{transition:background .4s}
+.co-ledger tr.co-lit{background:var(--co-wash)}
+
+/* ---------- footer wordmark words ---------- */
+.co-wm-words{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:1312px;margin:10px auto 0;padding:0 8px}
+.co-wm-words .co-fw{font-family:"Martian Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--co-muted)}
+.co-wm-words .co-fw b{color:var(--co-ink);font-weight:400}
+.co-wm-words button{font-family:"Martian Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  background:#fff;border:1px solid var(--co-line);padding:9px 14px;cursor:pointer;color:var(--co-ink)}
+.co-wm-words button:hover{border-color:var(--co-blue);color:var(--co-blue)}
+@keyframes coSettle{0%{transform:translateY(14px);opacity:.25}100%{transform:translateY(0);opacity:1}}
+.co-wm-play{animation:coSettle 1.1s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){.co-wm-play{animation:none}}
+.co-nl-msg { font-family: "Inter", system-ui, sans-serif; font-size: 14px; line-height: 1.5; margin: 10px 0 0; min-height: 1.2em; }

@@ -246,3 +246,9 @@ button:focus-visible .tsl-btn{outline:2px solid #2337FF;outline-offset:3px}butto
 @media (max-width:767px){.tsl-vox_coord{display:none}} @container (max-width:767px){.tsl-vox_coord{display:none}}
 
 .tsl-top{display:block;box-sizing:border-box;width:100%;padding:1.125rem 1.5rem;color:#66666F;text-decoration:none;transition:color .2s}.tsl-top:hover{color:#0B0B0D}
+
+/* === Worker C: /about dark CTA contrast (appended 2026-11-17) ============================ */
+/* CTA lead paragraph: #66666F at 19px on #0B0B0D was 3.46:1. #B4B4BA gives ~9:1. */
+.framer-bp42c1 .framer-fc07l3 .framer-text{color:#B4B4BA !important}
+/* CTA tier/eyebrow "WORK WITH CLOCKOUT": inline #66666F raised to #A6A6AC (~6.4:1). */
+.framer-bp42c1[data-framer-name="CTA"] span[style*="color:#66666F"]{color:#A6A6AC !important}

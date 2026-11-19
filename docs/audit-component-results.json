@@ -1,0 +1,78 @@
+[
+  {
+    "check": "Mobile menu Enter/Escape",
+    "pass": true
+  },
+  {
+    "check": "Desktop menu Enter/Tab/Escape",
+    "pass": true
+  },
+  {
+    "check": "contrast",
+    "route": "/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/services/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/how-it-works/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/about/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/contact/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/blog/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/privacy/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/404.html",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/blog/the-free-look/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/blog/missed-calls-are-a-process-problem/",
+    "low": []
+  },
+  {
+    "check": "contrast",
+    "route": "/blog/ai-with-a-person-in-charge/",
+    "low": []
+  },
+  {
+    "check": "NoJS native table and FAQ answer",
+    "pass": true
+  },
+  {
+    "check": "NoJS embed hidden, fallback visible",
+    "pass": true
+  },
+  {
+    "check": "blocked Tally fallback",
+    "frames": 0,
+    "phones": 4
+  }
+]

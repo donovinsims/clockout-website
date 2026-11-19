@@ -1,0 +1,100 @@
+[
+  {
+    "width": 390,
+    "route": "/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/services/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/how-it-works/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/about/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/contact/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/blog/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/blog/the-free-look/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/blog/missed-calls-are-a-process-problem/",
+    "pass": true
+  },
+  {
+    "width": 390,
+    "route": "/blog/ai-with-a-person-in-charge/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/services/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/how-it-works/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/about/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/contact/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/blog/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/blog/the-free-look/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/blog/missed-calls-are-a-process-problem/",
+    "pass": true
+  },
+  {
+    "width": 1440,
+    "route": "/blog/ai-with-a-person-in-charge/",
+    "pass": true
+  },
+  {
+    "check": "Method follows all four steps",
+    "pass": true
+  },
+  {
+    "check": "All three article footers visible without JavaScript",
+    "pass": true
+  }
+]

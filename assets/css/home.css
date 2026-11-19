@@ -299,3 +299,40 @@ button:focus-visible .tsl-btn{outline:2px solid #2337FF;outline-offset:3px}butto
 @media (max-width:767px){.tsl-vox_coord{display:none}} @container (max-width:767px){.tsl-vox_coord{display:none}}
 
 .tsl-top{display:block;box-sizing:border-box;width:100%;padding:1.125rem 1.5rem;color:#66666F;text-decoration:none;transition:color .2s}.tsl-top:hover{color:#0B0B0D}
+
+/* ==========================================================================
+   Homepage metrics section: chart size cap + secondary label contrast
+   Appended block. Existing rules above are untouched.
+
+   1) Between 810px and 1279.98px the metrics row stacks to a column and the
+      chart column takes 100% of the 926-1082px content width, so the
+      640x470 SVG renders ~680-795px tall and leaves most of its box empty.
+      Cap the chart at 38rem, center it, and keep it full width on desktop.
+      NOTE: the live Framer breakpoints are 809.98px / 1279.98px, not 1180px,
+      so the cap is applied across the real stacked range (see below).
+   2) Secondary labels in this section are #66666F on #0B0B0D = 3.46:1.
+      Raise them to #A6A6AC (8.0:1). Stat numbers, chart geometry and section
+      padding are deliberately not modified.
+   ========================================================================== */
+
+@media (max-width:1279.98px){
+  .framer-ywdmtj{min-width:0}
+  .framer-2plj45,.framer-1d7v37m{width:100%;min-width:0}
+  .framer-1d7v37m{max-width:38rem;margin-inline:auto}
+  .framer-1d7v37m svg.tsl-chart{max-width:100%;height:auto}
+}
+
+@media (min-width:1280px){
+  .framer-1d7v37m{min-width:0;overflow:hidden}
+  .framer-1d7v37m svg.tsl-chart{max-width:100%;height:auto}
+}
+
+/* Contrast: stat labels, "No vanity metrics" eyebrow, "06 Measurement" tab,
+   and chart axis text (presentation attribute fill) */
+.framer-sjq2cw .framer-styles-preset-1y19f9o{color:#A6A6AC !important}
+.framer-sjq2cw .framer-1t44uc6-container span{color:#A6A6AC !important}
+.framer-sjq2cw .framer-visj5k-container div[aria-hidden] > div:last-child{color:#A6A6AC !important}
+.framer-sjq2cw svg.tsl-chart text[fill="#66666F"]{fill:#A6A6AC}
+/* Chart caption ("Illustration: less manual work" / "Not customer results")
+   carries an inline #66666F and sits on the dark section: 3.46:1 -> #A6A6AC 8.08:1 */
+.framer-sjq2cw figcaption,.framer-sjq2cw figcaption span{color:#A6A6AC !important}

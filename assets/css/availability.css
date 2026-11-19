@@ -11,7 +11,7 @@
   font: 500 .875rem/1.4 "Inter Tight", system-ui, sans-serif;
 }
 .availability-dismissed .availability-announcement { display: none; }
-.availability-announcement p { margin: 0; text-align: center; }
+.availability-announcement p { margin: 0; text-align: center; color: #fff; }
 .availability-announcement button {
   flex: 0 0 44px;
   width: 44px;

@@ -4,69 +4,6 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- reveal on view ---------- */
-  var revealSelector = '[data-framer-appear-id], [data-framer-name*="[reveal]"], [style*="translate: 0px 20px"], [style*="translate:0px 20px"], [style*="translate: 0px 36px"], [style*="translate:0px 36px"]';
-  var hiddenSelector = revealSelector + ', [style*="opacity: 0.001"], [style*="opacity:0.001"], [style*="translateY(115%)"]';
-
-  function reveal(el, delay) {
-    el.style.transition = 'transform .9s cubic-bezier(.19,1,.22,1) ' + delay + 's, opacity .7s ease ' + delay + 's';
-    el.style.transform = 'translateY(0)';
-    el.style.translate = 'none';
-    el.style.opacity = '1';
-  }
-
-  function showReveal(el) {
-    el.style.transition = 'none';
-    el.style.transform = 'none';
-    el.style.translate = 'none';
-    el.style.opacity = '1';
-  }
-
-  function setupReveals() {
-    if (!('IntersectionObserver' in window) || reduceMotion) {
-      document.querySelectorAll(hiddenSelector).forEach(showReveal);
-      return;
-    }
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var host = entry.target;
-        io.unobserve(host);
-
-        if (host.matches('h1, h2, h3')) {
-          var words = host.querySelectorAll('[style*="translateY(115%)"]');
-          Array.prototype.forEach.call(words, function (word, i) {
-            reveal(word, Math.min(i * 0.045, 0.42));
-          });
-        } else {
-          reveal(host, 0);
-        }
-
-        var fade = host.querySelectorAll('[data-framer-appear-id], [data-framer-name*="[reveal]"], [style*="translate: 0px 20px"], [style*="translate:0px 20px"], [style*="translate: 0px 36px"], [style*="translate:0px 36px"]');
-        Array.prototype.forEach.call(fade, function (el) {
-          if (el !== host) reveal(el, 0);
-        });
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-
-    document.querySelectorAll('h1, h2, h3').forEach(function (el) {
-      io.observe(el);
-    });
-    document.querySelectorAll(revealSelector).forEach(function (el) {
-      io.observe(el);
-    });
-
-    /* safety net: never leave content hidden if an observer misses or a hash jump skips it */
-    setTimeout(function () {
-      document.querySelectorAll(hiddenSelector).forEach(function (el) {
-        el.style.setProperty('opacity', '1', 'important');
-        el.style.setProperty('translate', 'none', 'important');
-        el.style.setProperty('transform', 'none', 'important');
-      });
-    }, 1600);
-  }
-
   /* ---------- nav dropdowns ---------- */
   function setupNav() {
     document.querySelectorAll('.tsl-nav').forEach(function (nav) {
@@ -254,10 +191,15 @@
 
   /* ---------- FAQ ---------- */
   function setupFaq() {
+    var firstItem = null;
     document.querySelectorAll('.tsl-faq_item').forEach(function (item) {
       var button = item.querySelector('.tsl-faq_q');
       var answer = item.querySelector('.tsl-faq_a');
       if (!button || !answer) return;
+      item.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false');
+      answer.setAttribute('aria-hidden', 'true');
+      if (!firstItem) firstItem = item;
       button.addEventListener('click', function () {
         var open = !item.classList.contains('is-open');
         item.classList.toggle('is-open', open);
@@ -265,223 +207,14 @@
         answer.setAttribute('aria-hidden', open ? 'false' : 'true');
       });
     });
-  }
-
-  /* ---------- counters ---------- */
-  function setupCounters() {
-    var nodes = document.querySelectorAll('[data-count-to]');
-    if (!nodes.length) return;
-
-    function run(el) {
-      var target = parseFloat(el.getAttribute('data-count-to')) || 0;
-      var suffix = el.getAttribute('data-count-suffix') || '';
-      if (reduceMotion) {
-        el.textContent = target + suffix;
-        return;
-      }
-      var start = null;
-      var duration = 1100;
-      function step(ts) {
-        if (start === null) start = ts;
-        var p = Math.min((ts - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
+    /* The first answer starts open: it answers the page's top objection. */
+    if (firstItem) {
+      var firstButton = firstItem.querySelector('.tsl-faq_q');
+      var firstAnswer = firstItem.querySelector('.tsl-faq_a');
+      firstItem.classList.add('is-open');
+      if (firstButton) firstButton.setAttribute('aria-expanded', 'true');
+      if (firstAnswer) firstAnswer.setAttribute('aria-hidden', 'false');
     }
-
-    if (!('IntersectionObserver' in window)) {
-      nodes.forEach(run);
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        run(entry.target);
-      });
-    }, { threshold: 0.4 });
-    nodes.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ---------- hero monolith canvas ---------- */
-  var THEME = {
-    ink: '#0B0B0D',
-    paper: '#FFFFFF',
-    line2: 'rgba(11,11,13,.22)',
-    accent: '#2337FF',
-    accentTop: '#5767FF',
-    accentSide: '#1322C4',
-    faceTop: '#FFFFFF',
-    faceL: '#F0F0EE',
-    faceR: '#DFDFDB'
-  };
-  var ISO = 0.866;
-  var clamp = function (v, min, max) { return Math.min(max, Math.max(min, v)); };
-  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
-
-  function drawMonolith(root) {
-    var el = root.querySelector('canvas');
-    if (!el) return;
-    var ctx = el.getContext('2d');
-    var tags = Array.prototype.slice.call(root.querySelectorAll('.tsl-hm_tag'));
-    var accent = -1;
-    tags.forEach(function (tag, i) { if (tag.classList.contains('is-accent')) accent = i; });
-    if (accent < 0) accent = 2;
-
-    var blocks = [];
-    for (var k = 0; k < 4; k++) {
-      for (var i = 0; i < 4; i++) {
-        for (var j = 0; j < 4; j++) {
-          blocks.push({ i: i, j: j, k: k, delay: 0 });
-        }
-      }
-    }
-    blocks.sort(function (a, b) { return a.k * 100 + a.i + a.j - (b.k * 100 + b.i + b.j); });
-    blocks.forEach(function (b, i) { b.delay = 0.2 + i * 0.028; });
-    var order = blocks.slice().sort(function (a, b) { return (a.i + a.j + a.k) - (b.i + b.j + b.k); });
-
-    var w = 0, h = 0, scale = 1, mx = 0, my = 0;
-    var pointer = null, visible = false, raf = 0, t0 = 0, pulse = 0;
-    var centered = window.innerWidth < 1280;
-
-    function project(a, b, c) {
-      return [mx + (a - b) * scale * ISO, my + (a + b) * scale * 0.5 - c * scale];
-    }
-
-    function face(points, fill) {
-      ctx.beginPath();
-      points.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
-      ctx.closePath();
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    function resize() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = el.clientWidth;
-      h = el.clientHeight;
-      if (!w || !h) return;
-      el.width = w * dpr;
-      el.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      centered = window.innerWidth < 1280;
-      scale = Math.min(w * (centered ? 0.8 : 0.34) / 9.4, h * 0.8 / 12.8);
-      var pad = centered ? 0 : 56;
-      mx = w * (centered ? 0.5 : 0.72);
-      my = (h - pad) * 0.5 + 2.7 * scale;
-    }
-
-    function frame(ts) {
-      if (!t0) t0 = ts;
-      var time = (ts - t0) / 1000;
-      var target = reduceMotion ? 0.35 : 0.1 + 0.07 * Math.sin(time * 0.9);
-      if (pointer && !reduceMotion) {
-        var anchor = project(0, 0, 2.6);
-        var dist = Math.hypot(pointer[0] - anchor[0], pointer[1] - anchor[1]) / (scale * 7);
-        target = Math.max(target, 1 - Math.pow(clamp(dist, 0, 1), 1.4));
-      }
-      pulse += (target - pulse) * (reduceMotion ? 1 : 0.07);
-
-      var growX = 1 + 0.42 * pulse;
-      var growY = 1 + 1.15 * pulse;
-      var half = 1.5;
-      var t = time;
-
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = THEME.ink;
-      ctx.lineJoin = 'round';
-
-      var outline = half * growX + 0.85;
-      ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.setLineDash([3, 4]);
-      face([
-        project(-outline, -outline, 0),
-        project(outline, -outline, 0),
-        project(outline, outline, 0),
-        project(-outline, outline, 0)
-      ], 'rgba(0,0,0,0)');
-      ctx.restore();
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = THEME.ink;
-
-      order.forEach(function (block) {
-        var p = reduceMotion ? 1 : easeOut(clamp((t - block.delay) / 0.55, 0, 1));
-        if (p <= 0) return;
-        var bi = (block.i - half) * growX - 0.5;
-        var bj = (block.j - half) * growX - 0.5;
-        var bk = block.k * growY + (1 - p) * 7;
-        var isAccent = block.k === accent;
-        var top = [
-          project(bi, bj, bk + 1),
-          project(bi + 1, bj, bk + 1),
-          project(bi + 1, bj + 1, bk + 1),
-          project(bi, bj + 1, bk + 1)
-        ];
-        var left = [
-          project(bi, bj + 1, bk + 1),
-          project(bi + 1, bj + 1, bk + 1),
-          project(bi + 1, bj + 1, bk),
-          project(bi, bj + 1, bk)
-        ];
-        var right = [
-          project(bi + 1, bj, bk + 1),
-          project(bi + 1, bj + 1, bk + 1),
-          project(bi + 1, bj + 1, bk),
-          project(bi + 1, bj, bk)
-        ];
-        face(left, isAccent ? THEME.accent : THEME.faceL);
-        face(right, isAccent ? THEME.accentSide : THEME.faceR);
-        face(top, isAccent ? THEME.accentTop : THEME.faceTop);
-      });
-
-      var tagX = half * growX + 0.5;
-      var tagY = -half * growX - 0.5;
-      var opacity = reduceMotion ? 1 : clamp((pulse - 0.3) / 0.3, 0, 1);
-      tags.forEach(function (tag, idx) {
-        var pos = project(tagX, tagY, idx * growY + 0.5);
-        tag.style.opacity = opacity.toFixed(3);
-        tag.style.transform = 'translate(' + (pos[0] + 28).toFixed(1) + 'px, ' + (pos[1] - tag.offsetHeight / 2).toFixed(1) + 'px)';
-      });
-
-      if (visible && !reduceMotion) raf = requestAnimationFrame(frame);
-    }
-
-    var io = new IntersectionObserver(function (entries) {
-      visible = entries[0].isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visible) {
-        resize();
-        raf = requestAnimationFrame(frame);
-      }
-    });
-    io.observe(el);
-
-    var ro = new ResizeObserver(function () {
-      resize();
-      if (!visible || reduceMotion) frame(performance.now());
-    });
-    ro.observe(el);
-
-    var host = root.parentElement ? root.parentElement.parentElement : null;
-    if (host) {
-      host.addEventListener('pointermove', function (e) {
-        var rect = el.getBoundingClientRect();
-        pointer = [e.clientX - rect.left, e.clientY - rect.top];
-      });
-      host.addEventListener('pointerleave', function () { pointer = null; });
-    }
-
-    resize();
-    if (reduceMotion) frame(performance.now());
-  }
-
-  function setupMonoliths() {
-    document.querySelectorAll('.tsl-hm').forEach(drawMonolith);
   }
 
   /* ---------- article table of contents + share ---------- */
@@ -523,79 +256,6 @@
     });
   }
 
-  /* ---------- comparison table semantics ---------- */
-  function setupComparisonTable() {
-    document.querySelectorAll('[data-framer-name="Table [reveal]"]').forEach(function (table) {
-      if (table.getAttribute('role') === 'table') return;
-      table.setAttribute('role', 'table');
-      table.setAttribute('aria-label', 'What each step includes in the free look, diagnosis, and implementation');
-
-      var head = table.querySelector('[data-framer-name="Head Row"]');
-      if (head) {
-        head.setAttribute('role', 'row');
-        Array.prototype.forEach.call(head.querySelectorAll(':scope > [data-framer-name]'), function (cell, i) {
-          cell.setAttribute('role', 'columnheader');
-          cell.setAttribute('aria-colindex', String(i + 1));
-        });
-      }
-
-      table.querySelectorAll('[data-framer-name="Group Row"]').forEach(function (row) {
-        row.setAttribute('role', 'row');
-        var label = row.querySelector('[data-framer-name="Group Label"]');
-        if (label) {
-          label.setAttribute('role', 'rowheader');
-          label.setAttribute('aria-colspan', '4');
-        }
-      });
-
-      table.querySelectorAll('[data-framer-name="Group Body"]').forEach(function (group) {
-        group.setAttribute('role', 'rowgroup');
-        group.querySelectorAll('[data-framer-name="Column Lines"]').forEach(function (decoration) {
-          decoration.setAttribute('aria-hidden', 'true');
-        });
-        Array.prototype.forEach.call(group.querySelectorAll(':scope > [data-framer-name="Row"]'), function (row) {
-          row.setAttribute('role', 'row');
-          Array.prototype.forEach.call(row.querySelectorAll(':scope > [data-framer-name^="Cell"]'), function (cell, i) {
-            cell.setAttribute('role', i === 0 ? 'rowheader' : 'cell');
-            cell.setAttribute('aria-colindex', String(i + 1));
-            var value = cell.textContent.trim();
-            if (value === '✓') cell.setAttribute('aria-label', 'Included');
-            if (value === '—') cell.setAttribute('aria-label', 'Not included');
-          });
-        });
-      });
-
-      // Build mobile summaries from the same cells used by the desktop table.
-      var headings = head ? Array.prototype.slice.call(head.children).slice(1).map(function (cell) { return cell.textContent.trim(); }) : [];
-      var summaries = document.createElement('div');
-      summaries.className = 'tsl-comparison-mobile';
-      headings.forEach(function (heading, index) {
-        var section = document.createElement('section');
-        var title = document.createElement('h3');
-        var list = document.createElement('dl');
-        title.textContent = heading;
-        section.appendChild(title);
-        table.querySelectorAll('[data-framer-name="Group Body"] > [data-framer-name="Row"]').forEach(function (row) {
-          var cells = row.querySelectorAll(':scope > [data-framer-name^="Cell"]');
-          if (!cells[index + 1]) return;
-          var term = document.createElement('dt');
-          var value = document.createElement('dd');
-          term.textContent = cells[0].textContent.trim();
-          var text = cells[index + 1].textContent.trim();
-          value.textContent = text === '✓' ? 'Included' : text === '—' ? 'Not included' : text;
-          list.appendChild(term);
-          list.appendChild(value);
-        });
-        section.appendChild(list);
-        summaries.appendChild(section);
-      });
-      if (headings.length) {
-        table.classList.add('tsl-comparison-desktop');
-        table.parentNode.insertBefore(summaries, table.nextSibling);
-      }
-    });
-  }
-
   /* ---------- blog topic filters ---------- */
   function setupBlogFilters() {
     var holder = document.querySelector('[data-framer-name="Filters"]');
@@ -604,7 +264,7 @@
     var chips = Array.prototype.slice.call(holder.querySelectorAll(':scope > div > [data-framer-name]'));
     var featured = document.querySelector('[data-framer-name="Featured Post"]');
     var grid = document.querySelector('[data-framer-name="Posts Grid [cards]"]');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-framer-name="Featured Post"] > a, [data-framer-name="Posts Grid [cards]"] > a'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-framer-name="Posts Grid [cards]"] > a'));
     if (!chips.length || !cards.length) return;
 
     function topicFor(card) {
@@ -612,6 +272,21 @@
       if (href.indexOf('ai-with-a-person-in-charge') !== -1) return 'Practical AI';
       if (href.indexOf('missed-calls-are-a-process-problem') !== -1) return 'Operations';
       if (href.indexOf('the-free-look') !== -1) return 'Process';
+      if (href.indexOf('ai-automation-for-small-business') !== -1) return 'Practical AI';
+      if (href.indexOf('ai-chatbot-small-business') !== -1) return 'Practical AI';
+      if (href.indexOf('ai-automation-roi-small-business') !== -1) return 'Practical AI';
+      if (href.indexOf('ai-estimate-automation-service-business') !== -1) return 'Practical AI';
+      if (href.indexOf('ai-for-property-management') !== -1) return 'Practical AI';
+      if (href.indexOf('ai-crm-automation-small-business') !== -1) return 'Practical AI';
+      if (href.indexOf('ai-agents-for-small-business') !== -1) return 'Practical AI';
+      if (href.indexOf('small-business-workflow-audit') !== -1) return 'Process';
+      if (href.indexOf('small-business-sop-template') !== -1) return 'Process';
+      if (href.indexOf('lead-follow-up-automation-service-business') !== -1) return 'Operations';
+      if (href.indexOf('local-service-business-website-conversion') !== -1) return 'Operations';
+      if (href.indexOf('property-management-maintenance-workflow') !== -1) return 'Operations';
+      if (href.indexOf('google-business-profile-service-area-business') !== -1) return 'Operations';
+      if (href.indexOf('service-business-scheduling-workflow') !== -1) return 'Operations';
+      if (href.indexOf('property-management-vendor-management-workflow') !== -1) return 'Operations';
       return '';
     }
 
@@ -636,7 +311,7 @@
       });
       if (featured) {
         var featuredCard = featured.querySelector(':scope > a');
-        featured.hidden = !featuredCard || featuredCard.hidden;
+        featured.hidden = !featuredCard || (!showAll && topicFor(featuredCard) !== label);
       }
       if (grid) grid.hidden = shown === 0;
 
@@ -650,8 +325,10 @@
         if (text) text.style.setProperty('color', active ? '#FFFFFF' : '#0B0B0D', 'important');
       });
 
-      status.textContent = showAll ? 'Showing all ' + shown + ' notes.' :
-        (shown ? 'Showing ' + shown + ' note' + (shown === 1 ? '' : 's') + ' on ' + label + '.' :
+      var featuredShown = featured && !featured.hidden ? 1 : 0;
+      var total = shown + featuredShown;
+      status.textContent = showAll ? 'Showing all ' + total + ' notes.' :
+        (total ? 'Showing ' + total + ' note' + (total === 1 ? '' : 's') + ' on ' + label + '.' + (featuredShown ? ' The featured note is one of them.' : '') :
           'No notes on that topic yet. Choose All to see every note.');
     }
 
@@ -673,126 +350,90 @@
     apply('All');
   }
 
-  /* ---------- forms ---------- */
+  /* Explicit newsletter route; no subscriber is active before confirmation. */
   function setupForms() {
-    var inbox = 'clockout815@gmail.com';
-    var errorUid = 0;
-
-    function wrapOf(control) {
-      return control.closest('.framer-form-input-wrapper') || control.closest('label') || control;
-    }
-
-    function errorFor(control, message) {
-      var wrap = wrapOf(control);
-      var id = control.dataset.errorId;
-      control.setAttribute('aria-invalid', 'true');
-      control.setAttribute('aria-describedby', id);
-      var existing = document.getElementById(id);
-      if (!existing) {
-        existing = document.createElement('p');
-        existing.id = id;
-        existing.className = 'tsl-field-error';
-        existing.setAttribute('role', 'alert');
-        (wrap.parentElement || wrap).insertBefore(existing, wrap.nextSibling);
-      }
-      existing.textContent = message;
-      wrap.classList.add('is-invalid');
-    }
-
-    function clearError(control) {
-      var wrap = wrapOf(control);
-      var existing = document.getElementById(control.dataset.errorId);
-      if (existing) existing.remove();
-      control.removeAttribute('aria-invalid');
-      control.removeAttribute('aria-describedby');
-      wrap.classList.remove('is-invalid');
-    }
-
-    function validate(control) {
-      var value = (control.value || '').trim();
-      if (control.type === 'checkbox') {
-        if (control.required && !control.checked) { errorFor(control, 'Please confirm before sending.'); return false; }
-      } else if (control.required && !value) {
-        errorFor(control, 'This field is needed.');
-        return false;
-      } else if (control.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-        errorFor(control, 'Enter an email like name@business.com.');
-        return false;
-      }
-      clearError(control);
-      return true;
-    }
-
-    document.querySelectorAll('form').forEach(function (form) {
-      // Tally embeds own their own submit flow; never fall back to mailto for them.
+    var emailMessage = "That email doesn't look right — check it and try again";
+    document.querySelectorAll('form').forEach(function (form, index) {
       if (form.querySelector('[data-tally-src]')) return;
-
-      var controls = Array.prototype.slice.call(form.elements).filter(function (el) {
-        return el.name && el.type !== 'hidden' && el.type !== 'submit' && el.type !== 'button' && el.type !== 'reset';
+      var email = form.querySelector('input[type="email"]');
+      var status = form.querySelector('.tsl-form-status');
+      if (!status) {
+        status = document.createElement('p');
+        status.className = 'tsl-form-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        form.appendChild(status);
+      }
+      status.id = 'form-status-' + index;
+      if (email) email.setAttribute('aria-describedby', status.id);
+      var pending = false;
+      var complete = false;
+      function report(message, state) {
+        status.textContent = message;
+        form.dataset.state = state;
+      }
+      function invalidEmail() {
+        report(emailMessage, 'invalid');
+        email.setAttribute('aria-invalid', 'true');
+        email.focus();
+      }
+      if (email) email.addEventListener('input', function () {
+        email.removeAttribute('aria-invalid');
+        if (complete) { complete = false; report('', 'idle'); }
       });
-
-      controls.forEach(function (control) {
-        control.dataset.errorId = 'field-error-' + (++errorUid);
-        control.addEventListener('input', function () {
-          if (control.getAttribute('aria-invalid') === 'true') validate(control);
-        });
-        control.addEventListener('change', function () {
-          if (control.getAttribute('aria-invalid') === 'true') validate(control);
-        });
-      });
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var firstBad = null;
-        controls.forEach(function (control) {
-          if (!validate(control) && !firstBad) firstBad = control;
-        });
-        if (firstBad) { firstBad.focus(); return; }
-
-        var data = new FormData(form);
-        var lines = [];
-        data.forEach(function (value, key) {
-          if (!value || key === 'website') return;
-          lines.push(key.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + ': ' + value);
-        });
-        var isNewsletter = !!form.querySelector('input[type="email"]') && !form.querySelector('textarea');
-        var status = form.querySelector('.tsl-form-status');
-        if (!status) {
-          status = document.createElement('p');
-          status.className = 'tsl-form-status';
-          status.setAttribute('role', 'status');
-          form.appendChild(status);
-        }
-
-        if (isNewsletter) {
-          // Newsletter signups go to Sequenzy via the Clockout bridge
-          // Worker (the Worker holds the API key; the browser never sees
-          // it). Sequenzy adds the address to the Newsletter Subscribers
-          // list with double opt-in and applies the newsletter tag.
-          var emailInput = form.querySelector('input[type="email"]');
-          var email = ((emailInput && emailInput.value) || '').trim();
-          var submitBtn = form.querySelector('button');
-          if (submitBtn) submitBtn.disabled = true;
-          status.textContent = 'Signing you up…';
-          fetch('https://whop-kit-bridge.emaildonovin.workers.dev/subscribe', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email })
-          }).then(function (res) {
-            if (!res.ok) throw new Error('subscribe failed: ' + res.status);
-            form.reset();
-            status.textContent = 'You\'re in — check your inbox to confirm.';
-          }).catch(function () {
-            status.textContent = 'Something went wrong — write to ' + inbox + ' and I\'ll add you.';
-          }).finally(function () {
-            if (submitBtn) submitBtn.disabled = false;
-          });
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (pending || complete) return;
+        if (!form.hasAttribute('data-newsletter')) {
+          if (form.hasAttribute('data-mailto-fallback')) {
+            var values = new FormData(form);
+            var lines = [];
+            values.forEach(function (value, key) { if (value) lines.push(key + ': ' + value); });
+            report('Opening your email app. Send your message there to finish.', 'fallback');
+            window.location.href = 'mailto:donovin@clockout.us?subject=Free%20look%20request&body=' + encodeURIComponent(lines.join('\n'));
+          } else report('This form cannot send right now. Please email donovin@clockout.us.', 'error');
           return;
         }
-
-        var subject = 'Free look request — clockout.us';
-        status.textContent = 'Opening your email app — if nothing happens, write to ' + inbox + '.';
-        window.location.href = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) || email.value.trim().length > 254) {
+          if (email) invalidEmail();
+          return;
+        }
+        email.removeAttribute('aria-invalid');
+        var payload = { email: email.value.trim() };
+        ['website', 'company', 'title'].forEach(function (name) {
+          var field = form.querySelector('[name="' + name + '"]');
+          payload[name] = field ? field.value : '';
+        });
+        var button = form.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
+        pending = true;
+        form.setAttribute('aria-busy', 'true');
+        if (button) button.disabled = true;
+        report('Sending your confirmation request…', 'pending');
+        var abort = new AbortController();
+        var timeout = setTimeout(function () { abort.abort(); }, 15000);
+        try {
+          var response = await fetch('https://whop-kit-bridge.emaildonovin.workers.dev/subscribe', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload), signal: abort.signal
+          });
+          if (response.status === 400) { invalidEmail(); return; }
+          if (response.status === 429) {
+            report('Too many attempts. Wait a minute, then try again.', 'limited');
+            return;
+          }
+          if (!response.ok) throw new Error('service');
+          var result = await response.json();
+          if (result.ok !== true) throw new Error('service');
+          complete = true;
+          report('Check your inbox and confirm your email to join. You are not subscribed until you confirm.', 'success');
+        } catch (error) {
+          report('The signup service is unavailable. Please email donovin@clockout.us and I’ll help.', 'error');
+        } finally {
+          clearTimeout(timeout);
+          pending = false;
+          form.removeAttribute('aria-busy');
+          if (button) button.disabled = false;
+        }
       });
     });
   }
@@ -821,13 +462,13 @@
       var embed = frame.closest('.tsl-tally-embed');
       if (!embed || embed.getAttribute('data-tally-recovered') === '1') return;
       embed.setAttribute('data-tally-recovered', '1');
-      frame.style.display = 'none';
+      frame.style.setProperty('display', 'none', 'important');
       var note = document.createElement('div');
       note.className = 'tsl-tally-recovery';
       note.setAttribute('role', 'status');
       note.appendChild(document.createTextNode("The interactive form couldn't load. Reach Donovin directly at "));
       var phone = document.createElement('a');
-      phone.href = 'tel:6087131651';
+      phone.href = 'tel:+16087131651';
       phone.textContent = '(608) 713-1651';
       note.appendChild(phone);
       note.appendChild(document.createTextNode(' or '));
@@ -880,7 +521,6 @@
       return true;
     }
 
-    document.documentElement.style.scrollBehavior = 'smooth';
     document.querySelectorAll('a[href^="#"]').forEach(function (a) {
       if (a.classList.contains('tsl-skip')) {
         a.addEventListener('keydown', function (ke) {
@@ -922,23 +562,7 @@
       });
     });
 
-    /* Re-apply an initial deep link after layout, so late font/reveal sizing cannot leave it mid-page. */
-    function jumpToInitialHash() {
-      if (location.hash) scrollToAnchor(location.hash, false);
-    }
-    function scheduleHashCorrection() {
-      setTimeout(jumpToInitialHash, 80);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () {
-          setTimeout(jumpToInitialHash, 80);
-        });
-      }
-    }
-    if (document.readyState === 'complete') {
-      scheduleHashCorrection();
-    } else {
-      window.addEventListener('load', scheduleHashCorrection);
-    }
+
   }
 
   /* ---------- accessibility enhancements ---------- */
@@ -957,13 +581,9 @@
   }
 
   function boot() {
-    setupReveals();
     setupNav();
     setupFaq();
-    setupCounters();
-    setupMonoliths();
     setupArticleTools();
-    setupComparisonTable();
     setupBlogFilters();
     setupForms();
     setupTallyEmbeds();

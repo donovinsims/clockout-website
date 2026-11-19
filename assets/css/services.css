@@ -232,7 +232,7 @@ html body { background: var(--token-ab35d6a7-d1c1-484c-99cc-8662484faed6, rgb(25
 @media (prefers-reduced-motion:reduce){.tsl-glyph *,[data-tsl-row] [data-framer-name=&quot;Number&quot;],[data-tsl-row] [data-framer-name=&quot;Number&quot;] *{transition-duration:.01ms!important}}
 
 .tsl-in{border:1px solid #0B0B0D;background:#FFFFFF;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;color:#0B0B0D}
-.tsl-in_bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:.75rem 1.5rem;flex-wrap:wrap;padding:.875rem 1.25rem;background:#0B0B0D;color:#66666F;font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:.6875rem;line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5}
+.tsl-in_bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:.75rem 1.5rem;flex-wrap:wrap;padding:.875rem 1.25rem;background:#0B0B0D;color:#A6A6AC;font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:.6875rem;line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5}
 .tsl-in_status{display:inline-flex;align-items:center;gap:.5rem;color:#F3F3F1}
 .tsl-in_dot{width:6px;height:6px;background:#2337FF;flex:none;animation:tsl-blink 1.6s steps(2,jump-none) infinite}
 @keyframes tsl-blink{50%{opacity:.25}}

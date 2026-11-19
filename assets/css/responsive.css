@@ -156,3 +156,46 @@ form[data-framer-form] textarea {
   min-height: 44px !important;
 }
 
+/* ─────────────────────────────────────────────────────────────
+   CTA button rows — phones stack, every width clears the 3D edge
+   ───────────────────────────────────────────────────────────── */
+
+/* Phone + small tablet: one CTA per row with full-width tap targets. */
+@media (max-width: 809.98px) {
+  [data-framer-name="Buttons"] { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 16px !important; }
+  [data-framer-name="Buttons"] > * { width: 100% !important; min-width: 0 !important; }
+  [data-framer-name="Buttons"] > * > div,
+  [data-framer-name="Buttons"] .ssr-variant,
+  [data-framer-name="Buttons"] .ssr-variant > div { display: block !important; width: 100% !important; }
+  [data-framer-name="Buttons"] { height: auto !important; }
+  [data-framer-name="Buttons"] .tsl-btn { width: calc(100% - 6px) !important; justify-content: center !important; }
+}
+
+/* Every width: keep each button's 6px extrusion out of the next button. */
+[data-framer-name="Buttons"] { gap: 16px 20px !important; padding-bottom: 6px !important; }
+[data-framer-name="Buttons"] .tsl-btn { margin-bottom: 12px !important; }
+
+/* Phones: stack the metric number above its label so "100%" never touches
+   "DOCUMENTATION AND TRAINING INCLUDED" (0px gap at 360-390px, overflow at 320px). */
+@media (max-width: 479.98px) {
+  .framer-1101gry, .framer-c4r8av, .framer-1sdhtt4 {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .framer-1101gry > div, .framer-c4r8av > div, .framer-1sdhtt4 > div { width: 100% !important; min-width: 0 !important; }
+}
+
+/* Known empty Framer artifacts that otherwise reserve 100px of dead space. */
+.framer-11y6faf:empty,
+[data-framer-name="Regions Wrap"]:empty,
+[data-framer-name="Built With Framer"]:empty {
+  display: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+/* Long headings wrap evenly instead of leaving one orphan word. */
+h1, h2, h3 { text-wrap: balance; }

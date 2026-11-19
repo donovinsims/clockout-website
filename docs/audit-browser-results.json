@@ -1,0 +1,694 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Less chasing. More work finished before you go home.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/services/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Catch inquiries. Follow up. Get the job booked.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/how-it-works/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Start with a free look. Choose the next step.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/about/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Your first call. Your builder. The same person.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/contact/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Show me where work gets stuck. Keep a written fix-first list.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/blog/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Fix the work that follows you home.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/privacy/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Privacy, plainly.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/404.html",
+      "width": 390,
+      "overflow": 0,
+      "h1": "That page isn\u2019t here.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/blog/the-free-look/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Find the work you\u2019re losing before you buy another tool",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": {
+        "clearance": 116.703125
+      },
+      "status": 200
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Too busy to answer? Fix what happens after the missed call",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": {
+        "clearance": 116.703125
+      },
+      "status": 200
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge/",
+      "width": 390,
+      "overflow": 0,
+      "h1": "Use AI for the repeat work. Keep the decisions yours.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": {
+        "clearance": 116.703125
+      },
+      "status": 200
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Less chasing. More work finished before you go home.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/services/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Catch inquiries. Follow up. Get the job booked.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/how-it-works/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Start with a free look. Choose the next step.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/about/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Your first call. Your builder. The same person.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/contact/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Show me where work gets stuck. Keep a written fix-first list.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/blog/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Fix the work that follows you home.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/privacy/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Privacy, plainly.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/404.html",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "That page isn\u2019t here.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": null,
+      "status": 200
+    },
+    {
+      "route": "/blog/the-free-look/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Find the work you\u2019re losing before you buy another tool",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": {
+        "clearance": 148.703125
+      },
+      "status": 200
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Too busy to answer? Fix what happens after the missed call",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": {
+        "clearance": 148.703125
+      },
+      "status": 200
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge/",
+      "width": 1440,
+      "overflow": 0,
+      "h1": "Use AI for the repeat work. Keep the decisions yours.",
+      "focus": "solid",
+      "hiddenHeadings": 0,
+      "targets": [],
+      "postCTA": {
+        "clearance": 148.703125
+      },
+      "status": 200
+    }
+  ],
+  "nojs": [
+    {
+      "route": "/",
+      "h1": "Less chasing. More work finished before you go home.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/services/",
+      "h1": "Catch inquiries. Follow up. Get the job booked.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/how-it-works/",
+      "h1": "Start with a free look. Choose the next step.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/about/",
+      "h1": "Your first call. Your builder. The same person.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/contact/",
+      "h1": "Show me where work gets stuck. Keep a written fix-first list.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/blog/",
+      "h1": "Fix the work that follows you home.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/privacy/",
+      "h1": "Privacy, plainly.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/404.html",
+      "h1": "That page isn\u2019t here.",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/blog/the-free-look/",
+      "h1": "Find the work you\u2019re losing before you buy another tool",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem/",
+      "h1": "Too busy to answer? Fix what happens after the missed call",
+      "visible": true,
+      "overflow": 0
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge/",
+      "h1": "Use AI for the repeat work. Keep the decisions yours.",
+      "visible": true,
+      "overflow": 0
+    }
+  ],
+  "performance": [
+    {
+      "route": "/",
+      "lcp": 2824,
+      "cls": 0.009410952157444861,
+      "events": [
+        {
+          "name": "pointerover",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "pointerenter",
+          "duration": 64
+        },
+        {
+          "name": "mouseover",
+          "duration": 64
+        },
+        {
+          "name": "pointerdown",
+          "duration": 64
+        },
+        {
+          "name": "mousedown",
+          "duration": 64
+        },
+        {
+          "name": "pointerup",
+          "duration": 64
+        },
+        {
+          "name": "mouseup",
+          "duration": 64
+        },
+        {
+          "name": "click",
+          "duration": 64
+        },
+        {
+          "name": "pointerout",
+          "duration": 16
+        },
+        {
+          "name": "pointerover",
+          "duration": 16
+        },
+        {
+          "name": "pointerenter",
+          "duration": 16
+        },
+        {
+          "name": "mouseout",
+          "duration": 16
+        },
+        {
+          "name": "mouseover",
+          "duration": 16
+        }
+      ],
+      "navigation": [
+        {
+          "duration": 5954.70000000298,
+          "domContentLoaded": 2828.5999999940395
+        }
+      ],
+      "resources": 14
+    },
+    {
+      "route": "/services/",
+      "lcp": 2476,
+      "cls": 0.07588650994575306,
+      "events": [
+        {
+          "name": "pointerdown",
+          "duration": 32
+        },
+        {
+          "name": "mousedown",
+          "duration": 32
+        },
+        {
+          "name": "pointerup",
+          "duration": 32
+        },
+        {
+          "name": "mouseup",
+          "duration": 32
+        },
+        {
+          "name": "click",
+          "duration": 32
+        }
+      ],
+      "navigation": [
+        {
+          "duration": 5608.800000011921,
+          "domContentLoaded": 2474
+        }
+      ],
+      "resources": 14
+    },
+    {
+      "route": "/blog/the-free-look/",
+      "lcp": 2460,
+      "cls": 0.07588650994575306,
+      "events": [
+        {
+          "name": "pointerdown",
+          "duration": 24
+        },
+        {
+          "name": "mousedown",
+          "duration": 24
+        },
+        {
+          "name": "pointerup",
+          "duration": 24
+        },
+        {
+          "name": "mouseup",
+          "duration": 24
+        },
+        {
+          "name": "click",
+          "duration": 24
+        }
+      ],
+      "navigation": [
+        {
+          "duration": 4999.9000000059605,
+          "domContentLoaded": 2457.9000000059605
+        }
+      ],
+      "resources": 13
+    }
+  ],
+  "interactions": [
+    {
+      "check": "anchor",
+      "width": 390,
+      "id": "how",
+      "top": 79.96875
+    },
+    {
+      "check": "anchor",
+      "width": 390,
+      "id": "layers",
+      "top": 80.453125
+    },
+    {
+      "check": "anchor",
+      "width": 390,
+      "id": "agents",
+      "top": 80.15625
+    },
+    {
+      "check": "anchor",
+      "width": 390,
+      "id": "traces",
+      "top": 79.984375
+    },
+    {
+      "check": "anchor",
+      "width": 1440,
+      "id": "how",
+      "top": 80.234375
+    },
+    {
+      "check": "anchor",
+      "width": 1440,
+      "id": "layers",
+      "top": 80.09375
+    },
+    {
+      "check": "anchor",
+      "width": 1440,
+      "id": "agents",
+      "top": 79.796875
+    },
+    {
+      "check": "anchor",
+      "width": 1440,
+      "id": "traces",
+      "top": 79.609375
+    },
+    {
+      "check": "FAQ Enter",
+      "pass": true
+    },
+    {
+      "check": "Blog All=3, Process=1",
+      "pass": true
+    },
+    {
+      "check": "newsletter 200",
+      "state": "success",
+      "focused": false,
+      "message": "Check your inbox and confirm your email to join. You are not subscribed until you confirm."
+    },
+    {
+      "check": "newsletter 400",
+      "state": "invalid",
+      "focused": true,
+      "message": "That email doesn't look right \u2014 check it and try again"
+    },
+    {
+      "check": "newsletter 429",
+      "state": "limited",
+      "focused": false,
+      "message": "Too many attempts. Wait a minute, then try again."
+    },
+    {
+      "check": "newsletter 502",
+      "state": "error",
+      "focused": false,
+      "message": "The signup service is unavailable. Please email donovin@clockout.us and I\u2019ll help."
+    },
+    {
+      "check": "Blocked Tally and no JS direct fallback",
+      "pass": true
+    },
+    {
+      "check": "reduced motion and Method",
+      "reduced": true,
+      "layer": [
+        "2"
+      ],
+      "animation": "none"
+    }
+  ],
+  "baseline": [
+    {
+      "route": "/.audit-baseline/contact/",
+      "cta": null,
+      "forms": 1,
+      "headings": [
+        "Find the gaps. Get your time back.",
+        "Tell me where the work gets stuck.",
+        "Get a clear starting point",
+        "Need to change something?",
+        "Clockout \u00b7 Roscoe, Illinois",
+        "Taking new projects",
+        "Privacy, plainly",
+        "No perfect brief needed. Just a place to start.",
+        "Good notes.Once a month.",
+        "Explore",
+        "Start here"
+      ]
+    },
+    {
+      "route": "/.audit-baseline/blog/the-free-look/",
+      "cta": {
+        "clearance": 88
+      },
+      "forms": 0,
+      "headings": [
+        "Find the work you\u2019re losing before you buy another tool",
+        "Start with the inquiry",
+        "Find the places you enter it twice",
+        "Check the booking process",
+        "Leave with a fix-first list",
+        "Keep solving the next bottleneck.",
+        "Too busy to answer? Fix what happens after the missed call",
+        "Use AI for the repeat work. Keep the decisions yours.",
+        "One useful note a month. Less hype. Less busywork.",
+        "Good notes.Once a month.",
+        "Explore",
+        "Start here"
+      ]
+    },
+    {
+      "route": "/.audit-baseline/about/",
+      "cta": null,
+      "forms": 0,
+      "headings": [
+        "Talk to the person who builds the fix.",
+        "What you can expect when we work together.",
+        "Use what already works",
+        "Agree on the finish line",
+        "Keep people in control",
+        "Build so you can leave",
+        "Big-company experience. Put to work in your business.",
+        "AI, from day one",
+        "Uber",
+        "Walgreens",
+        "Founder, Clockout",
+        "Meet your builder. Not an account manager.",
+        "Based in Roscoe. Built around your workday.",
+        "Roscoe, Illinois",
+        "Your business",
+        "Audit first",
+        "Fix the process",
+        "Automate last",
+        "Hand it over",
+        "Get one less thing off your plate.",
+        "Good notes.Once a month.",
+        "Explore",
+        "Start here"
+      ]
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "url": "http://127.0.0.1:8881",
+    "scope": "Exact audit-only snapshot; excludes 15 concurrent article additions",
+    "viewports": [
+      "390x844",
+      "1440x1000"
+    ],
+    "browser": "Installed Google Chrome, headless Playwright fallback for instrumentation; CUA also used for visual and keyboard review",
+    "externalRequests": "Aborted; newsletter response cases explicitly fulfilled from mocks"
+  }
+}

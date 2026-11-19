@@ -249,3 +249,13 @@ button:focus-visible .tsl-btn{outline:2px solid #2337FF;outline-offset:3px}butto
 .tsl-tally-embed[data-tally-recovered="1"] { min-height: 0; }
 .tsl-tally-recovery { margin: 0; padding: 20px 24px; border: 1px solid rgba(11,11,13,.14); border-radius: 12px; background: #F5F5F3; color: #0B0B0D; font: 400 15px/1.6 "Inter Tight", system-ui, sans-serif; }
 .tsl-tally-recovery a { color: #2337FF; text-underline-offset: 2px; }
+
+/* === Worker C: /contact form + CTA spacing (appended 2026-11-17) ======================== */
+/* Intro note (.framer-1eel38o) sits flush against the Tally embed; give the form heading room. */
+.framer-1eel38o + .tsl-tally-embed{margin-top:24px}
+/* styles.css caps the Tally iframe at min-height 600px, which clips the real form. */
+.tsl-tally-embed iframe{min-height:720px}
+/* "Call or text" CTA after #privacy: 32px above, plus 12px below so the 6px 3D extrusion
+   never touches the section border. `body` raises specificity so this beats the identical
+   24px rule in availability.css, which loads after contact.css. */
+body #privacy + .framer-13d7j77-container{margin-top:32px;margin-bottom:12px}

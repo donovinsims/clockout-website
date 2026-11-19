@@ -419,6 +419,16 @@
     });
   }
 
+  function founderAvatar() {
+    /* Home founder quote: swap the "DS" monogram in the exact Avatar node for
+       the founder photo. Content swap only — no climbing, no hiding. */
+    var av = document.querySelector('[data-framer-name="Avatar"]');
+    if (!av || av.querySelector("img.co-founder-photo")) return;
+    if (text(av) !== "DS") return;
+    av.style.overflow = "hidden";
+    av.innerHTML = '<img class="co-founder-photo" src="/assets/images/founder-photo.jpg" alt="Donovin Sims" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">';
+  }
+
   /* ---------------- runner ---------------- */
   function hides() {
     var path = location.pathname;
@@ -437,7 +447,7 @@
     if (/services/.test(path)) { $(svcPill); $(svcStepper); }
     if (/about/.test(path)) { $(aboutStats); $(aboutBackground); }
     if (/how-it-works/.test(path)) { $(hiwLedger); }
-    if (path === "/" || /index/.test(path)) { $(townsRow); $(homeCalc); $(homeMeasure); }
+    if (path === "/" || /index/.test(path)) { $(townsRow); $(homeCalc); $(homeMeasure); $(founderAvatar); }
     hides();
     $(faqFirst);
   }

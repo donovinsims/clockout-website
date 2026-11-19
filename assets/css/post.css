@@ -1,0 +1,386 @@
+/* ==========================================================================
+   Long-form blog post pages
+   Self-contained: only depends on /styles.css (fonts, tokens, nav, footer).
+   ========================================================================== */
+
+.post-main {
+  background: #fff;
+  color: #0b0b0d;
+}
+
+.post-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------------------------------------------------------------- hero */
+
+.post-hero {
+  padding: 72px 0 40px;
+  border-bottom: 1px solid #dededb;
+}
+
+.post-eyebrow {
+  margin: 0 0 20px;
+  font-family: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #47474e;
+}
+.post-eyebrow a {
+  color: #1322c4;
+  text-decoration: none;
+}
+.post-eyebrow a:hover {
+  text-decoration: underline;
+}
+
+.post-hero h1 {
+  margin: 0 0 24px;
+  font-family: "Fraunces Variable", Fraunces, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0b0b0d;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.post-lead {
+  margin: 0 0 24px;
+  max-width: 64ch;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #47474e;
+}
+
+.post-meta {
+  margin: 0;
+  font-family: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #47474e;
+}
+
+/* -------------------------------------------------------------- layout */
+
+.post-layout {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 72px;
+  padding: 52px 0 80px;
+  align-items: start;
+}
+
+.post-aside {
+  position: sticky;
+  top: 24px;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.post-aside__block + .post-aside__block {
+  margin-top: 36px;
+}
+
+.post-aside__label {
+  margin: 0 0 10px;
+  font-family: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #66666f;
+}
+
+.post-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(11, 11, 13, 0.1);
+  counter-reset: toc;
+}
+
+.post-toc li {
+  counter-increment: toc;
+  border-bottom: 1px solid rgba(11, 11, 13, 0.1);
+}
+
+.post-toc a {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #47474e;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.post-toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  flex: none;
+  padding-top: 0.15em;
+  font-family: "Martian Mono", ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #66666f;
+}
+
+.post-toc a:hover,
+.post-toc a.is-active {
+  color: #2337ff;
+}
+
+.post-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.post-share a {
+  color: #1322c4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-share a:hover {
+  color: #2337ff;
+}
+
+/* --------------------------------------------------------------- body */
+
+.post-body {
+  min-width: 0;
+}
+
+.post-p {
+  max-width: 70ch;
+  margin: 0 0 1.35em;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17.5px;
+  line-height: 1.7;
+  color: #2b2b31;
+}
+.post-p strong {
+  color: #0b0b0d;
+  font-weight: 600;
+}
+
+.post-h2 {
+  margin: 2.4em 0 0.7em;
+  font-family: "Fraunces Variable", Fraunces, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(27px, 2.6vw, 35px);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #0b0b0d;
+  scroll-margin-top: 96px;
+  text-wrap: balance;
+}
+.post-body > .post-h2:first-child {
+  margin-top: 0;
+}
+
+.post-h3 {
+  margin: 1.9em 0 0.55em;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 19.5px;
+  line-height: 1.4;
+  color: #0b0b0d;
+  scroll-margin-top: 96px;
+}
+
+.post-h4 {
+  margin: 1.6em 0 0.4em;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: #0b0b0d;
+}
+
+.post-list {
+  max-width: 70ch;
+  margin: 0 0 1.5em;
+  padding-left: 1.2em;
+}
+.post-list li {
+  margin: 0.45em 0;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: #2b2b31;
+}
+.post-list li strong {
+  color: #0b0b0d;
+}
+
+.post-table-wrap {
+  margin: 1.9em 0;
+  overflow-x: auto;
+  border: 1px solid #dededb;
+  background: #fff;
+}
+
+.post-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.post-table th {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 600;
+  color: #0b0b0d;
+  background: #f3f3f1;
+  border-bottom: 1px solid #d9d9d5;
+}
+.post-table td {
+  padding: 12px 14px;
+  vertical-align: top;
+  color: #2b2b31;
+  border-bottom: 1px solid #e8e8e5;
+}
+.post-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.post-quote {
+  max-width: 68ch;
+  margin: 1.8em 0;
+  padding: 0.2em 0 0.2em 20px;
+  border-left: 3px solid #2337ff;
+  color: #47474e;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.post-code {
+  margin: 1.7em 0;
+  padding: 18px;
+  overflow-x: auto;
+  background: #f3f3f1;
+  border: 1px solid #dededb;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #0b0b0d;
+}
+
+.post-p code,
+.post-list code {
+  padding: 1px 5px;
+  background: #f3f3f1;
+  font-size: 0.92em;
+}
+
+.post-body a {
+  color: #1322c4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.post-body a:hover {
+  color: #2337ff;
+}
+
+/* ------------------------------------------------------------- closer */
+
+.post-closer {
+  margin: 3em 0 0;
+  padding: 28px 0;
+  border-top: 1px solid #dededb;
+  border-bottom: 1px solid #dededb;
+}
+.post-closer p {
+  margin: 0 0 14px;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #2b2b31;
+  max-width: 60ch;
+}
+.post-closer__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1322c4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-closer__fine {
+  margin: 10px 0 0 !important;
+  font-family: "Martian Mono", ui-monospace, monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #66666f !important;
+}
+
+/* -------------------------------------------------------------- small */
+
+@media (max-width: 900px) {
+  .post-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 36px 0 56px;
+  }
+  .post-aside {
+    position: static;
+    border-bottom: 1px solid #dededb;
+    padding-bottom: 24px;
+  }
+  .post-aside__block + .post-aside__block {
+    margin-top: 24px;
+  }
+  .post-hero {
+    padding: 40px 0 28px;
+  }
+  .post-hero h1 {
+    font-size: 38px;
+  }
+  .post-lead {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-page {
+    padding: 0 20px;
+  }
+  .post-p,
+  .post-list li {
+    font-size: 17px;
+  }
+  .post-table {
+    min-width: 540px;
+    font-size: 13.5px;
+  }
+  .post-table th,
+  .post-table td {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-toc a {
+    transition: none;
+  }
+}

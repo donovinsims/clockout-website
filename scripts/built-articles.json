@@ -1,0 +1,167 @@
+[
+  {
+    "slug": "small-business-workflow-audit",
+    "h1": "Small business workflow audit: find where the work actually stops",
+    "title": "Small Business Workflow Audit: Find the Bottleneck First",
+    "description": "Run a small business workflow audit on one process in an afternoon: map handoffs, find where work waits, and fix ownership before tools.",
+    "category": "Operations",
+    "readTime": 9,
+    "dateLabel": "November 10, 2026",
+    "words": 1972,
+    "file": "01-small-business-workflow-audit.md"
+  },
+  {
+    "slug": "ai-automation-for-small-business",
+    "h1": "AI automation for small business: what to automate first, and what to leave alone",
+    "title": "AI Automation for Small Business: What to Automate First",
+    "description": "See where AI automation for small business actually pays, which steps to keep manual, and how to test one workflow before buying more tools.",
+    "category": "AI",
+    "readTime": 10,
+    "dateLabel": "November 10, 2026",
+    "words": 2067,
+    "file": "02-ai-automation-for-small-business.md"
+  },
+  {
+    "slug": "lead-follow-up-automation-service-business",
+    "h1": "Lead follow-up automation for service businesses: own the next step",
+    "title": "Lead Follow-Up Automation for Service Businesses: 5 Steps",
+    "description": "Build lead follow-up automation for service businesses that gives every inquiry an owner, an honest response window, and a stop condition.",
+    "category": "Lead handling",
+    "readTime": 10,
+    "dateLabel": "November 10, 2026",
+    "words": 2008,
+    "file": "03-lead-follow-up-automation-service-business.md"
+  },
+  {
+    "slug": "local-service-business-website-conversion",
+    "h1": "Local service business website: what turns a visit into a booked job",
+    "title": "Local Service Business Website: What Converts Visitors",
+    "description": "What a local service business website needs to turn visits into booked work: a clear first screen, two contact paths, and follow-up that reaches a person.",
+    "category": "Websites",
+    "readTime": 9,
+    "dateLabel": "November 10, 2026",
+    "words": 1948,
+    "file": "04-local-service-business-website-conversion.md"
+  },
+  {
+    "slug": "property-management-maintenance-workflow",
+    "h1": "Property management maintenance workflow: from tenant report to verified repair",
+    "title": "Property Management Maintenance Workflow: 7 Stages",
+    "description": "Run a property management maintenance workflow from tenant report to verified repair, with one owner and one review trigger at every stage.",
+    "category": "Property",
+    "readTime": 10,
+    "dateLabel": "November 10, 2026",
+    "words": 2111,
+    "file": "05-property-management-maintenance-workflow.md"
+  },
+  {
+    "slug": "google-business-profile-service-area-business",
+    "h1": "Google Business Profile Optimization for Service-Area Businesses: Fix the Listing Before You Chase Rankings",
+    "title": "Google Business Profile Optimization for Service Areas",
+    "description": "Fix the profile settings that decide whether local searchers find you and can reach you, then track the handoff from profile view to booked job.",
+    "category": "Local search",
+    "readTime": 12,
+    "dateLabel": "November 17, 2026",
+    "words": 2469,
+    "file": "06-google-business-profile-service-area-business.md"
+  },
+  {
+    "slug": "small-business-sop-template",
+    "h1": "Small Business SOP Template: One Page That Survives a Busy Tuesday",
+    "title": "Small Business SOP Template: One Page People Actually Use",
+    "description": "Copy a one-page small business SOP template, fill the fields that force real decisions, and test it with someone who did not write it.",
+    "category": "Operations",
+    "readTime": 13,
+    "dateLabel": "November 17, 2026",
+    "words": 2650,
+    "file": "07-small-business-sop-template.md"
+  },
+  {
+    "slug": "service-business-scheduling-workflow",
+    "h1": "Service Business Scheduling Workflow: Gate the Job Before It Reaches the Calendar",
+    "title": "Service Business Scheduling Workflow: Fix the Handoffs",
+    "description": "Build a service business scheduling workflow that gates job readiness, separates proposed from confirmed, and names an owner when the plan changes.",
+    "category": "Operations",
+    "readTime": 12,
+    "dateLabel": "November 17, 2026",
+    "words": 2486,
+    "file": "08-service-business-scheduling-workflow.md"
+  },
+  {
+    "slug": "ai-automation-roi-small-business",
+    "h1": "AI Automation ROI for Small Business: The Formulas, the Review Tax, and the Decision Rule",
+    "title": "AI Automation ROI for Small Business: Run the Math First",
+    "description": "Calculate AI automation ROI for a small business with task volume, review time, recurring cost, and a payback rule you set before you buy.",
+    "category": "AI",
+    "readTime": 12,
+    "dateLabel": "November 17, 2026",
+    "words": 2522,
+    "file": "09-ai-automation-roi-small-business.md"
+  },
+  {
+    "slug": "property-management-vendor-management-workflow",
+    "h1": "Property Management Vendor Management: Keep Approval, Scope, and Payment on One Record",
+    "title": "Property Management Vendor Management: Close the Loop",
+    "description": "Run property management vendor management as one record: eligibility, authorization, acceptance, change approval, verification, and invoice matching.",
+    "category": "Property",
+    "readTime": 12,
+    "dateLabel": "November 17, 2026",
+    "words": 2637,
+    "file": "10-property-management-vendor-management-workflow.md"
+  },
+  {
+    "slug": "ai-chatbot-small-business",
+    "h1": "AI chatbot for small business: give it one job and a real handoff",
+    "title": "AI Chatbot for Small Business: Scope One Job First",
+    "description": "Set up an AI chatbot for a small business that answers approved questions, captures a complete request, and hands it to a person who follows up.",
+    "category": "AI",
+    "readTime": 11,
+    "dateLabel": "November 17, 2026",
+    "words": 2221,
+    "file": "11-ai-chatbot-small-business.md"
+  },
+  {
+    "slug": "ai-estimate-automation-service-business",
+    "h1": "AI estimate automation: faster drafts, same accountability",
+    "title": "AI Estimate Automation: Draft Fast, Price by Your Rules",
+    "description": "Use AI estimate automation to turn job notes into a reviewable quote, keep pricing in your price book, and hold the approval where it belongs.",
+    "category": "AI",
+    "readTime": 10,
+    "dateLabel": "November 17, 2026",
+    "words": 2055,
+    "file": "12-ai-estimate-automation-service-business.md"
+  },
+  {
+    "slug": "ai-for-property-management",
+    "h1": "AI for property management: four workflows that fit and one that does not",
+    "title": "AI for Property Management: Four Workflows That Fit",
+    "description": "See where AI for property management helps with intake, vendors, documents, and owner reports, and where decisions must stay with a person.",
+    "category": "Property",
+    "readTime": 10,
+    "dateLabel": "November 17, 2026",
+    "words": 2090,
+    "file": "13-ai-for-property-management.md"
+  },
+  {
+    "slug": "ai-crm-automation-small-business",
+    "h1": "AI CRM automation: fix the record before you automate the follow-up",
+    "title": "AI CRM Automation: Fix the Record Before Follow-Up",
+    "description": "AI CRM automation works when the record and the next action are defined first. Build one reliable handoff, then add drafting and follow-up.",
+    "category": "AI",
+    "readTime": 9,
+    "dateLabel": "November 17, 2026",
+    "words": 1841,
+    "file": "14-ai-crm-automation.md"
+  },
+  {
+    "slug": "ai-agents-for-small-business",
+    "h1": "AI agents for small business: build one worker you can actually check",
+    "title": "AI Agents for Small Business: Build One Boring Worker",
+    "description": "Build a first AI agent for a small business: one job card, least access, a written test set, shadow mode, and an owner with an off switch.",
+    "category": "AI",
+    "readTime": 10,
+    "dateLabel": "November 17, 2026",
+    "words": 2021,
+    "file": "15-first-ai-agent-small-business.md"
+  }
+]

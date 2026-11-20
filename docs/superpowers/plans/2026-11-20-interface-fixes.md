@@ -20,6 +20,12 @@
 - **The gate is `bash .ai/cezar/verify-site.sh`** — it serves the site, fetches the home page, every `subpages/*.html` and the stylesheets, and requires a bogus path to 404. Exit 0 is necessary, not sufficient: the served result is what counts.
 - **Do not "fix" the inert `#8d8d95` Framer fallbacks.** They are `var(--token-0749bdf3…#8d8d95)` fallbacks and the token resolves to `#66666f`, so they never render. Only `.tsl-*` rules that set `rgb(141, 141, 149)` / `#8d8d95` directly are live.
 
+## Before you start — repo state
+
+- The review ran while the repo moved: three commits landed mid-review, the branch is **`afk/2026-11-19`**, not `main`. cezar forks each worktree from `git HEAD` on the branch you are on, so confirm the branch before dispatching, and start every task from a fresh worktree.
+- `subpages/_probe-nocss.html` is an untracked scratch file (deliberately CSS-less). It is **not** a page and never a fix target. Delete it before the first task: `verify-site.sh` enumerates `subpages/*.html`, so leaving it in place serves a broken page and makes a red gate ambiguous.
+- `.ai/cezar/ui-state.json` is cockpit runtime state. Leave it untracked.
+
 ## Review Focus
 
 Five ways this work goes wrong even when every check passes:

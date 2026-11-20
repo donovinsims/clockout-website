@@ -299,7 +299,10 @@
 
   /* ----------------------------------------------------------------- clock */
   function clock() {
-    var el = d.querySelector(".tsl-live");
+    /* The footer's "Local Time" component: <span>Roscoe <span tabular-nums>04:17:55</span></span>.
+       The "Based in Roscoe" line has no timestamp in the original page. */
+    var box = d.querySelector('[data-cx-name="Local Time"]');
+    var el = box && box.querySelector('span[style*="tabular-nums"]');
     if (!el) return;
     function p(n) { return ("0" + n).slice(-2); }
     function tick() {
@@ -314,13 +317,7 @@
       } catch (e) {
         hh = p(now.getHours()); mm = p(now.getMinutes()); ss = p(now.getSeconds());
       }
-      var txt = "Roscoe " + hh + ":" + mm + ":" + ss;
-      var node = null;
-      for (var i = el.childNodes.length - 1; i >= 0; i--) {
-        if (el.childNodes[i].nodeType === 3 && el.childNodes[i].nodeValue.trim()) { node = el.childNodes[i]; break; }
-      }
-      if (node) node.nodeValue = " " + txt;
-      else el.appendChild(d.createTextNode(txt));
+      el.textContent = hh + ":" + mm + ":" + ss;
     }
     tick();
     setInterval(tick, 1000);

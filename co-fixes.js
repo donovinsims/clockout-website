@@ -101,8 +101,10 @@
     if (!qs.length) return;
     faqTried = true;
     var q = qs[0];
-    var head = climb(q, function (n) { return n.getAttribute && (n.getAttribute("role") === "button" || n.tagName === "BUTTON"); }, 3);
-    (head || q).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    var head = climb(q, function (n) { return n.getAttribute && (n.getAttribute("role") === "button" || n.tagName === "BUTTON"); }, 3) || q;
+    var item = head.closest ? head.closest(".tsl-faq_item") : null;
+    if (item && item.classList.contains("is-open")) return;
+    head.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
   }
 
   /* ---------------- home: ticker (hide repeatedly + static towns once) ---------------- */
@@ -301,12 +303,25 @@
   function aboutStats() {
     var anchor = find("person doing the work", 200);
     if (!anchor || document.querySelector(".co-stats")) return;
-    var rowEl = climb(anchor, function (n) { return text(n).indexOf("815") !== -1 && n.querySelectorAll("*").length < 300; }, 7);
+    /* Hide only the card that holds the anchor. Climbing to "an ancestor containing 815"
+       overshoots to the whole Nums grid in the frozen DOM (815 is its own sibling card),
+       which removes the 815 and "3 steps" cards from the page. */
+    var rowEl = climb(anchor, function (n) {
+      var p = n.parentElement;
+      return !!p && (p.getAttribute("data-cx-name") === "Nums [cards]" || p.getAttribute("data-framer-name") === "Nums [cards]");
+    }, 7);
+    if (rowEl === anchor) rowEl = climb(anchor, function (n) { return text(n).indexOf("815") !== -1 && n.querySelectorAll("*").length < 300; }, 7);
     var wrap = document.createElement("div");
     wrap.className = "co-block"; wrap.style.cssText = "padding:8px 24px";
     wrap.innerHTML = statsHTML().replace("co-stats", "co-stats co-stats-light");
-    rowEl.parentElement.insertBefore(wrap, rowEl);
-    hide(rowEl);
+    /* The pre-strip page keeps each number card visible and hides only the
+       "person doing the work" label wrapper, with the stats block inserted
+       where that label sat (after the card's "1"). Reproduce that placement:
+       inserting before the whole card changes the text order and the height. */
+    var labelEl = anchor;
+    while (labelEl.parentElement && text(labelEl.parentElement).toLowerCase() === "person doing the work") labelEl = labelEl.parentElement;
+    labelEl.parentElement.insertBefore(wrap, labelEl);
+    hide(labelEl);
   }
   function hideAboutGrid() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function aboutBackground() {
@@ -433,7 +448,7 @@
 
   /* ---------------- runner ---------------- */
   function hides() {
-    var path = location.pathname;
+    var path = location.pathname.replace(/^\/m(?=\/|$)/, "") || "/";
     if (path === "/" || /index/.test(path)) { $(hideTicker); $(hideToy); }
     if (/about/.test(path)) { $(hideAboutGrid); $(aboutBackground); }
     if (/contact/.test(path)) { $(hideTaking); $(contactTally); }
@@ -441,7 +456,7 @@
     $(footerWm);
   }
   function run() {
-    var path = location.pathname;
+    var path = location.pathname.replace(/^\/m(?=\/|$)/, "") || "/";
     $(banner);
     $(footerLink);
     $(wireNewsletter);

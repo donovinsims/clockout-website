@@ -376,46 +376,47 @@
 
   /* ---------------- global: footer newsletter -> bridge ---------------- */
   function wireNewsletter() {
-    var foot = document.querySelector("footer");
-    if (!foot) return;
-    var form = foot.querySelector("form");
-    if (!form || form.hasAttribute("data-co-wired")) return;
-    var email = form.querySelector('input[type="email"], input[name*="mail" i]');
-    if (!email) return;
-    form.setAttribute("data-co-wired", "1");
-    form.setAttribute("novalidate", "");
-    var hpWrap = document.createElement("div");
-    hpWrap.setAttribute("aria-hidden", "true");
-    hpWrap.style.cssText = "position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden";
-    ["website", "company", "title"].forEach(function (n) {
-      var i = document.createElement("input");
-      i.type = "text"; i.name = n; i.tabIndex = -1; i.autocomplete = "off";
-      hpWrap.appendChild(i);
+    var forms = Array.prototype.slice.call(document.querySelectorAll("footer form")).filter(function (form) {
+      return !!form.querySelector('input[type="email"], input[name*="mail" i]');
     });
-    form.appendChild(hpWrap);
-    var msg = document.createElement("p");
-    msg.className = "co-nl-msg"; msg.setAttribute("role", "status");
-    form.appendChild(msg);
-    function hp(n) { var i = form.querySelector('input[name="' + n + '"]'); return i ? i.value : ""; }
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var em = (email.value || "").trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "That email doesn't look right — check it and try again."; return; }
-      var btn = form.querySelector('button[type="submit"], input[type="submit"], button');
-      if (btn) btn.disabled = true;
-      msg.textContent = "One moment…";
-      fetch("https://whop-kit-bridge.emaildonovin.workers.dev/subscribe", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: em, website: hp("website"), company: hp("company"), title: hp("title") })
-      }).then(function (r) { return r.json().catch(function () { return {}; }); })
-        .then(function (d) {
-          if (btn) btn.disabled = false;
-          if (d && d.ok) { msg.textContent = "Almost done — check your inbox and click the confirmation link to finish subscribing."; form.reset(); }
-          else if (d && d.error === "already_subscribed") { msg.textContent = "You're already on the list."; }
-          else if (d && d.error === "invalid_email") { msg.textContent = "That email doesn't look right — check it and try again."; }
-          else { msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; }
-        })
-        .catch(function () { if (btn) btn.disabled = false; msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; });
+    forms.forEach(function (form) {
+      if (form.hasAttribute("data-co-wired")) return;
+      var email = form.querySelector('input[type="email"], input[name*="mail" i]');
+      form.setAttribute("data-co-wired", "1");
+      form.setAttribute("novalidate", "");
+      var hpWrap = document.createElement("div");
+      hpWrap.setAttribute("aria-hidden", "true");
+      hpWrap.style.cssText = "position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden";
+      ["website", "company", "title"].forEach(function (n) {
+        var i = document.createElement("input");
+        i.type = "text"; i.name = n; i.tabIndex = -1; i.autocomplete = "off";
+        hpWrap.appendChild(i);
+      });
+      form.appendChild(hpWrap);
+      var msg = document.createElement("p");
+      msg.className = "co-nl-msg"; msg.setAttribute("role", "status");
+      form.appendChild(msg);
+      function hp(n) { var i = form.querySelector('input[name="' + n + '"]'); return i ? i.value : ""; }
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var em = (email.value || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "That email doesn't look right — check it and try again."; return; }
+        var btn = form.querySelector('button[type="submit"], input[type="submit"], button');
+        if (btn) btn.disabled = true;
+        msg.textContent = "One moment…";
+        fetch("https://whop-kit-bridge.emaildonovin.workers.dev/subscribe", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: em, website: hp("website"), company: hp("company"), title: hp("title") })
+        }).then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (d) {
+            if (btn) btn.disabled = false;
+            if (d && d.ok) { msg.textContent = "Almost done — check your inbox and click the confirmation link to finish subscribing."; form.reset(); }
+            else if (d && d.error === "already_subscribed") { msg.textContent = "You're already on the list."; }
+            else if (d && d.error === "invalid_email") { msg.textContent = "That email doesn't look right — check it and try again."; }
+            else { msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; }
+          })
+          .catch(function () { if (btn) btn.disabled = false; msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; });
+      });
     });
   }
 

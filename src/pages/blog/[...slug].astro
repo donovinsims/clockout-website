@@ -1,0 +1,136 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\.md$/, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, date, category, readTime } = post.data;
+
+const slug = post.id.replace(/\.md$/, '');
+const all = (await getCollection('blog')).filter((p) => p.id !== post.id);
+const related = [
+  ...all.filter((p) => p.data.category === category),
+  ...all.filter((p) => p.data.category !== category),
+].slice(0, 3);
+
+const toc = headings.filter((h) => h.depth === 2);
+const canonical = `https://clockout.us/blog/${slug}`;
+const share = [
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}` },
+  { label: 'Email', href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(canonical)}` },
+];
+---
+
+<Base title={`${title} — Clockout`} description={description} path={`/blog/${slug}`} ogType="article">
+  <article>
+    <div class="wrap">
+      <header class="article_head">
+        <div class="article_meta">
+          <a href="/blog" class="tsl-mono" style="color:var(--ink2);text-decoration:none">Blog</a>
+          <span class="tsl-mono" style="color:var(--faint)">/</span>
+          <span class="tsl-mono" style="color:var(--blue)">{category}</span>
+        </div>
+        <div class="article_meta">
+          <span class="tsl-mono">{date}</span>
+          <span class="tsl-mono" style="color:var(--faint)">·</span>
+          <span class="tsl-mono">{readTime} min read</span>
+          <span class="tsl-mono" style="color:var(--faint)">·</span>
+          <span class="tsl-mono">Donovin Sims, Founder</span>
+        </div>
+        <h1 class="h1">{title}</h1>
+        <p class="lead" style="max-width:44rem">{description}</p>
+      </header>
+
+      <div class="article_layout">
+        <aside class="article_side">
+          {
+            toc.length > 1 && (
+              <nav class="tsl-toc" data-toc aria-label="On this page">
+                <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">On this page</p>
+                <ul class="tsl-toc_list">
+                  {toc.map((h, i) => (
+                    <li>
+                      <a class="tsl-toc_link" href={`#${h.slug}`}>
+                        <span class="tsl-toc_n">{String(i + 1).padStart(2, '0')}</span>
+                        <span>{h.text}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )
+          }
+          <div>
+            <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Share</p>
+            <ul class="tsl-share">
+              {share.map((s) => (
+                <li>
+                  <a class="tsl-share_link" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener' : undefined}>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        <div class="article_body">
+          <div class="prose">
+            <Content />
+          </div>
+
+          <div class="author" style="margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start">
+            <span class="avatar" style="width:3rem;height:3rem">
+              <img src="/img/founder-photo.jpg" alt="Donovin Sims" width="48" height="48" loading="lazy" />
+            </span>
+            <div>
+              <p style="margin:0;font-weight:500;color:var(--ink)">Donovin Sims</p>
+              <p class="body" style="font-size:.9375rem;margin-top:.25rem">
+                Founder, Clockout · Roscoe, Illinois. I help owner-led businesses find the step that costs
+                them, simplify it, and automate the repeat work.
+              </p>
+              <a href="/contact" class="tsl-mono" style="color:var(--blue);text-decoration:none">Find my bottleneck →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="related" style="margin-bottom:5rem">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap">
+          <h2 class="h3">Keep reading</h2>
+          <a href="/blog" class="tsl-mono" style="color:var(--blue);text-decoration:none">All notes →</a>
+        </div>
+        <div class="related_grid">
+          {
+            related.map((p) => (
+              <a class="post" href={`/blog/${p.id.replace(/\.md$/, '')}`}>
+                <div class="post_meta">
+                  <span class="cat">{p.data.category}</span>
+                  <span>·</span>
+                  <span>{p.data.readTime} min read</span>
+                </div>
+                <h3>{p.data.title}</h3>
+                <p>{p.data.description}</p>
+                <span class="post_date">{p.data.date}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article_head .tsl-mono {
+    font-size: 0.625rem;
+  }
+</style>

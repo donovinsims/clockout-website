@@ -1,0 +1,25 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+
+// The canonical URL set: the seven primary routes plus every article.
+export const GET: APIRoute = async () => {
+  const posts = await getCollection('blog');
+  const paths = [
+    '/',
+    '/services',
+    '/how-it-works',
+    '/about',
+    '/contact',
+    '/blog',
+    '/privacy',
+    ...posts.map((post) => `/blog/${post.id.replace(/\.md$/, '')}`),
+  ];
+
+  const urls = paths
+    .map((path) => `  <url><loc>https://clockout.us${path === '/' ? '' : path}</loc></url>`)
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+};

@@ -1,0 +1,356 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import Faq from '../components/Faq.astro';
+import Glyph from '../components/Glyph.astro';
+
+const steps = [
+  { n: '01', h: 'Inquiry', p: 'A customer reaches out by phone, form, or message. Their next step should be clear, even when you’re busy.' },
+  { n: '02', h: 'Capture', p: 'Save the customer’s details in one shared place, so an inquiry doesn’t disappear into someone’s inbox.' },
+  { n: '03', h: 'Answer', p: 'Send a reply you’ve approved in advance. Let customers know they’ve been heard, even after hours.' },
+  { n: '04', h: 'Book', p: 'Connect booking to your calendar, with confirmations and reminders that reduce the back-and-forth.' },
+  { n: '05', h: 'Record', p: 'Keep the conversation, booking, and next step in the job file. Your team can pick up without asking you.' },
+];
+
+const ways = [
+  {
+    h: 'A website that makes calling easy',
+    p: 'Show local customers what you do, where you work, and why to contact you. Clear copy and one obvious next step, not a pretty site that leaves them guessing.',
+  },
+  {
+    h: 'A next step for every inquiry',
+    p: 'Capture calls, forms, and messages in one place. Set up replies and follow-up so a busy afternoon doesn’t turn a new lead into a lost one.',
+  },
+  {
+    h: 'Booking without the phone tag',
+    p: 'Tie bookings, confirmations, and reminders to your real calendar. Spend less time arranging the job and more time doing it.',
+  },
+  {
+    h: 'Job details that move with the work',
+    p: 'Connect your website, calendar, CRM, and invoicing where the job needs it. Enter a detail once instead of copying it from screen to screen.',
+  },
+];
+
+const guardrails = [
+  {
+    n: 'Guardrail 01',
+    h: 'No surprises',
+    p: 'You agree on the tools and spending rules first. Anything that would spend money or make a commitment waits for approval.',
+    value: 'Nothing spends without a yes',
+  },
+  {
+    n: 'Guardrail 02',
+    h: 'Limited access',
+    p: 'Give the assistant access to the systems it needs, not every system you use. Read-only access comes first where that’s enough.',
+    value: 'Only what is on the list',
+  },
+  {
+    n: 'Guardrail 03',
+    h: 'A person approves',
+    p: 'An assistant can prepare replies and quotes. You, or a person you name, approve customer-facing work before it goes out.',
+    value: 'You, or someone you name',
+  },
+  {
+    n: 'Guardrail 04',
+    h: 'A record of everything',
+    p: 'See what the assistant did, when it did it, and why. Review the record instead of having to take its word for it.',
+    value: 'Yours to review any time',
+  },
+];
+
+const trace = [
+  { tag: 'Trig', h: 'Website form submitted', ms: '0 min', owner: 'System', w: 8 },
+  { tag: 'In', h: 'Details captured in one place', ms: '1 min', owner: 'Assistant', w: 18 },
+  { tag: 'Check', h: 'Checked against your calendar', ms: '1 min', owner: 'Assistant', w: 28 },
+  { tag: 'Reply', h: 'Reply drafted for approval', ms: '2 min', owner: 'Assistant', w: 44 },
+  { tag: 'Appr', h: 'Owner approval', ms: '1 min', owner: 'You', w: 54 },
+  { tag: 'Out', h: 'Reply sent, job booked', ms: '1 min', owner: 'Assistant', w: 74 },
+  { tag: 'Out', h: 'Record updated', ms: '0 min', owner: 'Assistant', w: 86 },
+];
+
+const cells = [
+  {
+    tag: 'Accounts',
+    h: 'Your accounts',
+    p: 'Your website, tools, and data stay in accounts you own. I build inside your business, not a separate account you need me to run.',
+  },
+  {
+    tag: 'Access',
+    h: 'Only what is needed',
+    p: 'You choose which systems I can access. See that access and remove it whenever you need to.',
+  },
+  {
+    tag: 'Handoff',
+    h: 'Documented and trained',
+    p: 'You get the instructions and training to run what’s built, make changes, or turn it off. The handoff is part of the job.',
+  },
+  {
+    tag: 'Support',
+    h: 'A person to call',
+    p: 'Questions go to the person who built your setup. No retelling the story to an account manager.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Will I have to learn another platform?',
+    a: 'Not unless the job needs one. I start with your website, email, calendar, CRM, and invoicing. A new tool has to solve a clear problem before it gets added.',
+  },
+  {
+    q: 'What if I’m not technical?',
+    a: 'You don’t need to be. I build the setup, explain how it works, and train your team. The goal is less work to manage, not more software homework.',
+  },
+  {
+    q: 'How do you keep AI under control?',
+    a: 'We agree on its access, spending rules, and approval steps first. A person approves customer-facing work, and actions are recorded so you can review them. Limits reduce risk; they don’t remove the need to check the work.',
+  },
+  {
+    q: 'Can I change or stop the setup later?',
+    a: 'Yes. Your accounts, data, and documentation stay with you. You can make changes, remove access, or stop an automation without being locked in to me.',
+  },
+  {
+    q: 'Do you work with businesses near me?',
+    a: 'Clockout is based in Roscoe, Illinois, serving owner-led businesses around Rockford and the Stateline. We meet on-site or on a call, depending on the work.',
+  },
+];
+---
+
+<Base
+  title="Services — Clockout"
+  description="Less chasing. More work moving. Clockout finds the step that’s costing you, simplifies it, and builds the right fix using the tools you already have."
+  path="/services"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero_in">
+        <div class="hero_copy" style="padding-bottom:3rem">
+          <p class="tsl-mono" style="color:var(--muted)">Services</p>
+          <h1 class="h1">Less chasing. <span class="dim">More work moving.</span></h1>
+          <p class="lead">
+            A better website won’t fix a missed inquiry. Automation won’t fix a broken process. I find the
+            step that’s costing you, simplify it, and build the right fix using your existing tools where
+            they make sense.
+          </p>
+          <div class="btn_row">
+            <Btn href="#how" arrow>See the process</Btn>
+            <Btn href="/contact" variant="secondary">Find my bottleneck</Btn>
+          </div>
+        </div>
+        <div class="hero_art" aria-hidden="true">
+          <svg viewBox="0 0 560 420" fill="none" style="width:100%;height:100%">
+            <defs>
+              <pattern id="svc-grid" width="23" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+                <path d="M23 0H0V23" stroke="rgba(11,11,13,.09)" stroke-width="1" fill="none" />
+              </pattern>
+            </defs>
+            <rect x="40" y="20" width="480" height="380" fill="url(#svc-grid)" />
+            {
+              [0, 1, 2, 3, 4].map((i) => (
+                <g transform={`translate(${120 + i * 52},${260 - i * 34})`}>
+                  <path d="M0 26 l52 -26 l52 26 l-52 26z" fill={i === 4 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.2" />
+                  <path d="M0 26 v18 l52 26 v-18z" fill={i === 4 ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.2" />
+                  <path d="M52 44 v18 l52 -26 v-18z" fill={i === 4 ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.2" />
+                </g>
+              ))
+            }
+          </svg>
+        </div>
+      </div>
+
+      <dl class="facts" style="margin-top:1rem">
+        <div><dt>Audit</dt><dd>Find the gap</dd></div>
+        <div><dt>Optimize</dt><dd>Simplify</dd></div>
+        <div><dt>Automate</dt><dd>Repeat less</dd></div>
+        <div><dt>Handoff</dt><dd>Keep the keys</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>01 · How it works</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The path</p></div>
+        <div class="sec_body">
+          <h2 class="h2">From first inquiry <span class="dim">to a job on the calendar.</span></h2>
+          <p class="lead">
+            Give each inquiry a clear path: capture the details, send an approved reply, book the job, and
+            keep the record. Fewer loose ends for you to chase.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps">
+        {
+          steps.map((s) => (
+            <div class="step">
+              <span class="step_n">{s.n}</span>
+              <h3>{s.h}</h3>
+              <p>{s.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>02 · The fixes</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Pick one</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Four ways to remove <span class="dim">the next bottleneck.</span></h2>
+        </div>
+      </div>
+
+      <div class="rows">
+        {
+          ways.map((w, i) => (
+            <div class="row">
+              <span class="row_num">{`0${i + 1}`}</span>
+              <div class="row_main">
+                <h3 class="h3">{w.h}</h3>
+                <p class="body">{w.p}</p>
+              </div>
+              <span class="row_glyph"><Glyph variant={(i + 1) as 1 | 2 | 3 | 4} /></span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in" style="background:var(--wash)">
+      <div class="sec_tab"><span>03 · AI guardrails</span></div>
+      <div class="split" style="padding-top:2rem">
+        <div style="display:grid;gap:1.5rem">
+          <h2 class="h2">Let AI help. <span class="dim">Keep a person in charge.</span></h2>
+          <p class="lead">
+            AI can help with the repeat work. It shouldn’t take over your business. Before anything goes
+            live, we agree on spending rules, access, and who approves its work.
+          </p>
+          <div class="tsl-stack_specs">
+            <span class="tsl-chip">Every action logged</span>
+            <span class="tsl-chip">Your accounts, your data</span>
+            <span class="tsl-chip">Plain-English setup</span>
+          </div>
+        </div>
+        <div class="cards c2">
+          {
+            guardrails.map((g) => (
+              <div class="card">
+                <p class="card_num">{g.n}</p>
+                <h3 class="h3">{g.h}</h3>
+                <p class="body">{g.p}</p>
+                <p class="card_num" style="color:var(--blue);margin-top:0.5rem">{g.value}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="trace">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>04 · Example workflow</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The record</p></div>
+        <div class="sec_body">
+          <h2 class="h2">See what happened. <span class="dim">Know what happens next.</span></h2>
+          <p class="lead">
+            See the inquiry, the reply, the booking, and what happens next in one job record. This is an
+            example workflow, not a claim about customer results. We test your setup on real examples
+            before it goes live.
+          </p>
+        </div>
+      </div>
+
+      <div class="tsl-in" data-inspector>
+        <div class="tsl-in_bar">
+          <span class="tsl-in_status"><span class="tsl-in_dot"></span>Website inquiry · example record</span>
+          <span>Illustrative sequence · not customer results</span>
+        </div>
+        <div class="tsl-in_rows">
+          <div class="tsl-in_head"><span>Step</span><span>Where it is</span><span>Time</span></div>
+          {
+            trace.map((row, i) => (
+              <button type="button" data-trace-row data-h={row.h} data-owner={row.owner} data-ms={row.ms} data-tag={row.tag} aria-pressed={i === 0 ? 'true' : 'false'} class:list={['tsl-in_row', i === 0 && 'is-active']}>
+                <span class="tsl-in_name"><span class="tsl-in_tag">{row.tag}</span><span>{row.h}</span></span>
+                <span class="tsl-in_track"><span class="tsl-in_seg" style={`width:${row.w}%`} /></span>
+                <span class="tsl-in_ms">{row.ms}</span>
+              </button>
+            ))
+          }
+          <div class="tsl-in_axis"><span>Inquiry</span><span>Booked</span></div>
+        </div>
+        <div class="tsl-in_detail">
+          <span class="tsl-in_label">Selected step</span>
+          <h3 class="tsl-in_title" data-trace-title>{trace[0].h}</h3>
+          <div class="tsl-in_meta">
+            <div><span class="k">Owner</span><span data-trace-owner>{trace[0].owner}</span></div>
+            <div><span class="k">Time</span><span data-trace-ms>{trace[0].ms}</span></div>
+          </div>
+          <p class="body" style="font-size:.875rem">
+            Example workflow. The assistant prepares work inside the limits you set; you approve anything
+            customer-facing or spend-related.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night" id="security">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>05 · Ownership</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Yours</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Your systems. <span class="dim">Your keys. Your call.</span></h2>
+        </div>
+      </div>
+      <div class="cards c4" style="background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.18)">
+        {
+          cells.map((c) => (
+            <div class="card" style="background:var(--ink)">
+              <p class="card_num">{c.tag}</p>
+              <h3 class="h3">{c.h}</h3>
+              <p class="body">{c.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>06 · FAQ</span></div>
+      <div class="split" style="padding-top:2rem">
+        <div>
+          <h2 class="h2">What you need to know <span class="dim">before we build.</span></h2>
+          <p class="body" style="margin-top:1.25rem">Straight answers, no discovery-call theatre.</p>
+        </div>
+        <Faq items={faqs} top />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="h2">Know what to fix first. <span class="dim">Start free.</span></h2>
+        <p class="lead" style="max-width:38rem">
+          Walk through your work with me. Get a written bottleneck list and a clear starting point. No
+          obligation to take the next step.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <Btn href="/contact" arrow>Find my bottleneck</Btn>
+          <Btn href="/about" variant="secondary">Meet the founder</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

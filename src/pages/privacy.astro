@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Privacy, plainly. — Clockout"
+  description="Short version: I collect what I need to reply to you and do the work we agree on. Nothing more — and I never sell it, rent it, or hand it to advertisers."
+  path="/privacy"
+>
+  <article class="wrap" style="max-width:52rem;padding-block:4rem 6rem">
+    <p class="tsl-mono" style="color:var(--muted)">Privacy</p>
+    <h1 class="h1" style="margin-top:1rem">Privacy, plainly.</h1>
+    <p class="lead" style="margin-top:1.5rem;max-width:38rem">
+      Short version: I collect what I need to reply to you and do the work we agree on. Nothing more — and I
+      never sell it, rent it, or hand it to advertisers.
+    </p>
+
+    <div class="prose" style="margin-top:3rem">
+      <h2>What you share</h2>
+      <p>
+        The contact form asks for first and last name, work email, business name, team size, where work gets
+        stuck, a description of what slows you down, and permission to contact you about the request. Email
+        or phone contact includes whatever you choose to share.
+      </p>
+
+      <h2>Why I use it</h2>
+      <ul>
+        <li>To reply to your request.</li>
+        <li>To arrange a free look.</li>
+        <li>To keep a record of work we agree on.</li>
+      </ul>
+      <p>
+        I do not add you to the newsletter because you sent a contact form. The newsletter is opt-in, and
+        every note includes a one-click unsubscribe link.
+      </p>
+      <p><strong>Contact submission is not newsletter consent.</strong></p>
+
+      <h2>Services that process information</h2>
+      <p>
+        Tally hosts and processes the contact form. Newsletter signup sends your email through a Cloudflare
+        Worker to Sequenzy. Sequenzy sends a confirmation email: you join only after confirming, and can
+        unsubscribe from any newsletter. Vercel hosts this website. These providers process information
+        needed to deliver their services, including technical request information.
+      </p>
+      <p>
+        Newsletter forms include hidden spam-trap fields. The Worker checks the requesting site and limits
+        repeated requests by IP address.
+      </p>
+
+      <h2>Choices and deletion</h2>
+      <p>
+        Share only information needed to explain the work. Please leave passwords and sensitive customer
+        details out of your message. To ask about your information, correct it, or request deletion, email
+        <a href="mailto:donovin@clockout.us">donovin@clockout.us</a>.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        Ask me anything about your information. Email:
+        <a href="mailto:donovin@clockout.us">donovin@clockout.us</a> · Call or text:
+        <a href="tel:+16087131651">(608) 713-1651</a>
+      </p>
+    </div>
+  </article>
+</Base>

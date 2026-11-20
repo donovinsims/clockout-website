@@ -1,3 +1,7 @@
+# Astro build output and generated types
+/dist/
+/.astro/
+
 # installed agent skills (523 skills, ~320 MB) — restored with `npx skills add`
 .agents/
 .claude/

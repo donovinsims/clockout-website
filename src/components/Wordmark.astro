@@ -1,0 +1,54 @@
+---
+// Decorative isometric wordmark, drawn from the letters so the block count
+// follows the font rather than a fixed asset.
+---
+
+<div class="wordmark" data-wordmark>
+  <span class="wordmark_label">Move across the wordmark</span>
+  <span class="wordmark_coord" aria-hidden="true">ISO 30°</span>
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .wordmark {
+    position: relative;
+    width: 100%;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3vw, 3rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .wordmark canvas {
+    display: block;
+    width: 100%;
+    height: clamp(7rem, 24vw, 22rem);
+    touch-action: pan-y;
+  }
+  .wordmark_label,
+  .wordmark_coord {
+    position: absolute;
+    top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variation-settings: 'wdth' 87.5;
+    color: var(--faint);
+  }
+  .wordmark_label {
+    left: 1.5rem;
+  }
+  .wordmark_coord {
+    right: 1rem;
+  }
+  @media (max-width: 767px) {
+    .wordmark_coord {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountWordmark } from '../scripts/cubes.ts';
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-wordmark] canvas');
+  if (canvas) mountWordmark(canvas);
+</script>

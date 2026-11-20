@@ -1,0 +1,342 @@
+/* Interaction layer. Everything here is progressive: the markup works
+   without it, and nothing depends on measured text or timed repairs. */
+
+const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
+const $$ = <T extends Element>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
+
+/* ---------------- navigation ---------------- */
+
+function nav() {
+  const root = $<HTMLElement>('[data-nav]');
+  if (!root) return;
+
+  const dd = $<HTMLElement>('[data-dd]', root);
+  const drop = $<HTMLElement>('[data-dd-drop]', root);
+  const buttons = $$<HTMLButtonElement>('.tsl-dd_item', root);
+  const panels = $$<HTMLElement>('.tsl-dd_panel', root);
+  const hl = $<HTMLElement>('.tsl-dd_hl', root);
+  let open: string | null = null;
+  let closeTimer = 0;
+  let suppressFocusOpen = false;
+
+  function highlight(btn: HTMLButtonElement | null) {
+    if (!hl || !btn) return;
+    hl.style.transform = `translateX(${btn.offsetLeft}px)`;
+    hl.style.width = `${btn.offsetWidth}px`;
+    hl.classList.add('is-glide', 'is-on');
+  }
+
+  function showPanel(id: string) {
+    const panel = panels.find((p) => p.dataset.panel === id);
+    const btn = buttons.find((b) => b.dataset.item === id);
+    if (!panel || !btn || !drop) return;
+    open = id;
+    for (const p of panels) {
+      const on = p === panel;
+      p.classList.toggle('is-on', on);
+      p.setAttribute('aria-hidden', String(!on));
+    }
+    for (const b of buttons) b.setAttribute('aria-expanded', String(b === btn));
+    const skin = $<HTMLElement>('.tsl-dd_skin', drop);
+    const width = panel.offsetWidth;
+    const height = panel.offsetHeight;
+    if (skin) {
+      skin.style.width = `${width}px`;
+      skin.style.height = `${height}px`;
+    }
+    drop.style.width = `${width}px`;
+    drop.style.height = `${height}px`;
+    drop.style.transform = `translateX(${btn.offsetLeft - 8}px)`;
+    drop.classList.add('is-open');
+    highlight(btn);
+  }
+
+  function hide() {
+    open = null;
+    drop?.classList.remove('is-open');
+    for (const p of panels) {
+      p.classList.remove('is-on');
+      p.setAttribute('aria-hidden', 'true');
+    }
+    for (const b of buttons) b.setAttribute('aria-expanded', 'false');
+    hl?.classList.remove('is-on');
+  }
+
+  function scheduleHide() {
+    clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(hide, 180);
+  }
+  function cancelHide() {
+    clearTimeout(closeTimer);
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener('pointerenter', () => {
+      cancelHide();
+      if (btn.dataset.item) showPanel(btn.dataset.item);
+    });
+    btn.addEventListener('focus', () => {
+      if (suppressFocusOpen) return;
+      if (btn.dataset.item) showPanel(btn.dataset.item);
+    });
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.item!;
+      if (open === id) hide();
+      else showPanel(id);
+    });
+  }
+
+  dd?.addEventListener('pointerleave', scheduleHide);
+  drop?.addEventListener('pointerenter', cancelHide);
+  drop?.addEventListener('pointerleave', scheduleHide);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (open) {
+      const active = buttons.find((b) => b.dataset.item === open) ?? buttons[0];
+      hide();
+      // Returning focus to a trigger must not reopen the panel it just closed.
+      suppressFocusOpen = true;
+      active?.focus();
+      requestAnimationFrame(() => {
+        suppressFocusOpen = false;
+      });
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!open) return;
+    const t = e.target as Node;
+    if (!root.contains(t)) hide();
+  });
+
+  /* mobile */
+  const toggle = $<HTMLButtonElement>('.tsl-nav_toggle', root);
+  toggle?.addEventListener('click', () => {
+    const isOpen = root.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+
+  for (const row of $$<HTMLButtonElement>('.tsl-dd_mrow', root)) {
+    row.addEventListener('click', () => {
+      const list = row.nextElementSibling as HTMLElement | null;
+      const isOpen = row.getAttribute('aria-expanded') === 'true';
+      row.setAttribute('aria-expanded', String(!isOpen));
+      list?.classList.toggle('is-open', !isOpen);
+      list?.setAttribute('aria-hidden', String(isOpen));
+    });
+  }
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && root.classList.contains('is-open')) {
+      root.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.focus();
+    }
+  });
+}
+
+/* ---------------- FAQ ---------------- */
+
+function faq() {
+  for (const item of $$<HTMLElement>('.tsl-faq_item')) {
+    const btn = $<HTMLButtonElement>('.tsl-faq_q', item);
+    if (!btn) continue;
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+}
+
+/* ---------------- newsletter ---------------- */
+
+function newsletter() {
+  for (const form of $$<HTMLFormElement>('[data-newsletter]')) {
+    const email = $<HTMLInputElement>('input[type="email"]', form);
+    const status = $<HTMLElement>('[data-status]', form);
+    const button = $<HTMLButtonElement>('button[type="submit"]', form);
+    if (!email || !status || !button) continue;
+    let pending = false;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (pending) return;
+      const value = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        status.textContent = 'That email doesn’t look right — check it and try again.';
+        status.classList.add('is-error');
+        email.setAttribute('aria-invalid', 'true');
+        email.focus();
+        return;
+      }
+      status.classList.remove('is-error');
+      email.removeAttribute('aria-invalid');
+      pending = true;
+      button.disabled = true;
+      status.textContent = 'One moment…';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch('https://whop-kit-bridge.emaildonovin.workers.dev/subscribe', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: value }),
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.ok === true) {
+          status.textContent = 'Almost done — check your inbox and click the confirmation link.';
+          form.reset();
+        } else if (data?.error === 'already_subscribed') {
+          status.textContent = 'You’re already on the list.';
+        } else if (data?.error === 'invalid_email') {
+          status.textContent = 'That email doesn’t look right — check it and try again.';
+          status.classList.add('is-error');
+        } else {
+          status.textContent = 'Something hiccuped. Try again in a moment — or email donovin@clockout.us.';
+        }
+      } catch {
+        status.textContent = 'Something hiccuped. Try again in a moment — or email donovin@clockout.us.';
+      } finally {
+        clearTimeout(timer);
+        pending = false;
+        button.disabled = false;
+      }
+    });
+  }
+}
+
+/* ---------------- blog filters ---------------- */
+
+function filters() {
+  const bar = $<HTMLElement>('[data-filters]');
+  if (!bar) return;
+  const buttons = $$<HTMLButtonElement>('.filter', bar);
+  const posts = $$<HTMLElement>('[data-post]');
+  const count = $<HTMLElement>('[data-count]');
+
+  function apply(cat: string) {
+    let shown = 0;
+    for (const post of posts) {
+      const match = cat === 'all' || post.dataset.cat === cat;
+      post.hidden = !match;
+      if (match) shown++;
+    }
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === cat));
+    if (count) count.textContent = `${shown} ${shown === 1 ? 'note' : 'notes'}`;
+  }
+
+  for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter || 'all'));
+}
+
+/* ---------------- article table of contents ---------------- */
+
+function toc() {
+  const links = $$<HTMLAnchorElement>('[data-toc] a');
+  if (!links.length) return;
+  const targets = links
+    .map((a) => {
+      const id = a.getAttribute('href')?.slice(1);
+      const el = id ? document.getElementById(id) : null;
+      return el ? { link: a, el } : null;
+    })
+    .filter(Boolean) as { link: HTMLAnchorElement; el: HTMLElement }[];
+
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const hit = targets.find((t) => t.el === entry.target);
+        if (!hit) continue;
+        for (const t of targets) t.link.classList.toggle('is-active', t === hit);
+      }
+    },
+    { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
+  );
+  for (const t of targets) io.observe(t.el);
+}
+
+/* ---------------- example workflow inspector ---------------- */
+
+function inspector() {
+  const root = $<HTMLElement>('[data-inspector]');
+  if (!root) return;
+  const rows = $$<HTMLButtonElement>('[data-trace-row]', root);
+  const title = $<HTMLElement>('[data-trace-title]', root);
+  const owner = $<HTMLElement>('[data-trace-owner]', root);
+  const ms = $<HTMLElement>('[data-trace-ms]', root);
+  if (!rows.length || !title) return;
+
+  function select(row: HTMLButtonElement) {
+    for (const r of rows) {
+      const on = r === row;
+      r.classList.toggle('is-active', on);
+      r.setAttribute('aria-pressed', String(on));
+    }
+    title.textContent = row.dataset.h || '';
+    if (owner) owner.textContent = row.dataset.owner || '';
+    if (ms) ms.textContent = row.dataset.ms || '';
+  }
+
+  for (const row of rows) row.addEventListener('click', () => select(row));
+}
+
+/* ---------------- stack highlight ---------------- */
+
+function stack() {
+  const list = $<HTMLElement>('[data-stack]');
+  if (!list) return;
+  const items = $$<HTMLElement>('[data-stack-item]', list);
+  if (!items.length || !('IntersectionObserver' in window)) {
+    for (const item of items) item.classList.add('is-active');
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const item = entry.target as HTMLElement;
+        item.classList.toggle('is-active', entry.isIntersecting);
+      }
+    },
+    { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+  );
+  for (const item of items) io.observe(item);
+}
+
+/* ---------------- footer clock ---------------- */
+
+function clock() {
+  const el = $<HTMLElement>('[data-clock]');
+  if (!el) return;
+  const tick = () => {
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      el.textContent = '';
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function boot() {
+  nav();
+  faq();
+  newsletter();
+  filters();
+  toc();
+  inspector();
+  stack();
+  clock();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();

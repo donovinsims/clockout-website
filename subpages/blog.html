@@ -547,7 +547,7 @@ navigationcontainer [data-framer-component-type="NavigationContainer"] > *, [dat
 .tsl-dd_panel.is-on { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity 0.28s cubic-bezier(0.2, 0.7, 0.1, 1) 0.06s, transform 0.28s cubic-bezier(0.2, 0.7, 0.1, 1) 0.06s, filter 0.28s cubic-bezier(0.2, 0.7, 0.1, 1) 0.06s; }
 .tsl-dd_col { display: flex; flex-direction: column; width: 16.5rem; padding: 0.25rem; }
 .tsl-dd_col + .tsl-dd_col { box-shadow: rgba(11, 11, 13, 0.086) 1px 0px 0px inset; }
-.tsl-dd_label { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.625rem 0.625rem; font-family: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.6875rem; line-height: 140%; letter-spacing: 0.04em; text-transform: uppercase; font-variation-settings: "wdth" 87.5; color: rgb(141, 141, 149); }
+.tsl-dd_label { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 0.625rem 0.625rem; font-family: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.6875rem; line-height: 140%; letter-spacing: 0.04em; text-transform: uppercase; font-variation-settings: "wdth" 87.5; color: rgb(102, 102, 111); }
 .tsl-dd_label svg { width: 0.6875rem; height: 0.6875rem; flex: 0 0 auto; }
 .tsl-dd_link { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.625rem; color: rgb(11, 11, 13); text-decoration: none; transition: background-color 0.2s; }
 .tsl-dd_link:hover { background: rgb(245, 245, 243); }
@@ -556,7 +556,7 @@ navigationcontainer [data-framer-component-type="NavigationContainer"] > *, [dat
 .tsl-dd_link:hover .tsl-dd_tile { transform: translate(-2px, -2px); color: rgb(35, 55, 255); box-shadow: rgb(11, 11, 13) 0px 0px 0px 1px, rgb(19, 34, 196) 1px 1px 0px 1px, rgb(35, 55, 255) 3px 3px 0px 1px; }
 .tsl-dd_copy { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0px; }
 .tsl-dd_title { font-size: 0.875rem; line-height: 130%; font-weight: 500; letter-spacing: -0.01em; color: rgb(11, 11, 13); }
-.tsl-dd_text { font-size: 0.75rem; line-height: 140%; color: rgb(141, 141, 149); text-wrap: balance; }
+.tsl-dd_text { font-size: 0.75rem; line-height: 140%; color: rgb(102, 102, 111); text-wrap: balance; }
 .tsl-dd_feature { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; width: 15rem; margin: 0.25rem; padding: 1rem; background: rgb(245, 245, 243); box-shadow: rgba(11, 11, 13, 0.086) 0px 0px 0px 1px inset; color: rgb(11, 11, 13); text-decoration: none; transition: box-shadow 0.2s; }
 .tsl-dd_feature:hover { box-shadow: rgba(11, 11, 13, 0.22) 0px 0px 0px 1px inset; }
 .tsl-dd_feature > span { display: flex; flex-direction: column; gap: 0.25rem; }
@@ -691,7 +691,7 @@ button:active .tsl-btn { --d: 0px; }</style><link rel="stylesheet" href="../styl
 }
 @container (max-width: 767px) {
   .tsl-vox_coord { display: none; }
-}</style><link rel="stylesheet" href="../styles/css2-d8f40b.css"><link rel="stylesheet" href="../styles/css2-d8f40b.css"><style>.tsl-top { display: block; box-sizing: border-box; width: 100%; padding: 1.125rem 1.5rem; color: rgb(141, 141, 149); text-decoration: none; transition: color 0.2s; }
+}</style><link rel="stylesheet" href="../styles/css2-d8f40b.css"><link rel="stylesheet" href="../styles/css2-d8f40b.css"><style>.tsl-top { display: block; box-sizing: border-box; width: 100%; padding: 1.125rem 1.5rem; color: rgb(102, 102, 111); text-decoration: none; transition: color 0.2s; }
 .tsl-top:hover { color: rgb(11, 11, 13); }</style>
 	
 	
@@ -1892,8 +1892,22 @@ button:active .tsl-btn { --d: 0px; }</style><link rel="stylesheet" href="../styl
 </style>
 <style>@media (max-width:767px){.tsl-vox_coord{display:none}} @container (max-width:767px){.tsl-vox_coord{display:none}}</style>
 <style>.tsl-top{display:block;box-sizing:border-box;width:100%;padding:1.125rem 1.5rem;color:#8D8D95;text-decoration:none;transition:color .2s}.tsl-top:hover{color:#0B0B0D}</style>
+<style id="tsl-a11y-fixes">
+.tsl-skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.75rem 1rem;
+  background: #fff; color: #0b0b0d; font-family: "Martian Mono", ui-monospace, monospace;
+  font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
+  border: 1px solid rgba(11, 11, 13, 0.22); }
+.tsl-skip:focus-visible { left: 0.5rem; top: 0.5rem; outline: 2px solid #2337ff; outline-offset: 2px; }
+@container (max-width: 359px) {
+  .tsl-nav_actions { gap: 0.375rem !important; }
+  .tsl-nav_actions .tsl-btn { padding-inline: 0.45rem !important; font-size: 0.6875rem !important; }
+}
+.tsl-dd_label,
+.tsl-dd_text { color: rgb(102, 102, 111) !important; }
+</style>
 </head>
 <body>
+<a class="tsl-skip" href="#content">Skip to content</a>
 	
 	<!-- Start of bodyStart -->
     
@@ -1914,4 +1928,17 @@ button:active .tsl-btn { --d: 0px; }</style><link rel="stylesheet" href="../styl
     <!-- End of bodyEnd -->
 
 
-</body></html>
+<script id="tsl-main-landmark">
+(function(){
+  function tag(){
+    var root = document.querySelector('#main [data-framer-root]');
+    if (!root) return;
+    if (root.id !== 'content') root.id = 'content';
+    if (root.getAttribute('role') !== 'main') root.setAttribute('role', 'main');
+  }
+  tag();
+  if (window.MutationObserver) new MutationObserver(tag).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>

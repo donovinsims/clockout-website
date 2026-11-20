@@ -127,6 +127,10 @@ const faqs = [
     </div>
   </section>
 
+  <!-- Tally measures the form and keeps the iframe height in sync. The src above
+       is eager on purpose: a data-tally-src iframe waits on Tally's lazy observer. -->
+  <script is:inline async src="https://tally.so/widgets/embed.js"></script>
+
   <section class="sec">
     <div class="wrap sec_in" style="border-top:1px solid var(--line)">
       <div class="split" style="padding-top:2rem">
@@ -166,7 +170,6 @@ const faqs = [
   .tally {
     border: 1px solid var(--line);
     background: #fff;
-    min-height: 760px;
   }
   .tally iframe {
     display: block;
@@ -177,9 +180,6 @@ const faqs = [
     .contact_layout {
       grid-template-columns: minmax(0, 1fr);
       gap: 2.5rem;
-    }
-    .tally {
-      min-height: 640px;
     }
   }
 </style>

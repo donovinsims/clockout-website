@@ -178,6 +178,7 @@ function newsletter() {
       email.setAttribute('aria-invalid', 'true');
       email.focus();
     };
+    const field = (name: string) => $<HTMLInputElement>(`[name="${name}"]`, form)?.value ?? '';
 
     email.addEventListener('input', () => {
       email.removeAttribute('aria-invalid');
@@ -206,8 +207,9 @@ function newsletter() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             email: value,
-            website: $<HTMLInputElement>('[name="website"]', form)?.value ?? '',
-            company: $<HTMLInputElement>('[name="company"]', form)?.value ?? '',
+            website: field('website'),
+            company: field('company'),
+            title: field('title'),
           }),
         });
         const data = await res.json().catch(() => null);
@@ -216,6 +218,8 @@ function newsletter() {
           form.reset();
         } else if (res.status === 400) {
           invalidEmail();
+        } else if (res.status === 429) {
+          report('Too many attempts. Wait a minute, then try again.', true);
         } else {
           report('The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.', true);
         }

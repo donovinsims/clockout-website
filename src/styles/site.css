@@ -1108,14 +1108,15 @@ h4 {
   color: var(--faint);
   font-variation-settings: 'wdth' 87.5;
 }
-.news .status {
+/* Shared by both newsletter forms: the blog band and the footer. */
+.status {
   margin: 0;
   min-height: 1.2em;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--ink2);
 }
-.news .status.is-error {
+.status.is-error {
   color: #b4232a;
 }
 @media (max-width: 809px) {

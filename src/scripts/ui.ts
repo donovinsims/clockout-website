@@ -151,10 +151,8 @@ function faq() {
 
 /* ---------------- newsletter ---------------- */
 
-/* The bridge Worker adds the address to the Sequenzy newsletter list with
-   double opt-in: 400 means the address was rejected, 429 means back off, and
-   anything else non-ok is the service being unavailable. It also drops any
-   request that fills its hidden trap fields, so they are sent every time. */
+/* The bridge Worker adds the address to the Sequenzy list with double opt-in
+   and silently drops any request that fills its hidden trap fields. */
 const NEWSLETTER_ENDPOINT = 'https://whop-kit-bridge.emaildonovin.workers.dev/subscribe';
 
 function newsletter() {
@@ -169,10 +167,8 @@ function newsletter() {
 
     // Announce the outcome with the field it belongs to.
     status.id = `newsletter-status-${index}`;
-    const describedBy = email.getAttribute('aria-describedby');
-    email.setAttribute('aria-describedby', describedBy ? `${describedBy} ${status.id}` : status.id);
+    email.setAttribute('aria-describedby', status.id);
 
-    const trap = (name: string) => $<HTMLInputElement>(`[name="${name}"]`, form)?.value.trim() ?? '';
     const report = (message: string, error = false) => {
       status.textContent = message;
       status.classList.toggle('is-error', error);
@@ -210,23 +206,16 @@ function newsletter() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             email: value,
-            website: trap('website'),
-            company: trap('company'),
-            title: trap('title'),
+            website: $<HTMLInputElement>('[name="website"]', form)?.value ?? '',
+            company: $<HTMLInputElement>('[name="company"]', form)?.value ?? '',
           }),
         });
-        if (res.status === 400) {
-          invalidEmail();
-          return;
-        }
-        if (res.status === 429) {
-          report('Too many attempts. Wait a minute, then try again.', true);
-          return;
-        }
         const data = await res.json().catch(() => null);
         if (res.ok && data?.ok === true) {
           report('Almost done — check your inbox and click the confirmation link.');
           form.reset();
+        } else if (res.status === 400) {
+          invalidEmail();
         } else {
           report('The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.', true);
         }

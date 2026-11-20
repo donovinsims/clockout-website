@@ -56,6 +56,13 @@ The whole check for a website change is: the page loads from `node serve.js`, th
 
 This gate applies to cezar tasks too: a task is not done because the agent says so or because a check exited 0. Look at the served result.
 
+## Saving work
+
+- **Commit before you finish.** cezar builds each task's worktree from `git HEAD`, so anything uncommitted is invisible to every task and is destroyed when its worktree is removed. Uncommitted work is lost work.
+- Commit with a message that says why the change was made, not what changed. Never commit `.agents/`, `.claude/` or `export.log`; `.gitignore` already excludes them.
+- This file, `.ai/cezar/` and the conventions below travel with the repo, so a future session inherits the same routing without being told again.
+- Not reproducible from this repo: 50 of the 523 skills in `.agents/skills/` predate `skills-lock.json` (473 entries), so `npx skills update` cannot rebuild them. Keep a copy of `.agents/` somewhere outside this folder.
+
 ## Working conventions
 
 - Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead.

@@ -15,3 +15,6 @@ export.log
 .ai/cezar/config.json
 .ai/cezar/ui-state.json
 data/skills/
+
+# superpowers plan/ledger scratch (never commit)
+.superpowers/

@@ -154,11 +154,11 @@ function faq() {
 /* The bridge Worker adds the address to the Sequenzy list with double opt-in
    and silently drops any request that fills its hidden trap fields. */
 const NEWSLETTER_ENDPOINT = 'https://whop-kit-bridge.emaildonovin.workers.dev/subscribe';
+const NEWSLETTER_DOWN = 'The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.';
 
 function newsletter() {
-  let index = 0;
-  for (const form of $$<HTMLFormElement>('[data-newsletter]')) {
-    index += 1;
+  const forms = $$<HTMLFormElement>('[data-newsletter]');
+  for (const [i, form] of forms.entries()) {
     const email = $<HTMLInputElement>('input[type="email"]', form);
     const status = $<HTMLElement>('[data-status]', form);
     const button = $<HTMLButtonElement>('button[type="submit"]', form);
@@ -166,7 +166,7 @@ function newsletter() {
     let pending = false;
 
     // Announce the outcome with the field it belongs to.
-    status.id = `newsletter-status-${index}`;
+    status.id = `newsletter-status-${i + 1}`;
     email.setAttribute('aria-describedby', status.id);
 
     const report = (message: string, error = false) => {
@@ -221,10 +221,10 @@ function newsletter() {
         } else if (res.status === 429) {
           report('Too many attempts. Wait a minute, then try again.', true);
         } else {
-          report('The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.', true);
+          report(NEWSLETTER_DOWN, true);
         }
       } catch {
-        report('The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.', true);
+        report(NEWSLETTER_DOWN, true);
       } finally {
         clearTimeout(timer);
         pending = false;

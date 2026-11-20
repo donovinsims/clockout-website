@@ -1,7 +1,8 @@
-/* Clockout — prompt-v2 implementation layer for the Framer export. v3.
-   DOM patches anchored on rendered text (case-insensitive: Framer renders
-   many labels in CSS uppercase while the DOM text is title case).
-   Insert patches run once; hide patches re-run on hydration via observer. */
+/* Clockout — implementation layer for the static export.
+   Patches are anchored on rendered text (case-insensitive: the export renders
+   many labels in CSS uppercase while the DOM text is title case) because the
+   export's class names are generated and not stable to target. Inserts are
+   idempotent; run() repeats briefly in case layout-dependent anchors settle late. */
 (function () {
   "use strict";
   function $(fn) { try { fn(); } catch (e) { /* never break the page */ } }
@@ -58,7 +59,7 @@
     if (!about) return;
     if (links.some(function (a) { return text(a).toLowerCase() === "privacy"; })) { foot.setAttribute("data-co-link", "1"); return; }
     var p = about.cloneNode(true);
-    p.textContent = "Privacy"; p.setAttribute("href", "/privacy");
+    p.textContent = "Privacy"; p.setAttribute("href", "https://clockout.us/privacy");
     about.parentElement.appendChild(p);
     foot.setAttribute("data-co-link", "1");
   }
@@ -90,25 +91,7 @@
     wm.classList.remove("co-wm-play"); void wm.offsetWidth; wm.classList.add("co-wm-play");
   }
 
-  /* ---------------- global: first FAQ open ---------------- */
-  var faqTried = false;
-  function faqFirst() {
-    if (faqTried) return;
-    var qs = all().filter(function (el) {
-      var t = text(el);
-      return t.length > 12 && t.length < 95 && /\?$/.test(t) && el.children.length <= 3;
-    });
-    if (!qs.length) return;
-    faqTried = true;
-    var q = qs[0];
-    var head = climb(q, function (n) { return n.getAttribute && (n.getAttribute("role") === "button" || n.tagName === "BUTTON"); }, 3) || q;
-    var item = head.closest ? head.closest(".tsl-faq_item") : null;
-    if (item && item.classList.contains("is-open")) return;
-    head.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-  }
-
-  /* ---------------- home: ticker (hide repeatedly + static towns once) ---------------- */
-  function hideTicker() { /* hotfix: climb-hide disabled — it hid page-scale containers on re-runs */ }
+  /* ---------------- home: static towns row ---------------- */
   function townsRow() {
     if (document.querySelector(".co-towns")) return;
     var el = find("serving owner-led businesses across the stateline", 60000) || find("south beloit", 60000);
@@ -130,7 +113,6 @@
       '<span style="font-family:\'Inter Tight\',sans-serif;font-weight:700;font-size:19px">Janesville</span></div>';
     strip.parentElement.insertBefore(towns, strip);
   }
-  function hideToy() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function homeCalc() {
     var card = find("the monthly leak", 300);
     if (!card || document.querySelector(".co-calc")) return;
@@ -238,7 +220,6 @@
   }
 
   /* ---------------- contact ---------------- */
-  function hideTaking() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function contactFixes() {
     var a1 = find("get a clear starting point", 200);
     if (a1 && !document.querySelector(".co-next")) {
@@ -295,6 +276,9 @@
     var holder = document.createElement("div");
     holder.className = "co-tally";
     holder.innerHTML = '<iframe src="https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" title="Clockout — Free look request" style="border:0;background:transparent"></iframe>';
+    var fallback = document.createElement("p");
+    fallback.innerHTML = 'Trouble with the form? <a href="https://tally.so/r/e5QDAO">Open the form on Tally</a> or <a href="mailto:donovin@clockout.us">email Clockout</a>.';
+    holder.appendChild(fallback);
     wrap.parentElement.insertBefore(holder, wrap);
     hideContactForms();
   }
@@ -303,14 +287,6 @@
   function aboutStats() {
     var anchor = find("person doing the work", 200);
     if (!anchor || document.querySelector(".co-stats")) return;
-    /* Hide only the card that holds the anchor. Climbing to "an ancestor containing 815"
-       overshoots to the whole Nums grid in the frozen DOM (815 is its own sibling card),
-       which removes the 815 and "3 steps" cards from the page. */
-    var rowEl = climb(anchor, function (n) {
-      var p = n.parentElement;
-      return !!p && (p.getAttribute("data-cx-name") === "Nums [cards]" || p.getAttribute("data-framer-name") === "Nums [cards]");
-    }, 7);
-    if (rowEl === anchor) rowEl = climb(anchor, function (n) { return text(n).indexOf("815") !== -1 && n.querySelectorAll("*").length < 300; }, 7);
     var wrap = document.createElement("div");
     wrap.className = "co-block"; wrap.style.cssText = "padding:8px 24px";
     wrap.innerHTML = statsHTML().replace("co-stats", "co-stats co-stats-light");
@@ -323,7 +299,6 @@
     labelEl.parentElement.insertBefore(wrap, labelEl);
     hide(labelEl);
   }
-  function hideAboutGrid() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function aboutBackground() {
     if (document.querySelector(".co-about")) return;
     var anchor = find("meet your builder", 300) || find("strength over struggle", 400);
@@ -395,7 +370,9 @@
   function wireNewsletter() {
     var foot = document.querySelector("footer");
     if (!foot) return;
-    var form = foot.querySelector("form");
+    foot.querySelectorAll("form").forEach(wireNewsletterForm);
+  }
+  function wireNewsletterForm(form) {
     if (!form || form.hasAttribute("data-co-wired")) return;
     var email = form.querySelector('input[type="email"], input[name*="mail" i]');
     if (!email) return;
@@ -413,26 +390,43 @@
     var msg = document.createElement("p");
     msg.className = "co-nl-msg"; msg.setAttribute("role", "status");
     form.appendChild(msg);
+    msg.id = "co-newsletter-status-" + (Array.from(document.forms).indexOf(form) + 1);
+    email.setAttribute("aria-describedby", [email.getAttribute("aria-describedby"), msg.id].filter(Boolean).join(" "));
+    var pending = false;
+    function invalidEmail() {
+      email.setAttribute("aria-invalid", "true");
+      msg.textContent = "That email doesn't look right — check it and try again.";
+    }
+    email.addEventListener("input", function () { email.removeAttribute("aria-invalid"); });
     function hp(n) { var i = form.querySelector('input[name="' + n + '"]'); return i ? i.value : ""; }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (pending) return;
       var em = (email.value || "").trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "That email doesn't look right — check it and try again."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { invalidEmail(); email.focus(); return; }
       var btn = form.querySelector('button[type="submit"], input[type="submit"], button');
+      pending = true;
       if (btn) btn.disabled = true;
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 10000);
       msg.textContent = "One moment…";
       fetch("https://whop-kit-bridge.emaildonovin.workers.dev/subscribe", {
-        method: "POST", headers: { "Content-Type": "application/json" },
+        method: "POST", signal: controller.signal, headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: em, website: hp("website"), company: hp("company"), title: hp("title") })
-      }).then(function (r) { return r.json().catch(function () { return {}; }); })
-        .then(function (d) {
-          if (btn) btn.disabled = false;
-          if (d && d.ok) { msg.textContent = "Almost done — check your inbox and click the confirmation link to finish subscribing."; form.reset(); }
+      }).then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body }; }); })
+        .then(function (response) {
+          var d = response.body;
+          if (response.ok && d && d.ok === true) { msg.textContent = "Almost done — check your inbox and click the confirmation link to finish subscribing."; form.reset(); }
           else if (d && d.error === "already_subscribed") { msg.textContent = "You're already on the list."; }
-          else if (d && d.error === "invalid_email") { msg.textContent = "That email doesn't look right — check it and try again."; }
+          else if (d && d.error === "invalid_email") { invalidEmail(); }
           else { msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; }
         })
-        .catch(function () { if (btn) btn.disabled = false; msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; });
+        .catch(function () { msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; })
+        .finally(function () {
+          clearTimeout(timeout);
+          pending = false;
+          if (btn) btn.disabled = false;
+        });
     });
   }
 
@@ -447,16 +441,13 @@
   }
 
   /* ---------------- runner ---------------- */
+  function pagePath() { return location.pathname.replace(/^\/m(?=\/|$)/, "") || "/"; }
   function hides() {
-    var path = location.pathname.replace(/^\/m(?=\/|$)/, "") || "/";
-    if (path === "/" || /index/.test(path)) { $(hideTicker); $(hideToy); }
-    if (/about/.test(path)) { $(hideAboutGrid); $(aboutBackground); }
-    if (/contact/.test(path)) { $(hideTaking); $(contactTally); }
-    if (/blog/.test(path)) $(blogDedupe);
+    if (/blog/.test(pagePath())) $(blogDedupe);
     $(footerWm);
   }
   function run() {
-    var path = location.pathname.replace(/^\/m(?=\/|$)/, "") || "/";
+    var path = pagePath();
     $(banner);
     $(footerLink);
     $(wireNewsletter);
@@ -466,7 +457,6 @@
     if (/how-it-works/.test(path)) { $(hiwLedger); }
     if (path === "/" || /index/.test(path)) { $(townsRow); $(homeCalc); $(homeMeasure); $(founderAvatar); }
     hides();
-    $(faqFirst);
   }
   document.addEventListener("DOMContentLoaded", function () {
     run();

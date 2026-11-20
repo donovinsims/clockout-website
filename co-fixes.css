@@ -148,3 +148,24 @@ body.co-privacy-page .co-banner button{color:var(--co-ink)}
 @media(max-width:809px){
   .co-about{gap:24px;margin:16px auto 24px}
 }
+
+/* The export's footer columns have fixed widths on narrow phones. */
+@media (max-width: 480px) {
+  footer .cx-8q12qd,
+  footer .cx-gdad7g {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  footer .cx-v0ljb2 {
+    min-width: min-content;
+  }
+}
+
+@media (max-width: 480px) {
+  .co-ledger { min-width: 0; max-width: 100%; }
+  .co-ledger-head { flex-wrap: wrap; }
+  .co-ledger table { table-layout: fixed; overflow-wrap: anywhere; }
+  .co-ledger th,
+  .co-ledger td { padding-inline: 6px; }
+  .co-ledger th:first-child { width: 20%; }
+}

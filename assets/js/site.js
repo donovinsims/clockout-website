@@ -74,11 +74,17 @@
     /* mobile panel */
     var toggle = el.querySelector(".tsl-nav_toggle");
     var panel = el.querySelector("#tslNavPanel");
-    on(toggle, "click", function () {
-      var isOpen = el.classList.toggle("is-open");
+    function setMenuOpen(isOpen) {
+      el.classList.toggle("is-open", isOpen);
       toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
       if (panel) panel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    }
+    on(toggle, "click", function () { setMenuOpen(!el.classList.contains("is-open")); });
+    on(el, "keydown", function (e) {
+      if (e.key !== "Escape" || !el.classList.contains("is-open")) return;
+      setMenuOpen(false);
+      toggle.focus();
     });
     each(el.querySelectorAll(".tsl-dd_mrow"), function (row) {
       var list = row.nextElementSibling;
@@ -93,8 +99,7 @@
     });
     each(el.querySelectorAll(".tsl-nav_panel a, .tsl-nav_actions a"), function (a) {
       on(a, "click", function () {
-        el.classList.remove("is-open");
-        if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Open menu"); }
+        if (toggle) setMenuOpen(false);
       });
     });
   }

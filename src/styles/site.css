@@ -1099,7 +1099,7 @@ h4 {
   outline: 2px solid var(--blue);
   outline-offset: 1px;
 }
-.news .note {
+.note {
   margin: 0;
   font-family: var(--mono);
   font-size: 0.625rem;

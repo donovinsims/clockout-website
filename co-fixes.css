@@ -130,7 +130,7 @@ body.co-privacy-page .co-banner button{color:var(--co-ink)}
 
 /* Keep injected blocks in the export's existing spacing and column system. */
 @media(min-width:810px){
-  [data-framer-name]:has(> .co-about){
+  .co-about-host{
     flex-direction:column!important;
     align-items:stretch!important;
   }
@@ -142,7 +142,7 @@ body.co-privacy-page .co-banner button{color:var(--co-ink)}
     margin:24px auto 40px;
   }
   .co-about .co-about-body{min-width:0}
-  .co-about + [data-framer-name]{min-width:0;width:100%!important}
+  .co-about + .co-about-next{min-width:0;width:100%!important}
 }
 .co-tally{width:100%;min-width:0}
 .co-tally iframe{display:block;width:100%}

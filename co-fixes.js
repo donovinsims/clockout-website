@@ -311,7 +311,7 @@
   function hideAboutGrid() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function aboutBackground() {
     if (document.querySelector(".co-about")) return;
-    var anchor = find("meet your builder", 300) || document.querySelector('[data-framer-name="Backer Names"]') || find("strength over struggle", 400);
+    var anchor = find("meet your builder", 300) || find("strength over struggle", 400);
     if (!anchor) return;
     var host = climb(anchor, function (n) { return n.offsetHeight > 150; }, 5);
     var block = document.createElement("div");
@@ -322,6 +322,8 @@
       "<p>Donovin Sims played college baseball at Northern Illinois University, then worked in product operations at Uber and digital product at Walgreens &mdash; the kind of jobs where a broken process costs real money by the hour. He's been building with AI since 2022, sits on the board of Strength Over Struggle in Beloit, Wisconsin, and now does the same process work for owner-led businesses around Roscoe and the Stateline.</p>" +
       "<p>Clockout is new, and I won't pretend otherwise. That's the trade in your favor: product experience from Uber and Walgreens, no agency layers, and a founder whose reputation rides on every job. While I'm building the client list, each project gets my full attention &mdash; there is no junior team to hand you to.</p>" +
       '<div class="co-direct">EMAIL &nbsp;<a href="mailto:donovin@clockout.us">donovin@clockout.us</a><br>CALL OR TEXT &nbsp;<a href="tel:+16087131651">(608) 713-1651</a></div></div>';
+    host.parentElement.classList.add("co-about-host");
+    host.classList.add("co-about-next");
     host.parentElement.insertBefore(block, host);
   }
 
@@ -422,7 +424,7 @@
   function founderAvatar() {
     /* Home founder quote: swap the "DS" monogram in the exact Avatar node for
        the founder photo. Content swap only — no climbing, no hiding. */
-    var av = document.querySelector('[data-framer-name="Avatar"]');
+    var av = document.getElementById("co-avatar");
     if (!av || av.querySelector("img.co-founder-photo")) return;
     if (text(av) !== "DS") return;
     av.style.overflow = "hidden";

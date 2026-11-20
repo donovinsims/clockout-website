@@ -8,3 +8,10 @@
 node_modules/
 .DS_Store
 export.log
+
+# local-only worktree outputs — never commit (screenshots, strip captures, cockpit state, fetched skills)
+/*.png
+.framer-strip/
+.ai/cezar/config.json
+.ai/cezar/ui-state.json
+data/skills/

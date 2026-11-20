@@ -446,3 +446,13 @@
     }
   }
 })();
+
+/* Shared audit refinements, also used by the editorial pages. */
+(function () {
+  if (document.getElementById('co-quality-script')) return;
+  var script = document.createElement('script');
+  script.id = 'co-quality-script';
+  script.src = '/assets/js/quality.js';
+  script.defer = true;
+  document.head.appendChild(script);
+})();

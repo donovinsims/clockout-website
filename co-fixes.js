@@ -328,7 +328,7 @@
   /* ---------------- how it works ---------------- */
   function hiwLedger() {
     if (document.querySelector(".co-ledger")) return;
-    var table = document.querySelector("table");
+    var table = document.querySelector("table:not(.co-comparison-table)");
     if (table) {
       Array.prototype.slice.call(table.querySelectorAll("tr")).forEach(function (tr) {
         var cells = Array.prototype.slice.call(tr.querySelectorAll("td"));
@@ -459,4 +459,14 @@
     /* no MutationObserver: it amplified hide mistakes against the live runtime.
        Timed re-runs above cover late hydration for the additive inserts. */
   });
+})();
+
+/* Shared audit refinements, also used by the editorial pages. */
+(function () {
+  if (document.getElementById('co-quality-script')) return;
+  var script = document.createElement('script');
+  script.id = 'co-quality-script';
+  script.src = '/assets/js/quality.js';
+  script.defer = true;
+  document.head.appendChild(script);
 })();

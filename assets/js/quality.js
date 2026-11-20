@@ -4,6 +4,7 @@
   var path = location.pathname.replace(/\/$/, '') || '/';
   var servicePage = ['/', '/services', '/how-it-works', '/about', '/contact'].indexOf(path) !== -1;
   if (servicePage) document.body.classList.add('co-service-site');
+  if (path === '/services') document.body.classList.add('co-page-services');
   function visible(el) {
     var bounds = el.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return false;
@@ -176,6 +177,7 @@
     path = location.pathname.replace(/\/$/, '') || '/';
     servicePage = ['/', '/services', '/how-it-works', '/about', '/contact'].indexOf(path) !== -1;
     document.body.classList.toggle('co-service-site', servicePage);
+    document.body.classList.toggle('co-page-services', path === '/services');
     skipLink(); pageNav(); tally(); comparison(); quietLayout(); typography(); contrast();
   }
   function start() {

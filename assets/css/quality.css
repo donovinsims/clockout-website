@@ -35,9 +35,9 @@ body{-webkit-font-smoothing:antialiased}
 .co-measure-panel,.co-measure-panel [data-framer-name]{background-color:#fff!important;--border-color:var(--review-line)!important}
 .co-measure-panel :is(h2,h3,h4,p,span,.co-stat-num,.co-stat-label,.co-measure-tag){color:var(--review-ink)!important}
 .co-measure-panel .co-baseline,.co-measure-panel .co-stat{border-color:var(--review-line)!important}
-.co-service-site [data-framer-name="Hero"] canvas{display:none!important}
-.co-service-site [data-framer-name="Hero"] [data-framer-name="Canvas"],.co-service-site [data-framer-name="Hero"] [data-framer-name="Art"]{display:none!important}
-.co-service-site [data-framer-name="Hero"] [data-framer-name="Hero Body"]{max-width:900px!important;width:100%!important}
+.co-page-services [data-framer-name="Hero"] canvas{display:none!important}
+.co-page-services [data-framer-name="Hero"] [data-framer-name="Canvas"],.co-page-services [data-framer-name="Hero"] [data-framer-name="Art"]{display:none!important}
+.co-page-services [data-framer-name="Hero"] [data-framer-name="Hero Body"]{max-width:900px!important;width:100%!important}
 .co-service-site [data-framer-name="Section Head"]{padding-top:32px!important;padding-bottom:24px!important}
 .co-service-site footer [data-framer-name="Container"],.co-service-site footer [data-framer-name="Footer Grid"],.co-service-site footer [data-framer-name="Links Column"],.co-service-site footer [data-framer-name="News Column"]{height:auto!important;min-height:0!important}
 .co-service-site footer [data-framer-name^="Cell /"]{height:auto!important;min-height:0!important;padding:24px!important}
@@ -47,7 +47,7 @@ footer .tsl-flinks{gap:0!important}footer .tsl-flinks a{display:flex!important;a
 .co-footer-inner{padding-top:40px!important}.co-footer-top{gap:40px!important}.co-wordmark-wrap{display:none!important}
 .co-service-site footer [data-framer-name="Wordmark"]{display:none!important}
 @media(max-width:809px){
-  .co-service-site [data-framer-name="Hero"]{height:auto!important;min-height:0!important;padding-bottom:32px!important}
+  .co-page-services [data-framer-name="Hero"]{height:auto!important;min-height:0!important;padding-bottom:32px!important}
   .co-service-site [data-framer-name="Section Head"]{gap:20px!important;padding-top:28px!important;padding-bottom:20px!important}
   .co-service-site [data-framer-name="Head Body"],.co-service-site [data-framer-name^="Head aside"]{min-width:0!important}
   .co-mobile-actions{width:100%!important;display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important}
@@ -100,16 +100,16 @@ footer .tsl-flinks{gap:0!important}footer .tsl-flinks a{display:flex!important;a
 .co-service-site [data-framer-name="CTA Row"]:has(> [data-framer-name="Builder"]){flex-direction:column!important;height:auto!important;min-height:0!important}
 .co-service-site [data-framer-name="CTA Row"]:has(> [data-framer-name="Builder"])>*:not([data-framer-name="Builder"]){width:100%!important;max-width:900px!important}
 /* Text carries the service offer; decorative stages no longer set page length. */
-.co-service-site [data-framer-name="Background"],.co-service-site [data-framer-name="Hero"] [data-framer-name="Monolith"],.co-service-site [data-framer-name="Hero"] [data-framer-name="Hero Art"],.co-service-site [data-framer-name="Hero"] [data-framer-name="Hero BG"]{display:none!important}
-.co-service-site [data-framer-name="Hero"] [data-framer-name="Stage"]{height:auto!important;min-height:0!important;padding-block:48px!important}
-.co-service-site [data-framer-name="Hero"] [data-framer-name="Copy"]{height:auto!important;min-height:0!important;max-width:760px!important;width:100%!important}
+.co-page-services [data-framer-name="Background"],.co-page-services [data-framer-name="Hero"] [data-framer-name="Monolith"],.co-page-services [data-framer-name="Hero"] [data-framer-name="Hero Art"],.co-page-services [data-framer-name="Hero"] [data-framer-name="Hero BG"]{display:none!important}
+.co-page-services [data-framer-name="Hero"] [data-framer-name="Stage"]{height:auto!important;min-height:0!important;padding-block:48px!important}
+.co-page-services [data-framer-name="Hero"] [data-framer-name="Copy"]{height:auto!important;min-height:0!important;max-width:760px!important;width:100%!important}
 .co-service-site [data-framer-name="Blueprints"] [data-framer-name="Slab"]{display:none!important}
 .co-service-site [data-framer-name="Blueprints [cards]"]>*{height:auto!important;min-height:0!important}
 .tsl-stack{height:auto!important;min-height:0!important;display:block!important}
 .tsl-stack_visual{display:none!important}
 .tsl-stack_list{height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px!important}
 .tsl-stack_item{min-height:0!important;height:auto!important;padding:24px 0!important;opacity:1!important}
-@media(max-width:809px){.tsl-stack_list{grid-template-columns:minmax(0,1fr)}.co-service-site [data-framer-name="Hero"] [data-framer-name="Stage"]{padding-block:32px!important}}
+@media(max-width:809px){.tsl-stack_list{grid-template-columns:minmax(0,1fr)}.co-page-services [data-framer-name="Hero"] [data-framer-name="Stage"]{padding-block:32px!important}}
 .co-service-site footer [data-framer-name="Footer Base"]{flex-direction:row!important;background:#fff!important}
 @media(max-width:809px){
   .co-service-site .framer-text{white-space:normal!important;overflow-wrap:break-word!important}

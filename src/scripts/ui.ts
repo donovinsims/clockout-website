@@ -151,56 +151,91 @@ function faq() {
 
 /* ---------------- newsletter ---------------- */
 
+/* The bridge Worker adds the address to the Sequenzy newsletter list with
+   double opt-in: 400 means the address was rejected, 429 means back off, and
+   anything else non-ok is the service being unavailable. It also drops any
+   request that fills its hidden trap fields, so they are sent every time. */
+const NEWSLETTER_ENDPOINT = 'https://whop-kit-bridge.emaildonovin.workers.dev/subscribe';
+
 function newsletter() {
+  let index = 0;
   for (const form of $$<HTMLFormElement>('[data-newsletter]')) {
+    index += 1;
     const email = $<HTMLInputElement>('input[type="email"]', form);
     const status = $<HTMLElement>('[data-status]', form);
     const button = $<HTMLButtonElement>('button[type="submit"]', form);
     if (!email || !status || !button) continue;
     let pending = false;
 
+    // Announce the outcome with the field it belongs to.
+    status.id = `newsletter-status-${index}`;
+    const describedBy = email.getAttribute('aria-describedby');
+    email.setAttribute('aria-describedby', describedBy ? `${describedBy} ${status.id}` : status.id);
+
+    const trap = (name: string) => $<HTMLInputElement>(`[name="${name}"]`, form)?.value.trim() ?? '';
+    const report = (message: string, error = false) => {
+      status.textContent = message;
+      status.classList.toggle('is-error', error);
+    };
+    const invalidEmail = () => {
+      report('That email doesn’t look right — check it and try again.', true);
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+    };
+
+    email.addEventListener('input', () => {
+      email.removeAttribute('aria-invalid');
+      if (status.classList.contains('is-error')) report('');
+    });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (pending) return;
       const value = email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
-        status.textContent = 'That email doesn’t look right — check it and try again.';
-        status.classList.add('is-error');
-        email.setAttribute('aria-invalid', 'true');
-        email.focus();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) || value.length > 254) {
+        invalidEmail();
         return;
       }
-      status.classList.remove('is-error');
       email.removeAttribute('aria-invalid');
       pending = true;
       button.disabled = true;
-      status.textContent = 'One moment…';
+      form.setAttribute('aria-busy', 'true');
+      report('One moment…');
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
-        const res = await fetch('https://whop-kit-bridge.emaildonovin.workers.dev/subscribe', {
+        const res = await fetch(NEWSLETTER_ENDPOINT, {
           method: 'POST',
           signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: value }),
+          body: JSON.stringify({
+            email: value,
+            website: trap('website'),
+            company: trap('company'),
+            title: trap('title'),
+          }),
         });
+        if (res.status === 400) {
+          invalidEmail();
+          return;
+        }
+        if (res.status === 429) {
+          report('Too many attempts. Wait a minute, then try again.', true);
+          return;
+        }
         const data = await res.json().catch(() => null);
         if (res.ok && data?.ok === true) {
-          status.textContent = 'Almost done — check your inbox and click the confirmation link.';
+          report('Almost done — check your inbox and click the confirmation link.');
           form.reset();
-        } else if (data?.error === 'already_subscribed') {
-          status.textContent = 'You’re already on the list.';
-        } else if (data?.error === 'invalid_email') {
-          status.textContent = 'That email doesn’t look right — check it and try again.';
-          status.classList.add('is-error');
         } else {
-          status.textContent = 'Something hiccuped. Try again in a moment — or email donovin@clockout.us.';
+          report('The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.', true);
         }
       } catch {
-        status.textContent = 'Something hiccuped. Try again in a moment — or email donovin@clockout.us.';
+        report('The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.', true);
       } finally {
         clearTimeout(timer);
         pending = false;
+        form.removeAttribute('aria-busy');
         button.disabled = false;
       }
     });

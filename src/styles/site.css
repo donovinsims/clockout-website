@@ -1070,6 +1070,15 @@ h4 {
   display: grid;
   gap: 0.75rem;
 }
+/* Trap fields for bots. Off-screen for people, never in the tab order. */
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
 .news .field {
   display: flex;
   gap: 0.5rem;

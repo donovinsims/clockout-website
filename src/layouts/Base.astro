@@ -29,6 +29,7 @@ const canonical = new URL(path ?? Astro.url.pathname, site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="clockout-build" content="astro" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

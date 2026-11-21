@@ -57,7 +57,7 @@
 .tsl-dd_drop::before,.tsl-dd_drop::after{content:"";position:absolute;border:1px solid var(--text-primary);pointer-events:none;box-sizing:border-box}
 .tsl-dd_drop::before{top:-1px;left:calc(100% + 1px);width:calc(var(--tsl-d) + 1px);height:calc(100% + 2px);background:var(--action-active);border-left:0;transform-origin:0 0;transform:skewY(45deg)}
 .tsl-dd_drop::after{left:-1px;top:calc(100% + 1px);width:calc(100% + 2px);height:calc(var(--tsl-d) + 1px);background:var(--action-primary);border-top:0;transform-origin:0 0;transform:skewX(45deg)}
-.tsl-dd_skin{position:absolute;inset:0;overflow:hidden;background:var(--bg-primary);box-shadow:0 0 0 1px var(--text-primary)}
+.tsl-dd_skin{position:absolute;inset:0;overflow:hidden;background:var(--bg-primary);box-shadow:0 0 0 1px var(--text-primary), var(--shadow-2)}
 .tsl-dd_panel{position:absolute;top:0;left:0;width:max-content;display:grid;padding:.5rem;opacity:0;visibility:hidden;filter:blur(2px);
   transition:opacity .15s ease,transform .15s ease,filter .15s ease,visibility 0s linear .15s}
 .tsl-dd_panel.is-on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .28s cubic-bezier(.2,.7,.1,1) .06s,transform .28s cubic-bezier(.2,.7,.1,1) .06s,filter .28s cubic-bezier(.2,.7,.1,1) .06s}

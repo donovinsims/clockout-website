@@ -4,6 +4,7 @@
    page-level grid: container widths, section rhythm, headings and cards. */
 
 @import './tokens/colors.css';
+@import './tokens/elevation.css';
 
 :root {
   /* Legacy color aliases — map to semantic tokens */

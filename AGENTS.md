@@ -1,96 +1,108 @@
-# Project instructions
+# AGENTS.md
 
-This repo holds two artifacts:
+Rules for any agent working in `clockout-website`. Read this before your first
+edit. The site is one person's business, not a demo: a wrong claim or a
+surprise deploy costs real inquiries.
 
-- **The site of record — Astro.** Source in `src/`, built to `dist/`. This is what the user means by "the website". There is no test suite.
-- **The pre-rebuild Framer export — reference only.** Root `index.html`, `subpages/`, `styles/`, `assets/`, served by `serve.js`. Keep it for comparison; never treat it as the site.
+## The business, in facts
 
-It is a git repo; `.agents/`, `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
+- Clockout is Donovin Sims' practice, based in Roscoe, Illinois, serving
+  owner-led businesses around Rockford and the Stateline.
+- The offer, as the site states it: a free look (about an hour, written
+  bottleneck list, no obligation), then a flat-price diagnosis, then a scoped
+  implementation. Nothing on the site promises otherwise.
+- The only public contact address is **`donovin@clockout.us`**. The only phone
+  number is **(608) 713-1651**. Do not add, infer or "improve" either.
+- The blog has **18 articles**. Their copy is settled.
 
-## Audit of record
+## Hard rules
 
-The 15-finding [UI ISSUES audit](<UI ISSUES/AUDIT — combined findings.md>) is the task spec. Any finding number in a plan or handoff means that audit's numbering. Read its companion records before planning UI/CRO work:
+1. **One email address only.** `donovin@clockout.us`. Never introduce another
+   address, alias, or a `mailto:` that points somewhere else.
+2. **No invented proof.** No testimonials, client names, case studies, logos,
+   review counts, star ratings, "trusted by", or results/metrics that the owner
+   has not supplied and that the repo cannot show. If a section needs social
+   proof the site does not have, say so instead of writing it.
+3. **Blog content is settled.** Do not rewrite, retitle, reorder, re-date, add
+   or delete articles as a side effect of another task. Content changes are
+   their own request.
+4. **Analytics stays off.** Leave `PUBLIC_GA4_ID` unset and add no other
+   tracker, pixel or tag. Turning it on is the owner's decision.
+5. **The preview newsletter 403 is correct.** A POST from a Vercel preview to
+   the bridge Worker answers `403 {"error":"origin"}` because preview origins
+   are not on the Worker's allowlist. Do not "fix" this by loosening the
+   client, adding a proxy, hiding the error, or editing the Worker.
+6. **Never touch infrastructure from a site task.** DNS, domains, Vercel
+   project settings (framework, build/install/output, Node version, SSO,
+   retention), the Cloudflare bridge Worker, the Tally form, the Sequenzy list,
+   and Whop are all out of bounds unless the request names that system
+   explicitly.
+7. **Stay in this repo.** No changes to other folders, other repositories, or
+   anything outside `clockout-website`.
 
-- [implementation status](docs/implementation-status-2026-11-21.md) — what is done, what was rendered, and what remains unverified.
-- [rescue and shipping plan](docs/superpowers/plans/2026-11-21-repo-rescue-and-shipping.md) — the current P1/cutover plan.
-- [remaining UI/CRO work](docs/superpowers/plans/2026-11-21-remaining-ui-cro-work.md) — the deferred P2 list.
+## Verification standard
 
-[`CLOCKOUT-AUDIT.md`](CLOCKOUT-AUDIT.md) is a later re-audit with different numbering. Its banner says so; do not use its section numbers for plan items.
+"A 200" and "the HTML matches" are not proof. The standard is a
+**settled-state render**:
 
-## Local URLs — non-negotiable
+- fonts loaded, scripts run, no layout shift mid-check;
+- the route actually shows its content (nav, hero, footer, form) rather than a
+  blank shell;
+- for anything touching layout or interaction, it was looked at, at desktop and
+  one narrow width.
 
-| Port | What it is | Start it with |
-| --- | --- | --- |
-| **4400** | **Clockout site of record (Astro)** | `npm run dev` (live) or `npm run build && npm run preview` (built) |
-| **4321** | **cezar cockpit — a different app** | `npx cezar-run --no-open` |
-| **3000** | Legacy Framer export, reference only | `node serve.js` |
+What to run, minimum, before claiming a change works:
 
-Astro's own default port is 4321, which is why `astro.config.mjs` pins dev and preview to 4400. `serve.js` refuses 4321 and 4400 outright.
+```bash
+./scripts/verify-site.sh                                   # 11 gate checks
+node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro
+```
 
-**Before you give the user any URL, identify it:** `node scripts/site-status.mjs --url <url> --expect astro`. It must answer `astro`. If it says `legacy-export` or `other`, you have the wrong app — do not report that URL as the site.
+If you could not render the page (SSO-protected preview, no browser), say
+**built, not rendered** and name what is unverified. Never report a check you
+did not run.
 
-## Two layers, both mandatory
+Two facts that keep tripping people up:
 
-Work here is split into two independent layers. Neither replaces the other, and every task uses both:
+- `astro build` is not byte-reproducible: `Faq.astro` gives each FAQ block a
+  `Math.random()` id prefix, so two builds of the same tree differ only in
+  `faq-xxxxxx-*` ids. Normalise those ids before diffing builds.
+- Preview URLs are SSO-protected. A 401 in an anonymous client is expected;
+  401s say nothing about whether the build is correct.
 
-- **Superpowers — how an agent works.** Methodology: brainstorm, plan, debug systematically, verify before claiming done. Skills live in `.agents/skills/` (symlinked into `.claude/skills/`), sourced from [obra/superpowers](https://github.com/obra/superpowers).
-- **cezar — how work gets run.** Execution: parallel tasks, one git worktree each, queued, optionally unattended or raced between models. Local cockpit at `.ai/cezar/`, served at http://localhost:4321.
+## Branch and PR discipline
 
-## Step 0 — route the task, out loud
+- Never commit to `main`. Branch off it: `git switch -c <topic> origin/main`.
+- One coherent change per branch; do not mix a cleanup with a redesign.
+- Push the branch, open a PR with the evidence, and **stop**. The owner merges.
+- Do not merge, force-push `main`, retarget, or deploy by hand.
+- Vercel only builds commits authored by the linked GitHub identity. Commit as
+  `Donovin Sims <159774519+donovinsims@users.noreply.github.com>` using
+  `git -c user.name=… -c user.email=… commit`, without changing repo config.
 
-Before touching a file, state one line: `Routing: <superpowers skill> · <in-session | cezar> · because <reason>`. Then follow it.
+## Routing
 
-| The task looks like | Run it | Why |
-| --- | --- | --- |
-| Any task at all | Superpowers routing below | Always applies, however small |
-| One change, one agent, visible in this session | **In-session** with the relevant Superpowers skill | Worktrees add overhead for no isolation benefit |
-| 2+ genuinely independent pieces of work | **cezar** — one task per piece | Real parallel checkouts, not subagents sharing one tree |
-| Want the best of 2–3 approaches, or a second model's judgement | **cezar variants ×2/×3**, compare diffs, keep one | Superpowers cannot run Codex/Cursor inside Claude Code |
-| Long, mechanical or "come back later" work | **cezar autonomous** | A run that never stops to ask |
-| Risky change needing a clean revert | **cezar** | Isolated worktree; nothing auto-merges |
+State a `Routing:` line before substantive work, naming the skill or approach
+and the scope, for example:
 
-If a piece of work could go either way, prefer in-session — it is faster and the result is immediately reviewable. Escalate to cezar for parallelism, isolation, or unattended runs, not for convenience.
+```
+Routing: documentation-writer · docs-only · no source or config changes.
+```
 
-## Superpowers routing
+## Where things live
 
-Before starting any implementation task, read `.agents/skills/using-superpowers/SKILL.md` and follow it. Announce the skill you are using and why, then follow that skill's process.
+| Need | File |
+| --- | --- |
+| A page | `src/pages/<route>.astro` |
+| Shared head/metadata/build marker | `src/layouts/Base.astro` |
+| Nav, footer, newsletter form | `src/components/Nav.astro`, `Footer.astro` |
+| Blog article | `src/content/blog/<slug>.md` (+ schema in `src/content.config.ts`) |
+| Canonical URL set | `src/pages/sitemap.xml.ts` |
+| Interaction, newsletter POST, filters | `src/scripts/ui.ts` |
+| Optional GA4 | `src/scripts/analytics.ts` |
+| Legacy URL redirects | `vercel.json` |
+| Release gate | `scripts/verify-site.sh` |
+| Port identity check | `scripts/site-status.mjs` |
 
-- **Any new feature or unclear request** → `.agents/skills/brainstorming/SKILL.md` first, before writing code.
-- **Non-trivial work** → `writing-plans` to produce a plan, then `executing-plans` to carry it out.
-- **Bug, failure or unexpected behaviour** → `systematic-debugging` before proposing a fix. Do not guess at a cause.
-- **2+ independent pieces of work inside one agent** → `dispatching-parallel-agents`.
-- **Work needing a second opinion or iteration** → `subagent-driven-development`.
-- **Before claiming anything is done** → `verification-before-completion`. Run the check; do not assert success from inspection alone.
-
-Do not skip a skill because a task looks small or because the answer seems obvious. If a skill in `.agents/skills/` clearly applies, use it. If one turns out to be wrong for the situation, say so and continue without it.
-
-## cezar rules
-
-- Start it with `npx cezar-run --no-open` for the CLI, or open http://localhost:4321 for the cockpit. Headless one-off: `npx cezar-run run "<task>"`.
-- `quick-task` works with no setup. `.ai/cezar/workflows/fix-and-verify.yaml` adds an implement → verify → retry loop.
-- Every task gets its own worktree, so **never point two agents at the same working tree**, and never let a task write to the main checkout to "save time".
-- Nothing merges on its own. Review the diff, then merge deliberately.
-- cezar reads skills from `.ai/skills/` and `.ai/cezar/skills/`. The 523 UI skills in `.agents/skills/` are **not** visible to it — reference paths explicitly, or mirror a skill into `.ai/cezar/skills/` when a task needs one.
-- An agent already running inside a cezar task must not dispatch more cezar tasks (`CEZ_DISPATCH=0`).
-- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
-
-## Verification for this project
-
-The whole check for a website change in `src/` is: `npm run build` succeeds, the built site is served from `dist/` on 4400, `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` says `astro`, and `bash .ai/cezar/verify-site.sh` passes. State plainly what was checked and what was not — a UI change that was never rendered is unverified.
-
-`node serve.js` only verifies the legacy reference export. It is not the site gate.
-
-This gate applies to cezar tasks too: a task is not done because the agent says so or because a check exited 0. Look at the served result.
-
-## Saving work
-
-- **Commit before you finish.** cezar builds each task's worktree from `git HEAD`, so anything uncommitted is invisible to every task and is destroyed when its worktree is removed. Uncommitted work is lost work.
-- Commit with a message that says why the change was made, not what changed. Never commit `.agents/`, `.claude/` or `export.log`; `.gitignore` already excludes them.
-- This file, `.ai/cezar/` and the conventions below travel with the repo, so a future session inherits the same routing without being told again.
-- Not reproducible from this repo: 50 of the 523 skills in `.agents/skills/` predate `skills-lock.json` (473 entries), so `npx skills update` cannot rebuild them. Keep a copy of `.agents/` somewhere outside this folder.
-
-## Working conventions
-
-- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead.
-- Do not add another build step, framework or dependency to this project without being asked.
-- `export.log` and `export-report.json` are artefacts of the site export, not source files.
+Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Shipping and
+rollback: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).

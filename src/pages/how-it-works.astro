@@ -219,7 +219,8 @@ const faqs = [
         </div>
       </div>
 
-      <div class="compare_scroll">
+      <p class="tsl-mono compare_hint" style="margin:0 0 0.75rem;color:var(--faint)">Scroll to compare →</p>
+      <div class="compare_scroll" role="region" aria-label="Plan comparison, scroll horizontally" tabindex="0">
         <table class="compare">
           <thead>
             <tr>
@@ -308,6 +309,18 @@ const faqs = [
   .compare_scroll {
     overflow-x: auto;
     border: 1px solid var(--line);
+  }
+  .compare_scroll:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .compare_hint {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .compare_hint {
+      display: block;
+    }
   }
   .compare {
     width: 100%;

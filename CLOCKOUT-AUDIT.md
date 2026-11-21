@@ -1,5 +1,7 @@
 # Clockout — Merged Interface, CRO & Visual Audit
 
+> **This is a later re-audit, not the audit of record.** It uses a different finding order from the 15-finding [UI ISSUES audit](<UI ISSUES/AUDIT — combined findings.md>). Plan items and remaining-work numbering refer to the UI ISSUES audit, never to this file's sections. Keep this file as a second opinion; do not renumber either one.
+
 **Date:** 21 November 2026  
 **Site of record:** Astro build in `dist/`, served at `http://127.0.0.1:4400`  
 **Canonical host:** `https://clockout.us`  

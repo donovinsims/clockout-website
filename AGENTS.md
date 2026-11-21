@@ -7,6 +7,16 @@ This repo holds two artifacts:
 
 It is a git repo; `.agents/`, `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
 
+## Audit of record
+
+The 15-finding [UI ISSUES audit](<UI ISSUES/AUDIT — combined findings.md>) is the task spec. Any finding number in a plan or handoff means that audit's numbering. Read its companion records before planning UI/CRO work:
+
+- [implementation status](docs/implementation-status-2026-11-21.md) — what is done, what was rendered, and what remains unverified.
+- [rescue and shipping plan](docs/superpowers/plans/2026-11-21-repo-rescue-and-shipping.md) — the current P1/cutover plan.
+- [remaining UI/CRO work](docs/superpowers/plans/2026-11-21-remaining-ui-cro-work.md) — the deferred P2 list.
+
+[`CLOCKOUT-AUDIT.md`](CLOCKOUT-AUDIT.md) is a later re-audit with different numbering. Its banner says so; do not use its section numbers for plan items.
+
 ## Local URLs — non-negotiable
 
 | Port | What it is | Start it with |

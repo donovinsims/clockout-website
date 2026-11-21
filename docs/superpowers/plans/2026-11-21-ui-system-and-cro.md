@@ -1,3 +1,5 @@
+> **Superseded for execution, 2026-11-21:** Work was interrupted after a partial spacing commit and uncommitted color edits. Use [the current status](../../implementation-status-2026-11-21.md) and [remaining-work plan](2026-11-21-remaining-ui-cro-work.md); do not execute this historical plan verbatim. Its pre-merge prerequisite and parallel-dispatch instructions are stale.
+
 # UI System, CRO foundation, and remaining audit fixes — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

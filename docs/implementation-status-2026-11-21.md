@@ -36,3 +36,43 @@ Commits `e01d72b..ac4c9d9` on `codex/clockout-astro-rebuild` (not pushed, not me
 | 13 — elevation | **Done, scoped.** `--shadow-1..3` in `src/styles/tokens/elevation.css`; applied to the dropdown skin only. Hairline grids remain by choice. |
 | 14 — prose measure | **Done.** `--measure: 34em` applied at paragraph level (`.sec_body > p`, `.article_body p`, `.tsl-faq_a p`, the two `.lead` inline widths). |
 | 15 — responsive | **Static review only.** No fixed px widths that can overflow 320px and mobile breakpoints already exist. The rendered route-by-route matrix did **not** run: the preview bridge wedged and the Playwright MCP was unavailable. |
+
+## Rendered verification — 2026-11-21 (after the P1 fixes)
+
+This section supersedes the static-only claims in rows 7, 8 and 15 above. It was produced from the running build at `http://127.0.0.1:4400` with headless Chrome, a fixed 1× device scale factor and an explicit viewport per route. `npm run build` passed (26 pages); `bash .ai/cezar/verify-site.sh` passed 11/11; `site-status 4400` reported `astro`.
+
+### Route matrix
+
+Nine routes were loaded at each width. `document.documentElement.scrollWidth` was compared with `clientWidth`; every route had exactly one `h1`. `720` is the 200% zoom proxy requested by the audit.
+
+| Route | 320 | 375 | 768 | 720 | 1440 |
+| --- | --- | --- | --- | --- | --- |
+| `/` (fixed stack) | clean | clean | clean | clean | clean |
+| `/about` | clean | clean | clean | clean | clean |
+| `/services` (fixed inspector) | clean | clean | clean | clean | clean |
+| `/how-it-works` (comparison) | clean | clean | clean | clean | clean |
+| `/contact` (FAQ) | clean | clean | clean | clean | clean |
+| `/blog` | clean (fixed) | clean (fixed) | 1px | 1px | clean |
+| one blog post | clean | clean | clean | clean | clean |
+| `/privacy` | clean | clean | clean | clean | clean |
+| `/404` | clean | clean | clean | clean | clean |
+
+`/blog` was 7px over at 320/375 before the fix because the full-width newsletter button's isometric pseudo-element extended 8px past its box. The button now uses `calc(100% - 8px)` with tighter padding, so 320 and 375 are clean. A single rounding pixel remains at 720/768 (`721/769` against `720/768`): it is the two-column post grid, no card is clipped and no usable horizontal scroll appears. It is recorded here rather than hidden.
+
+### Component checks
+
+- **Home stack (1.2).** At 320/375/768/720 the stack is one column, the paragraph is full width (≥280px), the visual is hidden and the page does not scroll horizontally. At 1440 it is two columns. The 320 paragraph rendered 4 lines.
+- **Services inspector (1.3).** At 320/375/768/720 the rows are `name ms / track track`, the head is hidden, the name track is non-zero and names wrap inside the row. At 320 the inspector was 318px wide, row track `220.6px 41.4px`; at 1440 it returns to the three-column desktop grid.
+- **Comparison (1.4).** At 320/375/768/720 the scroller is `role=region`, `aria-label="Plan comparison, scroll horizontally"`, `tabindex=0`, and the `Scroll to compare →` cue is visible. The table stays 640px at 320/375 and the scroller stays within the viewport. Pointer focus on the scroller produced a solid 2px `rgb(33,55,255)` outline in the preview browser; `:focus` is used because `:focus-visible` did not match there. At 1440 the table is 1310px inside a 1312px scroller and the cue is hidden.
+- **Contrast (1.1).** `.night .sec_aside` rendered `rgb(185,185,192)` (10.08:1); newsletter and footer email borders rendered `rgb(141,141,149)` (3.29:1).
+- **Social card (1.5).** `public/img/og-clockout.png` is 1200×630. `curl` returned 200; `Base.astro` emits `og:image:alt`, `og:image:width/height`, `twitter:image` and `twitter:image:alt`. The temporary `/og-preview` route returned 404 after removal and is absent from `dist`.
+- **Marquee and filter count (1.6).** The Pause/Play button is 44px, starts `Pause`/`aria-pressed=false` with the track running, and becomes `Play`/`aria-pressed=true` with `animation-play-state: paused` after a click. The blog count starts `17 notes`, becomes `7 notes` after `Practical AI`, and keeps `role=status aria-live=polite`.
+- **Keyboard/disclosure behavior.** At 320 the mobile panel starts `inert` with `aria-expanded=false`, opens to `inert=false`/`aria-expanded=true`/197px, and closes inert. At 1440 the Services dropdown opens `aria-expanded=true`, `inert=false`, `aria-hidden=false` and closes on Escape to inert/`aria-hidden=true`. The first FAQ starts closed (`hidden`, 0px), opens to 120px with `aria-expanded=true`, and closes back to hidden.
+- **Measurement (1.7).** The unset build contains zero `gtag` references. Four synthetic `MessageEvent`s (wrong origin, wrong Tally form, then the same valid event twice) produced exactly one `form_submit` when the ID was supplied. `cta_click` remains; `form_start` and `generate_lead` are gone. No real Tally submission was made, because that would create a real enquiry.
+
+### Corrections and limits
+
+- **Row 7 is too broad.** The token migration is real but not complete: fixed 9px, 11px and 15px declarations remain in the comparison grid and small labels. They were not part of the approved P1 set and are not claimed as migrated here.
+- **Row 8 is superseded.** Measurement now emits one `form_submit` from a real Tally `Tally.FormSubmitted` message, not `form_start`; it is still off unless `PUBLIC_GA4_ID` is set. Enabling it still needs the consent/privacy decision in [`cro/measurement.md`](cro/measurement.md).
+- **Row 15 is superseded** by the route matrix above, including the intentional 1px note at 720/768.
+- **Not verified:** a real screen reader, Safari/Firefox rendering, a real Tally submission, the Vercel preview build. The P2 list (proof, Tally fields, price anchor, long-post CTAs, blog titles/case, card line-height, footer self-link, hover gating) remains untouched.

@@ -17,9 +17,21 @@
   --blue2: #1322c4;
   --blue3: #5767ff;
   --nav-h: 4rem;
-  --gutter: clamp(1rem, 2.6vw, 2.3125rem);
-  --inset: 2.5rem;
   --max: 82rem;
+
+  /* Spacing scale — powers of 2, 0.25rem base */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 3rem;      /* 48px */
+  --space-8: 4rem;      /* 64px */
+  --space-9: 6rem;      /* 96px */
+  --space-10: 8rem;     /* 128px */
+  --space-11: 12rem;    /* 192px */
+  --space-12: 16rem;    /* 256px */
 
   --serif: 'Fraunces', 'Iowan Old Style', 'Times New Roman', serif;
   --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;

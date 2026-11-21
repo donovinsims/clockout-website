@@ -3,6 +3,7 @@
 
 const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
+const inertWhen = (el: Element | null, on: boolean) => el?.toggleAttribute('inert', on);
 
 /* ---------------- navigation ---------------- */
 
@@ -18,6 +19,10 @@ function nav() {
   let open: string | null = null;
   let closeTimer = 0;
   let suppressFocusOpen = false;
+
+  for (const p of panels) inertWhen(p, true);
+  for (const list of $$('.tsl-dd_mlist', root)) inertWhen(list, true);
+  inertWhen($('#tslNavPanel', root), true);
 
   function highlight(btn: HTMLButtonElement | null) {
     if (!hl || !btn) return;
@@ -35,6 +40,7 @@ function nav() {
       const on = p === panel;
       p.classList.toggle('is-on', on);
       p.setAttribute('aria-hidden', String(!on));
+      inertWhen(p, !on);
     }
     for (const b of buttons) b.setAttribute('aria-expanded', String(b === btn));
     const skin = $<HTMLElement>('.tsl-dd_skin', drop);
@@ -57,6 +63,7 @@ function nav() {
     for (const p of panels) {
       p.classList.remove('is-on');
       p.setAttribute('aria-hidden', 'true');
+      inertWhen(p, true);
     }
     for (const b of buttons) b.setAttribute('aria-expanded', 'false');
     hl?.classList.remove('is-on');
@@ -113,6 +120,7 @@ function nav() {
   const toggle = $<HTMLButtonElement>('.tsl-nav_toggle', root);
   toggle?.addEventListener('click', () => {
     const isOpen = root.classList.toggle('is-open');
+    inertWhen($('#tslNavPanel', root), !isOpen);
     toggle.setAttribute('aria-expanded', String(isOpen));
     toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
@@ -120,16 +128,18 @@ function nav() {
   for (const row of $$<HTMLButtonElement>('.tsl-dd_mrow', root)) {
     row.addEventListener('click', () => {
       const list = row.nextElementSibling as HTMLElement | null;
-      const isOpen = row.getAttribute('aria-expanded') === 'true';
-      row.setAttribute('aria-expanded', String(!isOpen));
-      list?.classList.toggle('is-open', !isOpen);
-      list?.setAttribute('aria-hidden', String(isOpen));
+      const wasOpen = row.getAttribute('aria-expanded') === 'true';
+      row.setAttribute('aria-expanded', String(!wasOpen));
+      list?.classList.toggle('is-open', !wasOpen);
+      list?.setAttribute('aria-hidden', String(wasOpen));
+      inertWhen(list, wasOpen);
     });
   }
 
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.classList.contains('is-open')) {
       root.classList.remove('is-open');
+      inertWhen($('#tslNavPanel', root), true);
       toggle?.setAttribute('aria-expanded', 'false');
       toggle?.focus();
     }

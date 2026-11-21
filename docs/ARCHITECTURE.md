@@ -100,30 +100,31 @@ The same normalization makes `…/index.html` collapse to its directory
 `/subpages` and `/m/subpages` have exact rules of their own instead of relying
 on `:page`.
 
-**Expected behaviour after this change, 2026-11-21.** Every legacy URL below
-should end on a `200` after at most two `308`s; the final column is the
-effective URL. The branch preview is the first deployment where these rules
-run, and the PR records the measured result.
+**Verified on preview `dpl_3Pbdc3nfRt6dYaBaeyCDgChvPAK3`, 2026-11-21.** Every
+legacy URL below returned a `200` at the effective URL shown. The checks ran in
+a signed-in browser against the branch preview; anonymous requests never reach
+the redirects because preview protection answers first. Each URL is one
+`cleanUrls` `308` plus at most one rule from the table.
 
-| Legacy request | Hops | Final URL |
-| --- | --- | --- |
-| `/index.html` | 1 | `/` |
-| `/m/index.html` | 2 | `/` |
-| `/m/about.html` | 2 | `/about` |
-| `/m/subpages/index.html` | 2 | `/` |
-| `/m/subpages/about.html` | 2 | `/about` |
-| `/m/subpages/contact.html` | 2 | `/contact` |
-| `/m/subpages/how-it-works.html` | 2 | `/how-it-works` |
-| `/m/subpages/services.html` | 2 | `/services` |
-| `/m/subpages/blog.html` | 2 | `/blog` |
-| `/m/subpages/blog_the-free-look.html` | 2 | `/blog/the-free-look` |
-| `/subpages/index.html` | 2 | `/` |
-| `/subpages/about.html` | 2 | `/about` |
-| `/subpages/contact.html` | 2 | `/contact` |
-| `/subpages/how-it-works.html` | 2 | `/how-it-works` |
-| `/subpages/services.html` | 2 | `/services` |
-| `/subpages/blog.html` | 2 | `/blog` |
-| `/subpages/blog_the-free-look.html` | 2 | `/blog/the-free-look` |
+| Legacy request | Final URL |
+| --- | --- |
+| `/index.html` | `/` |
+| `/m/index.html` | `/` |
+| `/m/about.html` | `/about` |
+| `/m/subpages/index.html` | `/` |
+| `/m/subpages/about.html` | `/about` |
+| `/m/subpages/contact.html` | `/contact` |
+| `/m/subpages/how-it-works.html` | `/how-it-works` |
+| `/m/subpages/services.html` | `/services` |
+| `/m/subpages/blog.html` | `/blog` |
+| `/m/subpages/blog_the-free-look.html` | `/blog/the-free-look` |
+| `/subpages/index.html` | `/` |
+| `/subpages/about.html` | `/about` |
+| `/subpages/contact.html` | `/contact` |
+| `/subpages/how-it-works.html` | `/how-it-works` |
+| `/subpages/services.html` | `/services` |
+| `/subpages/blog.html` | `/blog` |
+| `/subpages/blog_the-free-look.html` | `/blog/the-free-look` |
 
 The older `.html`-shaped rules were removed rather than kept beside these:
 they could never fire, and their presence hid the 404s. The redirect table is

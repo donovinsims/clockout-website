@@ -21,6 +21,8 @@
   --blue2: var(--action-active);
   --blue3: var(--blue-300);
   --nav-h: 4rem;
+  /* Restored from the original rebuild: required by .wrap at every width. */
+  --gutter: clamp(1rem, 2.6vw, 2.3125rem);
   --max: 82rem;
 
   /* Spacing scale — powers of 2, 0.25rem base */
@@ -1194,7 +1196,21 @@ h4 {
   flex-direction: column;
 }
 .footer_news input[type='email'] {
-  border-color: #8d8d95;
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0.75rem 0.875rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #8d8d95;
+  border-radius: 0;
+}
+.footer_news input[type='email']:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
 }
 .footer_news .field .tsl-btn {
   width: calc(100% - 8px);

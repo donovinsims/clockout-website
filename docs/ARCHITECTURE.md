@@ -74,42 +74,60 @@ therefore serves at `/blog/the-free-look`.
 ## `vercel.json` and legacy URLs
 
 `cleanUrls: true` and `trailingSlash: false` mean the served shape is `/about`,
-not `/about/` and not `/about.html`. Eleven redirects keep the old Framer
+not `/about/` and not `/about.html`. Ten redirects keep the old Framer
 addresses alive:
 
 | Source | Destination |
 | --- | --- |
-| `/m/subpages/blog_:slug.html` | `/blog/:slug` |
-| `/m/subpages/blog.html` | `/blog` |
-| `/m/subpages/index.html` | `/` |
-| `/m/subpages/:page.html` | `/:page` |
+| `/m/subpages/blog_:slug` | `/blog/:slug` |
+| `/m/subpages/blog` | `/blog` |
+| `/m/subpages` | `/` |
+| `/m/subpages/:page` | `/:page` |
 | `/m/:path*` | `/:path*` |
 | `/m` | `/` |
-| `/subpages/blog_:slug.html` | `/blog/:slug` |
-| `/subpages/blog.html` | `/blog` |
 | `/subpages/blog_:slug` | `/blog/:slug` |
-| `/subpages/:page.html` | `/:page` |
-| `/index.html` | `/` |
+| `/subpages/blog` | `/blog` |
+| `/subpages` | `/` |
+| `/subpages/:page` | `/:page` |
 
-**Verified behaviour, 2026-11-21.** `cleanUrls` normalises `.html` *before*
-redirects are evaluated, answering `308 /x.html → /x`. That means any rule
-whose `source` ends in `.html` never matches, and only the `.html`-less rule
-for the same shape can save the URL:
+The sources are deliberately extensionless. `cleanUrls` normalises `.html`
+*before* redirect rules are evaluated, answering `308 /x.html → /x`, so a rule
+whose `source` ends in `.html` never matches. `/index.html` therefore needs no
+rule at all — cleanUrls sends it to `/` by itself.
 
-| Request | Result |
-| --- | --- |
-| `/index.html` | `308` → `/` (works, via cleanUrls) |
-| `/m/about.html` | `308` → `/m/about` → `308` → `/about` |
-| `/subpages/blog_the-free-look.html` | `308` → `/subpages/blog_the-free-look` → `308` → `/blog/the-free-look` |
-| `/subpages/blog.html` | `308` → `/subpages/blog` → **404** |
-| `/subpages/about.html` | `308` → `/subpages/about` → **404** |
-| `/m/blog_<slug>.html` | `308` → `/m/blog_<slug>` → **404** |
+The same normalization makes `…/index.html` collapse to its directory
+(`/subpages/index.html` → `/subpages`, not `/subpages/index`). That is why
+`/subpages` and `/m/subpages` have exact rules of their own instead of relying
+on `:page`.
 
-So article URLs in their `.html` form survive, while legacy whole-page URLs
-under `/subpages/` and the `/m/subpages/…` blog form dead-end at 404. This is a
-known, pre-existing consequence of `cleanUrls` plus `.html` sources. Fixing it
-is out of scope for the docs cleanup and would be its own change to
-`vercel.json` (e.g. matching the `.html`-less forms).
+**Expected behaviour after this change, 2026-11-21.** Every legacy URL below
+should end on a `200` after at most two `308`s; the final column is the
+effective URL. The branch preview is the first deployment where these rules
+run, and the PR records the measured result.
+
+| Legacy request | Hops | Final URL |
+| --- | --- | --- |
+| `/index.html` | 1 | `/` |
+| `/m/index.html` | 2 | `/` |
+| `/m/about.html` | 2 | `/about` |
+| `/m/subpages/index.html` | 2 | `/` |
+| `/m/subpages/about.html` | 2 | `/about` |
+| `/m/subpages/contact.html` | 2 | `/contact` |
+| `/m/subpages/how-it-works.html` | 2 | `/how-it-works` |
+| `/m/subpages/services.html` | 2 | `/services` |
+| `/m/subpages/blog.html` | 2 | `/blog` |
+| `/m/subpages/blog_the-free-look.html` | 2 | `/blog/the-free-look` |
+| `/subpages/index.html` | 2 | `/` |
+| `/subpages/about.html` | 2 | `/about` |
+| `/subpages/contact.html` | 2 | `/contact` |
+| `/subpages/how-it-works.html` | 2 | `/how-it-works` |
+| `/subpages/services.html` | 2 | `/services` |
+| `/subpages/blog.html` | 2 | `/blog` |
+| `/subpages/blog_the-free-look.html` | 2 | `/blog/the-free-look` |
+
+The older `.html`-shaped rules were removed rather than kept beside these:
+they could never fire, and their presence hid the 404s. The redirect table is
+the whole of the change to `vercel.json`; the routes themselves are unchanged.
 
 ## Content model
 

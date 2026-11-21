@@ -146,12 +146,16 @@ builds and promotes again.
 - **Preview `401`/SSO wall** — Vercel preview protection, not a failed build.
 - **`COMMIT_AUTHOR_REQUIRED`** — the commit author is not the linked GitHub
   account. Re-commit with the identity above; do not change Vercel settings.
-- **Legacy `.html` URLs 404** — `cleanUrls` turns `/x.html` into a `308` to `/x`
-  before redirect rules run, so any rule whose source ends in `.html` is dead.
-  Live examples on 2026-11-21: `/subpages/blog.html` → 404,
-  `/subpages/about.html` → 404, while
-  `/subpages/blog_the-free-look.html` → `/blog/the-free-look` works. This is
-  pre-existing, lives in `vercel.json`, and is out of scope for docs work.
+- **Legacy `.html` URLs need extensionless redirect sources** — `cleanUrls`
+  turns `/x.html` into a `308` to `/x` before redirect rules run, so a rule
+  whose `source` ends in `.html` is dead. `vercel.json` therefore matches the
+  normalized forms (`/subpages/blog`, `/subpages/:page`, `/subpages`, the
+  `/m/...` shapes); `/index.html` needs no rule. `…/index.html` collapses to
+  the directory (`/subpages/index.html` → `/subpages`), which is why
+  `/subpages` and `/m/subpages` have exact rules. After any redirect change,
+  re-test the old Framer URLs: `/subpages/blog.html`, `/subpages/about.html`,
+  `/subpages/index.html`, `/m/subpages/about.html` and
+  `/m/subpages/blog_the-free-look.html` must each end on a `200`.
 - **Two builds of the same tree differ** — `Faq.astro` uses a `Math.random()`
   id prefix, so `faq-xxxxxx-*` ids change per build. Normalise
   `faq-[a-z0-9]+-` before diffing `dist/`.

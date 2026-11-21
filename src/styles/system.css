@@ -152,8 +152,8 @@
 .tsl-faq_icon::before,.tsl-faq_icon::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;background:var(--text-primary);transition:transform .05s}
 .tsl-faq_icon::after{transform:rotate(90deg)}
 .tsl-faq_item.is-open .tsl-faq_icon::after{transform:rotate(0)}
-.tsl-faq_a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .05s}
-.tsl-faq_item.is-open .tsl-faq_a{grid-template-rows:1fr}
+.tsl-faq_a{display:grid}
+.tsl-faq_a[hidden]{display:none}
 .tsl-faq_a > div{overflow:hidden}
 .tsl-faq_a p{margin:0;padding-bottom:1.5rem;max-width:var(--measure);color:#47474E;font-size:1rem;line-height:150%;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.tsl-faq *{transition-duration:.01ms!important}}

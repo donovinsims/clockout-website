@@ -13,9 +13,10 @@ A static site built by Astro 5.16 (`package.json`) and served by Vercel.
   to `127.0.0.1:4400`.
 - No framework runtime, no database, no server code at request time. The only
   non-page route is `src/pages/sitemap.xml.ts`, which runs at build time.
-- `npm run build` reported 26 pages and wrote 42 files to `dist/`: 25 routes'
-  worth of HTML plus `404.html`, `sitemap.xml`, one bundled stylesheet under
-  `/_astro/`, and the `public/` assets (fonts, images, favicon, `robots.txt`).
+- `npm run build` reported 26 pages and wrote 42 files to `dist/`: 26 HTML
+  documents (25 routes plus `404.html`), `sitemap.xml`, one stylesheet and four
+  client scripts under `/_astro/`, and the 10 files copied from `public/`
+  (6 fonts, 2 images, favicon, `robots.txt`).
 
 ## Tree
 

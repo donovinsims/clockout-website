@@ -57,7 +57,15 @@ State one line out loud before touching a file:
 
 ## This repo's gate
 
-`bash .ai/cezar/verify-site.sh` starts `serve.js` on a free port with
-`--no-spa`, fetches `/`, every committed `subpages/*.html`, and the stylesheets
-`index.html` links, and requires a bogus path to 404. A failing run is a real
-failure, not a flaky check to re-run.
+The site of record is the Astro rebuild (`src/` → `dist/`), served on **4400**.
+`bash .ai/cezar/verify-site.sh` installs dependencies when the worktree has
+none, builds `dist/`, previews it on a free port, fetches `/`, `/about`,
+`/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks an
+`/_astro/*.css`
+asset, and requires a bogus path to 404. A failing run is a real failure, not a
+flaky check to re-run.
+
+Ports: **4400** site (`npm run dev`), **4321** cezar cockpit only, **3000**
+legacy export (reference). Astro defaults to 4321, so `astro.config.mjs` pins
+dev and preview to 4400. Before reporting a URL, run
+`node scripts/site-status.mjs --url <url> --expect astro`.

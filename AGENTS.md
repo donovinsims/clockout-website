@@ -1,8 +1,23 @@
 # Project instructions
 
-This folder is a static website export: `index.html`, `subpages/`, `styles/` (compiled CSS), `assets/`, `data/`, and `serve.js` (a plain Node static server, no build step). There is no bundler, no framework and no test suite unless one is added.
+This repo holds two artifacts:
 
-It is a git repo (single baseline commit `main`); `.agents/`, `.claude/` and `node_modules/` are ignored.
+- **The site of record — Astro.** Source in `src/`, built to `dist/`. This is what the user means by "the website". There is no test suite.
+- **The pre-rebuild Framer export — reference only.** Root `index.html`, `subpages/`, `styles/`, `assets/`, served by `serve.js`. Keep it for comparison; never treat it as the site.
+
+It is a git repo; `.agents/`, `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
+
+## Local URLs — non-negotiable
+
+| Port | What it is | Start it with |
+| --- | --- | --- |
+| **4400** | **Clockout site of record (Astro)** | `npm run dev` (live) or `npm run build && npm run preview` (built) |
+| **4321** | **cezar cockpit — a different app** | `npx cezar-run --no-open` |
+| **3000** | Legacy Framer export, reference only | `node serve.js` |
+
+Astro's own default port is 4321, which is why `astro.config.mjs` pins dev and preview to 4400. `serve.js` refuses 4321 and 4400 outright.
+
+**Before you give the user any URL, identify it:** `node scripts/site-status.mjs --url <url> --expect astro`. It must answer `astro`. If it says `legacy-export` or `other`, you have the wrong app — do not report that URL as the site.
 
 ## Two layers, both mandatory
 
@@ -47,12 +62,13 @@ Do not skip a skill because a task looks small or because the answer seems obvio
 - Nothing merges on its own. Review the diff, then merge deliberately.
 - cezar reads skills from `.ai/skills/` and `.ai/cezar/skills/`. The 523 UI skills in `.agents/skills/` are **not** visible to it — reference paths explicitly, or mirror a skill into `.ai/cezar/skills/` when a task needs one.
 - An agent already running inside a cezar task must not dispatch more cezar tasks (`CEZ_DISPATCH=0`).
-- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which starts `serve.js` on a free port with `--no-spa`, fetches the home page, every `subpages/*.html`, and the stylesheets `index.html` links to, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
-- That script enumerates committed pages from `git HEAD` as well as files on disk, so deleting a page turns the gate red until the deletion is committed. If a task is *meant* to remove a page, commit the removal rather than editing the script.
+- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
 
 ## Verification for this project
 
-The whole check for a website change is: the page loads from `node serve.js`, the edited files are syntactically valid, and the change is visible in the served output. State plainly what was checked and what was not — a UI change that was never rendered is unverified.
+The whole check for a website change in `src/` is: `npm run build` succeeds, the built site is served from `dist/` on 4400, `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` says `astro`, and `bash .ai/cezar/verify-site.sh` passes. State plainly what was checked and what was not — a UI change that was never rendered is unverified.
+
+`node serve.js` only verifies the legacy reference export. It is not the site gate.
 
 This gate applies to cezar tasks too: a task is not done because the agent says so or because a check exited 0. Look at the served result.
 
@@ -66,5 +82,5 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 ## Working conventions
 
 - Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead.
-- Do not add a build step, framework or dependency to this project without being asked.
+- Do not add another build step, framework or dependency to this project without being asked.
 - `export.log` and `export-report.json` are artefacts of the site export, not source files.

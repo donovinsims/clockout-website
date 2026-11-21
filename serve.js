@@ -13,7 +13,7 @@ const help = [
   'framerexport · preview v' + VERSION, '',
   '  node serve.js [directory] [options]',
   '  fexport serve [directory] [options]', '',
-  '  -p, --port <number>   Port (default: PORT or 3000; 0 chooses a free port)',
+  '  -p, --port <number>   Port (default: PORT or 3000; 0 chooses a free port; 4321 and 4400 are reserved)',
   '  -H, --host <address>  Bind address (default: 127.0.0.1)',
   '  -d, --dir <path>      Directory to serve (default: this exported folder)',
   '  -o, --open            Open the site in your browser',
@@ -67,6 +67,11 @@ async function main() {
   if (!/^\d+$/.test(options.cache) || !Number.isSafeInteger(Number(options.cache)) || Number(options.cache) > 31536000) throw new Error('Cache duration must be an integer between 0 and 31536000 seconds.');
   if (!/^[a-zA-Z0-9._:-]+$/.test(options.host)) throw new Error('Invalid host. Use an IP address or hostname.');
   const port = Number(options.port);
+  const reserved = {
+    4321: 'the cezar cockpit — start it with npx cezar-run',
+    4400: 'the Clockout site — start it with npm run dev',
+  };
+  if (reserved[port]) throw new Error('Port ' + port + ' is reserved for ' + reserved[port] + '. Use -p 0 or -p 3000 for the legacy export.');
   const cache = Number(options.cache);
   let root;
   try { root = fs.realpathSync(path.resolve(options.dir)); if (!fs.statSync(root).isDirectory()) throw new Error(); }

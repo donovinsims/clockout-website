@@ -367,6 +367,19 @@ function clock() {
   setInterval(tick, 1000);
 }
 
+/* ---------------- town marquee ---------------- */
+
+function marquee() {
+  const btn = $<HTMLButtonElement>('[data-marquee-toggle]');
+  const track = $<HTMLElement>('.tsl-marquee_track');
+  if (!btn || !track) return;
+  btn.addEventListener('click', () => {
+    const paused = track.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.textContent = paused ? 'Play' : 'Pause';
+  });
+}
+
 function boot() {
   nav();
   faq();
@@ -375,6 +388,7 @@ function boot() {
   toc();
   inspector();
   stack();
+  marquee();
   clock();
 }
 

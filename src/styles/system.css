@@ -122,7 +122,7 @@
 .tsl-logos_label{color:var(--faint);max-width:10rem;font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:var(--text-xs);line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5;margin:0}
 .tsl-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .tsl-marquee_track{display:flex;gap:4rem;width:max-content;animation:tsl-marquee 38s linear infinite}
-.tsl-marquee:hover .tsl-marquee_track{animation-play-state:paused}
+.tsl-marquee:hover .tsl-marquee_track,.tsl-marquee_track.is-paused{animation-play-state:paused}
 @keyframes tsl-marquee{to{transform:translateX(-50%)}}
 .tsl-wm{display:inline-flex;align-items:center;gap:.5rem;color:#47474E;white-space:nowrap;font-size:1.375rem;line-height:100%}
 .tsl-wm svg{width:1.125rem;height:1.125rem}

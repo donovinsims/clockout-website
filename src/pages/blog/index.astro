@@ -80,7 +80,7 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
           ))
         }
       </div>
-      <span class="filter_count" data-count>{rest.length} notes</span>
+      <span class="filter_count" data-count role="status" aria-live="polite">{rest.length} notes</span>
     </div>
 
     <div class="posts">

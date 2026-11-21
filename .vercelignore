@@ -2,18 +2,6 @@
 # Only the Astro inputs are needed: src/, public/, package.json,
 # package-lock.json, astro.config.mjs and vercel.json.
 
-# Legacy Framer export — reference only, never deployed. The old /m/* and
-# /subpages/* URLs still resolve because vercel.json redirects them; those are
-# config, not files.
-/index.html
-/m/
-/subpages/
-/styles/
-/assets/
-/co-fixes.css
-/co-fixes.js
-/serve.js
-
 # Built on Vercel after the upload
 /dist/
 /.astro/
@@ -22,26 +10,20 @@
 
 # Local screenshots and review captures (also untracked)
 /*.png
-/UI ISSUES/
 /.framer-strip/
 /.cloud-attachments/
 
-# Agent skills, cockpit state, plans and docs — not part of the site
+# Agent skills, tooling state, docs and repo metadata — not part of the served site
 /.agents/
 /.claude/
-/.ai/
 /.superpowers/
 /.freebuff/
 /.afk/
+/README.md
+/AGENTS.md
 /docs/
-/data/
 /scripts/
-/skills-lock.json
-
-# Export and audit artefacts
-/export.log
-/export-report.json
-/CLOCKOUT-AUDIT.md
+/.gitignore
 
 # OS noise
 .DS_Store

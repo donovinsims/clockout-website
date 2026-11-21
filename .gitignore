@@ -2,23 +2,20 @@
 /dist/
 /.astro/
 
-# installed agent skills (523 skills, ~320 MB) — restored with `npx skills add`
+# installed agent skills (restored with `npx skills add`) — large, not site source
 .agents/
 .claude/
 
-# local review/tooling output
+# local tooling state
 .ui-review/
 .freebuff/
+.afk/
+.superpowers/
 node_modules/
 .DS_Store
 export.log
 
-# local-only worktree outputs — never commit (screenshots, strip captures, cockpit state, fetched skills)
+# local-only captures — screenshots and Framer strip output, never commit
 /*.png
 .framer-strip/
-.ai/cezar/config.json
-.ai/cezar/ui-state.json
-data/skills/
-
-# superpowers plan/ledger scratch (never commit)
-.superpowers/
+.cloud-attachments/

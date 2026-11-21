@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-// Identify which app a local URL is serving. The cezar cockpit, the Astro site
-// and the legacy Framer export can look alike in a browser tab; this makes the
-// answer explicit before anyone reports a URL.
+// Identify which app a local URL is serving. The Astro site and other local
+// apps can look alike in a browser tab; this makes the answer explicit before
+// anyone reports a URL.
 const KNOWN = [
   { port: 4400, role: 'Clockout site (site of record)', expect: 'astro' },
-  { port: 4321, role: 'cezar cockpit (never the site)', expect: 'other' },
-  { port: 3000, role: 'legacy export (reference only)', expect: 'legacy' },
+  { port: 4321, role: 'other local app (never the site)', expect: 'other' },
 ];
 
 const args = process.argv.slice(2);
@@ -18,10 +17,10 @@ if (args.includes('--help') || args.includes('-h')) {
   console.log(`Identify the app behind a local URL.
 
   node scripts/site-status.mjs
-      Probe 4400, 4321 and 3000 and flag a Clockout page on the cockpit port.
+      Probe 4400 and 4321 and flag a Clockout page on the wrong port.
 
   node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro
-      Check one URL. --expect accepts astro, legacy or other.
+      Check one URL. --expect accepts astro or other.
 `);
   process.exit(0);
 }
@@ -29,8 +28,8 @@ if (args.includes('--help') || args.includes('-h')) {
 const url = flag('--url');
 const expected = flag('--expect');
 
-if (expected && !['astro', 'legacy', 'other'].includes(expected)) {
-  console.error('--expect must be astro, legacy or other.');
+if (expected && !['astro', 'other'].includes(expected)) {
+  console.error('--expect must be astro or other.');
   process.exit(2);
 }
 if (expected && !url) {
@@ -45,7 +44,7 @@ async function inspect(target) {
     const marker = html.match(/<meta\s+name=["']clockout-build["']\s+content=["']([^"']+)["']/i);
     if (marker) return { build: marker[1] };
     if (/\/_astro\//.test(html)) return { build: 'astro-unmarked' };
-    if (/<title>[^<]*Clockout/i.test(html)) return { build: 'legacy-unmarked' };
+    if (/<title>[^<]*Clockout/i.test(html)) return { build: 'clockout-unmarked' };
     return { build: 'other' };
   } catch {
     return { build: 'down' };
@@ -53,12 +52,11 @@ async function inspect(target) {
 }
 
 const isClockout = (build) =>
-  build === 'astro' || build === 'legacy-export' || build === 'astro-unmarked' || build === 'legacy-unmarked';
+  build === 'astro' || build === 'clockout-unmarked' || build === 'astro-unmarked';
 
 function verdict(build, expect) {
   if (build === 'down') return 'MISMATCH: nothing answered';
   if (expect === 'astro') return build === 'astro' ? 'OK' : `MISMATCH: expected astro, found ${build}`;
-  if (expect === 'legacy') return build === 'legacy-export' ? 'OK' : `MISMATCH: expected legacy, found ${build}`;
   return build === 'other' ? 'OK' : `MISMATCH: expected a non-Clockout app, found ${build}`;
 }
 
@@ -83,31 +81,25 @@ for (const entry of KNOWN) {
     state = 'free (not running)';
   } else if (entry.expect === 'other') {
     if (isClockout(result.build)) {
-      state = 'COLLISION: Clockout is serving on the cockpit port';
+      state = 'COLLISION: Clockout is serving on this port';
       failed = true;
     } else {
       state = 'OK';
     }
-  } else if (entry.expect === 'astro') {
-    if (result.build === 'astro') {
-      state = 'OK';
-    } else if (result.build === 'astro-unmarked') {
-      state = 'MISMATCH: stale build (run npm run build)';
-      failed = true;
-    } else {
-      state = `MISMATCH: serving ${result.build}`;
-      failed = true;
-    }
-  } else if (entry.expect === 'legacy') {
-    if (result.build === 'legacy-export') state = 'reference only';
-    else if (isClockout(result.build)) state = `warn: ${result.build} on the legacy port`;
-    else state = 'OK';
+  } else if (result.build === 'astro') {
+    state = 'OK';
+  } else if (result.build === 'astro-unmarked') {
+    state = 'MISMATCH: stale build (run npm run build)';
+    failed = true;
+  } else {
+    state = `MISMATCH: serving ${result.build}`;
+    failed = true;
   }
   rows.push({ port: entry.port, role: entry.role, build: result.build, state });
 }
 
 const width = Math.max(...rows.map((row) => row.role.length));
 for (const row of rows) {
-  console.log(`${row.port}  ${row.role.padEnd(width)}  ${row.build.padEnd(16)}  ${row.state}`);
+  console.log(`${row.port}  ${row.role.padEnd(width)}  ${row.build.padEnd(18)}  ${row.state}`);
 }
 process.exit(failed ? 1 : 0);

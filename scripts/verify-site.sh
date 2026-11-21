@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Verify the site of record: build the Astro site, preview dist/ on a free
 # port, and fail if a real page, its build marker or a stylesheet is missing,
-# or if a bogus path is served. Used as the `verify` step of
-# .ai/cezar/workflows/fix-and-verify.yaml.
+# or if a bogus path is served. This is the release gate — run it before any
+# merge to main.
 set -uo pipefail
 
-ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd) || exit 1
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd) || exit 1
 cd "$ROOT" || exit 1
 
 tmp=$(mktemp -d) || exit 1
@@ -27,7 +27,7 @@ trap cleanup EXIT INT TERM
 pass() { passed=$((passed + 1)); printf '  ok    %s\n' "$1"; }
 fail() { failed=$((failed + 1)); printf '  FAIL  %s\n' "$1"; }
 
-# A cezar worktree is a fresh checkout with no node_modules.
+# A fresh checkout has no node_modules.
 if [ ! -d node_modules ]; then
   echo "Installing dependencies (none in this checkout)..."
   if ! npm ci --no-audit --no-fund >"$tmp/install.log" 2>&1; then

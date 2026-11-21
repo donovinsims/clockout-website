@@ -1,0 +1,334 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import Glyph from '../components/Glyph.astro';
+
+const expectations = [
+  {
+    n: '01',
+    h: 'Use what already works',
+    p: 'A familiar tool set up well beats another platform to learn. I start with what you have and add something new only when there’s a clear reason.',
+  },
+  {
+    n: '02',
+    h: 'Agree on the finish line',
+    p: 'You see the scope, price, and checks for success before paid work starts. We both know what we’re building and how we’ll test it.',
+  },
+  {
+    n: '03',
+    h: 'Keep people in control',
+    p: 'Software can draft and prepare. A person approves anything that spends money or speaks for your business.',
+  },
+  {
+    n: '04',
+    h: 'Build so you can leave',
+    p: 'Your accounts. Written instructions. Training for your team. You can keep running the setup even if you stop working with me.',
+  },
+];
+
+const experience = [
+  {
+    label: 'The start',
+    h: 'AI, from day one',
+    p: 'I started using AI the week ChatGPT launched in 2022. After hundreds of tools, agents, and workflows, one lesson kept coming back: a tool only helps when someone makes it work inside the business.',
+  },
+  {
+    label: 'Product operations',
+    h: 'Uber',
+    p: 'At Uber, product operations meant following work through a business: where it waits, where it breaks, and what happens downstream. That’s the lens I bring to your process.',
+  },
+  {
+    label: 'Digital product',
+    h: 'Walgreens',
+    p: 'Digital product work at Walgreens meant building for real customers under real constraints. The job wasn’t to ship something impressive. It was to ship something useful.',
+  },
+  {
+    label: 'Clockout',
+    h: 'Founder, Clockout',
+    p: 'Now I bring that approach to owner-led businesses around Rockford and the Stateline — the same ground I grew up on: Hononegah, NIU baseball, county highway work before the tech jobs. Find the bottleneck. Simplify the process. Automate the repeat work.',
+  },
+];
+
+const marks = [
+  { k: 'D1', label: 'Donovin Sims', sub: 'Founder, Clockout' },
+  { k: 'NIU', label: 'College baseball', sub: 'Northern Illinois University' },
+  { k: 'UB', label: 'Uber', sub: 'Product operations' },
+  { k: 'WG', label: 'Walgreens', sub: 'Digital product' },
+  { k: 'IL', label: 'Roscoe, Illinois', sub: 'Based in the Stateline' },
+  { k: 'AI', label: 'AI since 2022', sub: 'Building with it daily' },
+  { k: 'SB', label: 'Strength Over Struggle', sub: 'Board member · Beloit, WI' },
+  { k: '1:1', label: 'One-to-one', sub: 'You always reach the builder' },
+];
+---
+
+<Base
+  title="About Donovin Sims — Clockout"
+  description="I’m Donovin Sims, the person behind Clockout in Roscoe, Illinois. From the first conversation to training your team, you work directly with me."
+  path="/about"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero_in">
+        <div class="hero_copy" style="padding-bottom:3rem">
+          <p class="tsl-mono" style="color:var(--muted)">About</p>
+          <h1 class="h1">Talk to the person <span class="dim">who builds the fix.</span></h1>
+          <p class="lead">
+            I’m Donovin Sims, the person behind Clockout in Roscoe, Illinois. I help local business owners fix
+            the work that keeps pulling them back in. From the first conversation to training your team, you
+            work directly with me.
+          </p>
+          <div class="btn_row">
+            <Btn href="/services" variant="secondary" arrow>See the services</Btn>
+            <Btn href="/contact">Find my bottleneck</Btn>
+          </div>
+        </div>
+        <div class="hero_art" aria-hidden="true">
+          <svg viewBox="0 0 560 420" fill="none" style="width:100%;height:100%">
+            <rect x="60" y="30" width="440" height="360" fill="none" stroke="rgba(11,11,13,.085)" />
+            {
+              [0, 1, 2].map((i) => (
+                <g transform={`translate(${160 + i * 74},${230 - i * 56})`}>
+                  <path d="M0 30 l58 -30 l58 30 l-58 30z" fill={i === 1 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.2" />
+                  <path d="M0 30 v22 l58 30 v-22z" fill={i === 1 ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.2" />
+                  <path d="M58 52 v22 l58 -30 v-22z" fill={i === 1 ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.2" />
+                </g>
+              ))
+            }
+            <circle cx="440" cy="96" r="34" fill="#FFFFFF" stroke="#0B0B0D" />
+            <circle cx="440" cy="96" r="8" fill="#2337FF" />
+          </svg>
+        </div>
+      </div>
+
+      <dl class="facts" style="margin-top:1rem">
+        <div><dt>Founded</dt><dd>Roscoe, IL · Based locally</dd></div>
+        <div><dt>People</dt><dd>1 person · Your builder</dd></div>
+        <div><dt>Funding</dt><dd>Experience · Uber + Walgreens</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p
+        style="margin:0;padding-block:6rem;max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em;border-top:1px solid var(--line)"
+      >
+        A missed call. A late quote. A job detail only you know. None of those means you’re bad at running a
+        business. <span class="dim">They mean the process needs attention. Clockout exists to fix those gaps, so good work doesn’t get lost between steps.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>01 · Working together</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The deal</p></div>
+        <div class="sec_body">
+          <h2 class="h2">What you can expect <span class="dim">when we work together.</span></h2>
+        </div>
+      </div>
+      <div class="rows">
+        {
+          expectations.map((e, i) => (
+            <div class="row">
+              <span class="row_num">{e.n}</span>
+              <div class="row_main">
+                <h3 class="h3">{e.h}</h3>
+                <p class="body">{e.p}</p>
+              </div>
+              <span class="row_glyph"><Glyph variant={(i + 1) as 1 | 2 | 3 | 4} /></span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec night">
+    <div class="wrap sec_in">
+      <div class="metrics">
+        <div><span class="metric_n">1</span><span class="metric_l">Person doing the work</span></div>
+        <div><span class="metric_n">815</span><span class="metric_l">Area code · Roscoe, Illinois</span></div>
+        <div><span class="metric_n">3</span><span class="metric_l">Steps in every job: audit, optimize, automate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>02 · Background</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Before this</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Big-company experience. <span class="dim">Put to work in your business.</span></h2>
+        </div>
+      </div>
+      <div class="cards c2">
+        {
+          experience.map((e) => (
+            <div class="card">
+              <p class="card_num">{e.label}</p>
+              <h3 class="h3">{e.h}</h3>
+              <p class="body">{e.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--wash)">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>03 · Your builder</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">No account manager</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Meet your builder. <span class="dim">Not an account manager.</span></h2>
+          <p class="lead">
+            No rotating team and no mystery about who’s doing the work. Here’s the background of the person
+            you’ll actually work with.
+          </p>
+        </div>
+      </div>
+
+      <div class="builder">
+        <img src="/img/founder-photo.jpg" alt="Donovin Sims, founder of Clockout" width="560" height="700" loading="lazy" />
+        <div class="builder_marks">
+          {
+            marks.map((m, i) => (
+              <div class="builder_mark">
+                <span class:list={['builder_k', i === 0 && 'is-ink']}>{m.k}</span>
+                <span class="builder_label">{m.label}</span>
+                <span class="builder_sub">{m.sub}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>04 · Where</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Local</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Based in Roscoe. <span class="dim">Built around your workday.</span></h2>
+        </div>
+      </div>
+      <div class="cards c2">
+        <div class="card">
+          <p class="card_num">Base</p>
+          <h3 class="h3">Roscoe, Illinois</h3>
+          <p class="body">
+            Based in Roscoe and working with businesses across Rockford, Rockton, Loves Park, Machesney Park,
+            Belvidere, and South Beloit.
+          </p>
+          <p class="card_num" style="margin-top:.5rem">On-site or on a call, whatever the job needs</p>
+        </div>
+        <div class="card">
+          <p class="card_num">On the road</p>
+          <h3 class="h3">Your business</h3>
+          <p class="body">
+            The best way to understand the work is to see it. We can meet at your shop, your office, or on a
+            call, depending on the job.
+          </p>
+          <p class="card_num" style="margin-top:.5rem">Show me where it gets stuck. We’ll start there.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:4rem;border-top:1px solid var(--line);padding-top:1.5rem">
+        <p class="tsl-mono" style="margin:0 0 1rem;color:var(--faint)">How the work gets done</p>
+        <div class="cards c4">
+          {['Audit first', 'Fix the process', 'Automate last', 'Hand it over'].map((t) => (
+            <div class="card"><h3 class="h3" style="font-size:1.125rem">{t}</h3></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="h2">Get one less thing <span class="dim">off your plate.</span></h2>
+        <p class="lead" style="max-width:38rem">
+          Show me the part of your day you keep chasing. You’ll get a written list of what I’d fix first. No
+          charge for the free look. No obligation after it.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <Btn href="/contact" variant="secondary" arrow>Find my bottleneck</Btn>
+          <Btn href="/services" variant="secondary">See the services</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .builder {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .builder > img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    filter: grayscale(1) contrast(1.02);
+  }
+  .builder_marks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .builder_mark {
+    background: #fff;
+    padding: 1.25rem 1.125rem;
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+  .builder_k {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line2);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+  .builder_k.is-ink {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .builder_label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .builder_sub {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  @media (max-width: 991px) {
+    .builder {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .builder_marks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,396 @@
+/* Interaction layer. Everything here is progressive: the markup works
+   without it, and nothing depends on measured text or timed repairs. */
+
+const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
+const $$ = <T extends Element>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
+const inertWhen = (el: Element | null, on: boolean) => el?.toggleAttribute('inert', on);
+
+/* ---------------- navigation ---------------- */
+
+function nav() {
+  const root = $<HTMLElement>('[data-nav]');
+  if (!root) return;
+
+  const dd = $<HTMLElement>('[data-dd]', root);
+  const drop = $<HTMLElement>('[data-dd-drop]', root);
+  const buttons = $$<HTMLButtonElement>('.tsl-dd_item', root);
+  const panels = $$<HTMLElement>('.tsl-dd_panel', root);
+  const hl = $<HTMLElement>('.tsl-dd_hl', root);
+  let open: string | null = null;
+  let closeTimer = 0;
+  let suppressFocusOpen = false;
+
+  for (const p of panels) inertWhen(p, true);
+  for (const list of $$('.tsl-dd_mlist', root)) inertWhen(list, true);
+  inertWhen($('#tslNavPanel', root), true);
+
+  function highlight(btn: HTMLButtonElement | null) {
+    if (!hl || !btn) return;
+    hl.style.transform = `translateX(${btn.offsetLeft}px)`;
+    hl.style.width = `${btn.offsetWidth}px`;
+    hl.classList.add('is-glide', 'is-on');
+  }
+
+  function showPanel(id: string) {
+    const panel = panels.find((p) => p.dataset.panel === id);
+    const btn = buttons.find((b) => b.dataset.item === id);
+    if (!panel || !btn || !drop) return;
+    open = id;
+    for (const p of panels) {
+      const on = p === panel;
+      p.classList.toggle('is-on', on);
+      p.setAttribute('aria-hidden', String(!on));
+      inertWhen(p, !on);
+    }
+    for (const b of buttons) b.setAttribute('aria-expanded', String(b === btn));
+    const skin = $<HTMLElement>('.tsl-dd_skin', drop);
+    const width = panel.offsetWidth;
+    const height = panel.offsetHeight;
+    if (skin) {
+      skin.style.width = `${width}px`;
+      skin.style.height = `${height}px`;
+    }
+    drop.style.width = `${width}px`;
+    drop.style.height = `${height}px`;
+    drop.style.transform = `translateX(${btn.offsetLeft - 8}px)`;
+    drop.classList.add('is-open');
+    highlight(btn);
+  }
+
+  function hide() {
+    open = null;
+    drop?.classList.remove('is-open');
+    for (const p of panels) {
+      p.classList.remove('is-on');
+      p.setAttribute('aria-hidden', 'true');
+      inertWhen(p, true);
+    }
+    for (const b of buttons) b.setAttribute('aria-expanded', 'false');
+    hl?.classList.remove('is-on');
+  }
+
+  function scheduleHide() {
+    clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(hide, 180);
+  }
+  function cancelHide() {
+    clearTimeout(closeTimer);
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener('pointerenter', () => {
+      cancelHide();
+      if (btn.dataset.item) showPanel(btn.dataset.item);
+    });
+    btn.addEventListener('focus', () => {
+      if (suppressFocusOpen) return;
+      if (btn.dataset.item) showPanel(btn.dataset.item);
+    });
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.item!;
+      if (open === id) hide();
+      else showPanel(id);
+    });
+  }
+
+  dd?.addEventListener('pointerleave', scheduleHide);
+  drop?.addEventListener('pointerenter', cancelHide);
+  drop?.addEventListener('pointerleave', scheduleHide);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (open) {
+      const active = buttons.find((b) => b.dataset.item === open) ?? buttons[0];
+      hide();
+      // Returning focus to a trigger must not reopen the panel it just closed.
+      suppressFocusOpen = true;
+      active?.focus();
+      requestAnimationFrame(() => {
+        suppressFocusOpen = false;
+      });
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!open) return;
+    const t = e.target as Node;
+    if (!root.contains(t)) hide();
+  });
+
+  /* mobile */
+  const toggle = $<HTMLButtonElement>('.tsl-nav_toggle', root);
+  toggle?.addEventListener('click', () => {
+    const isOpen = root.classList.toggle('is-open');
+    inertWhen($('#tslNavPanel', root), !isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+
+  for (const row of $$<HTMLButtonElement>('.tsl-dd_mrow', root)) {
+    row.addEventListener('click', () => {
+      const list = row.nextElementSibling as HTMLElement | null;
+      const wasOpen = row.getAttribute('aria-expanded') === 'true';
+      row.setAttribute('aria-expanded', String(!wasOpen));
+      list?.classList.toggle('is-open', !wasOpen);
+      list?.setAttribute('aria-hidden', String(wasOpen));
+      inertWhen(list, wasOpen);
+    });
+  }
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && root.classList.contains('is-open')) {
+      root.classList.remove('is-open');
+      inertWhen($('#tslNavPanel', root), true);
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.focus();
+    }
+  });
+}
+
+/* ---------------- FAQ ---------------- */
+
+function faq() {
+  for (const item of $$<HTMLElement>('.tsl-faq_item')) {
+    const btn = $<HTMLButtonElement>('.tsl-faq_q', item);
+    if (!btn) continue;
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      const answer = $<HTMLElement>('.tsl-faq_a', item);
+      if (answer) answer.hidden = !isOpen;
+    });
+  }
+}
+
+/* ---------------- newsletter ---------------- */
+
+/* The bridge Worker adds the address to the Sequenzy list with double opt-in
+   and silently drops any request that fills its hidden trap fields. */
+const NEWSLETTER_ENDPOINT = 'https://whop-kit-bridge.emaildonovin.workers.dev/subscribe';
+const NEWSLETTER_DOWN = 'The signup service is unavailable for a moment. Try again, or email donovin@clockout.us.';
+
+function newsletter() {
+  const forms = $$<HTMLFormElement>('[data-newsletter]');
+  for (const [i, form] of forms.entries()) {
+    const email = $<HTMLInputElement>('input[type="email"]', form);
+    const status = $<HTMLElement>('[data-status]', form);
+    const button = $<HTMLButtonElement>('button[type="submit"]', form);
+    if (!email || !status || !button) continue;
+    let pending = false;
+
+    // Announce the outcome with the field it belongs to.
+    status.id = `newsletter-status-${i + 1}`;
+    email.setAttribute('aria-describedby', status.id);
+
+    const report = (message: string, error = false) => {
+      status.textContent = message;
+      status.classList.toggle('is-error', error);
+    };
+    const invalidEmail = () => {
+      report('That email doesn’t look right — check it and try again.', true);
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+    };
+    const field = (name: string) => $<HTMLInputElement>(`[name="${name}"]`, form)?.value ?? '';
+
+    email.addEventListener('input', () => {
+      email.removeAttribute('aria-invalid');
+      if (status.classList.contains('is-error')) report('');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (pending) return;
+      const value = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) || value.length > 254) {
+        invalidEmail();
+        return;
+      }
+      email.removeAttribute('aria-invalid');
+      pending = true;
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      report('One moment…');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const res = await fetch(NEWSLETTER_ENDPOINT, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: value,
+            website: field('website'),
+            company: field('company'),
+            title: field('title'),
+          }),
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.ok === true) {
+          report('Almost done — check your inbox and click the confirmation link.');
+          form.reset();
+        } else if (res.status === 400) {
+          invalidEmail();
+        } else if (res.status === 429) {
+          report('Too many attempts. Wait a minute, then try again.', true);
+        } else {
+          report(NEWSLETTER_DOWN, true);
+        }
+      } catch {
+        report(NEWSLETTER_DOWN, true);
+      } finally {
+        clearTimeout(timer);
+        pending = false;
+        form.removeAttribute('aria-busy');
+        button.disabled = false;
+      }
+    });
+  }
+}
+
+/* ---------------- blog filters ---------------- */
+
+function filters() {
+  const bar = $<HTMLElement>('[data-filters]');
+  if (!bar) return;
+  const buttons = $$<HTMLButtonElement>('.filter', bar);
+  const posts = $$<HTMLElement>('[data-post]');
+  const count = $<HTMLElement>('[data-count]');
+
+  function apply(cat: string) {
+    let shown = 0;
+    for (const post of posts) {
+      const match = cat === 'all' || post.dataset.cat === cat;
+      post.hidden = !match;
+      if (match) shown++;
+    }
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === cat));
+    if (count) count.textContent = `${shown} ${shown === 1 ? 'note' : 'notes'}`;
+  }
+
+  for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter || 'all'));
+}
+
+/* ---------------- article table of contents ---------------- */
+
+function toc() {
+  const links = $$<HTMLAnchorElement>('[data-toc] a');
+  if (!links.length) return;
+  const targets = links
+    .map((a) => {
+      const id = a.getAttribute('href')?.slice(1);
+      const el = id ? document.getElementById(id) : null;
+      return el ? { link: a, el } : null;
+    })
+    .filter(Boolean) as { link: HTMLAnchorElement; el: HTMLElement }[];
+
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const hit = targets.find((t) => t.el === entry.target);
+        if (!hit) continue;
+        for (const t of targets) t.link.classList.toggle('is-active', t === hit);
+      }
+    },
+    { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
+  );
+  for (const t of targets) io.observe(t.el);
+}
+
+/* ---------------- example workflow inspector ---------------- */
+
+function inspector() {
+  const root = $<HTMLElement>('[data-inspector]');
+  if (!root) return;
+  const rows = $$<HTMLButtonElement>('[data-trace-row]', root);
+  const title = $<HTMLElement>('[data-trace-title]', root);
+  const owner = $<HTMLElement>('[data-trace-owner]', root);
+  const ms = $<HTMLElement>('[data-trace-ms]', root);
+  if (!rows.length || !title) return;
+
+  function select(row: HTMLButtonElement) {
+    for (const r of rows) {
+      const on = r === row;
+      r.classList.toggle('is-active', on);
+      r.setAttribute('aria-pressed', String(on));
+    }
+    title.textContent = row.dataset.h || '';
+    if (owner) owner.textContent = row.dataset.owner || '';
+    if (ms) ms.textContent = row.dataset.ms || '';
+  }
+
+  for (const row of rows) row.addEventListener('click', () => select(row));
+}
+
+/* ---------------- stack highlight ---------------- */
+
+function stack() {
+  const list = $<HTMLElement>('[data-stack]');
+  if (!list) return;
+  const items = $$<HTMLElement>('[data-stack-item]', list);
+  if (!items.length || !('IntersectionObserver' in window)) {
+    for (const item of items) item.classList.add('is-active');
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const item = entry.target as HTMLElement;
+        item.classList.toggle('is-active', entry.isIntersecting);
+      }
+    },
+    { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+  );
+  for (const item of items) io.observe(item);
+}
+
+/* ---------------- footer clock ---------------- */
+
+function clock() {
+  const el = $<HTMLElement>('[data-clock]');
+  if (!el) return;
+  const tick = () => {
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      el.textContent = '';
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* ---------------- town marquee ---------------- */
+
+function marquee() {
+  const btn = $<HTMLButtonElement>('[data-marquee-toggle]');
+  const track = $<HTMLElement>('.tsl-marquee_track');
+  if (!btn || !track) return;
+  btn.addEventListener('click', () => {
+    const paused = track.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.textContent = paused ? 'Play' : 'Pause';
+  });
+}
+
+function boot() {
+  nav();
+  faq();
+  newsletter();
+  filters();
+  toc();
+  inspector();
+  stack();
+  marquee();
+  clock();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();

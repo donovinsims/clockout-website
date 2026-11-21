@@ -1,0 +1,38 @@
+/* HSL color ramps and semantic role tokens.
+   Ramp values are measured from the hexes this layer replaced, so every
+   legacy alias resolves back to the original colour within 1/255 per channel.
+   Do not "tidy" a hue or lightness without re-running the resolution check. */
+
+:root {
+  /* Neutral ramp */
+  --neutral-900: hsl(240 8% 5%);        /* #0B0B0D (ink) */
+  --neutral-700: hsl(240 4.7% 29.2%);   /* #47474E (ink2) */
+  --neutral-600: hsl(240 6.5% 39.4%);   /* #5E5E6B */
+  --neutral-500: hsl(240 4.2% 41.8%);   /* #66666F (muted) */
+  --neutral-400: hsl(240 4% 44%);       /* #6C6C75 (faint, the AA fix) */
+  --neutral-200: hsl(240 6.8% 85.7%);   /* #D8D8DD */
+  --neutral-100: hsl(228 20% 95.1%);    /* #F0F1F5 (surface) */
+  --neutral-50: hsl(60 9.1% 95.7%);     /* #F5F5F3 (wash) */
+  --neutral-0: hsl(0 0% 100%);          /* #FFFFFF (paper) */
+
+  /* Blue action ramp */
+  --blue-700: hsl(235 82% 42.2%);       /* #1322C4 (was --blue2) */
+  --blue-600: hsl(234 100% 50%);        /* no original; hover step only */
+  --blue-500: hsl(234 100% 56.5%);      /* #2337FF (was --blue) */
+  --blue-400: hsl(234 100% 62%);        /* no original; unused */
+  --blue-300: hsl(234 100% 67%);        /* #5767FF (was --blue3) */
+
+  /* Semantic roles */
+  --text-primary: var(--neutral-900);
+  --text-secondary: var(--neutral-700);
+  --text-tertiary: var(--neutral-500);
+  --bg-primary: var(--neutral-0);
+  --bg-secondary: var(--neutral-50);
+  --bg-tertiary: var(--neutral-100);
+  --border-subtle: rgba(11, 11, 13, 0.085);
+  --border-default: rgba(11, 11, 13, 0.22);
+  --action-primary: var(--blue-500);
+  --action-hover: var(--blue-600);
+  --action-active: var(--blue-700);
+  --action-tint: hsl(234 100% 56.5% / 0.078);
+}

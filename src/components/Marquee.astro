@@ -1,0 +1,79 @@
+---
+const towns = [
+  { name: 'Roscoe', cls: 'serif' },
+  { name: 'Rockford', cls: 'bold' },
+  { name: 'ROCKTON', cls: 'mono' },
+  { name: 'Loves Park', cls: 'serif' },
+  { name: 'Machesney Park', cls: 'caps' },
+  { name: 'Belvidere', cls: 'serif' },
+  { name: 'SOUTH BELOIT', cls: 'mono' },
+  { name: 'Janesville', cls: 'bold' },
+];
+const cube = '<path d="M6 .8 10.6 3.4 6 6 1.4 3.4Z" fill="#2337FF"/><path d="M1.4 3.4V8.6L6 11.2V6M10.6 3.4V8.6L6 11.2" fill="none" stroke="#0B0B0D" stroke-width="1"/>';
+---
+
+<div class="tsl-logos">
+  <div class="tsl-logos_head">
+    <p class="tsl-logos_label">Serving owner-led businesses across the Stateline</p>
+    <button class="tsl-marquee_toggle" type="button" data-marquee-toggle aria-pressed="false">Pause</button>
+  </div>
+  <div class="tsl-marquee">
+    <div class="tsl-marquee_track">
+      {
+        [0, 1].map((pass) => (
+          <div style="display:flex;gap:4rem" aria-hidden={pass === 1 ? 'true' : undefined}>
+            {towns.map((t) => (
+              <span class:list={['tsl-wm', t.cls]}>
+                <svg viewBox="0 0 12 12" set:html={cube} />
+                {t.name}
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .tsl-logos {
+    padding-block: 2.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .tsl-logos_head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .tsl-marquee_toggle {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--line2);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tsl-marquee_toggle:hover {
+    border-color: var(--ink);
+  }
+  .tsl-marquee_toggle:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tsl-marquee_toggle {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .tsl-logos {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+</style>

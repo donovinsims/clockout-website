@@ -1,0 +1,96 @@
+# Project instructions
+
+This repo holds two artifacts:
+
+- **The site of record — Astro.** Source in `src/`, built to `dist/`. This is what the user means by "the website". There is no test suite.
+- **The pre-rebuild Framer export — reference only.** Root `index.html`, `subpages/`, `styles/`, `assets/`, served by `serve.js`. Keep it for comparison; never treat it as the site.
+
+It is a git repo; `.agents/`, `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
+
+## Audit of record
+
+The 15-finding [UI ISSUES audit](<UI ISSUES/AUDIT — combined findings.md>) is the task spec. Any finding number in a plan or handoff means that audit's numbering. Read its companion records before planning UI/CRO work:
+
+- [implementation status](docs/implementation-status-2026-11-21.md) — what is done, what was rendered, and what remains unverified.
+- [rescue and shipping plan](docs/superpowers/plans/2026-11-21-repo-rescue-and-shipping.md) — the current P1/cutover plan.
+- [remaining UI/CRO work](docs/superpowers/plans/2026-11-21-remaining-ui-cro-work.md) — the deferred P2 list.
+
+[`CLOCKOUT-AUDIT.md`](CLOCKOUT-AUDIT.md) is a later re-audit with different numbering. Its banner says so; do not use its section numbers for plan items.
+
+## Local URLs — non-negotiable
+
+| Port | What it is | Start it with |
+| --- | --- | --- |
+| **4400** | **Clockout site of record (Astro)** | `npm run dev` (live) or `npm run build && npm run preview` (built) |
+| **4321** | **cezar cockpit — a different app** | `npx cezar-run --no-open` |
+| **3000** | Legacy Framer export, reference only | `node serve.js` |
+
+Astro's own default port is 4321, which is why `astro.config.mjs` pins dev and preview to 4400. `serve.js` refuses 4321 and 4400 outright.
+
+**Before you give the user any URL, identify it:** `node scripts/site-status.mjs --url <url> --expect astro`. It must answer `astro`. If it says `legacy-export` or `other`, you have the wrong app — do not report that URL as the site.
+
+## Two layers, both mandatory
+
+Work here is split into two independent layers. Neither replaces the other, and every task uses both:
+
+- **Superpowers — how an agent works.** Methodology: brainstorm, plan, debug systematically, verify before claiming done. Skills live in `.agents/skills/` (symlinked into `.claude/skills/`), sourced from [obra/superpowers](https://github.com/obra/superpowers).
+- **cezar — how work gets run.** Execution: parallel tasks, one git worktree each, queued, optionally unattended or raced between models. Local cockpit at `.ai/cezar/`, served at http://localhost:4321.
+
+## Step 0 — route the task, out loud
+
+Before touching a file, state one line: `Routing: <superpowers skill> · <in-session | cezar> · because <reason>`. Then follow it.
+
+| The task looks like | Run it | Why |
+| --- | --- | --- |
+| Any task at all | Superpowers routing below | Always applies, however small |
+| One change, one agent, visible in this session | **In-session** with the relevant Superpowers skill | Worktrees add overhead for no isolation benefit |
+| 2+ genuinely independent pieces of work | **cezar** — one task per piece | Real parallel checkouts, not subagents sharing one tree |
+| Want the best of 2–3 approaches, or a second model's judgement | **cezar variants ×2/×3**, compare diffs, keep one | Superpowers cannot run Codex/Cursor inside Claude Code |
+| Long, mechanical or "come back later" work | **cezar autonomous** | A run that never stops to ask |
+| Risky change needing a clean revert | **cezar** | Isolated worktree; nothing auto-merges |
+
+If a piece of work could go either way, prefer in-session — it is faster and the result is immediately reviewable. Escalate to cezar for parallelism, isolation, or unattended runs, not for convenience.
+
+## Superpowers routing
+
+Before starting any implementation task, read `.agents/skills/using-superpowers/SKILL.md` and follow it. Announce the skill you are using and why, then follow that skill's process.
+
+- **Any new feature or unclear request** → `.agents/skills/brainstorming/SKILL.md` first, before writing code.
+- **Non-trivial work** → `writing-plans` to produce a plan, then `executing-plans` to carry it out.
+- **Bug, failure or unexpected behaviour** → `systematic-debugging` before proposing a fix. Do not guess at a cause.
+- **2+ independent pieces of work inside one agent** → `dispatching-parallel-agents`.
+- **Work needing a second opinion or iteration** → `subagent-driven-development`.
+- **Before claiming anything is done** → `verification-before-completion`. Run the check; do not assert success from inspection alone.
+
+Do not skip a skill because a task looks small or because the answer seems obvious. If a skill in `.agents/skills/` clearly applies, use it. If one turns out to be wrong for the situation, say so and continue without it.
+
+## cezar rules
+
+- Start it with `npx cezar-run --no-open` for the CLI, or open http://localhost:4321 for the cockpit. Headless one-off: `npx cezar-run run "<task>"`.
+- `quick-task` works with no setup. `.ai/cezar/workflows/fix-and-verify.yaml` adds an implement → verify → retry loop.
+- Every task gets its own worktree, so **never point two agents at the same working tree**, and never let a task write to the main checkout to "save time".
+- Nothing merges on its own. Review the diff, then merge deliberately.
+- cezar reads skills from `.ai/skills/` and `.ai/cezar/skills/`. The 523 UI skills in `.agents/skills/` are **not** visible to it — reference paths explicitly, or mirror a skill into `.ai/cezar/skills/` when a task needs one.
+- An agent already running inside a cezar task must not dispatch more cezar tasks (`CEZ_DISPATCH=0`).
+- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
+
+## Verification for this project
+
+The whole check for a website change in `src/` is: `npm run build` succeeds, the built site is served from `dist/` on 4400, `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` says `astro`, and `bash .ai/cezar/verify-site.sh` passes. State plainly what was checked and what was not — a UI change that was never rendered is unverified.
+
+`node serve.js` only verifies the legacy reference export. It is not the site gate.
+
+This gate applies to cezar tasks too: a task is not done because the agent says so or because a check exited 0. Look at the served result.
+
+## Saving work
+
+- **Commit before you finish.** cezar builds each task's worktree from `git HEAD`, so anything uncommitted is invisible to every task and is destroyed when its worktree is removed. Uncommitted work is lost work.
+- Commit with a message that says why the change was made, not what changed. Never commit `.agents/`, `.claude/` or `export.log`; `.gitignore` already excludes them.
+- This file, `.ai/cezar/` and the conventions below travel with the repo, so a future session inherits the same routing without being told again.
+- Not reproducible from this repo: 50 of the 523 skills in `.agents/skills/` predate `skills-lock.json` (473 entries), so `npx skills update` cannot rebuild them. Keep a copy of `.agents/` somewhere outside this folder.
+
+## Working conventions
+
+- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead.
+- Do not add another build step, framework or dependency to this project without being asked.
+- `export.log` and `export-report.json` are artefacts of the site export, not source files.

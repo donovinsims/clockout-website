@@ -1,1 +1,24 @@
-.vercel
+# Astro build output and generated types
+/dist/
+/.astro/
+
+# installed agent skills (523 skills, ~320 MB) — restored with `npx skills add`
+.agents/
+.claude/
+
+# local review/tooling output
+.ui-review/
+.freebuff/
+node_modules/
+.DS_Store
+export.log
+
+# local-only worktree outputs — never commit (screenshots, strip captures, cockpit state, fetched skills)
+/*.png
+.framer-strip/
+.ai/cezar/config.json
+.ai/cezar/ui-state.json
+data/skills/
+
+# superpowers plan/ledger scratch (never commit)
+.superpowers/

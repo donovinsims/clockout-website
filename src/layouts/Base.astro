@@ -1,0 +1,69 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/system.css';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  noindex?: boolean;
+  ogType?: string;
+}
+
+const {
+  title = 'Clockout — Find the bottleneck. Fix the process.',
+  description = 'Clockout helps owner-led businesses around Roscoe and the Stateline find the step that costs them, simplify it, then automate the repeat work.',
+  path,
+  noindex = false,
+  ogType = 'website',
+} = Astro.props;
+
+const site = 'https://clockout.us';
+const canonical = new URL(path ?? Astro.url.pathname, site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="clockout-build" content="astro" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Clockout" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site}/img/og-clockout.png`} />
+    <meta property="og:image:alt" content="Clockout — find the bottleneck, fix the process, automate the rest." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site}/img/og-clockout.png`} />
+    <meta name="twitter:image:alt" content="Clockout — find the bottleneck, fix the process, automate the rest." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/ui.ts';
+      import { initAnalytics } from '../scripts/analytics.ts';
+      initAnalytics();
+    </script>
+  </body>
+</html>

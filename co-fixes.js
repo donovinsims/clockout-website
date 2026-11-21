@@ -1,7 +1,8 @@
-/* Clockout — prompt-v2 implementation layer for the Framer export. v3.
-   DOM patches anchored on rendered text (case-insensitive: Framer renders
-   many labels in CSS uppercase while the DOM text is title case).
-   Insert patches run once; hide patches re-run on hydration via observer. */
+/* Clockout — implementation layer for the static export.
+   Patches are anchored on rendered text (case-insensitive: the export renders
+   many labels in CSS uppercase while the DOM text is title case) because the
+   export's class names are generated and not stable to target. Inserts are
+   idempotent; run() repeats briefly in case layout-dependent anchors settle late. */
 (function () {
   "use strict";
   function $(fn) { try { fn(); } catch (e) { /* never break the page */ } }
@@ -58,7 +59,7 @@
     if (!about) return;
     if (links.some(function (a) { return text(a).toLowerCase() === "privacy"; })) { foot.setAttribute("data-co-link", "1"); return; }
     var p = about.cloneNode(true);
-    p.textContent = "Privacy"; p.setAttribute("href", "/privacy");
+    p.textContent = "Privacy"; p.setAttribute("href", "https://clockout.us/privacy");
     about.parentElement.appendChild(p);
     foot.setAttribute("data-co-link", "1");
   }
@@ -90,23 +91,7 @@
     wm.classList.remove("co-wm-play"); void wm.offsetWidth; wm.classList.add("co-wm-play");
   }
 
-  /* ---------------- global: first FAQ open ---------------- */
-  var faqTried = false;
-  function faqFirst() {
-    if (faqTried) return;
-    var qs = all().filter(function (el) {
-      var t = text(el);
-      return t.length > 12 && t.length < 95 && /\?$/.test(t) && el.children.length <= 3;
-    });
-    if (!qs.length) return;
-    faqTried = true;
-    var q = qs[0];
-    var head = climb(q, function (n) { return n.getAttribute && (n.getAttribute("role") === "button" || n.tagName === "BUTTON"); }, 3);
-    (head || q).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-  }
-
-  /* ---------------- home: ticker (hide repeatedly + static towns once) ---------------- */
-  function hideTicker() { /* hotfix: climb-hide disabled — it hid page-scale containers on re-runs */ }
+  /* ---------------- home: static towns row ---------------- */
   function townsRow() {
     if (document.querySelector(".co-towns")) return;
     var el = find("serving owner-led businesses across the stateline", 60000) || find("south beloit", 60000);
@@ -128,7 +113,6 @@
       '<span style="font-family:\'Inter Tight\',sans-serif;font-weight:700;font-size:19px">Janesville</span></div>';
     strip.parentElement.insertBefore(towns, strip);
   }
-  function hideToy() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function homeCalc() {
     var card = find("the monthly leak", 300);
     if (!card || document.querySelector(".co-calc")) return;
@@ -236,7 +220,6 @@
   }
 
   /* ---------------- contact ---------------- */
-  function hideTaking() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function contactFixes() {
     var a1 = find("get a clear starting point", 200);
     if (a1 && !document.querySelector(".co-next")) {
@@ -293,6 +276,9 @@
     var holder = document.createElement("div");
     holder.className = "co-tally";
     holder.innerHTML = '<iframe src="https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" title="Clockout — Free look request" style="border:0;background:transparent"></iframe>';
+    var fallback = document.createElement("p");
+    fallback.innerHTML = 'Trouble with the form? <a href="https://tally.so/r/e5QDAO">Open the form on Tally</a> or <a href="mailto:donovin@clockout.us">email Clockout</a>.';
+    holder.appendChild(fallback);
     wrap.parentElement.insertBefore(holder, wrap);
     hideContactForms();
   }
@@ -301,17 +287,21 @@
   function aboutStats() {
     var anchor = find("person doing the work", 200);
     if (!anchor || document.querySelector(".co-stats")) return;
-    var rowEl = climb(anchor, function (n) { return text(n).indexOf("815") !== -1 && n.querySelectorAll("*").length < 300; }, 7);
     var wrap = document.createElement("div");
     wrap.className = "co-block"; wrap.style.cssText = "padding:8px 24px";
     wrap.innerHTML = statsHTML().replace("co-stats", "co-stats co-stats-light");
-    rowEl.parentElement.insertBefore(wrap, rowEl);
-    hide(rowEl);
+    /* The pre-strip page keeps each number card visible and hides only the
+       "person doing the work" label wrapper, with the stats block inserted
+       where that label sat (after the card's "1"). Reproduce that placement:
+       inserting before the whole card changes the text order and the height. */
+    var labelEl = anchor;
+    while (labelEl.parentElement && text(labelEl.parentElement).toLowerCase() === "person doing the work") labelEl = labelEl.parentElement;
+    labelEl.parentElement.insertBefore(wrap, labelEl);
+    hide(labelEl);
   }
-  function hideAboutGrid() { /* hotfix: climb-hide disabled — see hideTicker note */ }
   function aboutBackground() {
     if (document.querySelector(".co-about")) return;
-    var anchor = find("meet your builder", 300) || document.querySelector('[data-framer-name="Backer Names"]') || find("strength over struggle", 400);
+    var anchor = find("meet your builder", 300) || find("strength over struggle", 400);
     if (!anchor) return;
     var host = climb(anchor, function (n) { return n.offsetHeight > 150; }, 5);
     var block = document.createElement("div");
@@ -322,6 +312,8 @@
       "<p>Donovin Sims played college baseball at Northern Illinois University, then worked in product operations at Uber and digital product at Walgreens &mdash; the kind of jobs where a broken process costs real money by the hour. He's been building with AI since 2022, sits on the board of Strength Over Struggle in Beloit, Wisconsin, and now does the same process work for owner-led businesses around Roscoe and the Stateline.</p>" +
       "<p>Clockout is new, and I won't pretend otherwise. That's the trade in your favor: product experience from Uber and Walgreens, no agency layers, and a founder whose reputation rides on every job. While I'm building the client list, each project gets my full attention &mdash; there is no junior team to hand you to.</p>" +
       '<div class="co-direct">EMAIL &nbsp;<a href="mailto:donovin@clockout.us">donovin@clockout.us</a><br>CALL OR TEXT &nbsp;<a href="tel:+16087131651">(608) 713-1651</a></div></div>';
+    host.parentElement.classList.add("co-about-host");
+    host.classList.add("co-about-next");
     host.parentElement.insertBefore(block, host);
   }
 
@@ -376,54 +368,72 @@
 
   /* ---------------- global: footer newsletter -> bridge ---------------- */
   function wireNewsletter() {
-    var forms = Array.prototype.slice.call(document.querySelectorAll("footer form")).filter(function (form) {
-      return !!form.querySelector('input[type="email"], input[name*="mail" i]');
+    var foot = document.querySelector("footer");
+    if (!foot) return;
+    foot.querySelectorAll("form").forEach(wireNewsletterForm);
+  }
+  function wireNewsletterForm(form) {
+    if (!form || form.hasAttribute("data-co-wired")) return;
+    var email = form.querySelector('input[type="email"], input[name*="mail" i]');
+    if (!email) return;
+    form.setAttribute("data-co-wired", "1");
+    form.setAttribute("novalidate", "");
+    var hpWrap = document.createElement("div");
+    hpWrap.setAttribute("aria-hidden", "true");
+    hpWrap.style.cssText = "position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden";
+    ["website", "company", "title"].forEach(function (n) {
+      var i = document.createElement("input");
+      i.type = "text"; i.name = n; i.tabIndex = -1; i.autocomplete = "off";
+      hpWrap.appendChild(i);
     });
-    forms.forEach(function (form) {
-      if (form.hasAttribute("data-co-wired")) return;
-      var email = form.querySelector('input[type="email"], input[name*="mail" i]');
-      form.setAttribute("data-co-wired", "1");
-      form.setAttribute("novalidate", "");
-      var hpWrap = document.createElement("div");
-      hpWrap.setAttribute("aria-hidden", "true");
-      hpWrap.style.cssText = "position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden";
-      ["website", "company", "title"].forEach(function (n) {
-        var i = document.createElement("input");
-        i.type = "text"; i.name = n; i.tabIndex = -1; i.autocomplete = "off";
-        hpWrap.appendChild(i);
-      });
-      form.appendChild(hpWrap);
-      var msg = document.createElement("p");
-      msg.className = "co-nl-msg"; msg.setAttribute("role", "status");
-      form.appendChild(msg);
-      function hp(n) { var i = form.querySelector('input[name="' + n + '"]'); return i ? i.value : ""; }
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var em = (email.value || "").trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "That email doesn't look right — check it and try again."; return; }
-        var btn = form.querySelector('button[type="submit"], input[type="submit"], button');
-        if (btn) btn.disabled = true;
-        msg.textContent = "One moment…";
-        fetch("https://whop-kit-bridge.emaildonovin.workers.dev/subscribe", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: em, website: hp("website"), company: hp("company"), title: hp("title") })
-        }).then(function (r) { return r.json().catch(function () { return {}; }); })
-          .then(function (d) {
-            if (btn) btn.disabled = false;
-            if (d && d.ok) { msg.textContent = "Almost done — check your inbox and click the confirmation link to finish subscribing."; form.reset(); }
-            else if (d && d.error === "already_subscribed") { msg.textContent = "You're already on the list."; }
-            else if (d && d.error === "invalid_email") { msg.textContent = "That email doesn't look right — check it and try again."; }
-            else { msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; }
-          })
-          .catch(function () { if (btn) btn.disabled = false; msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; });
-      });
+    form.appendChild(hpWrap);
+    var msg = document.createElement("p");
+    msg.className = "co-nl-msg"; msg.setAttribute("role", "status");
+    form.appendChild(msg);
+    msg.id = "co-newsletter-status-" + (Array.from(document.forms).indexOf(form) + 1);
+    email.setAttribute("aria-describedby", [email.getAttribute("aria-describedby"), msg.id].filter(Boolean).join(" "));
+    var pending = false;
+    function invalidEmail() {
+      email.setAttribute("aria-invalid", "true");
+      msg.textContent = "That email doesn't look right — check it and try again.";
+    }
+    email.addEventListener("input", function () { email.removeAttribute("aria-invalid"); });
+    function hp(n) { var i = form.querySelector('input[name="' + n + '"]'); return i ? i.value : ""; }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (pending) return;
+      var em = (email.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { invalidEmail(); email.focus(); return; }
+      var btn = form.querySelector('button[type="submit"], input[type="submit"], button');
+      pending = true;
+      if (btn) btn.disabled = true;
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 10000);
+      msg.textContent = "One moment…";
+      fetch("https://whop-kit-bridge.emaildonovin.workers.dev/subscribe", {
+        method: "POST", signal: controller.signal, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: em, website: hp("website"), company: hp("company"), title: hp("title") })
+      }).then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body }; }); })
+        .then(function (response) {
+          var d = response.body;
+          if (response.ok && d && d.ok === true) { msg.textContent = "Almost done — check your inbox and click the confirmation link to finish subscribing."; form.reset(); }
+          else if (d && d.error === "already_subscribed") { msg.textContent = "You're already on the list."; }
+          else if (d && d.error === "invalid_email") { invalidEmail(); }
+          else { msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; }
+        })
+        .catch(function () { msg.textContent = "Something hiccuped. Try again in a moment — or just email donovin@clockout.us."; })
+        .finally(function () {
+          clearTimeout(timeout);
+          pending = false;
+          if (btn) btn.disabled = false;
+        });
     });
   }
 
   function founderAvatar() {
     /* Home founder quote: swap the "DS" monogram in the exact Avatar node for
        the founder photo. Content swap only — no climbing, no hiding. */
-    var av = document.querySelector('[data-framer-name="Avatar"]');
+    var av = document.getElementById("co-avatar");
     if (!av || av.querySelector("img.co-founder-photo")) return;
     if (text(av) !== "DS") return;
     av.style.overflow = "hidden";
@@ -431,16 +441,13 @@
   }
 
   /* ---------------- runner ---------------- */
+  function pagePath() { return location.pathname.replace(/^\/m(?=\/|$)/, "") || "/"; }
   function hides() {
-    var path = location.pathname;
-    if (path === "/" || /index/.test(path)) { $(hideTicker); $(hideToy); }
-    if (/about/.test(path)) { $(hideAboutGrid); $(aboutBackground); }
-    if (/contact/.test(path)) { $(hideTaking); $(contactTally); }
-    if (/blog/.test(path)) $(blogDedupe);
+    if (/blog/.test(pagePath())) $(blogDedupe);
     $(footerWm);
   }
   function run() {
-    var path = location.pathname;
+    var path = pagePath();
     $(banner);
     $(footerLink);
     $(wireNewsletter);
@@ -450,7 +457,6 @@
     if (/how-it-works/.test(path)) { $(hiwLedger); }
     if (path === "/" || /index/.test(path)) { $(townsRow); $(homeCalc); $(homeMeasure); $(founderAvatar); }
     hides();
-    $(faqFirst);
   }
   document.addEventListener("DOMContentLoaded", function () {
     run();
@@ -462,12 +468,3 @@
   });
 })();
 
-/* Shared audit refinements, also used by the editorial pages. */
-(function () {
-  if (document.getElementById('co-quality-script')) return;
-  var script = document.createElement('script');
-  script.id = 'co-quality-script';
-  script.src = '/assets/js/quality.js';
-  script.defer = true;
-  document.head.appendChild(script);
-})();

@@ -1,24 +1,18 @@
 {
-  "rewrites": [
-    {
-      "source": "/contact",
-      "destination": "/subpages/contact.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/subpages/about.html"
-    },
-    {
-      "source": "/services",
-      "destination": "/subpages/services.html"
-    },
-    {
-      "source": "/how-it-works",
-      "destination": "/subpages/how-it-works.html"
-    },
-    {
-      "source": "/privacy",
-      "destination": "/subpages/privacy.html"
-    }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/m/subpages/blog_:slug.html", "destination": "/blog/:slug", "permanent": true },
+    { "source": "/m/subpages/blog.html", "destination": "/blog", "permanent": true },
+    { "source": "/m/subpages/index.html", "destination": "/", "permanent": true },
+    { "source": "/m/subpages/:page.html", "destination": "/:page", "permanent": true },
+    { "source": "/m/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/m", "destination": "/", "permanent": true },
+    { "source": "/subpages/blog_:slug.html", "destination": "/blog/:slug", "permanent": true },
+    { "source": "/subpages/blog.html", "destination": "/blog", "permanent": true },
+    { "source": "/subpages/blog_:slug", "destination": "/blog/:slug", "permanent": true },
+    { "source": "/subpages/:page.html", "destination": "/:page", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
   ]
 }

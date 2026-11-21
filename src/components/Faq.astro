@@ -1,0 +1,35 @@
+---
+interface Props {
+  items: { q: string; a: string }[];
+  top?: boolean;
+}
+
+const { items, top = false } = Astro.props;
+
+/* One prefix per component instance: two <Faq> blocks on a page must not
+   share ids, or aria-controls points at the wrong answer. */
+const uid = Math.random().toString(36).slice(2, 8);
+---
+
+<div class:list={['tsl-faq', top && 'is-top']}>
+  {
+    items.map((item, i) => (
+      <div class="tsl-faq_item">
+        <button
+          class="tsl-faq_q"
+          type="button"
+          aria-expanded="false"
+          aria-controls={`faq-${uid}-${i}-a`}
+        >
+          <span>{item.q}</span>
+          <span class="tsl-faq_icon" aria-hidden="true" />
+        </button>
+        <div class="tsl-faq_a" id={`faq-${uid}-${i}-a`} hidden>
+          <div>
+            <p>{item.a}</p>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

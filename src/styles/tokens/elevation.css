@@ -1,0 +1,9 @@
+/* Elevation tokens. Used only where a surface genuinely floats over the
+   page — the dropdown skin. The 1px-gap grids and hairline borders elsewhere
+   are the site's visual identity and deliberately stay flat. */
+
+:root {
+  --shadow-1: 0 1px 2px rgba(11, 11, 13, 0.06), 0 1px 1px rgba(11, 11, 13, 0.04);
+  --shadow-2: 0 6px 16px rgba(11, 11, 13, 0.08), 0 2px 4px rgba(11, 11, 13, 0.05);
+  --shadow-3: 0 18px 40px rgba(11, 11, 13, 0.12), 0 6px 12px rgba(11, 11, 13, 0.06);
+}

@@ -1,0 +1,234 @@
+---
+// Ported from the site's own tsl-nav markup. The dropdowns are presentational
+// data only; behaviour lives in scripts/ui.ts.
+const chev = 'M1.5 3 4 5.5 6.5 3';
+
+const groups = [
+  {
+    id: 'services',
+    label: 'Services',
+    columns: [
+      {
+        label: 'Services',
+        links: [
+          {
+            href: '/services',
+            title: 'Services',
+            text: 'Fix the step that’s slowing you down.',
+            icon: '<path d="M8 2 14 5 8 8 2 5Z"/><path d="m2 8 6 3 6-3M2 11l6 3 6-3"/>',
+          },
+          {
+            href: '/services#how',
+            title: 'How it works',
+            text: 'Give every inquiry a clear next step.',
+            icon: '<rect x="2.5" y="2.5" width="4.5" height="4.5"/><rect x="9" y="2.5" width="4.5" height="4.5"/><rect x="2.5" y="9" width="4.5" height="4.5"/><rect x="9" y="9" width="4.5" height="4.5"/>',
+          },
+          {
+            href: '/how-it-works',
+            title: 'Working together',
+            text: 'Start free. Approve any paid work first.',
+            icon: '<path d="M2.5 11a5.5 5.5 0 0 1 11 0"/><path d="M8 11 10.5 7"/>',
+          },
+        ],
+      },
+    ],
+    feature: {
+      href: '/contact',
+      tag: 'Start here',
+      title: 'Find my bottleneck',
+      text: 'Keep your written fix-first list. No obligation.',
+    },
+  },
+  {
+    id: 'company',
+    label: 'Company',
+    columns: [
+      {
+        label: 'Company',
+        links: [
+          {
+            href: '/about',
+            title: 'About',
+            text: 'Meet the person who builds your fix.',
+            icon: '<path d="M8 1.5 13.5 4.6v6.8L8 14.5 2.5 11.4V4.6Z"/><path d="M2.5 4.6 8 7.7l5.5-3.1M8 7.7v6.8"/>',
+          },
+          {
+            href: '/contact',
+            title: 'Contact',
+            text: 'Talk directly to Donovin. Start with what’s stuck.',
+            icon: '<rect x="2" y="3.5" width="12" height="9"/><path d="m2 4 6 5 6-5"/>',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'resources',
+    label: 'Resources',
+    columns: [
+      {
+        label: 'Read',
+        links: [
+          {
+            href: '/blog',
+            title: 'Blog',
+            text: 'Practical fixes for less chasing and admin.',
+            icon: '<path d="M3.5 2h6l3 3v9h-9z"/><path d="M9.5 2v3h3M6 8.5h4M6 11h3"/>',
+          },
+        ],
+      },
+      {
+        label: 'Start',
+        links: [
+          {
+            href: '/contact',
+            title: 'Free look',
+            text: 'Find your starting point at no charge.',
+            icon: '<circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.4M8 11.3v.2"/>',
+          },
+          {
+            href: '/how-it-works',
+            title: 'How it works',
+            text: 'See what’s included before you commit.',
+            icon: '<rect x="2" y="3" width="12" height="11"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/>',
+          },
+        ],
+      },
+    ],
+    feature: {
+      href: '/blog',
+      tag: 'The blog',
+      title: 'Fixes you can use',
+      text: 'Missed inquiries, messy handoffs, and AI with limits.',
+    },
+  },
+];
+
+const cube = '<path d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.8 6.25V15.75L11 20.5V11M19.2 6.25V15.75L11 20.5" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/>';
+const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-width="1.2"/>';
+---
+
+<header class="tsl-nav" data-nav>
+  <div class="tsl-nav_wrap">
+    <div class="tsl-nav_container">
+      <div class="tsl-nav_inner">
+        <a class="tsl-logo" href="/" aria-label="Clockout home">
+          <svg viewBox="0 0 22 22" fill="none" aria-hidden="true" set:html={cube} />
+          clockout
+        </a>
+
+        <nav class="tsl-dd" aria-label="Primary" data-dd>
+          <span class="tsl-dd_hl" aria-hidden="true"></span>
+          {groups.map((g) => (
+            <button
+              type="button"
+              class="tsl-dd_item"
+              data-item={g.id}
+              aria-expanded="false"
+              aria-controls={`dd-${g.id}`}
+            >
+              {g.label}
+              <svg class="tsl-dd_chev" viewBox="0 0 8 8" aria-hidden="true"><path d={chev} fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+            </button>
+          ))}
+        </nav>
+
+        <div class="tsl-nav_actions">
+          <a class="tsl-nav_signin" href="/contact">Contact</a>
+          <a class="tsl-btn is-secondary" href="/contact">
+            Find my bottleneck
+            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+          </a>
+          <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+
+        <div class="tsl-dd_drop" data-dd-drop>
+          <span class="tsl-dd_bridge"></span>
+          <div class="tsl-dd_skin">
+            {groups.map((g) => (
+              <div class="tsl-dd_panel" data-panel={g.id} id={`dd-${g.id}`} aria-hidden="true">
+                {g.columns.map((col) => (
+                  <div class="tsl-dd_col">
+                    <div class="tsl-dd_label">
+                      <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M6 .8 10.6 3.4 6 6 1.4 3.4Z" fill="#2337FF" />
+                        <path d="M1.4 3.4V8.6L6 11.2V6M10.6 3.4V8.6L6 11.2" fill="none" stroke="#0B0B0D" stroke-width="1" />
+                      </svg>
+                      {col.label}
+                    </div>
+                    {col.links.map((l) => (
+                      <a class="tsl-dd_link" href={l.href}>
+                        <span class="tsl-dd_tile">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
+                        </span>
+                        <span class="tsl-dd_copy">
+                          <span class="tsl-dd_title">{l.title}</span>
+                          <span class="tsl-dd_text">{l.text}</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                ))}
+                {g.feature && (
+                  <a class="tsl-dd_feature" href={g.feature.href}>
+                    <svg viewBox="0 0 220 96" aria-hidden="true">
+                      {[0, 1, 2].map((i) => (
+                        <>
+                          <path d={`M66 ${62 - i * 18} l44 -22 l44 22 l-44 22z`} fill={i === 2 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-linejoin="round" />
+                          <path d={`M66 ${62 - i * 18} v14 l44 22 v-14z`} fill="#F0F0EE" stroke="#0B0B0D" stroke-linejoin="round" />
+                          <path d={`M110 ${84 - i * 18} v14 l44 -22 v-14z`} fill="#DFDFDB" stroke="#0B0B0D" stroke-linejoin="round" />
+                        </>
+                      ))}
+                    </svg>
+                    <span>
+                      <span class="tsl-dd_tag"><span class="tsl-dd_dot"></span>{g.feature.tag}</span>
+                      <span class="tsl-dd_title">{g.feature.title}</span>
+                      <span class="tsl-dd_text">{g.feature.text}</span>
+                    </span>
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="tsl-nav_panel" id="tslNavPanel">
+        <div>
+          <div class="tsl-nav_panel-inner">
+            {groups.map((g) => (
+              <>
+                <button type="button" class="tsl-dd_mrow" aria-expanded="false">
+                  {g.label}
+                  <svg class="tsl-dd_chev" viewBox="0 0 8 8" aria-hidden="true"><path d={chev} fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+                </button>
+                <div class="tsl-dd_mlist" aria-hidden="true">
+                  <div>
+                    <div class="tsl-dd_mgrid">
+                      {g.columns.flatMap((c) =>
+                        c.links.map((l) => (
+                          <a class="tsl-dd_mlink" href={l.href}>
+                            <span class="tsl-dd_tile">
+                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
+                            </span>
+                            <span>{l.title}</span>
+                          </a>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </>
+            ))}
+            <a class="tsl-btn is-secondary" href="/contact">
+              Find my bottleneck
+              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

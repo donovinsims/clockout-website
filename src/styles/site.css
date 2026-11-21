@@ -622,6 +622,9 @@ h4 {
 .night .sec_tab {
   color: #8e8e96;
 }
+.night .sec_aside {
+  color: #b9b9c0;
+}
 .night .sec_tab::after {
   background: rgba(255, 255, 255, 0.18);
 }
@@ -1122,7 +1125,7 @@ h4 {
   font-size: 1rem;
   color: var(--ink);
   background: #fff;
-  border: 1px solid var(--line2);
+  border: 1px solid #8d8d95;
   border-radius: 0;
   padding: 0.75rem 0.875rem;
   height: 2.75rem;
@@ -1189,6 +1192,9 @@ h4 {
 }
 .footer_news .field {
   flex-direction: column;
+}
+.footer_news input[type='email'] {
+  border-color: #8d8d95;
 }
 .footer_news .field .tsl-btn {
   width: 100%;

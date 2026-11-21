@@ -943,8 +943,7 @@ h4 {
 .posts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--line), inset 1px 0 0 var(--line);
 }
 .post {
   display: grid;
@@ -1168,8 +1167,9 @@ h4 {
     flex-direction: column;
   }
   .news .field .tsl-btn {
-    width: 100%;
+    width: calc(100% - 8px);
     justify-content: center;
+    padding-inline: 0.5rem;
   }
 }
 
@@ -1197,8 +1197,9 @@ h4 {
   border-color: #8d8d95;
 }
 .footer_news .field .tsl-btn {
-  width: 100%;
+  width: calc(100% - 8px);
   justify-content: center;
+  padding-inline: 0.5rem;
 }
 .footer_links {
   display: grid;

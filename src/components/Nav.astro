@@ -159,7 +159,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                       {col.label}
                     </div>
                     {col.links.map((l) => (
-                      <a class="tsl-dd_link" href={l.href} tabindex="-1">
+                      <a class="tsl-dd_link" href={l.href}>
                         <span class="tsl-dd_tile">
                           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
                         </span>
@@ -172,7 +172,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                   </div>
                 ))}
                 {g.feature && (
-                  <a class="tsl-dd_feature" href={g.feature.href} tabindex="-1">
+                  <a class="tsl-dd_feature" href={g.feature.href}>
                     <svg viewBox="0 0 220 96" aria-hidden="true">
                       {[0, 1, 2].map((i) => (
                         <>
@@ -209,7 +209,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                     <div class="tsl-dd_mgrid">
                       {g.columns.flatMap((c) =>
                         c.links.map((l) => (
-                          <a class="tsl-dd_mlink" href={l.href} tabindex="-1">
+                          <a class="tsl-dd_mlink" href={l.href}>
                             <span class="tsl-dd_tile">
                               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
                             </span>

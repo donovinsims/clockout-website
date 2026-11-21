@@ -3,19 +3,22 @@
    system.css, ported from the site's own tsl-* styles. This file is the
    page-level grid: container widths, section rhythm, headings and cards. */
 
+@import './tokens/colors.css';
+
 :root {
-  --ink: #0b0b0d;
-  --ink2: #47474e;
-  --muted: #66666f;
-  --faint: #6c6c75;
-  --paper: #ffffff;
-  --wash: #f5f5f3;
-  --surface: #f0f1f5;
-  --line: rgba(11, 11, 13, 0.085);
-  --line2: rgba(11, 11, 13, 0.22);
-  --blue: #2337ff;
-  --blue2: #1322c4;
-  --blue3: #5767ff;
+  /* Legacy color aliases — map to semantic tokens */
+  --ink: var(--text-primary);
+  --ink2: var(--text-secondary);
+  --muted: var(--text-tertiary);
+  --faint: var(--neutral-400);
+  --paper: var(--bg-primary);
+  --wash: var(--bg-secondary);
+  --surface: var(--bg-tertiary);
+  --line: var(--border-subtle);
+  --line2: var(--border-default);
+  --blue: var(--action-primary);
+  --blue2: var(--action-active);
+  --blue3: var(--blue-300);
   --nav-h: 4rem;
   --max: 82rem;
 

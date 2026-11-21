@@ -57,6 +57,8 @@ const canonical = new URL(path ?? Astro.url.pathname, site).href;
     <Footer />
     <script>
       import '../scripts/ui.ts';
+      import { initAnalytics } from '../scripts/analytics.ts';
+      initAnalytics();
     </script>
   </body>
 </html>

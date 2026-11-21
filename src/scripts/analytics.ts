@@ -1,11 +1,14 @@
 /* Funnel measurement, off unless the site is built with PUBLIC_GA4_ID.
    Two events only, both observable from the page itself:
-   - cta_click  : a real click on a .tsl-btn link
-   - form_start : the first interaction inside the Tally embed container
-   There is deliberately no generate_lead: the Tally iframe exposes no
-   completion signal, and a click or an iframe load is not a submission. */
+   - cta_click   : a real click on a .tsl-btn link
+   - form_submit : a verified Tally.FormSubmitted postMessage from the
+                   Clockout free-look form, not a click or an iframe load
+   There is deliberately no generate_lead: a submission is not a qualified
+   lead, and the site has no evidence that it is one. */
 
 const id = import.meta.env.PUBLIC_GA4_ID as string | undefined;
+const TALLY_ORIGIN = 'https://tally.so';
+const TALLY_FORM_ID = 'e5QDAO';
 
 export function initAnalytics() {
   if (!id) return;
@@ -38,14 +41,28 @@ export function initAnalytics() {
     });
   });
 
-  const form = document.querySelector('[data-tally]');
-  if (!form) return;
-  let started = false;
-  const start = () => {
-    if (started) return;
-    started = true;
-    gtag('event', 'form_start', { page: location.pathname });
-  };
-  form.addEventListener('focusin', start, { once: true });
-  form.addEventListener('pointerdown', start, { once: true });
+  /* Tally embeds are cross-origin iframes. The only supported signals are
+     its postMessage events; focus/pointer listeners on the wrapper cannot
+     see anything that happens inside the form. */
+  let submitted = false;
+  window.addEventListener('message', (event) => {
+    if (event.origin !== TALLY_ORIGIN) return;
+    if (typeof event.data !== 'string' || !event.data.includes('Tally.FormSubmitted')) return;
+
+    let parsed: { payload?: { formId?: string }; formId?: string } | null = null;
+    try {
+      parsed = JSON.parse(event.data) as { payload?: { formId?: string }; formId?: string };
+    } catch {
+      return;
+    }
+    const formId = parsed?.payload?.formId ?? parsed?.formId;
+    if (formId !== TALLY_FORM_ID) return;
+    if (submitted) return;
+
+    submitted = true;
+    gtag('event', 'form_submit', {
+      page: location.pathname,
+      form: 'free_look',
+    });
+  });
 }

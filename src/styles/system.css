@@ -133,9 +133,8 @@
 @media (prefers-reduced-motion:reduce){.tsl-marquee_track{animation:none}}
 .tsl-stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4rem;font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif}
 .tsl-stack_list{display:grid}
-.tsl-stack_item{min-height:62vh;display:grid;align-content:center;gap:1rem;padding-block:2rem;border-top:1px solid rgba(11,11,13,.085);opacity:.35;transition:opacity .5s cubic-bezier(.2,.7,.1,1)}
+.tsl-stack_item{min-height:62vh;display:grid;align-content:center;gap:1rem;padding-block:2rem;border-top:1px solid rgba(11,11,13,.085)}
 .tsl-stack_item:first-child{border-top:0}
-.tsl-stack_item.is-active{opacity:1}
 .tsl-stack_num{color:var(--faint);font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:.6875rem;line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5}
 .tsl-stack_item.is-active .tsl-stack_num{color:#2337FF}
 .tsl-stack_h{margin:0;font-family:"Fraunces", "Iowan Old Style", "Times New Roman", serif;font-weight:360;font-variation-settings:"opsz" 72, "SOFT" 0, "WONK" 0;font-size:1.5rem;line-height:120%;letter-spacing:-.02em;text-wrap:balance;color:#0B0B0D}

@@ -1,0 +1,435 @@
+---
+interface Props {
+  scene:
+    | 'bottleneck'
+    | 'stack'
+    | 'phases'
+    | 'capture'
+    | 'followup'
+    | 'booking'
+    | 'details';
+  class?: string;
+}
+
+const { scene, class: className } = Astro.props;
+
+const C = Math.cos(Math.PI / 6);
+type Tone = 'white' | 'blue' | 'ghost';
+type Face = { pts: string; tone: Tone; part: 0 | 1 | 2 };
+
+/* One block = one job. The top face is centred on (px, py); the block is s tall. */
+function cube(px: number, py: number, s: number, tone: Tone = 'white'): Face[] {
+  const top = [
+    [px, py - s / 2],
+    [px + C * s, py],
+    [px, py + s / 2],
+    [px - C * s, py],
+  ];
+  const bottom: [number, number] = [px, py + s / 2];
+  const left: [number, number] = [px - C * s, py];
+  const right: [number, number] = [px + C * s, py];
+  const pts = (arr: number[][]) => arr.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  return [
+    { pts: pts(top), tone, part: 0 },
+    { pts: pts([left, bottom, [bottom[0], bottom[1] + s], [left[0], left[1] + s]]), tone, part: 1 },
+    { pts: pts([right, bottom, [bottom[0], bottom[1] + s], [right[0], right[1] + s]]), tone, part: 2 },
+  ];
+}
+
+function fill(tone: Tone, part: number) {
+  if (tone === 'ghost') return 'none';
+  if (tone === 'blue') return ['#5767FF', '#2337FF', '#1322C4'][part];
+  return ['#FFFFFF', '#F0F0EE', '#DFDFDB'][part];
+}
+
+const viewBox =
+  scene === 'stack' ? '0 0 420 420' : scene === 'bottleneck' || scene === 'phases' ? '0 0 560 420' : '0 0 160 100';
+const gridId = `wa-grid-${scene}`;
+
+/* --- hero: one job moving through four stages, with a pile at one gate --- */
+const bottleneckCubes = [
+  ...cube(88, 250, 20),
+  ...cube(124, 250, 20),
+  ...cube(150, 250, 20),
+  ...cube(185, 250, 20),
+  ...cube(150, 230, 20),
+  ...cube(185, 230, 20),
+  ...cube(167, 210, 20),
+  ...cube(248, 250, 20, 'blue'),
+  ...cube(332, 250, 20),
+  ...cube(420, 250, 20),
+  ...cube(505, 250, 20),
+];
+const stations = [
+  { x: 88, label: 'CALL' },
+  { x: 230, label: 'QUOTE' },
+  { x: 350, label: 'JOB' },
+  { x: 470, label: 'INVOICE' },
+];
+
+/* --- stack: the job moving through the four phases of the engagement --- */
+const stackStages = [
+  { y: 95, n: '01', kind: 'find' },
+  { y: 170, n: '02', kind: 'remove' },
+  { y: 245, n: '03', kind: 'automate' },
+  { y: 320, n: '04', kind: 'handoff' },
+] as const;
+
+/* --- how it works: before / fix / after --- */
+const beforeCubes = [
+  ...cube(105, 260, 18),
+  ...cube(105, 237, 18),
+  ...cube(105, 214, 18),
+  ...cube(105, 191, 18),
+  ...cube(105, 168, 18),
+];
+const fixCubes = [...cube(280, 240, 18), ...cube(280, 190, 18), ...cube(280, 140, 18), ...cube(280, 292, 18, 'ghost')];
+const afterCubes = [...cube(400, 240, 18), ...cube(440, 240, 18, 'blue'), ...cube(480, 240, 18)];
+
+/* --- services: four small, specific scenes --- */
+const captureCube = cube(80, 62, 16, 'blue');
+const followCubes = [...cube(64, 66, 14), ...cube(88, 66, 14), ...cube(76, 50, 14, 'blue')];
+const bookingCube = cube(80, 54, 16, 'blue');
+const detailsCube = cube(80, 56, 16, 'blue');
+---
+
+<svg class:list={['wa', className]} viewBox={viewBox} fill="none" aria-hidden="true">
+  {
+    (scene === 'bottleneck' || scene === 'phases' || scene === 'stack') && (
+      <>
+        <defs>
+          <pattern id={gridId} width="23" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <path d="M23 0H0V23" stroke="rgba(11,11,13,.09)" stroke-width="1" fill="none" />
+          </pattern>
+        </defs>
+        <rect
+          x={scene === 'stack' ? 16 : 22}
+          y={scene === 'stack' ? 16 : 34}
+          width={scene === 'stack' ? 388 : 516}
+          height={scene === 'stack' ? 388 : 342}
+          fill={`url(#${gridId})`}
+          opacity=".75"
+        />
+      </>
+    )
+  }
+
+  {
+    scene === 'bottleneck' && (
+      <>
+        <path d="M40 285h480" stroke="#0B0B0D" stroke-width="1" opacity=".22" />
+        <path d="M514 281l6 4-6 4" stroke="#0B0B0D" stroke-width="1" opacity=".4" />
+
+        {stations.map((s) => (
+          <g>
+            <path d={`M${s.x} 224v61`} stroke="#0B0B0D" stroke-width="1" opacity=".5" />
+            <path d={`M${s.x - 7} 224h14`} stroke="#0B0B0D" stroke-width="1" opacity=".5" />
+            <text x={s.x} y="318" text-anchor="middle" class="wa-label">
+              {s.label}
+            </text>
+          </g>
+        ))}
+
+        {bottleneckCubes.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke="#0B0B0D"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        ))}
+
+        <g>
+          <rect x="150" y="144" width="66" height="22" fill="#F3F3F1" stroke="#0B0B0D" stroke-width=".9" />
+          <text x="183" y="159" text-anchor="middle" class="wa-label wa-label--ink">
+            STUCK
+          </text>
+          <path d="M183 166v26" stroke="#0B0B0D" stroke-width=".9" stroke-dasharray="3 3" />
+        </g>
+
+        <path d="M264 250h38" stroke="#2337FF" stroke-width="1.4" />
+        <path d="M298 246l4 4-4 4" stroke="#2337FF" stroke-width="1.4" />
+        <text x="52" y="52" class="wa-label wa-label--faint">
+          ONE JOB · FOUR STAGES
+        </text>
+        <text x="52" y="70" class="wa-label wa-label--faint">
+          WORK IN →
+        </text>
+        <text x="508" y="70" text-anchor="end" class="wa-label wa-label--faint">
+          → WORK OUT
+        </text>
+      </>
+    )
+  }
+
+  {
+    scene === 'stack' && (
+      <>
+        <path d="M210 365V62" stroke="rgba(11,11,13,.18)" stroke-width="1" />
+        {stackStages.map((stage, i) => (
+          <g class="wa-stage" data-flow-stage={i + 1}>
+            <text x="52" y={stage.y + 4} class="wa-label">
+              {stage.n}
+            </text>
+
+            {cube(232, stage.y, 24).map((f) => (
+              <polygon
+                class={`wa-${f.part === 0 ? 'top' : f.part === 1 ? 'left' : 'right'}`}
+                points={f.pts}
+                fill={fill(f.tone, f.part)}
+                stroke="#0B0B0D"
+                stroke-width="1.1"
+                stroke-linejoin="round"
+              />
+            ))}
+
+            <g class="wa-icon" stroke="#0B0B0D" fill="none" stroke-width="1.2" stroke-linecap="square">
+              {stage.kind === 'find' && (
+                <>
+                  <circle cx="118" cy={stage.y} r="12" />
+                  <path d={`M127 ${stage.y + 9}l8 8`} />
+                </>
+              )}
+              {stage.kind === 'remove' && (
+                <>
+                  <path d={`M108 ${stage.y - 10}h20v20h-20z`} stroke-dasharray="3 3" />
+                  <path d={`M126 ${stage.y - 14}l10 -10`} />
+                </>
+              )}
+              {stage.kind === 'automate' && (
+                <>
+                  <path d={`M104 ${stage.y - 10}a14 14 0 1 1 4 20`} />
+                  <path d={`M104 ${stage.y - 4}l-2 8 8 1`} />
+                </>
+              )}
+              {stage.kind === 'handoff' && (
+                <>
+                  <circle cx="112" cy={stage.y} r="6" />
+                  <path d={`M118 ${stage.y}h18m-6 0v6m-6-6v4`} />
+                </>
+              )}
+            </g>
+          </g>
+        ))}
+      </>
+    )
+  }
+
+  {
+    scene === 'phases' && (
+      <>
+        <text x="105" y="64" text-anchor="middle" class="wa-label wa-label--faint">
+          BEFORE
+        </text>
+        <text x="280" y="64" text-anchor="middle" class="wa-label wa-label--faint">
+          FIX
+        </text>
+        <text x="440" y="64" text-anchor="middle" class="wa-label wa-label--faint">
+          AFTER
+        </text>
+        <path d="M192 76v280M365 76v280" stroke="rgba(11,11,13,.12)" stroke-width="1" />
+
+        <path d="M78 302h54M78 302v-16M132 302v-16" stroke="#0B0B0D" stroke-width="1" opacity=".5" />
+        {beforeCubes.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke="#0B0B0D"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        ))}
+        <rect x="78" y="106" width="54" height="20" fill="#F3F3F1" stroke="#0B0B0D" stroke-width=".9" />
+        <text x="105" y="120" text-anchor="middle" class="wa-label wa-label--ink">
+          STUCK
+        </text>
+        <path d="M105 126v24" stroke="#0B0B0D" stroke-width=".9" stroke-dasharray="3 3" />
+        <text x="105" y="350" text-anchor="middle" class="wa-caption">
+          Work piles up.
+        </text>
+
+        {fixCubes.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke={f.tone === 'ghost' ? 'rgba(11,11,13,.45)' : '#0B0B0D'}
+            stroke-width="1.1"
+            stroke-linejoin="round"
+            stroke-dasharray={f.tone === 'ghost' ? '3 3' : undefined}
+          />
+        ))}
+        <path d="M298 292h16" stroke="#0B0B0D" stroke-width="1" opacity=".4" />
+        <path d="M312 288l5 4-5 4" stroke="#0B0B0D" stroke-width="1" opacity=".4" />
+        <text x="280" y="350" text-anchor="middle" class="wa-caption">
+          Remove what isn’t needed.
+        </text>
+
+        <path d="M390 240h10M428 240h6M458 240h10" stroke="#0B0B0D" stroke-width="1" opacity=".45" />
+        <path d="M396 236l5 4-5 4M464 236l5 4-5 4" stroke="#0B0B0D" stroke-width="1" opacity=".45" />
+        {afterCubes.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke="#0B0B0D"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        ))}
+        <text x="440" y="350" text-anchor="middle" class="wa-caption">
+          Work moves.
+        </text>
+      </>
+    )
+  }
+
+  {
+    scene === 'capture' && (
+      <>
+        <rect x="56" y="10" width="48" height="80" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M56 20h48M64 28h32M64 34h22" stroke="#0B0B0D" stroke-width="1.1" opacity=".55" />
+        <path d="M18 56h28" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M41 51l7 5-7 5" stroke="#0B0B0D" stroke-width="1.1" />
+        {captureCube.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke="#0B0B0D"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        ))}
+        <path d="M68 80h24" stroke="#0B0B0D" stroke-width="1.1" opacity=".4" />
+      </>
+    )
+  }
+
+  {
+    scene === 'followup' && (
+      <>
+        <path d="M38 52v30h84V52" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M38 52h16l5 7h42l5-7h14" stroke="#0B0B0D" stroke-width="1.1" opacity=".6" />
+        {followCubes.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke="#0B0B0D"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        ))}
+        <circle cx="128" cy="28" r="10" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M128 22v7l5 3" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M124 66h18" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M137 61l7 5-7 5" stroke="#0B0B0D" stroke-width="1.1" />
+      </>
+    )
+  }
+
+  {
+    scene === 'booking' && (
+      <>
+        <rect x="28" y="20" width="104" height="66" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M28 34h104M52 14v12M108 14v12" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M63 34v52M96 34v52M28 60h104" stroke="#0B0B0D" stroke-width="1.1" opacity=".3" />
+        {bookingCube.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke="#0B0B0D"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        ))}
+        <path d="M8 56h16" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M19 51l7 5-7 5" stroke="#0B0B0D" stroke-width="1.1" />
+      </>
+    )
+  }
+
+  {
+    scene === 'details' && (
+      <>
+        <rect x="10" y="40" width="30" height="22" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M10 47h30M17 53h14" stroke="#0B0B0D" stroke-width="1.1" opacity=".55" />
+        <rect x="65" y="12" width="30" height="26" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M65 20h30M72 6v9M88 6v9" stroke="#0B0B0D" stroke-width="1.1" />
+        <rect x="120" y="40" width="30" height="22" stroke="#0B0B0D" stroke-width="1.1" />
+        <path d="M127 47h16M127 53h11" stroke="#0B0B0D" stroke-width="1.1" opacity=".55" />
+        <path d="M40 51h20M95 42l20 9M85 32v10" stroke="#0B0B0D" stroke-width="1.1" opacity=".55" stroke-dasharray="2 3" />
+        {detailsCube.map((f) => (
+          <polygon
+            points={f.pts}
+            fill={fill(f.tone, f.part)}
+            stroke="#0B0B0D"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+        ))}
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .wa {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .wa-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    fill: var(--muted);
+    text-transform: uppercase;
+  }
+  .wa-label--faint {
+    fill: var(--faint);
+  }
+  .wa-label--ink {
+    fill: var(--ink);
+  }
+  .wa-caption {
+    font-family: var(--serif);
+    font-size: 13px;
+    fill: #47474e;
+  }
+  .wa-stage .wa-top {
+    fill: #ffffff;
+    transition: fill 200ms ease;
+  }
+  .wa-stage .wa-left {
+    fill: #f0f0ee;
+    transition: fill 200ms ease;
+  }
+  .wa-stage .wa-right {
+    fill: #dfdfdb;
+    transition: fill 200ms ease;
+  }
+  .wa-stage .wa-icon {
+    stroke: rgba(11, 11, 13, 0.35);
+    transition: stroke 200ms ease;
+  }
+  .wa-stage.is-on .wa-top {
+    fill: #5767ff;
+  }
+  .wa-stage.is-on .wa-left {
+    fill: #2337ff;
+  }
+  .wa-stage.is-on .wa-right {
+    fill: #1322c4;
+  }
+  .wa-stage.is-on .wa-icon {
+    stroke: var(--blue);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wa-stage .wa-top,
+    .wa-stage .wa-left,
+    .wa-stage .wa-right,
+    .wa-stage .wa-icon {
+      transition: none;
+    }
+  }
+</style>

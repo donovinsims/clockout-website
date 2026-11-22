@@ -80,8 +80,6 @@
   box-shadow:inset 0 0 0 1px rgba(11,11,13,.085);color:var(--text-primary);text-decoration:none;transition:box-shadow .2s}
 .tsl-dd_feature:hover{box-shadow:inset 0 0 0 1px rgba(11,11,13,.22)}
 .tsl-dd_feature>span{display:flex;flex-direction:column;gap:.25rem}
-.tsl-dd_feature svg{width:100%;height:5.5rem;overflow:visible;display:block;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
-.tsl-dd_feature:hover svg{transform:translateY(-4px)}
 .tsl-dd_tag{display:flex;align-items:center;gap:.4rem;margin-bottom:.25rem;font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:var(--text-xs);line-height:140%;letter-spacing:.04em;
   text-transform:uppercase;font-variation-settings:"wdth" 87.5;color:#47474E}
 .tsl-dd_dot{width:6px;height:6px;background:var(--action-primary);flex:none;animation:none}
@@ -143,14 +141,6 @@
 .tsl-chip{display:inline-flex;align-items:center;height:1.625rem;padding-inline:.5rem;border:1px solid rgba(11,11,13,.085);color:#47474E;font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:var(--text-xs);line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5}
 .tsl-stack_visual{position:sticky;top:6rem;height:calc(100vh - 8rem);max-height:46rem;display:grid;place-items:center}
 .tsl-stack_visual svg{width:100%;height:100%;max-width:100%;overflow:visible}
-.tsl-stack_tray .tray-top{fill:#FFFFFF;transition:fill .3s}
-.tsl-stack_tray .tray-left{fill:#F0F0EE;transition:fill .3s}
-.tsl-stack_tray .tray-right{fill:#DFDFDB;transition:fill .3s}
-.tsl-stack_tray .tray-num{fill:var(--faint);transition:fill .3s}
-.tsl-stack_tray.is-on .tray-top,.tsl-stack_tray.is-on .tray-left{fill:var(--action-primary)}
-.tsl-stack_tray.is-on .tray-right{fill:var(--action-active)}
-.tsl-stack_tray.is-on .tray-num{fill:#FFFFFF}
-@media (prefers-reduced-motion:reduce){.tsl-stack_tray .tray-top,.tsl-stack_tray .tray-left,.tsl-stack_tray .tray-right,.tsl-stack_tray .tray-num{transition:none}}
 @media (max-width:900px){.tsl-stack{grid-template-columns:minmax(0,1fr);gap:2rem}.tsl-stack_visual{display:none}.tsl-stack_item{min-height:auto;padding-block:1.5rem}}
 @media (prefers-reduced-motion:reduce){.tsl-stack_item{min-height:25vh}}
 .tsl-faq{font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;color:var(--text-primary)}

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
+import CategoryGlyph from '../../components/CategoryGlyph.astro';
 
 const posts = (await getCollection('blog'))
   .map((entry) => ({ ...entry, ...entry.data }))
@@ -16,6 +17,11 @@ const categories = ['All', ...new Set(posts.map((p) => p.category))];
 const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
 const readLabel = (entry: { readTime: number }) =>
   entry.readTime <= 3 ? 'Short note' : `${entry.readTime} min read`;
+
+// The glyph says what the note is about: calls, inquiries, scheduling, or flow.
+type GlyphKind = 'phone' | 'inbox' | 'calendar' | 'flow';
+const catKind = (category: string): GlyphKind =>
+  category === 'Practical AI' ? 'flow' : category === 'Operations' ? 'inbox' : category === 'Process' ? 'calendar' : 'phone';
 ---
 
 <Base
@@ -36,17 +42,6 @@ const readLabel = (entry: { readTime: number }) =>
         <p style="margin:0">
           <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">New here? Start with the free look →</a>
         </p>
-      </div>
-      <div class="blog_art" aria-hidden="true">
-        <svg viewBox="0 0 260 220" fill="none" style="width:100%;height:auto">
-          {[0, 1, 2].map((i) => (
-            <g transform={`translate(${40 + i * 40},${120 - i * 34})`}>
-              <path d="M0 0 l44 -22 l44 22 l-44 22z" fill={i === 2 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.1" />
-              <path d="M0 0 v20 l44 22 v-20z" fill={i === 2 ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.1" />
-              <path d="M44 22 v20 l44 -22 v-20z" fill={i === 2 ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.1" />
-            </g>
-          ))}
-        </svg>
       </div>
       </div>
     </div>
@@ -73,17 +68,7 @@ const readLabel = (entry: { readTime: number }) =>
         </div>
       </div>
       <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 240 200" fill="none" style="width:70%;height:auto">
-          {
-            [0, 1, 2, 3].map((i) => (
-              <g transform={`translate(${40 + i * 30},${130 - i * 22})`}>
-                <path d="M0 22 l34 -22 l34 22 l-34 22z" fill={i === 3 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.1" />
-                <path d="M0 22 v14 l34 22 v-14z" fill={i === 3 ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.1" />
-                <path d="M34 36 v14 l34 -22 v-14z" fill={i === 3 ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.1" />
-              </g>
-            ))
-          }
-        </svg>
+        <CategoryGlyph kind={catKind(featured.category)} size={140} />
       </div>
     </a>
 
@@ -109,10 +94,7 @@ const readLabel = (entry: { readTime: number }) =>
       {
         rest.map((post, i) => (
           <a class="post" href={`/blog/${slugOf(post)}`} data-post data-cat={post.category}>
-            <svg class="post_glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={`transform:rotate(${(i % 5) * 9 - 18}deg)`}>
-              <path d="M12 3 21 8 12 13 3 8Z" fill={i % 5 === 0 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.1" />
-              <path d="M3 8v8l9 5v-8M21 8v8l-9 5v-8" stroke="#0B0B0D" stroke-width="1.1" />
-            </svg>
+            <CategoryGlyph class="post_glyph" kind={catKind(post.category)} size={26} />
             <div class="post_meta">
               <span class="cat">{post.category}</span>
               <span class="dot">·</span>
@@ -155,7 +137,7 @@ const readLabel = (entry: { readTime: number }) =>
           <input type="text" name="company" tabindex="-1" autocomplete="one-time-code" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" />
         </div>
         <p class="status" data-status role="status" aria-live="polite"></p>
-        <p class="note">One useful email a month · Leave in one click</p>
+        <p class="note"><span>One useful email a month</span><span class="note_sep" aria-hidden="true"> · </span><span>Leave in one click</span></p>
       </form>
     </section>
   </div>
@@ -187,20 +169,8 @@ const readLabel = (entry: { readTime: number }) =>
     border-top: 1px solid var(--line);
   }
   .hero_in {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
-    align-items: center;
-  }
-  .blog_art {
-    padding-block: 2rem;
-  }
-  @media (max-width: 991px) {
-    .hero_in {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .blog_art {
-      display: none;
-    }
   }
   .see_fix {
     color: var(--blue);

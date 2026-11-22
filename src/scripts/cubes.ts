@@ -1,11 +1,8 @@
-/* Isometric canvas art: the footer wordmark and the homepage monolith.
-   Both are decorative, pause off-screen, and render a still frame when the
-   visitor asks for reduced motion. */
+/* Isometric canvas art: the footer wordmark. It draws CLOCKOUT from the same
+   cube geometry as the rest of the site, then stays still. */
 
 const COS30 = Math.cos(Math.PI / 6);
 const SIN30 = 0.5;
-
-type Cube = { x: number; y: number; z: number; tone: 0 | 1 | 2 | 3; lift: number };
 
 function project(x: number, y: number, z: number, s: number) {
   return { px: (x - y) * COS30 * s, py: (x + y) * SIN30 * s - z * s };
@@ -26,27 +23,21 @@ function drawCube(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
-  z: number,
   s: number,
-  lift: number,
-  top: string,
+  top = '#FFFFFF',
   left = '#F0F0EE',
   right = '#DFDFDB'
 ) {
-  const p = project(x, y, z, s);
-  const o = project(x + 1, y, z, s);
-  const q = project(x, y + 1, z, s);
-  const t = project(x + 1, y + 1, z, s);
-  const oy = project(x + 1, y, z - 1, s);
-  const qy = project(x, y + 1, z - 1, s);
-  const ty = project(x + 1, y + 1, z - 1, s);
-  const dy = -lift;
-  // top
-  face(ctx, [[p.px, p.py + dy], [o.px, o.py + dy], [t.px, t.py + dy], [q.px, q.py + dy]], top);
-  // left
-  face(ctx, [[q.px, q.py + dy], [t.px, t.py + dy], [ty.px, ty.py + dy], [qy.px, qy.py + dy]], left);
-  // right
-  face(ctx, [[o.px, o.py + dy], [t.px, t.py + dy], [ty.px, ty.py + dy], [oy.px, oy.py + dy]], right);
+  const p = project(x, y, 0, s);
+  const o = project(x + 1, y, 0, s);
+  const q = project(x, y + 1, 0, s);
+  const t = project(x + 1, y + 1, 0, s);
+  const oy = project(x + 1, y, -1, s);
+  const qy = project(x, y + 1, -1, s);
+  const ty = project(x + 1, y + 1, -1, s);
+  face(ctx, [[p.px, p.py], [o.px, o.py], [t.px, t.py], [q.px, q.py]], top);
+  face(ctx, [[q.px, q.py], [t.px, t.py], [ty.px, ty.py], [qy.px, qy.py]], left);
+  face(ctx, [[o.px, o.py], [t.px, t.py], [ty.px, ty.py], [oy.px, oy.py]], right);
 }
 
 function fit(canvas: HTMLCanvasElement) {
@@ -59,18 +50,29 @@ function fit(canvas: HTMLCanvasElement) {
   return { ctx, w: rect.width, h: rect.height };
 }
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------------- footer wordmark ---------------- */
-
 export function mountWordmark(canvas: HTMLCanvasElement) {
-  let cubes: Cube[] = [];
-  let s = 10;
+  type Tile = { x: number; y: number };
+  let cubes: Tile[] = [];
+  let s = 8;
   let w = 0;
   let h = 0;
-  let ctx: CanvasRenderingContext2D;
-  let pointer = { x: -999, y: -999 };
-  let still = reduced();
+  let ox = 0;
+  let oy = 0;
+  let scale = 1;
+  let ctx: CanvasRenderingContext2D | undefined;
+
+  function draw() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    /* The projected lattice can be wider than the canvas at narrow widths;
+       scale the finished word about its centre so no letter is cut off. */
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(scale, scale);
+    ctx.translate(-w / 2 + ox, -h / 2 + oy);
+    for (const c of cubes) drawCube(ctx, c.x, c.y, s);
+    ctx.restore();
+  }
 
   function build() {
     const size = fit(canvas);
@@ -79,206 +81,99 @@ export function mountWordmark(canvas: HTMLCanvasElement) {
     h = size.h;
     if (!w || !h) return;
 
+    const inset = Math.max(6, Math.min(18, w * 0.014));
+    s = Math.max(4, w / 100);
+    const word = 'CLOCKOUT';
+    const target = w - inset * 2;
+
     const off = document.createElement('canvas');
-    const sample = 2;
-    off.width = Math.round(w / sample);
-    off.height = Math.round(h / sample);
+    off.width = Math.max(1, Math.round(w));
+    off.height = Math.max(1, Math.round(h));
     const octx = off.getContext('2d')!;
-    const fontSize = Math.min(off.height * 0.62, off.width / 5.6);
-    octx.fillStyle = '#000';
     octx.textAlign = 'center';
     octx.textBaseline = 'middle';
-    octx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
-    octx.fillText('CLOCKOUT', off.width / 2, off.height / 2);
-    const data = octx.getImageData(0, 0, off.width, off.height).data;
+    octx.fillStyle = '#000';
 
-    const step = Math.max(4, Math.round(fontSize / 9));
-    cubes = [];
-    for (let gy = 0; gy < off.height; gy += step) {
-      for (let gx = 0; gx < off.width; gx += step) {
-        const alpha = data[(gy * off.width + gx) * 4 + 3];
-        if (alpha < 120) continue;
-        cubes.push({ x: gx / step, y: gy / step, z: 0, tone: 0, lift: 0 });
+    const paint = (fontSize: number) => {
+      octx.clearRect(0, 0, off.width, off.height);
+      octx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
+      octx.fillText(word, w / 2, h / 2 - s * 0.5);
+      return octx.getImageData(0, 0, off.width, off.height);
+    };
+    const inkWidth = (image: ImageData) => {
+      let min = image.width;
+      let max = -1;
+      for (let y = 0; y < image.height; y++) {
+        for (let x = 0; x < image.width; x++) {
+          if (image.data[(y * image.width + x) * 4 + 3] < 120) continue;
+          if (x < min) min = x;
+          if (x > max) max = x;
+        }
+      }
+      return max >= min ? max - min + 1 : 0;
+    };
+
+    // Measure real ink, not the advance width, so the word fills the box.
+    const trial = paint(80);
+    const ratio = inkWidth(trial);
+    let image = trial;
+    if (ratio) image = paint(Math.min(400, (target / ratio) * 80));
+
+    // Sample the rasterised word on the isometric tile lattice: each lit tile
+    // becomes a cube whose top face is a rhombus, so the word reads left to right.
+    const reach = Math.ceil((w + h) / (COS30 * s)) + 2;
+    const found: Tile[] = [];
+    for (let x = -reach; x <= reach; x++) {
+      for (let y = -reach; y <= reach; y++) {
+        const px = w / 2 + (x - y) * COS30 * s;
+        const py = h / 2 + (x + y) * SIN30 * s;
+        if (px < 0 || py < 0 || px >= w || py >= h) continue;
+        const alpha = image.data[(Math.round(py) * image.width + Math.round(px)) * 4 + 3];
+        if (alpha >= 120) found.push({ x, y });
       }
     }
 
-    const spanX = Math.max(...cubes.map((c) => c.x - c.y), 1) - Math.min(...cubes.map((c) => c.x - c.y), 0);
-    const spanY = Math.max(...cubes.map((c) => c.x + c.y), 1);
-    s = Math.min(w / (spanX * COS30 * 2 + 2), h / (spanY * SIN30 + 2));
-    s = Math.max(3, s);
-    const mid = project(0, 0, 0, s);
-    const minX = Math.min(...cubes.map((c) => project(c.x, c.y, 0, s).px));
-    const maxX = Math.max(...cubes.map((c) => project(c.x + 1, c.y + 1, 0, s).px));
-    const minY = Math.min(...cubes.map((c) => project(c.x, c.y, 0, s).py));
-    const maxY = Math.max(...cubes.map((c) => project(c.x + 1, c.y + 1, -1, s).py));
-    canvas.dataset.offset = JSON.stringify([
-      (w - (maxX - minX)) / 2 - minX,
-      (h - (maxY - minY)) / 2 - minY,
-      mid.px,
-    ]);
-  }
-
-  function render(t: number) {
-    if (!ctx) return;
-    const [ox, oy] = JSON.parse(canvas.dataset.offset || '[0,0,0]');
-    ctx.clearRect(0, 0, w, h);
-    ctx.save();
-    ctx.translate(ox, oy);
-    for (const c of cubes) {
-      const p = project(c.x, c.y, 0, s);
-      const dx = p.px - pointer.x + w / 2;
-      const dy = p.py - pointer.y + h / 2;
-      const near = Math.max(0, 1 - Math.hypot(dx, dy) / (s * 9));
-      const wave = still ? 0 : Math.sin(t / 700 + (c.x + c.y) * 0.28) * 1.5;
-      const lift = still ? 0 : near * 7 + wave;
-      const blue = near > 0.55;
-      drawCube(ctx, c.x, c.y, 1, s, lift, blue ? '#5767FF' : '#FFFFFF', blue ? '#2337FF' : '#F0F0EE', blue ? '#1322C4' : '#DFDFDB');
+    if (!found.length) {
+      cubes = [];
+      return;
     }
-    ctx.restore();
-  }
 
-  let raf = 0;
-  let visible = true;
-  function loop(t: number) {
-    render(t);
-    if (!still && visible) raf = requestAnimationFrame(loop);
-  }
-  function start() {
-    cancelAnimationFrame(raf);
-    render(performance.now());
-    if (!still) raf = requestAnimationFrame(loop);
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const c of found) {
+      const px = (c.x - c.y) * COS30 * s;
+      const py = (c.x + c.y) * SIN30 * s;
+      minX = Math.min(minX, px - COS30 * s);
+      maxX = Math.max(maxX, px + COS30 * s);
+      minY = Math.min(minY, py - SIN30 * s);
+      maxY = Math.max(maxY, py + SIN30 * s + s);
+    }
+    const wordWidth = maxX - minX;
+    const wordHeight = maxY - minY;
+    scale = Math.min(1, (w - inset * 2) / wordWidth, (h - inset * 2) / wordHeight);
+    ox = (w - wordWidth) / 2 - minX;
+    oy = (h - wordHeight) / 2 - minY;
+    cubes = found.sort((a, b) => a.x + a.y - (b.x + b.y) || a.x - a.y - (b.x - b.y));
   }
 
   build();
-  start();
+  draw();
 
-  canvas.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
-  });
-  canvas.addEventListener('pointerleave', () => {
-    pointer = { x: -999, y: -999 };
-  });
-
-  const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible && !still) start();
-        else cancelAnimationFrame(raf);
-      })
-    : null;
-  io?.observe(canvas);
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      build();
+      draw();
+    });
+  }
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
       build();
-      start();
+      draw();
     }, 180);
-  });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
-    still = e.matches;
-    start();
-  });
-}
-
-/* ---------------- homepage monolith ---------------- */
-
-export function mountMonolith(canvas: HTMLCanvasElement) {
-  let ctx: CanvasRenderingContext2D;
-  let w = 0;
-  let h = 0;
-  let s = 26;
-  let still = reduced();
-  let pointer = { x: 0, y: 0 };
-  let ox = 0;
-  let oy = 0;
-
-  const layers = [
-    { z: 0, cells: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]], tone: 'white' },
-    { z: 1, cells: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [2, 2]], tone: 'white' },
-    { z: 2, cells: [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1]], tone: 'blue' },
-    { z: 3, cells: [[0, 0], [1, 0], [2, 0], [1, 1]], tone: 'white' },
-    { z: 4, cells: [[0, 0], [1, 0], [2, 0]], tone: 'white' },
-    { z: 5, cells: [[1, 0]], tone: 'blue' },
-  ] as const;
-
-  function build() {
-    const size = fit(canvas);
-    ctx = size.ctx;
-    w = size.w;
-    h = size.h;
-    s = Math.max(12, Math.min(w, h) / 13);
-    ox = w / 2 + s * 0.5;
-    oy = h / 2 - s * 1.6;
-  }
-
-  function render(t: number) {
-    if (!ctx || !w) return;
-    ctx.clearRect(0, 0, w, h);
-    const bob = still ? 0 : Math.sin(t / 2600) * 4;
-    const tilt = still ? 0 : (pointer.x / Math.max(w, 1) - 0.5) * 6;
-    ctx.save();
-    ctx.translate(ox + tilt, oy + bob);
-    for (const layer of layers) {
-      for (const [x, y] of layer.cells) {
-        const blue = layer.tone === 'blue';
-        drawCube(
-          ctx,
-          x,
-          y,
-          layer.z * 1.0 + 0.999,
-          s,
-          0,
-          blue ? '#5767FF' : '#FFFFFF',
-          blue ? '#2337FF' : '#F0F0EE',
-          blue ? '#1322C4' : '#DFDFDB'
-        );
-      }
-    }
-    ctx.restore();
-  }
-
-  let raf = 0;
-  let visible = true;
-  function loop(t: number) {
-    render(t);
-    if (!still && visible) raf = requestAnimationFrame(loop);
-  }
-  function start() {
-    cancelAnimationFrame(raf);
-    render(performance.now());
-    if (!still) raf = requestAnimationFrame(loop);
-  }
-
-  build();
-  start();
-
-  canvas.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
-  });
-
-  const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible && !still) start();
-        else cancelAnimationFrame(raf);
-      })
-    : null;
-  io?.observe(canvas);
-
-  let resizeTimer = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      build();
-      start();
-    }, 180);
-  });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
-    still = e.matches;
-    start();
   });
 }

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
-import Glyph from '../components/Glyph.astro';
+import WorkArt from '../components/WorkArt.astro';
 
 const steps = [
   { n: '01', h: 'Inquiry', p: 'A customer reaches out by phone, form, or message. Their next step should be clear, even when you’re busy.' },
@@ -30,6 +30,8 @@ const ways = [
     p: 'Connect your website, calendar, CRM, and invoicing where the job needs it. Enter a detail once instead of copying it from screen to screen.',
   },
 ];
+
+const wayArt = ['capture', 'followup', 'booking', 'details'] as const;
 
 const guardrails = [
   {
@@ -136,25 +138,6 @@ const faqs = [
             <Btn href="#how" variant="secondary">See the process</Btn>
           </div>
         </div>
-        <div class="hero_art" aria-hidden="true">
-          <svg viewBox="0 0 560 420" fill="none" style="width:100%;height:100%">
-            <defs>
-              <pattern id="svc-grid" width="23" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-                <path d="M23 0H0V23" stroke="rgba(11,11,13,.09)" stroke-width="1" fill="none" />
-              </pattern>
-            </defs>
-            <rect x="40" y="20" width="480" height="380" fill="url(#svc-grid)" />
-            {
-              [0, 1, 2, 3, 4].map((i) => (
-                <g transform={`translate(${120 + i * 52},${260 - i * 34})`}>
-                  <path d="M0 26 l52 -26 l52 26 l-52 26z" fill={i === 4 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.2" />
-                  <path d="M0 26 v18 l52 26 v-18z" fill={i === 4 ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.2" />
-                  <path d="M52 44 v18 l52 -26 v-18z" fill={i === 4 ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.2" />
-                </g>
-              ))
-            }
-          </svg>
-        </div>
       </div>
 
       <dl class="facts" style="margin-top:1rem">
@@ -216,7 +199,7 @@ const faqs = [
                   <a class="tsl-mono" href="/contact#form" style="color:var(--blue);text-decoration:none">Start with this →</a>
                 </p>
               </div>
-              <span class="row_glyph"><Glyph variant={(i + 1) as 1 | 2 | 3 | 4} /></span>
+              <span class="row_glyph"><WorkArt scene={wayArt[i]} /></span>
             </div>
           ))
         }
@@ -366,10 +349,6 @@ const faqs = [
   .sec_in {
     padding-block: 3.3rem;
   }
-  .hero_art {
-    right: 0;
-    top: 4.5rem;
-  }
   .steps {
     border-top: 1px solid var(--line);
     padding-top: 1.5rem;
@@ -391,12 +370,6 @@ const faqs = [
   #security .sec_in {
     padding-bottom: 1.9rem;
   }
-  @media (min-width: 992px) {
-    /* Stop the blueprint grid at the stat strip's hairline. */
-    .hero_art {
-      height: min(26.5rem, 40vw);
-    }
-  }
   :global(.tsl-faq_icon) {
     width: 20px;
     height: 20px;
@@ -413,12 +386,5 @@ const faqs = [
   :global(.tsl-faq_item.is-open .tsl-faq_icon::before),
   :global(.tsl-faq_item.is-open .tsl-faq_icon::after) {
     background: var(--action-primary);
-  }
-  @media (max-width: 991px) {
-    .hero_art {
-      width: 70%;
-      height: 12rem;
-      margin-inline: auto;
-    }
   }
 </style>

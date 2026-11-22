@@ -173,15 +173,6 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                 ))}
                 {g.feature && (
                   <a class="tsl-dd_feature" href={g.feature.href}>
-                    <svg viewBox="0 0 220 96" aria-hidden="true">
-                      {[0, 1, 2].map((i) => (
-                        <>
-                          <path d={`M66 ${62 - i * 18} l44 -22 l44 22 l-44 22z`} fill={i === 2 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-linejoin="round" />
-                          <path d={`M66 ${62 - i * 18} v14 l44 22 v-14z`} fill="#F0F0EE" stroke="#0B0B0D" stroke-linejoin="round" />
-                          <path d={`M110 ${84 - i * 18} v14 l44 -22 v-14z`} fill="#DFDFDB" stroke="#0B0B0D" stroke-linejoin="round" />
-                        </>
-                      ))}
-                    </svg>
                     <span>
                       <span class="tsl-dd_tag"><span class="tsl-dd_dot"></span>{g.feature.tag}</span>
                       <span class="tsl-dd_title">{g.feature.title}</span>

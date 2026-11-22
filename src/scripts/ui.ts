@@ -337,19 +337,17 @@ function stack() {
   const list = $<HTMLElement>('[data-stack]');
   if (!list) return;
   const items = $$<HTMLElement>('[data-stack-item]', list);
-  const trays = $$<HTMLElement>('[data-stack-tray]', list);
-  if (!items.length) return;
+  const stages = $$<HTMLElement>('[data-flow-stage]', list);
+  if (!items.length || !stages.length) return;
 
-  // One tray per step: the active step's cube fills blue as its copy passes.
+  // The active step lights the matching stage in the work-flow diagram.
   const setStep = (n: number) => {
-    for (const [i, tray] of trays.entries()) tray.classList.toggle('is-on', i === n);
+    for (const [i, stage] of stages.entries()) stage.classList.toggle('is-on', i === n);
   };
 
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still || !('IntersectionObserver' in window)) {
-    // Static fallback: every step reads as already seen, no scroll-driven fill.
+  if (!('IntersectionObserver' in window)) {
     for (const item of items) item.classList.add('is-active');
-    setStep(-1);
+    setStep(0);
     return;
   }
 

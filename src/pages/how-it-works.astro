@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
+import WorkArt from '../components/WorkArt.astro';
 
 const steps = [
   {
@@ -12,6 +13,7 @@ const steps = [
     text: 'A look at how your business actually runs, and where it leaks.',
     items: ['We walk your workflow together', 'You get the bottleneck list', 'Plain-English summary', 'No obligation to hire me'],
     cta: null,
+    featured: false,
   },
   {
     name: 'Diagnosis',
@@ -21,6 +23,7 @@ const steps = [
     text: 'A deeper paid diagnosis when the free look finds something worth fixing properly.',
     items: ['A map of the problem process', 'What to fix first, and why', 'Bounded scope and price', 'Acceptance checks agreed upfront'],
     cta: { href: '/contact', label: 'Plan my fix' },
+    featured: true,
   },
   {
     name: 'Implementation',
@@ -30,6 +33,7 @@ const steps = [
     text: 'Hands-on building, installed in your business and handed over to your team.',
     items: ['Websites, systems and automations', 'Built with tools you can keep', 'Training and clear handoff', 'A person to call when it breaks'],
     cta: { href: '/contact', label: 'Talk about my project' },
+    featured: false,
   },
 ];
 
@@ -136,37 +140,7 @@ const faqs = [
             <Btn href="/services" variant="secondary">See the services</Btn>
           </div>
         </div>
-        <div class="hero_art" aria-hidden="true">
-          <svg viewBox="0 0 560 420" fill="none" style="width:100%;height:100%">
-            <defs>
-              <pattern id="hiw-grid" width="23" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-                <path d="M23 0H0V23" stroke="rgba(11,11,13,.09)" stroke-width="1" fill="none" />
-              </pattern>
-            </defs>
-            <rect x="60" y="30" width="440" height="360" fill="url(#hiw-grid)" />
-            {
-              /* A true staircase: every block descends to the same floor, so
-                 the risers are shared and the faces sit flush. Drawn back to
-                 front. */
-              [2, 1, 0].map((i) => {
-                const x = 150 + i * 78;
-                const yTop = 286 - i * 64;
-                const drop = 340 - yTop;
-                const on = i === 2;
-                return (
-                  <g>
-                    <path d={`M${x} ${yTop} l62 -31 l62 31 l-62 31z`} fill={on ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
-                    <path d={`M${x} ${yTop} v${drop} l62 31 v-${drop}z`} fill={on ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
-                    <path d={`M${x + 62} ${yTop + 31} v${drop} l62 -31 v-${drop}z`} fill={on ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
-                    <text x={x + 62} y={yTop + 7} textAnchor="middle" fill={on ? '#FFFFFF' : '#2337FF'} style="font-family:var(--mono);font-size:12px;letter-spacing:.06em;font-weight:400">
-                      0{i + 1}
-                    </text>
-                  </g>
-                );
-              })
-            }
-          </svg>
-        </div>
+        <div class="hero_art" aria-hidden="true"><WorkArt scene="phases" /></div>
       </div>
 
       <dl class="facts" style="margin-top:1rem">
@@ -189,9 +163,9 @@ const faqs = [
       <div class="plans">
         {
           steps.map((step) => (
-            <div class="plan">
+            <div class:list={['plan', step.featured && 'is-featured']}>
               <div class="plan_head">
-                <span class="tsl-mono" style="color:var(--blue)">{step.name}</span>
+                <span class="tsl-mono plan_name is-blue">{step.name}</span>
               </div>
               <div>
                 <div class="plan_price">{step.price}</div>

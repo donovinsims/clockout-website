@@ -261,6 +261,9 @@ const faqs = [
           ))
         }
       </div>
+      <p style="margin:1.5rem 0 0">
+        <a class="tsl-mono" href="/services" style="color:var(--blue);text-decoration:none">See where each leak gets fixed →</a>
+      </p>
     </div>
   </section>
 
@@ -285,13 +288,30 @@ const faqs = [
           ))
         }
       </div>
+
+      <div class="calc" data-calc>
+        <div class="calc_field">
+          <label for="calc-jobs">Missed jobs a week</label>
+          <input id="calc-jobs" data-calc-a type="number" min="0" step="1" value="1" inputmode="decimal" />
+        </div>
+        <div class="calc_field">
+          <label for="calc-value">Average job value</label>
+          <input id="calc-value" data-calc-b type="number" min="0" step="100" value="500" inputmode="decimal" />
+        </div>
+        <div class="calc_out">
+          <span class="tsl-mono">Monthly leak</span>
+          <span class="calc_value" data-calc-out aria-live="polite">$2,000</span>
+          <p class="calc_note">Four weeks. Your numbers, not a national average.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
+      <p class="tsl-mono" style="margin:0;padding-top:5rem;color:var(--faint)">The point</p>
       <p
-        style="margin:0;padding-block:6rem;max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em;border-top:1px solid var(--line)"
+        style="margin:0;padding-block:1.25rem 6rem;max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em"
       >
         You don’t need another app to manage. You need fewer jobs slipping away, fewer details to chase,
         and less work waiting when you get home. <span class="dim">Fix the process. Then let the right parts run without you.</span>
@@ -300,7 +320,7 @@ const faqs = [
   </section>
 
   <section class="sec night">
-    <div class="wrap sec_in">
+    <div class="wrap sec_in" style="padding-block:4rem">
       <div class="sec_tab"><span>04 · What changes</span></div>
       <div class="sec_head">
         <div class="sec_aside"><p class="tsl-mono" style="margin:0">Measurement</p></div>
@@ -319,13 +339,15 @@ const faqs = [
           <span class="metric_l">Audit. Simplify. Then automate.</span>
         </div>
         <div>
-          <span class="metric_n">∞</span>
+          <span class="metric_n" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none">
+              <path d="M12 2 21.5 7.5 12 13 2.5 7.5Z" fill="#2337FF" stroke="#F3F3F1" stroke-width="1" />
+              <path d="M2.5 7.5v9L12 22v-9M21.5 7.5v9L12 22" stroke="#F3F3F1" stroke-width="1" />
+            </svg>
+          </span>
           <span class="metric_l">Documentation and training included</span>
         </div>
       </div>
-      <p class="tsl-mono" style="margin:1.25rem 0 0;color:#8E8E96">
-        Illustration: less manual work · Not customer results
-      </p>
     </div>
   </section>
 
@@ -344,8 +366,9 @@ const faqs = [
             <a class="card" href="/services" style="text-decoration:none">
               <p class="card_num">{`0${i + 1} · ${b.tag}`}</p>
               <h3 class="h3">{b.h}</h3>
-              <p class="body" style="font-family:var(--mono);font-size:.625rem;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)">
-                {b.foot}
+              <p class="card_num" style="display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem">
+                <span>{b.foot}</span>
+                <span aria-hidden="true">↗</span>
               </p>
             </a>
           ))
@@ -372,7 +395,7 @@ const faqs = [
       </figure>
       <div class="facts" style="margin-top:3.5rem;border-inline:0">
         <div><dt>Close</dt><dd>One builder, from first call to handoff</dd></div>
-        <div><dt>Cron</dt><dd>Local to Roscoe and the Stateline</dd></div>
+        <div><dt>Local</dt><dd>Roscoe and the Stateline</dd></div>
         <div><dt>Approvals</dt><dd>Audit. Optimize. Automate.</dd></div>
       </div>
     </div>
@@ -409,6 +432,9 @@ const faqs = [
         <div class="sec_aside"><p class="tsl-mono" style="margin:0">Start free</p></div>
         <div class="sec_body">
           <h2 class="h2">Find the problem for free. <span class="dim">Approve the fix before you pay.</span></h2>
+          <p style="margin:0">
+            <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">Get the free look →</a>
+          </p>
         </div>
       </div>
       <div class="plans">

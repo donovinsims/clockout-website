@@ -1,7 +1,7 @@
 ---
 title: "Google Business Profile Optimization for Service-Area Businesses: A Step-by-Step Setup for Owners Without a Storefront"
 description: "A service-area profile should hide your home address, name only towns you actually serve, and ring a line someone answers. The settings to fix first, and how to test each one."
-date: "November 19, 2026"
+date: "November 4, 2026"
 category: "Operations"
 readTime: 12
 ---

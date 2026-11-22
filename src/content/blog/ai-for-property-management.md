@@ -1,7 +1,7 @@
 ---
 title: "AI for Property Management: Automate the Paperwork, Keep the Decisions"
 description: "Property management AI belongs on preparation work: sorting requests, pulling unit details, drafting replies. The decisions about homes, money, and repairs stay with a person."
-date: "November 19, 2026"
+date: "November 11, 2026"
 category: "Practical AI"
 readTime: 12
 ---

@@ -1,7 +1,7 @@
 ---
 title: "AI automation for small business: decide what to automate and what to keep manual"
 description: "Most automation projects fail because the step was never stable enough to automate. A way to sort work into automate, assist, or keep manual before you pay for anything."
-date: "November 19, 2026"
+date: "November 17, 2026"
 category: "Practical AI"
 readTime: 12
 ---

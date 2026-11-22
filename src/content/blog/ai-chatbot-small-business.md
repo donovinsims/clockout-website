@@ -1,7 +1,7 @@
 ---
 title: "AI Chatbot for Small Business: One Job, One Handoff, One Owner"
 description: "A chatbot earns its place when it covers one gap you can point to, not when it does everything. How to pick that job and keep a named person on the handoff."
-date: "November 19, 2026"
+date: "November 15, 2026"
 category: "Practical AI"
 readTime: 13
 ---

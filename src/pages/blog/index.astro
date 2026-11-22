@@ -3,6 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CategoryGlyph from '../../components/CategoryGlyph.astro';
 
+// Dates are the editorial order: every note owns a distinct day, so the feed
+// never falls back to filename order inside a tie. The id tiebreak below is
+// only a guard for a future same-day pair.
 const posts = (await getCollection('blog'))
   .map((entry) => ({ ...entry, ...entry.data }))
   .sort((a, b) => {

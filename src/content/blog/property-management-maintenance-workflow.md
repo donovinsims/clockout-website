@@ -1,7 +1,7 @@
 ---
 title: "Property Management Maintenance Workflow: From Tenant Report to Verified Repair"
 description: "A maintenance ticket stalls when no one owns the next step and no date brings it back. The stages from tenant report to verified repair, and where tickets usually wait."
-date: "November 19, 2026"
+date: "November 9, 2026"
 category: "Operations"
 readTime: 12
 ---

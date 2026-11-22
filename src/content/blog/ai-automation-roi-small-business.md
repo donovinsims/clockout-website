@@ -1,7 +1,7 @@
 ---
 title: "AI Automation ROI for Small Business: Run the Math Before You Sign"
 description: "A vendor quote is not a business case. How to compare the time a tool gives back with what it costs to run, using your own loaded hourly rate."
-date: "November 19, 2026"
+date: "November 18, 2026"
 category: "Practical AI"
 readTime: 13
 ---

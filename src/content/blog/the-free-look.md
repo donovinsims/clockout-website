@@ -1,7 +1,7 @@
 ---
 title: "Find the work you’re losing before you buy another tool"
 description: "One conversation, one real job, followed from first inquiry to final payment. What we look for in about an hour, and why the written list is yours to keep."
-date: "November 9, 2026"
+date: "October 29, 2026"
 category: "Process"
 readTime: 2
 ---

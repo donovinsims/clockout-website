@@ -108,5 +108,5 @@ Spacing-only tightening closed the rest of the height gap: masthead top padding 
 
 ## Left for the owner
 
-- Publish dates: 13 of 18 posts carry November 19, 2026, and the tiebreak is alphabetical by filename, so "latest" is not meaningful inside that group.
+- Publish dates are the editorial order now: 18 unique days from October 26 to November 19, 2026, one per note, grouped into November (13 rows) and October (5), with `ai-agents-for-small-business` newest so the featured card stays put. Filename order survives only as the tiebreak guard for a future same-day pair. Both `/blog` heights are unchanged by the reordering.
 - Title case is inconsistent across the 18 titles.

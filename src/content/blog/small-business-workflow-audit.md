@@ -1,7 +1,7 @@
 ---
 title: "Small Business Workflow Audit: Find Where Work Stops Moving"
 description: "Work stalls between people, not inside them. How to trace one process from start to finish and mark the exact handoff where jobs wait."
-date: "November 19, 2026"
+date: "October 30, 2026"
 category: "Process"
 readTime: 13
 ---

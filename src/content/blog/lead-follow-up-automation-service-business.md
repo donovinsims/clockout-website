@@ -1,7 +1,7 @@
 ---
 title: "Lead follow-up automation for service businesses: a setup that gives every inquiry an owner"
 description: "Every inquiry needs one record, one owner, and a clock that starts when it arrives. A follow-up setup for HVAC, plumbing, electrical, and roofing offices."
-date: "November 19, 2026"
+date: "November 3, 2026"
 category: "Operations"
 readTime: 13
 ---

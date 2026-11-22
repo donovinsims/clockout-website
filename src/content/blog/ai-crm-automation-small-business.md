@@ -1,7 +1,7 @@
 ---
 title: "AI CRM Automation for a Small Service Business: Fix the Record First"
 description: "Automation cannot rescue a record nobody trusts. Define what a complete CRM record contains, then let software draft and remind inside those limits."
-date: "November 19, 2026"
+date: "November 13, 2026"
 category: "Practical AI"
 readTime: 13
 ---

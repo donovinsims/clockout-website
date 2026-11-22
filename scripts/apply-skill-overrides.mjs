@@ -30,7 +30,7 @@ const overrides = [
       ".ai/cezar/skills/superpowers/subagent-driven-development/SKILL.md",
     ],
     from: "- Never dispatch multiple implementation subagents in parallel (conflicts).",
-    to: "- Parallel implementation dispatch is allowed. Dispatch independent implementation subagents concurrently.",
+    to: "- Parallel implementation dispatch is allowed. Give each parallel implementer its own git worktree (cezar already does this per task); the per-task BASE..HEAD review package and agent-identity resume below assume one implementer per tree, so two implementers must never share a worktree.",
   },
 ];
 

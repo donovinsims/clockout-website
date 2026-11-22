@@ -351,18 +351,26 @@ function stack() {
     return;
   }
 
+  const setActive = (n: number) => {
+    for (const [i, item] of items.entries()) item.classList.toggle('is-active', i === n);
+    setStep(n);
+  };
+
   const io = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        const item = entry.target as HTMLElement;
-        item.classList.toggle('is-active', entry.isIntersecting);
-        if (entry.isIntersecting) setStep(items.indexOf(item));
-      }
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      // Between steps no item intersects the reading band; keep the last one
+      // active instead of clearing every number and stage.
+      if (!visible.length) return;
+      const item = visible[visible.length - 1].target as HTMLElement;
+      setActive(items.indexOf(item));
     },
     { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
   );
   for (const item of items) io.observe(item);
-  setStep(0);
+  // The first stage is the resting state until the reader scrolls a step into
+  // view; without it, the mobile list has no active stage at the top.
+  setActive(0);
 }
 
 /* ---------------- copy to clipboard ---------------- */

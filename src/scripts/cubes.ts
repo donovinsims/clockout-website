@@ -94,30 +94,23 @@ export function mountWordmark(canvas: HTMLCanvasElement) {
     octx.textBaseline = 'middle';
     octx.fillStyle = '#000';
 
+    const fontFor = (fontSize: number) => {
+      octx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
+      return octx.measureText(word).width;
+    };
     const paint = (fontSize: number) => {
       octx.clearRect(0, 0, off.width, off.height);
       octx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
       octx.fillText(word, w / 2, h / 2 - s * 0.5);
       return octx.getImageData(0, 0, off.width, off.height);
     };
-    const inkWidth = (image: ImageData) => {
-      let min = image.width;
-      let max = -1;
-      for (let y = 0; y < image.height; y++) {
-        for (let x = 0; x < image.width; x++) {
-          if (image.data[(y * image.width + x) * 4 + 3] < 120) continue;
-          if (x < min) min = x;
-          if (x > max) max = x;
-        }
-      }
-      return max >= min ? max - min + 1 : 0;
-    };
 
-    // Measure real ink, not the advance width, so the word fills the box.
-    const trial = paint(80);
-    const ratio = inkWidth(trial);
-    let image = trial;
-    if (ratio) image = paint(Math.min(400, (target / ratio) * 80));
+    // Fit the whole word before rasterising it. A fixed 80px trial is wider
+    // than a phone canvas, so measuring that clipped raster lost the C and T.
+    const trial = 80;
+    const trialWidth = fontFor(trial);
+    const fontSize = trialWidth ? Math.min(trial, (target / trialWidth) * trial) : trial;
+    const image = paint(fontSize);
 
     // Sample the rasterised word on the isometric tile lattice: each lit tile
     // becomes a cube whose top face is a rhombus, so the word reads left to right.

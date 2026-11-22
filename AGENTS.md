@@ -74,6 +74,23 @@ Do not skip a skill because a task looks small or because the answer seems obvio
 - An agent already running inside a cezar task must not dispatch more cezar tasks (`CEZ_DISPATCH=0`).
 - `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
 
+### Parallel agents without cezar (route verified on this machine)
+
+cezar needs a provider it knows — Claude Code, Codex or Cursor. On 2026-11-22 all three were unusable here (Claude OAuth expired, Codex over its usage limit, Cursor logged out), so `cezar run` tasks failed at start with "Claude Code credentials are unavailable". `opencode` did work, so this is the route that actually runs:
+
+    base=$(git rev-parse HEAD)
+    git worktree add -q -b task-a .superpowers/parallel/task-a "$base"
+    git worktree add -q -b task-b .superpowers/parallel/task-b "$base"
+    ( cd .superpowers/parallel/task-a && opencode run "<task A>" ) &
+    ( cd .superpowers/parallel/task-b && opencode run "<task B>" ) &
+    wait
+    bash .agents/skills/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-a <plan> "$base" HEAD
+    bash .agents/skills/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-b <plan> "$base" HEAD
+
+One worktree and one branch per agent, launched concurrently; each review package is built from its own `BASE..HEAD`, which is what keeps a task's diff out of another task's review. `.superpowers/` is gitignored, so the worktrees stay out of `git status`.
+
+Verified 2026-11-22 with two concurrent `opencode` agents: both exited 0, each committed only in its own branch, and each review package named only its own file. The model is third-party (`nvidia/nemotron-3-ultra-550b` via opencode), not a Freebuff model. Re-check provider availability before relying on this, and clean up with `git worktree remove --force` plus `git branch -D`.
+
 ## Verification for this project
 
 The whole check for a website change in `src/` is: `npm run build` succeeds, the built site is served from `dist/` on 4400, `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` says `astro`, and `bash .ai/cezar/verify-site.sh` passes. State plainly what was checked and what was not — a UI change that was never rendered is unverified.
@@ -101,7 +118,7 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 
 **Parallel implementer dispatch — allowed.** Upstream `subagent-driven-development` says "Never dispatch multiple implementation subagents in parallel." This project overrides that rule: independent implementation tasks may be dispatched in parallel. The mechanism is one worktree per implementer — cezar already does this per task. It matters because `scripts/review-package` builds each task's review from the `BASE..HEAD` range and implementers resume by agent identity; two implementers in one tree interleave commits, and the review package then mixes unrelated tasks without failing loudly.
 
-Reapply after every `npx skills add|remove|update` and after a fresh skill install:
+A plain `npx skills update` leaves this file alone while the skill already sits at its locked commit, but any command that re-materializes skills overwrites it — `npx skills experimental_install` put the upstream line back on 2026-11-22. Run this after every `npx skills` command that re-fetches or re-adds skills:
 
     node scripts/apply-skill-overrides.mjs
 

@@ -91,6 +91,18 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 
 ## Working conventions
 
-- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead.
+- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The one exception is the project overrides below, which a tracked script reapplies.
 - Do not add another build step, framework or dependency to this project without being asked.
 - `export.log` and `export-report.json` are artefacts of the site export, not source files.
+
+### Project skill overrides
+
+`.agents/` is gitignored and restored by `npx skills update`, so an override written only there does not survive. Project-owned overrides live in this file and are reapplied to the installed copies by a tracked script.
+
+**Parallel implementer dispatch — allowed.** Upstream `subagent-driven-development` says "Never dispatch multiple implementation subagents in parallel." This project overrides that rule: independent implementation tasks may be dispatched in parallel when they touch separate files or run in separate worktrees. Do not fan out tasks that write the same files or share a working tree — that is where the conflict risk actually comes from.
+
+Reapply after every `npx skills add|remove|update` and after a fresh skill install:
+
+    node scripts/apply-skill-overrides.mjs
+
+It patches `.agents/skills/subagent-driven-development/SKILL.md` and its tracked mirror `.ai/cezar/skills/superpowers/subagent-driven-development/SKILL.md`, is idempotent, accepts `--check`, and exits non-zero when upstream rewords the line so the drift is noticed instead of silently skipped. The `.ai/cezar/` mirror is tracked and survives updates on its own; the `.agents/` copy is the one that needs the script.

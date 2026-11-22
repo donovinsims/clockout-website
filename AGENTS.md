@@ -44,7 +44,7 @@ Before touching a file, state one line: `Routing: <superpowers skill> · <in-ses
 | --- | --- | --- |
 | Any task at all | Superpowers routing below | Always applies, however small |
 | One change, one agent, visible in this session | **In-session** with the relevant Superpowers skill | Worktrees add overhead for no isolation benefit |
-| 2+ genuinely independent pieces of work | **cezar** — one task per piece | Real parallel checkouts, not subagents sharing one tree |
+| 2+ genuinely independent pieces of work | **cezar** if one of its providers is authorized; otherwise the **opencode + worktree route** below — one task per worktree either way | Real parallel checkouts, not subagents sharing one tree |
 | Want the best of 2–3 approaches, or a second model's judgement | **cezar variants ×2/×3**, compare diffs, keep one | Superpowers cannot run Codex/Cursor inside Claude Code |
 | Long, mechanical or "come back later" work | **cezar autonomous** | A run that never stops to ask |
 | Risky change needing a clean revert | **cezar** | Isolated worktree; nothing auto-merges |

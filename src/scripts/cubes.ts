@@ -109,7 +109,10 @@ export function mountWordmark(canvas: HTMLCanvasElement) {
     // than a phone canvas, so measuring that clipped raster lost the C and T.
     const trial = 80;
     const trialWidth = fontFor(trial);
-    const fontSize = trialWidth ? Math.min(trial, (target / trialWidth) * trial) : trial;
+    // Scale up to the canvas as well as down: the 80px trial is too small for
+    // the desktop footer, while the height cap keeps it inside a phone canvas.
+    const maxFont = Math.min(400, (h - inset * 2) / 0.72);
+    const fontSize = trialWidth ? Math.min(maxFont, (target / trialWidth) * trial) : maxFont;
     const image = paint(fontSize);
 
     // Sample the rasterised word on the isometric tile lattice: each lit tile

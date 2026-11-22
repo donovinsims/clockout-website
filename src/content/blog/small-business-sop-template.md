@@ -18,7 +18,27 @@ Do not start with your hardest process. Start where you can already tell a clean
 
 ## The copy-paste small business SOP template
 
-Copy the block below into a fresh document and fill in every line. Each field is there to force a decision. If a field stays vague, the page will fail in the same place the work fails now, so treat a blank answer as a finding.
+<div class="sop" data-copy-block>
+  <div class="sop_bar">
+    <span class="tsl-mono" style="color:var(--faint)">SOP template · one page</span>
+    <button class="copy_btn" type="button" data-copy>Copy</button>
+  </div>
+  <pre data-copy-text>Task:
+Starts when:
+Owner:
+Inputs needed:
+Steps:
+  1.
+  2.
+  3.
+Decision rules:
+Done when (evidence):
+If it breaks:
+Where the record lives:
+Last reviewed:</pre>
+</div>
+
+Copy the block above into a fresh document and fill in every line. Each field is there to force a decision. If a field stays vague, the page will fail in the same place the work fails now, so treat a blank answer as a finding.
 
 Read the fields as questions. **Trigger** asks what starts the clock, and the honest answer is an event you can point to, such as a signed quote landing in the shared inbox. **Owner** asks who is accountable when the task stalls, and the answer is a role on shift, not a department. **Done when** asks what evidence closes the task, in a form a second person can find in the record without asking.
 

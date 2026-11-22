@@ -78,6 +78,15 @@ Write down what fails, in the order a customer meets it. That order is your repa
 
 Use this table when a redesign quote is on the desk. Read each row against evidence from the phone test and your lead records, not against how the site feels in a meeting. A row points to a rebuild only when the fault is structural: the platform, access, or layout prevents the repair itself.
 
+| Evidence | Fix it | Rebuild it |
+| --- | --- | --- |
+| First screen | Cannot name the service, area, and next step in plain words | The layout cannot hold the copy at all |
+| Contact path | Form works but nothing routes or answers | The platform cannot send to a person you control |
+| Phone | Number hidden, or rings a line nobody staffs | The site cannot be edited to change it |
+| Service pages | Thin, generic, or missing the towns you serve | No page template exists to add them |
+| Speed and mobile | Slow images or a layout that breaks on a phone | The platform cannot be tuned or moved |
+| Access | Someone on your side can edit the copy | Nobody can reach the domain, hosting, or content |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 When most rows land in the middle column, buy the fix: rewrite the first screen, repair the form and its routing, assign an owner to new requests, correct the service pages, and remove anything that blocks a phone user.

@@ -186,7 +186,6 @@ const faqs = [
     <div class="wrap sec_in">
       <div class="sec_tab"><span>01 · The stack</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">How it goes</p></div>
         <div class="sec_body">
           <h2 class="h2">Fix the process first. <span class="dim">Then put it to work.</span></h2>
         </div>
@@ -216,13 +215,12 @@ const faqs = [
               [0, 1, 2, 3].map((i) => {
                 const y = 300 - i * 62;
                 const x = 90 + i * 18;
-                const lift = i === 3 ? -14 : 0;
                 return (
-                  <g transform={`translate(${x},${y + lift})`}>
-                    <path d="M0 34 l78 -34 l78 34 l-78 34z" fill={i === 3 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.2" />
-                    <path d="M0 34 v22 l78 34 v-22z" fill={i === 3 ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.2" />
-                    <path d="M78 56 v22 l78 -34 v-22z" fill={i === 3 ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.2" />
-                    <text x="78" y="42" textAnchor="middle" fill={i === 3 ? '#fff' : 'var(--faint)'} style="font-family:var(--mono);font-size:11px;letter-spacing:.06em">
+                  <g class="tsl-stack_tray" data-stack-tray={i + 1} transform={`translate(${x},${y})`}>
+                    <path class="tray-top" d="M0 34 l78 -34 l78 34 l-78 34z" stroke="#0B0B0D" stroke-width="1.2" />
+                    <path class="tray-left" d="M0 34 v22 l78 34 v-22z" stroke="#0B0B0D" stroke-width="1.2" />
+                    <path class="tray-right" d="M78 56 v22 l78 -34 v-22z" stroke="#0B0B0D" stroke-width="1.2" />
+                    <text class="tray-num" x="78" y="42" textAnchor="middle" style="font-family:var(--mono);font-size:12px;letter-spacing:.06em">
                       0{i + 1}
                     </text>
                   </g>
@@ -239,7 +237,6 @@ const faqs = [
     <div class="wrap sec_in">
       <div class="sec_tab"><span>02 · Where it leaks</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The gaps</p></div>
         <div class="sec_body">
           <h2 class="h2">Busy shouldn’t mean <span class="dim">losing the next job.</span></h2>
           <p class="lead">
@@ -252,9 +249,9 @@ const faqs = [
 
       <div class="cards c3">
         {
-          leaks.map((item) => (
+          leaks.map((item, i) => (
             <div class="card">
-              <p class="card_num">{item.meta}</p>
+              <p class="card_num">{`0${i + 1} · ${item.meta}`}</p>
               <h3 class="h3">{item.h}</h3>
               <p class="body">{item.p}</p>
             </div>
@@ -262,7 +259,7 @@ const faqs = [
         }
       </div>
       <p style="margin:1.5rem 0 0">
-        <a class="tsl-mono" href="/services" style="color:var(--blue);text-decoration:none">See where each leak gets fixed →</a>
+        <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">Two or more sound familiar? → Find my bottleneck</a>
       </p>
     </div>
   </section>
@@ -271,7 +268,6 @@ const faqs = [
     <div class="wrap sec_in">
       <div class="sec_tab"><span>03 · The math</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Your numbers</p></div>
         <div class="sec_body">
           <h2 class="h2">What a week of leaks <span class="dim">actually costs.</span></h2>
           <p class="lead">Don’t take my word for it. Run your own numbers: one leak, your average job, four weeks.</p>
@@ -320,10 +316,9 @@ const faqs = [
   </section>
 
   <section class="sec night">
-    <div class="wrap sec_in" style="padding-block:4rem">
+    <div class="wrap sec_in" style="padding-block:3rem">
       <div class="sec_tab"><span>04 · What changes</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Measurement</p></div>
         <div class="sec_body">
           <h2 class="h2">Know what improved. <span class="dim">Not just what got installed.</span></h2>
         </div>
@@ -355,7 +350,6 @@ const faqs = [
     <div class="wrap sec_in">
       <div class="sec_tab"><span>05 · Blueprints</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Where to start</p></div>
         <div class="sec_body">
           <h2 class="h2">Where’s work getting stuck? <span class="dim">Start with that fix.</span></h2>
         </div>
@@ -394,9 +388,9 @@ const faqs = [
         </figcaption>
       </figure>
       <div class="facts" style="margin-top:3.5rem;border-inline:0">
-        <div><dt>Close</dt><dd>One builder, from first call to handoff</dd></div>
+        <div><dt>Builder</dt><dd>One builder, from first call to handoff</dd></div>
         <div><dt>Local</dt><dd>Roscoe and the Stateline</dd></div>
-        <div><dt>Approvals</dt><dd>Audit. Optimize. Automate.</dd></div>
+        <div><dt>Process</dt><dd>Audit. Optimize. Automate.</dd></div>
       </div>
     </div>
   </section>
@@ -405,7 +399,6 @@ const faqs = [
     <div class="wrap sec_in">
       <div class="sec_tab"><span>06 · Fit</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Honest check</p></div>
         <div class="sec_body">
           <h2 class="h2">Who this is for. <span class="dim">And who it isn’t.</span></h2>
           <p class="lead">Clockout is one person, on purpose. That makes fit matter more, not less — for both of us.</p>
@@ -413,11 +406,16 @@ const faqs = [
       </div>
       <div class="cards c3">
         {
-          fit.map((item) => (
+          fit.map((item, i) => (
             <div class="card">
+              <p class="card_num">{item.meta}</p>
               <h3 class="h3">{item.h}</h3>
               <p class="body">{item.p}</p>
-              <p class="card_num" style="margin-top:.5rem">{item.meta}</p>
+              {i === 2 && (
+                <p style="margin:0">
+                  <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">Get the free look →</a>
+                </p>
+              )}
             </div>
           ))
         }
@@ -429,12 +427,8 @@ const faqs = [
     <div class="wrap sec_in">
       <div class="sec_tab"><span>07 · Pricing</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Start free</p></div>
         <div class="sec_body">
           <h2 class="h2">Find the problem for free. <span class="dim">Approve the fix before you pay.</span></h2>
-          <p style="margin:0">
-            <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">Get the free look →</a>
-          </p>
         </div>
       </div>
       <div class="plans">
@@ -468,8 +462,11 @@ const faqs = [
         <div>
           <h2 class="h2">Before you hand over <span class="dim">your time or money.</span></h2>
           <p class="body" style="margin-top:1.25rem">Straight answers to the questions that come up on the first call.</p>
+          <p class="body" style="margin-top:1rem">
+            Prefer to talk first? <a href="tel:+16087131651" style="color:var(--blue)">Call or text (608) 713-1651</a>.
+          </p>
         </div>
-        <Faq items={faqs} top />
+        <Faq items={faqs} top open={1} />
       </div>
     </div>
   </section>

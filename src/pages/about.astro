@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
-import Glyph from '../components/Glyph.astro';
 
 const expectations = [
   {
@@ -53,6 +52,7 @@ const marks = [
   { label: 'Donovin Sims', sub: 'Founder, Clockout' },
   { label: 'College baseball', sub: 'Northern Illinois University' },
   { label: 'Roscoe, Illinois', sub: 'Based in the Stateline' },
+  { label: 'Strength Over Struggle', sub: 'Board member · Beloit, WI' },
   { label: 'One-to-one', sub: 'You always reach the builder' },
 ];
 ---
@@ -77,6 +77,10 @@ const marks = [
             <Btn href="/services" variant="secondary" arrow>See the services</Btn>
             <Btn href="/contact">Find my bottleneck</Btn>
           </div>
+          <figure class="hero_face">
+            <img src="/img/founder-photo.jpg" alt="Donovin Sims" width="88" height="88" loading="lazy" />
+            <figcaption>Donovin Sims · Roscoe, Illinois</figcaption>
+          </figure>
         </div>
         <div class="hero_art" aria-hidden="true">
           <svg viewBox="0 0 560 420" fill="none" style="width:100%;height:100%">
@@ -96,9 +100,9 @@ const marks = [
       </div>
 
       <dl class="facts" style="margin-top:1rem">
-        <div><dt>Founded</dt><dd>Roscoe, IL · Based locally</dd></div>
+        <div><dt>Based</dt><dd>Roscoe, IL</dd></div>
         <div><dt>People</dt><dd>1 person · Your builder</dd></div>
-        <div><dt>Background</dt><dd>Uber and Walgreens experience</dd></div>
+        <div><dt>Background</dt><dd>Uber + Walgreens</dd></div>
       </dl>
     </div>
   </section>
@@ -106,7 +110,7 @@ const marks = [
   <section class="sec">
     <div class="wrap">
       <p
-        style="margin:0;padding-block:6rem;max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em;border-top:1px solid var(--line)"
+        style="margin:0;padding-block:3.6rem;max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em;border-top:1px solid var(--line)"
       >
         A missed call. A late quote. A job detail only you know. None of those means you’re bad at running a
         business. <span class="dim">They mean the process needs attention. Clockout exists to fix those gaps, so good work doesn’t get lost between steps.</span>
@@ -125,14 +129,13 @@ const marks = [
       </div>
       <div class="rows">
         {
-          expectations.map((e, i) => (
+          expectations.map((e) => (
             <div class="row">
               <span class="row_num">{e.n}</span>
               <div class="row_main">
                 <h3 class="h3">{e.h}</h3>
                 <p class="body">{e.p}</p>
               </div>
-              <span class="row_glyph"><Glyph variant={(i + 1) as 1 | 2 | 3 | 4} /></span>
             </div>
           ))
         }
@@ -144,8 +147,8 @@ const marks = [
     <div class="wrap sec_in" style="padding-block:3rem">
       <div class="metrics">
         <div><span class="metric_n">1</span><span class="metric_l">Person doing the work</span></div>
-        <div><span class="metric_n" style="color:var(--blue-300)">815</span><span class="metric_l">Area code · Roscoe, Illinois</span></div>
-        <div><span class="metric_n">3</span><span class="metric_l">Steps in every job: audit, optimize, automate</span></div>
+        <div><span class="metric_n" style="color:var(--blue)">815</span><span class="metric_l">Area code · Roscoe, Illinois</span></div>
+        <div><span class="metric_n">3</span><span class="metric_l">Steps in every job</span><span class="metric_s">Audit · Optimize · Automate</span></div>
       </div>
     </div>
   </section>
@@ -156,7 +159,7 @@ const marks = [
       <div class="sec_head">
         <div class="sec_aside"><p class="tsl-mono" style="margin:0">Before this</p></div>
         <div class="sec_body">
-          <h2 class="h2">Big-company experience. <span class="dim">Put to work in your business.</span></h2>
+          <h2 class="h2">Big-company experience.<br class="only-m" /> <span class="dim">Put to work in your business.</span></h2>
         </div>
       </div>
       <div class="cards c2">
@@ -207,7 +210,7 @@ const marks = [
             }
           </div>
           <p style="margin:1.5rem 0 0">
-            <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">Talk to me directly →</a>
+            <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">Start with a free look →</a>
           </p>
         </div>
       </div>
@@ -240,7 +243,9 @@ const marks = [
             The best way to understand the work is to see it. We can meet at your shop, your office, or on a
             call, depending on the job.
           </p>
-          <p class="card_num" style="margin-top:.5rem">Show me where it gets stuck. We’ll start there.</p>
+          <p class="body" style="margin-top:.5rem;font-family:var(--serif);font-size:1.0625rem;line-height:1.45;color:var(--ink)">
+            “Show me where it gets stuck. We’ll start there.”
+          </p>
         </div>
       </div>
 
@@ -269,19 +274,77 @@ const marks = [
     display: grid;
     grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
     gap: 3rem;
-    align-items: start;
+    align-items: stretch;
+  }
+  .builder_marks {
+    height: 100%;
+  }
+  .builder_mark:first-child {
+    box-shadow: 3px 3px 0 var(--action-primary);
+    position: relative;
+    z-index: 1;
   }
   .sec_in {
     padding-block: 3.3rem;
   }
+  .hero_face {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero_face img {
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: cover;
+    border: 1px solid var(--line2);
+    filter: grayscale(1);
+  }
+  .hero_face figcaption {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-variation-settings: 'wdth' 87.5;
+  }
+  .only-m {
+    display: none;
+  }
+  @media (max-width: 600px) {
+    .only-m {
+      display: inline;
+    }
+  }
+  .metric_s {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f3f3f1;
+    font-variation-settings: 'wdth' 87.5;
+  }
+  .row {
+    gap: 2rem;
+  }
+  .cta {
+    padding-block: 4.55rem 5rem;
+  }
+  .sec.night .sec_in {
+    padding-block: 2.1rem;
+  }
   .builder_fig {
     margin: 0;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.75rem;
+    height: 100%;
   }
   .builder_fig img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    flex: 1;
+    min-height: 22rem;
+    height: 100%;
     object-fit: cover;
     border: 1px solid var(--line);
     filter: grayscale(1) contrast(1.02);
@@ -305,22 +368,6 @@ const marks = [
     display: grid;
     gap: 0.25rem;
     align-content: start;
-  }
-  .builder_k {
-    width: 2.25rem;
-    height: 2.25rem;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line2);
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.5rem;
-  }
-  .builder_k.is-ink {
-    background: var(--ink);
-    color: #fff;
-    border-color: var(--ink);
   }
   .builder_label {
     font-size: 0.9375rem;

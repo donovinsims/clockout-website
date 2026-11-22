@@ -4,8 +4,9 @@ import Wordmark from './Wordmark.astro';
 const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-width="1.2"/>';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-/* The blog index carries its own newsletter band, and the contact page's
-   whole job is the form — the footer offers a way back to it instead. */
+/* The blog index carries its own newsletter band above the footer, and the
+   contact page's whole job is the form. Both get the offer instead of a
+   second signup box. */
 const isBlog = path === '/blog';
 const isContact = path === '/contact';
 
@@ -46,9 +47,9 @@ const cells = [
 
 <footer class="footer">
   <div class="wrap">
-    <div class:list={['footer_grid', isBlog && 'is-single']}>
+    <div class="footer_grid">
       {
-        !isBlog && (
+        (
           <div class="footer_news">
             <a class="tsl-logo" href="/" aria-label="Clockout home">
               <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
@@ -57,16 +58,24 @@ const cells = [
               </svg>
               clockout
             </a>
-            {isContact ? (
+            {isContact || isBlog ? (
               <>
-                <h3 class="h4" style="font-size:1.125rem;max-width:18rem">Ready when you are.</h3>
+                <h3 class="h4" style="font-size:1.125rem;max-width:18rem">
+                  {isContact ? 'Ready when you are.' : 'Want this run on your business?'}
+                </h3>
                 <p class="body" style="max-width:18rem">
                   One conversation, one real job, about an hour. The written list is yours either way.
                 </p>
-                <a class="tsl-btn is-full" href="#form">
+                <a class="tsl-btn is-full" href={isContact ? '#form' : '/contact'}>
                   Start the free look
                   <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
                 </a>
+                {isContact && (
+                  <p class="body" style="max-width:18rem;margin-top:0.25rem">
+                    Already working together?{' '}
+                    <a href="mailto:donovin@clockout.us" style="color:var(--blue)">Tell me what changed.</a>
+                  </p>
+                )}
               </>
             ) : (
               <>
@@ -110,7 +119,7 @@ const cells = [
         <p class="footer_label" style="margin:0 0 0.75rem">Elsewhere</p>
         <div class="tsl-soc">
           <a href="https://www.threads.com/@bydonovin" target="_blank" rel="noopener">Threads<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
-          <a href="https://clockout.us" target="_blank" rel="noopener">Clockout<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
+          <a href="https://clockout.us" target="_blank" rel="noopener">clockout.us<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
           <a href="/blog">Blog<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
           <a href="/contact">Free look<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
         </div>

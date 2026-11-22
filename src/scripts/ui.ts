@@ -266,7 +266,11 @@ function filters() {
       if (match) shown++;
     }
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === cat));
-    if (count) count.textContent = `${shown} ${shown === 1 ? 'note' : 'notes'}`;
+    if (count)
+      count.textContent =
+        cat === 'all'
+          ? `${shown} notes · latest first`
+          : `${shown} ${cat} notes · latest story stays above`;
   }
 
   for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter || 'all'));
@@ -309,6 +313,7 @@ function inspector() {
   const title = $<HTMLElement>('[data-trace-title]', root);
   const owner = $<HTMLElement>('[data-trace-owner]', root);
   const ms = $<HTMLElement>('[data-trace-ms]', root);
+  const what = $<HTMLElement>('[data-trace-what]', root);
   if (!rows.length || !title) return;
 
   function select(row: HTMLButtonElement) {
@@ -320,6 +325,7 @@ function inspector() {
     title.textContent = row.dataset.h || '';
     if (owner) owner.textContent = row.dataset.owner || '';
     if (ms) ms.textContent = row.dataset.ms || '';
+    if (what) what.textContent = row.dataset.what || '';
   }
 
   for (const row of rows) row.addEventListener('click', () => select(row));
@@ -331,20 +337,60 @@ function stack() {
   const list = $<HTMLElement>('[data-stack]');
   if (!list) return;
   const items = $$<HTMLElement>('[data-stack-item]', list);
-  if (!items.length || !('IntersectionObserver' in window)) {
+  const trays = $$<HTMLElement>('[data-stack-tray]', list);
+  if (!items.length) return;
+
+  // One tray per step: the active step's cube fills blue as its copy passes.
+  const setStep = (n: number) => {
+    for (const [i, tray] of trays.entries()) tray.classList.toggle('is-on', i === n);
+  };
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) {
+    // Static fallback: every step reads as already seen, no scroll-driven fill.
     for (const item of items) item.classList.add('is-active');
+    setStep(-1);
     return;
   }
+
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         const item = entry.target as HTMLElement;
         item.classList.toggle('is-active', entry.isIntersecting);
+        if (entry.isIntersecting) setStep(items.indexOf(item));
       }
     },
     { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
   );
   for (const item of items) io.observe(item);
+  setStep(0);
+}
+
+/* ---------------- copy to clipboard ---------------- */
+
+function copyBlocks() {
+  for (const btn of $$<HTMLButtonElement>('[data-copy]')) {
+    btn.addEventListener('click', async () => {
+      const block = btn.closest('[data-copy-block]');
+      const node = block?.querySelector<HTMLElement>('[data-copy-text]');
+      if (!node) return;
+      const label = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(node.innerText);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      btn.textContent = 'Copied';
+      window.setTimeout(() => {
+        btn.textContent = label;
+      }, 1600);
+    });
+  }
 }
 
 /* ---------------- footer clock ---------------- */
@@ -393,6 +439,7 @@ function boot() {
   marquee();
   clock();
   mountCalc();
+  copyBlocks();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

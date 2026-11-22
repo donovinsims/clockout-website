@@ -32,6 +32,17 @@ Do not expand this review to your whole history. Three tickets are enough to see
 
 A handoff is any point where work passes from one person to another, or from a person to a waiting state. Each handoff needs a trigger that starts it, an owner who moves it, and a condition that ends it. The table below sets out a complete route you can adapt to your own tools and staffing.
 
+| Stage | Trigger | Owner | Done when |
+| --- | --- | --- | --- |
+| Report received | Tenant submits by phone, text, email, or portal | Whoever takes the call | One ticket exists with unit, contact, and problem |
+| Acknowledged | Ticket created | System, message only | Tenant has a receipt; nothing is triaged yet |
+| Triaged | Ticket is in the queue | Maintenance coordinator | Priority, owner, and next action are set |
+| Assigned | Triage says a trade is needed | Coordinator | Vendor or technician accepts in writing |
+| Scheduled | Vendor accepts | Coordinator | Access and a window are confirmed with the tenant |
+| Work done | Vendor reports completion | Vendor, then coordinator | Notes and photos are on the ticket |
+| Verified | Completion recorded | Coordinator | Tenant confirms and the invoice matches the scope |
+| Closed | Verification passes | Coordinator | Ticket closes only with evidence attached |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Read the Owner column first when you adapt this map. If two stages list a role nobody currently fills, that gap is your first fix, before any software change. Read the Done When column second. A stage that ends on a feeling, such as "handled," will produce tickets that close early and reopen later.

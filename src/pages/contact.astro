@@ -5,10 +5,6 @@ import Faq from '../components/Faq.astro';
 
 const faqs = [
   {
-    q: 'What happens when I send this?',
-    a: 'I read your message and reply personally, usually the same business day. We’ll find a time to walk through your work and see where it gets stuck.',
-  },
-  {
     q: 'Is the free look really free?',
     a: 'Yes. You get a written bottleneck list and my recommendation for what to fix first. There’s no obligation to buy a diagnosis or build.',
   },
@@ -48,6 +44,11 @@ const faqs = [
             <Btn href="tel:+16087131651" variant="secondary">Call or text (608) 713-1651</Btn>
           </div>
         </div>
+        <ol class="hero_steps" aria-label="How it starts">
+          <li><span class="tsl-mono">01</span><span>Tell me what is stuck</span></li>
+          <li><span class="tsl-mono">02</span><span>We walk one real job</span></li>
+          <li><span class="tsl-mono">03</span><span>You keep the written list</span></li>
+        </ol>
       </div>
 
       <dl class="facts" style="margin-bottom:0">
@@ -74,14 +75,10 @@ const faqs = [
 
       <div class="contact_layout">
         <div class="contact_info">
+          <p class="tsl-mono" style="margin:0;color:var(--faint)">The details</p>
           <div class="contact_item">
             <h3 class="h4">Get a clear starting point</h3>
             <p class="body">Describe what keeps slipping or taking too long. I’ll reply personally, usually the same business day.</p>
-            <p class="tsl-mono" style="margin:0"><a href="mailto:donovin@clockout.us" style="color:var(--blue)">donovin@clockout.us</a></p>
-          </div>
-          <div class="contact_item">
-            <h3 class="h4">Need to change something?</h3>
-            <p class="body">If we built it together, come straight to me. Tell me what’s broken or what your business needs now.</p>
           </div>
           <div class="contact_item">
             <h3 class="h4">Clockout · Roscoe, Illinois</h3>
@@ -100,7 +97,7 @@ const faqs = [
         </div>
 
         <div class="contact_form">
-          <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Free look request · about two minutes</p>
+          <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Two minutes. One example is enough.</p>
           <div class="tally" data-tally>
             <iframe
               src="https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
@@ -120,11 +117,13 @@ const faqs = [
           <p class="body" style="font-size:.875rem">
             Prefer to talk? <a href="tel:+16087131651" style="color:var(--blue)">Call or text (608) 713-1651</a>.
           </p>
+          <p class="body" style="font-size:.875rem">
+            Or email <a href="mailto:donovin@clockout.us" style="color:var(--blue)">donovin@clockout.us</a>.
+          </p>
           <div class="contact_next">
-            <h3 class="h4">What happens next</h3>
             <p class="body" style="font-size:.9375rem">
-              I read it myself and reply personally, usually the same business day. If it looks like a fit,
-              we book about an hour. If it does not, I say so.
+              I read your message and reply personally, usually the same business day. We’ll find a time to
+              walk through your work and see where it gets stuck.
             </p>
           </div>
         </div>
@@ -149,12 +148,45 @@ const faqs = [
 </Base>
 
 <style>
+  .hero_in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+    gap: 3rem;
+    align-items: start;
+  }
+  .hero_steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .hero_steps li {
+    background: var(--paper);
+    padding: 1rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .hero_steps .tsl-mono {
+    color: var(--blue);
+  }
   .contact_layout {
     display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    grid-template-areas: 'info form';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    grid-template-areas: 'form info';
     gap: 4rem;
     align-items: stretch;
+  }
+  @media (max-width: 991px) {
+    .hero_in {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero_steps {
+      display: none;
+    }
   }
   .contact_info {
     grid-area: info;

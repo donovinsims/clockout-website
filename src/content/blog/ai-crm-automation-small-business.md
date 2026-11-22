@@ -110,6 +110,15 @@ Decide, in writing, what the AI may read, what it may write, and what it must ne
 
 A workable starting boundary for an AI CRM for small business use looks like this:
 
+| Action | The AI may | A person must |
+| --- | --- | --- |
+| Read a new inquiry | Read the one intake channel you connected | Grant access to any other system |
+| Create or update a record | Draft fields in propose mode | Approve a save that changes an existing record |
+| Merge two records | Flag a likely duplicate | Carry out the merge |
+| Delete a record | Nothing | Delete, and only with a written reason |
+| Message a customer | Draft the reply | Send it, until the drafts are trusted and the stop conditions are tested |
+| Set the next action | Suggest an owner and a date | Confirm the owner and the date |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Three actions stay human-only in almost every small business setup. Merging records is one, because a wrong merge tangles history, tasks, and contact details in ways that are hard to pull apart. Deleting records is another. Sending a message to a customer in the business name is the third, until you have reviewed enough drafts to trust the wording and the stop conditions are tested. The tool can propose each of these. A person carries them out.

@@ -22,6 +22,8 @@ const related = [
 ].slice(0, 3);
 
 const toc = headings.filter((h) => h.depth === 2);
+const artIndex: Record<string, number> = { 'Practical AI': 2, Operations: 0, Process: 1 };
+const marker = artIndex[category] ?? 0;
 const canonical = `https://clockout.us/blog/${slug}`;
 const share = [
   { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}` },
@@ -51,6 +53,17 @@ const share = [
         </div>
         <h1 class="h1">{title}</h1>
         <p class="lead" style="max-width:var(--measure)">{description}</p>
+        <div class="article_art" aria-hidden="true">
+          <svg viewBox="0 0 200 120" fill="none">
+            {[0, 1, 2].map((i) => (
+              <g transform={`translate(${40 + i * 26},${76 - i * 22})`}>
+                <path d="M0 0 l30 -15 l30 15 l-30 15z" fill={i === marker ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.1" />
+                <path d="M0 0 v13 l30 15 v-13z" fill={i === marker ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.1" />
+                <path d="M30 15 v13 l30 -15 v-13z" fill={i === marker ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.1" />
+              </g>
+            ))}
+          </svg>
+        </div>
       </header>
 
       {
@@ -151,18 +164,32 @@ const share = [
   .article_head .tsl-mono {
     font-size: 0.75rem;
   }
+  .article_art {
+    height: 7rem;
+  }
+  .article_art svg {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
   .toc_m {
     display: none;
   }
-  @media (max-width: 991px) {
+  @media (max-width: 768px) {
     .toc_m {
       display: block;
       border: 1px solid var(--line);
       margin-bottom: 2rem;
     }
+    .article_art {
+      height: 5rem;
+    }
     .toc_m summary {
       cursor: pointer;
-      padding: 0.875rem 1rem;
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
       font-family: var(--mono);
       font-size: var(--text-xs);
       letter-spacing: 0.04em;

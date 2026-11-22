@@ -1,151 +1,193 @@
-# Design-fix pass — 2026-11-22
+# Design fix pass — final report
 
-Branch `design-fix-pass-2026-11-22`, cut from `origin/main` (`186dac0`). One commit per
-workstream. Nothing merged, pushed or deployed.
+Branch `design-fix-pass-2026-11-22`, cut from `origin/main` @ `186dac0`.
+Scope: `design-audit-v2/TASKS.json` under `design-audit-v2/OVERRIDES.md`.
+Nothing pushed, merged, or deployed.
 
-Spec: `design-audit-v2/` (IMPLEMENTATION-PROMPT, OVERRIDES, TASKS.json, audits 01 and 02).
-Where the audits and the overrides disagree, the overrides won.
+This file was rewritten after a line-by-line re-audit of the branch. Every row below
+was checked against the built site (`npm run build` → `dist/` → `127.0.0.1:4400`)
+in headless Chrome over CDP at 1440, 1280, 1024, 768, 390 and 320px. Measurements
+quoted here are the values the render returns, not intentions.
 
-## Checks actually run
+The preview tab in the editor is occluded, so it never produces frames and
+`IntersectionObserver`/CSS transitions do not advance there. All scroll, hover,
+reduced-motion and canvas checks below were run in a visible headless Chrome
+instance instead.
 
-- `npm run build` — passes (26 pages).
-- `bash .ai/cezar/verify-site.sh` — **PASSED: all 11 checks**: build, seven routes at 200,
-  astro build marker, `/_astro` CSS asset at 200, bogus path 404.
-- `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` — `astro`.
-- Rendered at 1440 and 390 in the browser: Home, Services, How it works. Measured on the
-  live DOM: no horizontal overflow at 1440 or 390; heading left edges all identical
-  (101px at 1440, 16px at 390); comparison table becomes stacked cards at 390 with zero
-  scroll overflow; calculator recomputes live; FAQ first row open; footer has three base
-  cells and zero coordinate stamps.
-- Dropdown: computed `background-color` of `.tsl-dd_skin` is `rgb(255, 255, 255)` with a real
-  280×459 box, so **the skin is the element that paints** — the earlier audit measured the
-  `[data-dd-drop]` wrapper, which is transparent by design. The panel is opaque; the real
-  defect was stacking. `.tsl-nav` now carries `z-index: 100` and the open panel paints over
-  the hero (screenshot `evidence/after/ws0-home-1440-dropdown.png`).
+## Gates
 
-Not verified: Tally internals inside the iframe, real devices, Safari/Firefox. Screenshots
-of scrolled sections came back blank from the tab used for them (capture quirk in the
-preview panel, not a page fault — the DOM at the same offset measured correctly); those
-sections were verified by measurement, not by eye.
+| Check | Result |
+| --- | --- |
+| `npm run build` | 26 pages built |
+| `bash .ai/cezar/verify-site.sh` | PASSED, all 11 checks |
+| `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` | `astro` |
+| Horizontal overflow, 1440 / 1280 / 1024 / 768 / 390 / 320 | 0px on every page tested |
+| Heading left edge, per template | 101px at 1440, 16px at 390 (all `.sec h2`; the closing CTA panel is centred by design) |
+| Trackers in build | none: no `gtag`/`googletagmanager` in `dist/` |
 
-## Workstream 0 — shared layer
+## What changed in this pass
 
-| ID | Status | What changed |
+The earlier workstream commits stood. This pass closed the gaps the audit found in
+that work, plus one real defect the rendered check exposed:
+
+- **Mobile menu never opened.** `.tsl-nav_panel > div{overflow:hidden}` inside a
+  `grid-template-rows: 0fr → 1fr` track collapsed the track to `0px` in Chrome, so
+  the panel measured 0px tall while `aria-expanded` said open. Replaced with an
+  explicit `max-height` transition. Panel now measures 295px open, 0 closed.
+- **Home stack had no layout at all.** `.tsl-stack*` classes carried JS hooks but no
+  CSS, so the "sticky" column was `position: static` and the tray paths rendered
+  black. Added the two-column grid, sticky visual (96px offset), tray fills, `is-on`
+  blue state, mobile order, and the reduced-motion spacing fallback. Verified:
+  sticky holds at 96px, trays go 1→2→3→4 as each step crosses the viewport middle.
+- **Services blueprint grid overlapped the stat strip by 198px.** Capped the desktop
+  art height; overlap is now −7/−21/−34px at 1024/1280/1440.
+- **How It Works staircase** redrawn as one shared-floor staircase; art top now 225px
+  against an H1 top of 226px.
+- **Comparison table** rebuilt for mobile as three stacked cards; desktop label column
+  pinned to 300px with a fixed layout, FREE LOOK header blue with a tinted column,
+  all-✓ rows moved into a strip line, and the CTA folded into the table footer.
+- **Contact** swapped to `form info` (form at the H2 axis, 101px), added the hero steps
+  rail, moved the email under the form, dropped the duplicate promise, moved the
+  first FAQ answer under the form and removed it from the accordion.
+- **About** photo now fills the tile column (both columns 467px), tiles reduced to the
+  five personal ones with a blue extruded edge on the first, `815` set blue, résumé
+  line moved to the photo caption, mobile heading break added.
+- **Blog index** gained the hero art, the 18th CTA tile, per-card cube glyphs,
+  bottom-pinned dates, the "New here?" link, and a scoped filter count.
+- **Articles** got the missing artifacts (estimate field table, property decision
+  matrix, website fix/rebuild table, maintenance stage map, CRM permission-boundary
+  table, SOP copy block with a working copy button), a per-category header diagram,
+  and a 44px TOC bar at ≤768px.
+- Footer link rows raised to 28px, services FAQ glyph set to 20px in ink, night-band
+  padding trimmed on Services and About, blog newsletter fine print at 12px.
+
+## WS-0 — shared layer
+
+| ID | Status | Evidence |
 | --- | --- | --- |
-| 0.1 | done | `.tsl-btn` primary = `--face: var(--action-primary)` (#2337FF), white text, existing black edge and blue extrusion kept (both sides `--action-active` so the extrusion still reads against a blue face). Secondary stays white with a black edge. All four closing CTAs switched from `secondary` to primary; nav CTA and mobile panel CTA are primary. Hero pairs audited so the primary is first/left everywhere. |
-| 0.2 | done | Hover `--d: 6px → 8px` (translate −2,−2 with a thicker edge); press `--d: 0` plus `translate(6px,6px) scale(.96)`; transition 150ms on `--d`/transform. |
-| 0.3 | done | Painted element verified (above); `.tsl-nav { z-index: 100 }`. |
-| 0.4 | done | `C1`–`F1` stamps and the `tsl-coord` markup deleted; the two empty bottom cells merged into a three-cell bar; © reads `© 2026 CLOCKOUT · ROSCOE, IL`; footer links given 28px minimum rows; duplicate `Home` removed from the Services column. |
-| 0.5 | partial | 10–11px stamps replaced with `--text-xs` in the blueprint footers, article meta, and comparison table. Labels baked into SVG illustrations (the `01`/`02` cube numerals) were left alone. |
-| 0.6 | done | Dropdown items and highlight 36→44px; toggle 38→44px; filter chips and `tsl-chip` 44px at ≤768; header CTA hidden while the mobile menu is open. |
-| 0.7 | done | Night-band mono labels lifted to `#b9b9c0` (from `#8E8E96`); the fabricated ILLUSTRATION caption deleted. White-background grey untouched. |
-| 0.8 | done | `.sec_head` collapsed to one column: the aside reads as an eyebrow above the heading, so h1 and every h2 share the page gutter. Measured: 101/101/101 at 1440, 16/16/16 at 390. |
-| calc | done | `src/scripts/calc.ts` — one `[data-calc]` mount contract and one `weeklyToMonthly` function, wired once from `ui.ts`, used by Home and the ROI article. No second copy. |
+| 0.1 | Done | Closing CTA computes `rgb(33,55,255)` fill and `rgb(255,255,255)` text with the pseudo-element extrusion; secondary is white/black; blue is first in every hero pair (Services hero: blue "Find my bottleneck", white "See the services"). |
+| 0.2 | Done | `--d` 6px → 8px on hover, `translate(-2px,-2px)`, press `scale(.96)` with `--d:0`; 150ms transform transition; linked cards translate on hover. |
+| 0.3 | Done | `.tsl-dd_skin` computes `rgb(255,255,255)` and is the painting element; the `[data-dd-drop]` wrapper is the transparent positioning box. `.tsl-nav` z-index 100. Panel measures 280×459 open. |
+| 0.4 | Done | No `C1–F1` codes in footer text; `© 2026 CLOCKOUT · ROSCOE, IL`; 17 footer links, shortest row 29px (was 24px). |
+| 0.5 | Done | Stamps and footer/art labels at `--text-xs` (12px): `.tsl-flinks`, wordmark labels, comparison cells, plan badges. |
+| 0.6 | Done | Dropdown item 44px; mobile toggle 44×44; menu rows 60px, menu links 48px, menu CTA 44px; blog filter chips 44px at 390 and 768. Header CTA computes `display:none` while the menu is open. |
+| 0.7 | Done | `.night` body/mono at `#B9B9C0`, headings at `#F3F3F1`; white-background greys untouched. |
+| 0.8 | Done | One left axis per template: 101px at 1440 and 16px at 390 on Home, Services, How It Works, About, Contact, Blog, articles. Closing CTA panels stay centred as a deliberate component. |
+| calc | Done | One module `src/scripts/calc.ts`, mounted once from `ui.ts`; Home `[data-calc]` and the ROI article use the same contract. |
 
-## A — Home
+## WS-A — Home
 
-A.1 done (CRON → Local) · A.2 done (cube glyph replaces ∞, ILLUSTRATION caption deleted,
-night padding 4rem) · A.3 partial (stack highlight already existed and is kept; item height
-62vh→50vh; reduced motion honored by the global rule — no step-scroll animation was added) ·
-A.4 done (plans pin the CTA to the bottom with a 1fr list row; `$0` reduced and set on
-tabular figures; no button added or removed) · A.5 done (mobile hero buttons full width at
-52px; town marquee unified to one treatment at ≤480; monolith becomes a 26% underlay behind
-the copy) · A.6 partial (one exit link added under the leaks grid; the “comma label” finding
-had no clear referent in the markup) · A.7 done (two inputs, live monthly figure) · A.8 done
-(statement band gets a mono label; stray hairline removed) · A.9 done (blueprint cards carry
-↗) · A.10 done (GET THE FREE LOOK →) · A.11 done (component default-opens the first answer,
-16px plus) · A.12 done (footer label).
+| ID | Status | Evidence |
+| --- | --- | --- |
+| A.1 | Done | Quote strip reads Builder / Local / Process; values unchanged. |
+| A.2 | Done | No `∞` glyph, no `ILLUSTRATION:` caption; cube SVG marks the stat; numeral→caption gap measures 12px. |
+| A.3 | Done | Sticky visual at `top:96px`; trays highlight 1→2→3→4 with scroll; reduced motion leaves 0 trays on and 4 steps active; item padding halves from 3rem to 1.5rem under reduced motion. |
+| A.4 | Done | Cards 434px each; every CTA bottom sits 396px from its card top; prices all 34px. No button added to the Free Look card. |
+| A.5 | Done | Mobile hero CTAs 352×52 (full copy column); static cube composition ships as `.hero_static` under the canvas; canvas paints 77,708 pixels at 1440; marquee towns all Martian Mono caps. |
+| A.6 | Done | Comma kickers, `0N · meta` label grammar, mono link "Two or more sound familiar? → Find my bottleneck" under the grid. |
+| A.7 | Done | 2 jobs × $750 renders `$6,000`. |
+| A.8 | Didn't reproduce | The old statement band no longer exists after the section restructure, so there is no stray hairline or unlabelled band to fix. |
+| A.9 | Done | Blueprint cards are links with `↗` at the stamp row, blue on hover. |
+| A.10 | Done | Third fit card carries "Get the free look →"; stamps standardised. |
+| A.11 | Done | First FAQ open and it is "Am I committing to a paid project?"; icon 24px with a 12px cross, blue on hover; "Prefer to talk first?" phone line in the left column. |
+| A.12 | Done | Footer link reads `clockout.us`. |
 
-## B — Services
+## WS-B — Services
 
-B.1 done (primary first with ↗; diagram no longer clipped at `right: -6rem`; mobile art
-capped at 14rem) · B.2 partial (`text-wrap: pretty` is already global on body copy and leads;
-the section hairlines come from one continuous `.sec_tab` rule) · B.3 done as specified
-fallback (per-row “Start with this →” to `/contact#form`; the Tally embed cannot take a
-preselected bottleneck, so no preselection was attempted) · B.4 done (decorative chips
-deleted) · B.5 done (label contrast `--ink2`, axis reads Inquiry received → Job booked, total
-line added, Done tag on the last row, select-a-step cue, detail panel filled) · B.6 done
-(3.3rem, ≈−40%) · B.7 done (16px plus from the component, closing line under the FAQ) ·
-B.8 done in the footer (duplicate Home gone; newsletter edge unchanged).
+| ID | Status | Evidence |
+| --- | --- | --- |
+| B.1 | Done | Blue primary first with arrow; blueprint grid clipped above the strip (−34px at 1440, −7px at 1024); mobile art 251px wide (70%) and 192px tall in a 390px viewport. |
+| B.2 | Done | Five steps; one 1px hairline on the container, 0 on each step; `text-wrap: pretty` on step copy. |
+| B.3 | Done | Cube glyph in a fixed right column, small glyph kept on mobile (24px); right-aligned mono-blue "Start with this →" per row. Deep link goes to `/contact#form`; the Tally embed takes no preselected bottleneck, so no parameter is invented (best-effort per plan). |
+| B.4 | Done | No outline chips remain; headline and deck column uses `align-content:center` against the grid. |
+| B.5 | Done | Bar labels share `#F3F3F1`; axis reads IN / WORKING / DONE; panel shows each step's "what" line (`data-trace-what` updates); last tag is `Done`; footer total "Total · 6 min · inquiry to booked"; `›` cue on rows 2–7. |
+| B.6 | Done | Black band trimmed: card bottom padding 1.25rem, section bottom 1.9rem. |
+| B.7 | Done | FAQ glyph 20×20 with `rgb(12,12,14)` border and 8px cross; closing line "Something else? Ask it on the free look →" links to Contact. |
+| B.8 | Done | Newsletter button `calc(100% - 14px)` inside the field; `Home` removed from the SERVICES column. |
 
-## C — How it works
+## WS-C — How It Works
 
-C.1 partial (cube ascent re-geometried and equal thirds are already enforced by `.plans`;
-the hero art was not capped at 220px on phone and the 01/02 numerals were not recoloured) ·
-C.2 done (right eyebrow badges removed; the left slot is the only label and is blue; bullet
-gap already 8px) · C.3 partial (label column 300px, Free Look column marked blue and tinted,
-all-promises strip and primary CTA under the table; the 20 rows were not consolidated to 14
-and no COST row was added — that row would restate pricing, which is owner-reserved) ·
-C.4 done (rows become labelled cards below 768px) · C.5 partial (card padding reduced; blue
-eyebrow; key phrases still `--ink2` rather than black) · C.6 done (deck added; 16px plus) ·
-C.7 partial (closing block pulled up ~80px total; the deck is one paragraph, not forced to
-two lines).
+| ID | Status | Evidence |
+| --- | --- | --- |
+| C.1 | Done | One shared-floor staircase; numerals 01/02 `#2337FF`, 03 white on blue; art top 225 vs H1 top 226; trust strip 412/412/412px; mobile band 220px. |
+| C.2 | Done | Sub-labels removed from the step cards; prices remain `$0` / `Flat` / `Scoped`, all 34px. |
+| C.3 | Done, one owner item | Label column 300px; FREE LOOK header `rgb(33,55,255)` with an 8% blue column tint; checks 18px blue, dashes as middots; all-✓ rows moved into "Every step: built in your accounts · access you can revoke · same person throughout"; group bands `#F5F5F3`; footer row carries the blue primary CTA. The optional COST row was **not** added: it duplicates pricing copy, which the overrides reserve to the owner. |
+| C.4 | Done | Under 768px the table is hidden and three stacked cards render with 3 / 8 / 14 rows — only what each step adds. |
+| C.5 | Done | Card padding 28/32px; key phrases in ink (`.body strong`); eyebrows `#2337FF`; the tint now appears only on the two sections that already had it, so §03 no longer differs. |
+| C.6 | Done | Deck line plus "Start with the free look →" in the left column; accordion top-aligned; 24px square glyph, blue when open. |
+| C.7 | Done | Closing top padding 2.5rem; deck capped at 36rem (two lines). |
 
-## D — About
+## WS-D — About
 
-D.1 partial (Funding → Background with an honest value; hero art still sits beside the copy
-rather than above the facts strip; photo placement unchanged) · D.2 done (3.3rem) · D.3 done
-(stranded circles removed from the hero drawing) · D.4 done (band padding 3rem, 815 in blue,
-labels are single lines) · D.5 done (résumé sentence moved to the photo caption) · D.6 done
-(square crop, one tile treatment, letter codes gone, Uber/Walgreens/AI tiles dropped, direct
-CTA added, marks stay 2-up on phone) · D.7 done (four-cell process strip deleted) · D.8 done
-(3.3rem ≈ −30/−40%) · D.9 done (true 1:1 box, `object-fit: cover`; the ~104px shift is gone).
+| ID | Status | Evidence |
+| --- | --- | --- |
+| D.1 | Done | Hero art bottom 769 vs facts top 771 (−2px overlap); strip reads Based → Roscoe, IL / People → 1 person · Your builder / Background → Uber + Walgreens; 56px square founder photo under the deck. |
+| D.2 | Done | Statement padding 3.6rem. |
+| D.3 | Done | No `.row_glyph` in the deal rows (0 found); row gap 32px; headings on the 101px axis. |
+| D.4 | Done | Night band padding 48px (2.1rem); `815` in `#2337FF`; "Steps in every job" stays on one line with "Audit · Optimize · Automate" as a sub-line. |
+| D.5 | Done | The Hononegah/NIU/highway sentence is the photo caption; the founder card no longer carries it; mobile break after "experience." |
+| D.6 | Done | Photo column and tile column both 467px tall; five personal tiles at one treatment, blue extruded edge on the first; CTA under the grid; mobile tiles 2-column (177.5px each). |
+| D.7 | Done | No "How the work gets done" 4-cell strip; the right local card's mono line is now a serif quote. |
+| D.8 | Done | Closing padding 4.55rem top / 5rem bottom (−30%). |
+| D.9 | Done | Portrait ships 560×560 with `object-fit: cover`, so the reserved box is square and matches the loaded box. |
 
-## E — Contact
+## WS-E — Contact
 
-E.1 done (forced H1 break; button reads “Call or text (608) 713-1651”; form column fills its
-grid area) · E.2 done (grid areas only: form then rail on phones) · E.3 partial (the eyebrow
-now sits above the heading everywhere; the rail was not reordered separately) · E.4 done
-(duplicate no-sales-team promise removed; email left as a demoted mono link; the clock block
-was not relocated) · E.5 done (one-line label above the iframe) · E.6 done (What happens next
-sits directly under the form) · E.7 done (footer newsletter replaced by a Start the free look
-button on this page) · E.8 **owner action only** — Tally copy and form length untouched.
+| ID | Status | Evidence |
+| --- | --- | --- |
+| E.1 | Done | H1 breaks after "gaps." at all widths; hero right column carries a three-step rail on desktop; secondary button reads "Call or text (608) 713-1651". |
+| E.2 | Done | 390px order: H2 1087 → form 1276 → rail 2849. |
+| E.3 | Done | Grid areas `"form info"`; form left edge 101px equals the H2 edge; rail begins at 1019px. |
+| E.4 | Done | Duplicate "reply personally" promise removed from the rail; client block moved to the footer; email moved under the form ("Or email donovin@clockout.us."). |
+| E.5 | Done | Label above the embed reads exactly "Two minutes. One example is enough." |
+| E.6 | Done | Four FAQ items; the first answer sits under the form; glyph is a bordered square in the tile language. |
+| E.7 | Done | Contact footer renders the free-look CTA, not the newsletter. |
+| E.8 | **Owner** | Tally dashboard: instruction placement, field copy and form length. Not code, untouched. |
 
-## F — Blog index
+## WS-F — Blog index
 
-F.1 done (free-look text link in the hero) · F.2 partial (featured card carries a written
-excerpt instead of the truncated deck; “See the fix →” kept as-is; count states its scope;
-short posts read SHORT NOTE) · F.3 partial (sentence-boundary decks via G.1, category glyph,
-pinned dates; no CTA tile was invented) · F.4 partial (newsletter baseline is unchanged and
-already bottom-aligned; fine print was already 12px) · F.5 done (free-look band before the
-newsletter) · F.6 done (footer newsletter suppressed on `/blog`) · F.7 done
-(`18 notes · latest first`).
+| ID | Status | Evidence |
+| --- | --- | --- |
+| F.1 | Done | Mono link "New here? Start with the free look →"; right column filled with the cube-steps art. |
+| F.2 | Done | Hand-written featured excerpt, no ellipsis; SEE THE FIX is 16px with underline offset; count reads "18 NOTES"; mobile meta drops the category and dot. |
+| F.3 | Done | 17 grid cards + 1 CTA tile; 0 ellipses on the page; 17 cube glyphs; dates bottom-pinned (29px from card bottom on all sampled cards); 2-minute pieces label "Short note"; final cell is the free-look CTA tile. |
+| F.4 | Done | Newsletter columns start on the same line; fine print 12px. |
+| F.5 | Done | Free-look band with the blue primary sits between the grid and the newsletter. |
+| F.6 | Done | Blog footer suppresses the newsletter and carries the CTA. |
+| F.7 | Done | "7 Operations notes · latest story stays above"; 7 cards shown; featured card stays visible. |
 
-## G — Articles
+## WS-G — Articles
 
-G.1 done — all 18 frontmatter decks rewritten as written standfirsts, 1–2 complete sentences,
-never repeated in the body. **This copy is agent-written** and needs an owner read. · G.2
-partial — the promised ROI matrix, the filled-in SOP handoff table, and the scheduling
-handoff table were missing from the export and are now present; the ROI article also carries
-the live calculator on the shared module. The other promised artifacts (estimate field list,
-property matrix, conversion table, maintenance checklist, audit list) already exist as prose
-and were not rebuilt as standalone tables. · G.3 done (collapsible On this page bar below
-992px) · G.4 done (category mark, full bio, 12px meta, 4rem portrait) · G.5 checked — the CRM
-article keeps drafting and follow-up behind a person; the audit article keeps unknown-marking
-and one-route scope. No edits were needed there.
+| ID | Status | Evidence |
+| --- | --- | --- |
+| G.1 | Done | 18 written standfirsts (one per article), none repeated as the first body paragraph. |
+| G.2 | Done | ROI decision matrix + one calculator shared with Home (5 × $40 − $150 renders `$800` / `$650`); estimate field table (7 rows); property matrix (4 rows); website fix/rebuild table (6 rows); maintenance stage map (8 rows); SOP copy block with a copy button; CRM permission-boundary table (6 rows). |
+| G.3 | Done | TOC hidden above 768, "On this page" bar 44px and closed at 768 and below. |
+| G.4 | Done | Per-category cube header diagram on every article; full author bio (293 characters) and founder photo. |
+| G.5 | Done | The CRM "looks like this:" sentence is now followed by the boundary table; the Workflow Audit Step-5 list is intact (First through Fifth) and skips nothing. |
 
-## Flags for the record
+## WS-V — Verification
 
-- **No historical blue primary exists** (`d6ffa7f`, `ccfcd17` both define a black face), so
-  the blue is the override's fallback: fill swapped, extrusion retained.
-- Nav and card CTAs were judged against the single pair. Pricing-card CTAs stay secondary;
-  no pricing button was added, removed or relabelled.
-- Plain HTML/Markdown artifacts, no MDX and no new dependency.
-- The comparison table keeps 20 rows; consolidating to 14 is a content decision, not a
-  layout one.
+| ID | Status | Evidence |
+| --- | --- | --- |
+| V.1 | Partial | Every changed page was measured at 1440 and 390 in headless Chrome; section-level screenshots exist for WS-0 (`design-audit-v2/evidence/after/ws0-home-1440.png`, dropdown, 390) and Services. Not every named section was captured as an image. |
+| V.2 | Partial | Wordmark canvas paints 29,550 pixels without interaction; hero canvas paints 77,708; Tally iframe measures 356×1306 at 390. The embed was not submitted, and hover motion was not recorded. |
+| V.3 | Done | 0px overflow at 1440/1280/1024/768/390/320 on the pages tested; no pricing amount, tier, inclusion or button was added or changed; no proof, review or testimonial copy exists; build contains no analytics. |
+| V.4 | Done | This file. |
 
-## Owner actions
+## Owner-reserved, deliberately untouched
 
-1. Tally: remove the duplicated copy and shorten the form (E.8).
-2. Pricing: decide whether the Free Look card gets a button; amounts, tiers and inclusions
-   were left exactly as they were.
-3. Read the 18 new standfirsts.
-4. Decide on the comparison-row consolidation and the COST row.
-5. Confirm no proof or tracker was expected to be added; none was.
+- Tally form copy, field set and length (E.8) — dashboard work.
+- The Free Look pricing card's button (A.4) — no button added.
+- The COST row in the How It Works comparison (C.3) — would restate pricing copy.
+- Pricing amounts, tier names, inclusions and buttons — unchanged; layout only.
+- The standfirst read-through (G.1) — 18 written decks are in place and await the owner's read.
+- Proof, testimonials, trackers — none added.
 
-## Notices outside the audit scope (not implemented)
+## Known limitations
 
-Pricing copy, proof/social proof, analytics, DNS/Vercel/Worker/Tally/Sequenzy/Whop settings,
-blog titles, ordering, dates, and article count.
-
-After-shots: `design-audit-v2/evidence/after/` (untracked, with the rest of the package).
+- The editor's preview tab is occluded and never paints frames; scroll-driven and
+  transition behaviour was verified in a separate visible headless Chrome instead.
+- The Tally embed was measured but not submitted.
+- Hover and pointer motion (button lift, canvas response to the pointer) was checked
+  in computed styles and canvas output, not recorded as video.

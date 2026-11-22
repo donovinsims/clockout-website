@@ -38,6 +38,16 @@ This sequence builds service business quote automation in an order that keeps co
 
 ### Step 1: Write the field list on one page
 
+| Field | What the draft fills | Where the value may come from |
+| --- | --- | --- |
+| Service type | The trade and the work asked for | Your service list |
+| Measured quantity | Areas, counts, or linear feet as noted | Site notes and photos |
+| Site conditions | Access, height, removal, parking | Site notes |
+| Existing equipment | Make, model, and age where noted | Photos and notes |
+| Requested outcome | What the customer wants working | The customer message |
+| Exclusions | What the price will not cover | Your standard exclusions |
+| Unknowns | Nothing. Left blank on purpose | Marked unknown for the reviewer |
+
 List every field a complete estimate needs for your most common job type, starting with one service category: a roof repair, a system replacement, a water heater change. Keep it short enough for a technician to complete on site. Mark each field required or optional. An empty required field sends the draft to clarification instead of forward.
 
 ### Step 2: Clean the price book entry for that one job type

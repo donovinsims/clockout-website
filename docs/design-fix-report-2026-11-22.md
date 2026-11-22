@@ -34,11 +34,15 @@ that work, plus one real defect the rendered check exposed:
   `grid-template-rows: 0fr → 1fr` track collapsed the track to `0px` in Chrome, so
   the panel measured 0px tall while `aria-expanded` said open. Replaced with an
   explicit `max-height` transition. Panel now measures 295px open, 0 closed.
-- **Home stack had no layout at all.** `.tsl-stack*` classes carried JS hooks but no
-  CSS, so the "sticky" column was `position: static` and the tray paths rendered
-  black. Added the two-column grid, sticky visual (96px offset), tray fills, `is-on`
-  blue state, mobile order, and the reduced-motion spacing fallback. Verified:
-  sticky holds at 96px, trays go 1→2→3→4 as each step crosses the viewport middle.
+- **The stack's tray highlight was not driven.** The layout and tray fills were
+  already in `system.css`, but the markup had no tray hooks and the script only
+  marked copy rows, so the blue tray never moved. Wired `data-stack-tray` to the
+  active index and added the reduced-motion static fallback with its halved step
+  track. Verified: sticky holds at 96px, trays go 1→2→3→4 as each step crosses the
+  viewport middle; reduced motion leaves no tray lit, all four steps active, 25vh
+  apart. (This pass first duplicated the stack CSS; that duplicate was removed in
+  the simplification review below, and the earlier claim that the component had no
+  styling was wrong.)
 - **Services blueprint grid overlapped the stat strip by 198px.** Capped the desktop
   art height; overlap is now −7/−21/−34px at 1024/1280/1440.
 - **How It Works staircase** redrawn as one shared-floor staircase; art top now 225px
@@ -60,6 +64,25 @@ that work, plus one real defect the rendered check exposed:
   and a 44px TOC bar at ≤768px.
 - Footer link rows raised to 28px, services FAQ glyph set to 20px in ink, night-band
   padding trimmed on Services and About, blog newsletter fine print at 12px.
+- **Article tables scroll on phones.** A four-column matrix at 390px was shrinking
+  columns until words broke every two letters. Tables now keep a 9rem cell minimum
+  and scroll inside their own block: the ROI matrix measures 358px visible over
+  576px of content with the page still at 0px overflow.
+
+### Fresh-eyes simplification
+
+Re-reading the diff found that the Home stack was already fully styled in
+`system.css`; this pass had duplicated it in `site.css` with conflicting values
+(a fixed 26rem visual instead of the responsive `min(100vh − 8rem, 46rem)`, an
+Inter heading that overrode the intended Fraunces 24px, an opacity rule not in the
+original). The duplicate is deleted and the original layer restored; the only
+addition kept is the reduced-motion fallback that halves the 50vh step track to
+25vh. Also removed: the superseded mobile comparison-table CSS (60 lines, dead once
+the table is hidden in favour of the cards), a duplicate `.post` rule block, and
+redundant borders on the blog CTA tile.
+
+Measured after the cleanup: sticky holds at 96px, heading Fraunces 24px, step track
+450px desktop / auto mobile, trays light 1→4, reduced motion 25vh with no tray lit.
 
 ## WS-0 — shared layer
 
@@ -81,7 +104,7 @@ that work, plus one real defect the rendered check exposed:
 | --- | --- | --- |
 | A.1 | Done | Quote strip reads Builder / Local / Process; values unchanged. |
 | A.2 | Done | No `∞` glyph, no `ILLUSTRATION:` caption; cube SVG marks the stat; numeral→caption gap measures 12px. |
-| A.3 | Done | Sticky visual at `top:96px`; trays highlight 1→2→3→4 with scroll; reduced motion leaves 0 trays on and 4 steps active; item padding halves from 3rem to 1.5rem under reduced motion. |
+| A.3 | Done | Sticky visual at `top:96px`, 736px tall at 1440; trays highlight 1→2→3→4 with scroll; step track 450px (50vh) desktop, auto on mobile where the visual is hidden; reduced motion leaves 0 trays on, 4 steps active, and halves the track to 25vh. |
 | A.4 | Done | Cards 434px each; every CTA bottom sits 396px from its card top; prices all 34px. No button added to the Free Look card. |
 | A.5 | Done | Mobile hero CTAs 352×52 (full copy column); static cube composition ships as `.hero_static` under the canvas; canvas paints 77,708 pixels at 1440; marquee towns all Martian Mono caps. |
 | A.6 | Done | Comma kickers, `0N · meta` label grammar, mono link "Two or more sound familiar? → Find my bottleneck" under the grid. |
@@ -170,9 +193,9 @@ that work, plus one real defect the rendered check exposed:
 
 | ID | Status | Evidence |
 | --- | --- | --- |
-| V.1 | Partial | Every changed page was measured at 1440 and 390 in headless Chrome; section-level screenshots exist for WS-0 (`design-audit-v2/evidence/after/ws0-home-1440.png`, dropdown, 390) and Services. Not every named section was captured as an image. |
-| V.2 | Partial | Wordmark canvas paints 29,550 pixels without interaction; hero canvas paints 77,708; Tally iframe measures 356×1306 at 390. The embed was not submitted, and hover motion was not recorded. |
-| V.3 | Done | 0px overflow at 1440/1280/1024/768/390/320 on the pages tested; no pricing amount, tier, inclusion or button was added or changed; no proof, review or testimonial copy exists; build contains no analytics. |
+| V.1 | Done | 165 screenshots in `design-audit-v2/evidence/after/` (indexed in its `INDEX.md`): 92 page-section captures at 1440 and 390 across Home, Services, How It Works, About, Contact, Blog and the ROI article, 57 article captures covering all 18 headers plus every new table, SOP block and calculator at both widths, and 16 state captures (dropdown open, mobile menu open, reduced-motion stack, hero pointer, static hero, Tally in view). |
+| V.2 | Done | In a visible headless browser: Tally's `embed.js` and form document both return 200, the iframe is 356×1306 at 390 and paints its fields (name, email, business, team size) under the form label; the hero canvas paints and its pixel hash changes after pointer movement; under reduced motion the canvas is `display:none` and the static cube composition renders; the footer wordmark paints 29,550 pixels without interaction. The form was not submitted. |
+| V.3 | Done | 0px overflow at 1440/1280/1024/768/390/320 across the changed pages after the cleanup; no pricing amount, tier, inclusion or button was added or changed; no proof, review or testimonial copy exists; build contains no analytics. |
 | V.4 | Done | This file. |
 
 ## Owner-reserved, deliberately untouched
@@ -188,6 +211,9 @@ that work, plus one real defect the rendered check exposed:
 
 - The editor's preview tab is occluded and never paints frames; scroll-driven and
   transition behaviour was verified in a separate visible headless Chrome instead.
-- The Tally embed was measured but not submitted.
+- The Tally embed renders and was screenshotted in view, but the form was not
+  submitted and no test entry reached the dashboard.
 - Hover and pointer motion (button lift, canvas response to the pointer) was checked
-  in computed styles and canvas output, not recorded as video.
+  through computed styles and canvas pixel hashes, not recorded as video.
+- Article tables scroll horizontally on phones by design; that scroll affordance
+  has no visual hint beyond the clipped column edge.

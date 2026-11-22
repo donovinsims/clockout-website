@@ -201,7 +201,7 @@
 [data-tsl-cell="hover"]:hover .tsl-coord{color:var(--action-primary)}
 .tsl-toc{font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif}
 .tsl-toc_list{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid rgba(11,11,13,.085)}
-.tsl-toc_link{display:flex;gap:.875rem;padding-block:.75rem;border-bottom:1px solid rgba(11,11,13,.085);font-size:var(--text-base);line-height:140%;color:#47474E;text-decoration:none;transition:color .2s}
+.tsl-toc_link{display:flex;gap:.875rem;padding-block:.5rem;border-bottom:1px solid rgba(11,11,13,.085);font-size:.9375rem;line-height:140%;color:#47474E;text-decoration:none;transition:color .2s;text-wrap:pretty}
 .tsl-toc_link:hover{color:var(--action-primary)}
 .tsl-toc_link.is-active{color:var(--action-primary)}
 .tsl-toc_link.is-active .tsl-toc_n{color:var(--action-primary)}

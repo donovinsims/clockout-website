@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import CategoryGlyph from '../../components/CategoryGlyph.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -23,55 +22,21 @@ const related = [
 ].slice(0, 3);
 
 const toc = headings.filter((h) => h.depth === 2);
-const catKind = (c: string): 'phone' | 'inbox' | 'calendar' | 'flow' =>
-  c === 'Practical AI' ? 'flow' : c === 'Operations' ? 'inbox' : c === 'Process' ? 'calendar' : 'phone';
 const canonical = `https://clockout.us/blog/${slug}`;
 const share = [
   { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}` },
   { label: 'Email', href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(canonical)}` },
 ];
+const iso = new Date(date).toISOString().slice(0, 10);
 ---
 
 <Base title={`${title} — Clockout`} description={description} path={`/blog/${slug}`} ogType="article">
   <article>
     <div class="wrap">
-      <header class="article_head">
-        <div class="article_meta">
-          <a href="/blog" class="tsl-mono" style="color:var(--ink2);text-decoration:none">Blog</a>
-          <span class="tsl-mono" style="color:var(--faint)">/</span>
-          <span class="tsl-mono" style="color:var(--blue)">{category}</span>
-        </div>
-        <div class="article_meta">
-          <span class="tsl-mono">{date}</span>
-          <span class="tsl-mono" style="color:var(--faint)">·</span>
-          <span class="tsl-mono">{readTime} min read</span>
-          <span class="tsl-mono" style="color:var(--faint)">·</span>
-          <span class="tsl-mono">Donovin Sims, Founder</span>
-        </div>
-        <h1 class="h1">{title}</h1>
-        <p class="lead" style="max-width:var(--measure)">{description}</p>
-        <div class="article_art" aria-hidden="true">
-          <CategoryGlyph kind={catKind(category)} size={64} />
-        </div>
-      </header>
-
-      {
-        toc.length > 1 && (
-          <details class="toc_m">
-            <summary>On this page</summary>
-            <ul>
-              {toc.map((h) => (
-                <li><a href={`#${h.slug}`}>{h.text}</a></li>
-              ))}
-            </ul>
-          </details>
-        )
-      }
-
       <div class="article_layout">
         <aside class="article_side">
           {
-            toc.length > 1 && (
+            toc.length >= 3 && (
               <nav class="tsl-toc" data-toc aria-label="On this page">
                 <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">On this page</p>
                 <ul class="tsl-toc_list">
@@ -87,21 +52,39 @@ const share = [
               </nav>
             )
           }
-          <div>
-            <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Share</p>
-            <ul class="tsl-share">
-              {share.map((s) => (
-                <li>
-                  <a class="tsl-share_link" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener' : undefined}>
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </aside>
 
         <div class="article_body">
+          <header class="article_head">
+            <div class="article_meta">
+              <a href="/blog" class="tsl-mono" style="color:var(--ink2);text-decoration:none">Blog</a>
+              <span class="tsl-mono" style="color:var(--faint)">/</span>
+              <span class="tsl-mono" style="color:var(--blue)">{category}</span>
+            </div>
+            <div class="article_meta">
+              <time class="tsl-mono" datetime={iso}>{date}</time>
+              <span class="tsl-mono" style="color:var(--faint)">·</span>
+              <span class="tsl-mono">{readTime} min read</span>
+              <span class="tsl-mono" style="color:var(--faint)">·</span>
+              <span class="tsl-mono">Donovin Sims</span>
+            </div>
+            <h1 class="h1">{title}</h1>
+            <p class="lead" style="max-width:var(--measure)">{description}</p>
+          </header>
+
+          {
+            toc.length >= 3 && (
+              <details class="toc_m">
+                <summary>On this page</summary>
+                <ul>
+                  {toc.map((h) => (
+                    <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                  ))}
+                </ul>
+              </details>
+            )
+          }
+
           <div class="prose">
             <Content />
           </div>
@@ -113,38 +96,38 @@ const share = [
             <div>
               <p style="margin:0;font-weight:500;color:var(--ink)">Donovin Sims</p>
               <p class="body" style="font-size:.9375rem;margin-top:.25rem">
-                Founder, Clockout · Roscoe, Illinois. I grew up here, played baseball at NIU, and worked
-                county highway jobs before the tech years at Uber and Walgreens. Now I help owner-led
-                businesses find the step that costs them, simplify it, and automate the repeat work.
+                Founder, Clockout · Roscoe, Illinois. I help owner-led businesses find the step that costs them, fix it, and automate the repeat work.
               </p>
-              <a href="/contact" class="tsl-mono" style="color:var(--blue);text-decoration:none">Find my bottleneck →</a>
+              <a href="/about" class="tsl-mono" style="color:var(--blue);text-decoration:none">About Donovin →</a>
             </div>
           </div>
+
+          <div class="share_row">
+            <p class="tsl-mono" style="margin:0;color:var(--faint)">Share this note</p>
+            <ul class="tsl-share">
+              {share.map((s) => (
+                <li>
+                  <a class="tsl-share_link" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener' : undefined}>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <section class="related">
+            <h2 class="h3" style="margin:0">More notes</h2>
+            <div class="related_rows">
+              {related.map((p) => (
+                <a class="related_row" href={`/blog/${p.id.replace(/\.md$/, '')}`}>
+                  <span class="related_meta">{p.data.category} · {p.data.readTime} min read</span>
+                  <h3 class="related_title">{p.data.title}</h3>
+                </a>
+              ))}
+            </div>
+          </section>
         </div>
       </div>
-
-      <section class="related" style="margin-bottom:5rem">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap">
-          <h2 class="h3">Keep reading</h2>
-          <a href="/blog" class="tsl-mono" style="color:var(--blue);text-decoration:none">All notes →</a>
-        </div>
-        <div class="related_grid">
-          {
-            related.map((p) => (
-              <a class="post" href={`/blog/${p.id.replace(/\.md$/, '')}`}>
-                <div class="post_meta">
-                  <span class="cat">{p.data.category}</span>
-                  <span>·</span>
-                  <span>{p.data.readTime} min read</span>
-                </div>
-                <h3>{p.data.title}</h3>
-                <p>{p.data.description}</p>
-                <span class="post_date">{p.data.date}</span>
-              </a>
-            ))
-          }
-        </div>
-      </section>
     </div>
   </article>
 </Base>
@@ -153,10 +136,9 @@ const share = [
   .article_head .tsl-mono {
     font-size: 0.75rem;
   }
-  .article_art {
-    height: 5rem;
-    display: grid;
-    align-items: start;
+  .article_head h1 {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.12;
   }
   .toc_m {
     display: none;
@@ -166,14 +148,6 @@ const share = [
       display: block;
       border: 1px solid var(--line);
       margin-bottom: 2rem;
-    }
-    /* The collapsible phone contents replaces the sidebar list; keeping both
-       printed "On this page" twice. The share links stay in the sidebar. */
-    .article_side .tsl-toc {
-      display: none;
-    }
-    .article_art {
-      height: 5rem;
     }
     .toc_m summary {
       cursor: pointer;

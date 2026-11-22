@@ -215,9 +215,9 @@ a {
 
 .sec_head {
   display: grid;
-  grid-template-columns: 15.3rem minmax(0, 1fr);
-  gap: 4rem;
-  padding: 2rem 0 3.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.75rem 0 3.25rem;
   align-items: start;
 }
 
@@ -225,7 +225,7 @@ a {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  padding-top: 0.35rem;
+  padding-top: 0;
   color: var(--ink2);
 }
 
@@ -622,7 +622,7 @@ h4 {
   color: #b9b9c0;
 }
 .night .sec_tab {
-  color: #8e8e96;
+  color: #b9b9c0;
 }
 .night .sec_aside {
   color: #b9b9c0;
@@ -737,8 +737,16 @@ h4 {
   background: var(--paper);
   padding: 1.75rem 1.5rem 2rem;
   display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
   gap: 1rem;
+  align-content: stretch;
+}
+.plan ul {
   align-content: start;
+}
+.plan .tsl-btn {
+  margin-top: auto;
+  justify-self: start;
 }
 .plan_head {
   display: flex;
@@ -748,9 +756,10 @@ h4 {
 }
 .plan_price {
   font-family: var(--serif);
-  font-size: var(--text-2xl);
+  font-size: clamp(1.75rem, 2.4vw, 2.125rem);
   line-height: 1;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 .plan_unit {
   font-family: var(--mono);
@@ -949,7 +958,8 @@ h4 {
 }
 .post {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: stretch;
   gap: 0.875rem;
   padding: 1.5rem 1.5rem 1.75rem;
   background: var(--paper);
@@ -1067,6 +1077,7 @@ h4 {
   border: 1px solid var(--line2);
   color: var(--ink2);
   padding: 0.5rem 0.625rem;
+  min-height: 2.75rem;
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
@@ -1250,9 +1261,12 @@ h4 {
 .footer_status > div + div {
   border-left: 1px solid var(--line);
 }
+.footer_grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
 .footer_base {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 1px;
   background: var(--line);
   border-bottom: 1px solid var(--line);
@@ -1290,10 +1304,7 @@ h4 {
     border-top: 1px solid var(--line);
   }
   .footer_base {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .footer_base > div:nth-child(n + 3) {
-    display: none;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 @media (max-width: 480px) {
@@ -1312,6 +1323,102 @@ h4 {
   .footer_status > div + div {
     border-left: 0;
     border-top: 1px solid var(--line);
+  }
+  .footer_base {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer_base .end {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- shared polish ---------- */
+
+@media (max-width: 480px) {
+  .hero_copy .btn_row {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .hero_copy .btn_row .tsl-btn {
+    width: calc(100% - 6px);
+    height: 3.25rem;
+    justify-content: center;
+  }
+  .tsl-marquee_track .tsl-wm {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+.calc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 2rem;
+}
+.calc_field {
+  background: var(--paper);
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.calc_field label {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-variation-settings: 'wdth' 87.5;
+}
+.calc_field input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line2);
+  border-radius: 0;
+}
+.calc_field input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.calc_out {
+  grid-column: 1 / -1;
+  background: var(--wash);
+  padding: 1.5rem 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.calc_out .tsl-mono {
+  color: var(--faint);
+}
+.calc_value {
+  font-family: var(--serif);
+  font-weight: 360;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.calc_note {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+@media (max-width: 600px) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -1,6 +1,8 @@
 /* Interaction layer. Everything here is progressive: the markup works
    without it, and nothing depends on measured text or timed repairs. */
 
+import { mountCalc } from './calc';
+
 const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
 const inertWhen = (el: Element | null, on: boolean) => el?.toggleAttribute('inert', on);
@@ -390,6 +392,7 @@ function boot() {
   stack();
   marquee();
   clock();
+  mountCalc();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

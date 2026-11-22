@@ -71,7 +71,7 @@ const cells = [
                   <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
                 </a>
                 {isContact && (
-                  <p class="body" style="max-width:18rem;margin-top:0.25rem">
+                  <p class="body footer_note">
                     Already working together?{' '}
                     <a href="mailto:donovin@clockout.us" style="color:var(--blue)">Tell me what changed.</a>
                   </p>
@@ -91,7 +91,7 @@ const cells = [
                     <input type="text" name="company" tabindex="-1" autocomplete="one-time-code" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" />
                   </div>
                   <p class="status" data-status role="status" aria-live="polite"></p>
-                  <p class="note">One useful email a month · Leave in one click</p>
+                  <p class="note"><span>One useful email a month</span><span class="note_sep" aria-hidden="true"> · </span><span>Leave in one click</span></p>
                 </form>
               </>
             )}

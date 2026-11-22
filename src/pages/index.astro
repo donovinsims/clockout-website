@@ -113,6 +113,7 @@ const plans = [
     text: 'See what’s getting in the way. You leave with a written bottleneck list, even if we never work together.',
     items: ['Walk through your day together', 'See where work gets stuck', 'Get your priorities in writing', 'Keep the list. No obligation.'],
     cta: null,
+    featured: false,
   },
   {
     name: 'Diagnosis',
@@ -122,6 +123,7 @@ const plans = [
     text: 'Know exactly what needs fixing, why it matters, and what the build will involve before you commit.',
     items: ['See the process, step by step', 'Know which fix comes first', 'Approve the scope and price', 'Agree how we’ll test the result'],
     cta: { href: '/contact', label: 'Plan my fix' },
+    featured: true,
   },
   {
     name: 'Implementation',
@@ -131,6 +133,7 @@ const plans = [
     text: 'Get the agreed fix built and tested. Then get the documentation and training to run it without depending on me.',
     items: ['Get the agreed fix built', 'Keep your tools and accounts', 'Learn to run it with your team', 'Reach the person who built it'],
     cta: { href: '/contact', label: 'Talk about my project' },
+    featured: false,
   },
 ];
 
@@ -410,10 +413,10 @@ const faqs = [
       <div class="plans">
         {
           plans.map((plan) => (
-            <div class="plan">
+            <div class:list={['plan', plan.featured && 'is-featured']}>
               <div class="plan_head">
-                <span class="tsl-mono" style="color:var(--faint)">{plan.name}</span>
-                <span class="tsl-mono" style="color:var(--faint);font-size:.75rem">{plan.badge}</span>
+                <span class="tsl-mono plan_name">{plan.name}</span>
+                <span class="tsl-mono plan_badge">{plan.badge}</span>
               </div>
               <div>
                 <div class="plan_price">{plan.price}</div>

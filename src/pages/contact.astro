@@ -21,6 +21,21 @@ const faqs = [
     a: 'Send it anyway. If it’s a quick fix you can make yourself, I’ll tell you. You don’t need a big project to start a conversation.',
   },
 ];
+
+const details = [
+  {
+    h: 'Get a clear starting point',
+    p: 'Describe what keeps slipping or taking too long. I’ll reply personally, usually the same business day.',
+  },
+  {
+    h: 'Clockout · Roscoe, Illinois',
+    p: 'Based in Roscoe. Working across Rockford, Rockton, Loves Park, Machesney Park, Belvidere, and South Beloit. On-site visits are by appointment.',
+  },
+  {
+    h: 'Taking new projects',
+    p: 'I work with a small number of businesses at a time. The person you speak to is the person building your setup.',
+  },
+];
 ---
 
 <Base
@@ -66,38 +81,29 @@ const faqs = [
         <div class="sec_aside"><p class="tsl-mono" style="margin:0">Start here</p></div>
         <div class="sec_body">
           <h2 class="h2">Tell me where <span class="dim">the work gets stuck.</span></h2>
-          <p class="body">
-            About two minutes to fill in. One example is enough: a missed call, a late quote, a detail you
-            typed twice.
-          </p>
         </div>
       </div>
 
       <div class="contact_layout">
         <div class="contact_info">
-          <p class="tsl-mono" style="margin:0;color:var(--faint)">The details</p>
-          <div class="contact_item">
-            <h3 class="h4">Get a clear starting point</h3>
-            <p class="body">Describe what keeps slipping or taking too long. I’ll reply personally, usually the same business day.</p>
-          </div>
-          <div class="contact_item">
-            <h3 class="h4">Clockout · Roscoe, Illinois</h3>
-            <p class="body">
-              Based in Roscoe. Working across Rockford, Rockton, Loves Park, Machesney Park, Belvidere, and
-              South Beloit. On-site visits are by appointment.
-            </p>
-          </div>
-          <div class="contact_item">
-            <h3 class="h4">Taking new projects</h3>
-            <p class="body">
-              I work with a small number of businesses at a time. The person you speak to is the person
-              building your setup.
-            </p>
+          <div class="details_panel">
+            <div class="details_head">
+              <p class="tsl-mono" style="margin:0">The details</p>
+              <span class="details_live"><span class="tsl-live_dot" aria-hidden="true"></span>Usually same day</span>
+            </div>
+            {details.map((item, i) => (
+              <div class="contact_item">
+                <span class="contact_num tsl-mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div class="contact_item_body">
+                  <h3 class="h4">{item.h}</h3>
+                  <p class="body">{item.p}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
         <div class="contact_form">
-          <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Two minutes. One example is enough.</p>
           <div class="tally" data-tally>
             <iframe
               src="https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
@@ -110,22 +116,11 @@ const faqs = [
               loading="lazy"
             ></iframe>
           </div>
-          <p class="body" style="font-size:.875rem;margin-top:1rem">
-            Trouble with the form? <a href="https://tally.so/r/e5QDAO" style="color:var(--blue)">Open it on Tally</a>
-            or <a href="mailto:donovin@clockout.us" style="color:var(--blue)">email Clockout</a>.
+          <p class="contact_help">
+            Trouble with the form? <a href="https://tally.so/r/e5QDAO">Open it on Tally</a>,
+            <a href="tel:+16087131651">call or text (608) 713-1651</a>, or
+            <a href="mailto:donovin@clockout.us">email donovin@clockout.us</a>.
           </p>
-          <p class="body" style="font-size:.875rem">
-            Prefer to talk? <a href="tel:+16087131651" style="color:var(--blue)">Call or text (608) 713-1651</a>.
-          </p>
-          <p class="body" style="font-size:.875rem">
-            Or email <a href="mailto:donovin@clockout.us" style="color:var(--blue)">donovin@clockout.us</a>.
-          </p>
-          <div class="contact_next">
-            <p class="body" style="font-size:.9375rem">
-              I read your message and reply personally, usually the same business day. We’ll find a time to
-              walk through your work and see where it gets stuck.
-            </p>
-          </div>
         </div>
       </div>
     </div>
@@ -135,9 +130,9 @@ const faqs = [
        is eager on purpose: a data-tally-src iframe waits on Tally's lazy observer. -->
   <script is:inline async src="https://tally.so/widgets/embed.js"></script>
 
-  <section class="sec">
-    <div class="wrap sec_in" style="border-top:1px solid var(--line)">
-      <div class="split" style="padding-top:2rem">
+  <section class="sec contact_faq">
+    <div class="wrap sec_in">
+      <div class="split">
         <div>
           <h2 class="h2">No perfect brief needed. <span class="dim">Just a place to start.</span></h2>
         </div>
@@ -175,9 +170,9 @@ const faqs = [
   }
   .contact_layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
     grid-template-areas: 'form info';
-    gap: 4rem;
+    gap: 3.5rem;
     align-items: stretch;
   }
   @media (max-width: 991px) {
@@ -190,30 +185,79 @@ const faqs = [
   }
   .contact_info {
     grid-area: info;
-    display: grid;
-    gap: 2rem;
-    align-content: start;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
   }
-  .contact_next {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    display: grid;
-    gap: 0.5rem;
+  .details_panel {
+    border: 1px solid var(--line);
+    background: var(--wash);
+    padding: 1.5rem;
+  }
+  .details_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .details_live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variation-settings: 'wdth' 87.5;
+    color: var(--ink2);
   }
   .contact_item {
     display: grid;
-    gap: 0.625rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
   }
-  .contact_item:first-child {
-    padding-top: 0;
-    border-top: 0;
+  .contact_item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .contact_num {
+    color: var(--blue);
+    padding-top: 0.15em;
+  }
+  .contact_item_body {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .contact_help {
+    margin: 0.75rem 0;
+    max-width: none;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink2);
+    text-wrap: pretty;
+  }
+  .contact_help a {
+    color: var(--blue);
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
+  .contact_faq .sec_in {
+    border-top: 1px solid var(--line);
+    padding-block: 4rem;
   }
   .contact_form {
     grid-area: form;
     min-width: 0;
+    width: 100%;
+    /* At 758px and below, the Tally form switches to its full-width layout. */
+    max-width: 47.375rem;
+    margin-inline: auto;
   }
   .tally {
     border: 1px solid var(--line);
@@ -229,6 +273,18 @@ const faqs = [
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: 'form' 'info';
       gap: 2.5rem;
+      width: 100%;
+      max-width: 47.375rem;
+      margin-inline: auto;
+    }
+    .contact_info {
+      position: static;
+    }
+    .contact_form {
+      max-width: none;
+    }
+    .contact_faq .sec_in {
+      padding-block: 3rem;
     }
   }
 </style>

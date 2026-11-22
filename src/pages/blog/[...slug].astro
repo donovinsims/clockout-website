@@ -63,27 +63,14 @@ const iso = new Date(date).toISOString().slice(0, 10);
             </div>
             <div class="article_meta">
               <time class="tsl-mono" datetime={iso}>{date}</time>
-              <span class="tsl-mono" style="color:var(--faint)">·</span>
+              <span class="dot tsl-mono" style="color:var(--faint)">·</span>
               <span class="tsl-mono">{readTime} min read</span>
-              <span class="tsl-mono" style="color:var(--faint)">·</span>
+              <span class="dot tsl-mono" style="color:var(--faint)">·</span>
               <span class="tsl-mono">Donovin Sims</span>
             </div>
             <h1 class="h1">{title}</h1>
             <p class="lead" style="max-width:var(--measure)">{description}</p>
           </header>
-
-          {
-            toc.length >= 3 && (
-              <details class="toc_m">
-                <summary>On this page</summary>
-                <ul>
-                  {toc.map((h) => (
-                    <li><a href={`#${h.slug}`}>{h.text}</a></li>
-                  ))}
-                </ul>
-              </details>
-            )
-          }
 
           <div class="prose">
             <Content />
@@ -143,38 +130,10 @@ const iso = new Date(date).toISOString().slice(0, 10);
     font-size: clamp(2rem, 3.4vw, 3rem);
     line-height: 1.12;
   }
-  .toc_m {
-    display: none;
-  }
-  @media (max-width: 1099px) {
-    .toc_m {
-      display: block;
-      border: 1px solid var(--line);
-      margin-bottom: 2rem;
-    }
-    .toc_m summary {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      min-height: 2.75rem;
-      padding: 0.5rem 1rem;
-      font-family: var(--mono);
-      font-size: var(--text-xs);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-variation-settings: 'wdth' 87.5;
-    }
-    .toc_m ul {
-      margin: 0;
-      padding: 0 1rem 1rem;
-      list-style: none;
-      display: grid;
-      gap: 0.5rem;
-    }
-    .toc_m a {
-      font-size: 0.9375rem;
-      color: var(--ink2);
-      text-decoration: none;
+  /* The mono separators leave a dangling dot when the meta line wraps. */
+  @media (max-width: 600px) {
+    .article_meta .dot {
+      display: none;
     }
   }
 </style>

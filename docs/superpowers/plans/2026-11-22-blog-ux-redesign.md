@@ -92,6 +92,7 @@ Spacing-only tightening closed the rest of the height gap: masthead top padding 
 
 ## Verification
 
+- **Reproduce the evidence**: `node scripts/capture-blog.mjs --expect blog-390=5707,blog-1440=3472` drives headless Chrome over the DevTools protocol, walks the page, waits for every image to decode, writes the four full-page PNGs and their geometry JSON into `review-blog-ui/full/`, and exits 1 if either `/blog` height drifts. Requires the site on :4400.
 - **Full-page renders, not viewport shots**: `review-blog-ui/full/` holds 390 and 1440 full-page PNGs plus slices for `/blog` and for `ai-automation-roi-small-business`, captured with `--captureBeyondViewport` at `clip.height = scrollHeight`, every image awaited, and read image by image.
   - 390 list: all 17 rows render, none clipped, overlapped, or under the wrong divider (`NOVEMBER 2026` holds 16, `OCTOBER 2026` holds 1).
   - 1440 list: two columns, both edges flush with the featured card; month dividers span the full width.

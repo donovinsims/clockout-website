@@ -249,32 +249,7 @@ function newsletter() {
   }
 }
 
-/* ---------------- blog filters ---------------- */
 
-function filters() {
-  const bar = $<HTMLElement>('[data-filters]');
-  if (!bar) return;
-  const buttons = $$<HTMLButtonElement>('.filter', bar);
-  const posts = $$<HTMLElement>('[data-post]');
-  const count = $<HTMLElement>('[data-count]');
-
-  function apply(cat: string) {
-    let shown = 0;
-    for (const post of posts) {
-      const match = cat === 'all' || post.dataset.cat === cat;
-      post.hidden = !match;
-      if (match) shown++;
-    }
-    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === cat));
-    if (count)
-      count.textContent =
-        cat === 'all'
-          ? `${shown} notes · latest first`
-          : `${shown} ${cat} notes · latest story stays above`;
-  }
-
-  for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter || 'all'));
-}
 
 /* ---------------- article table of contents ---------------- */
 
@@ -454,7 +429,6 @@ function boot() {
   nav();
   faq();
   newsletter();
-  filters();
   toc();
   inspector();
   stack();

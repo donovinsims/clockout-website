@@ -109,4 +109,4 @@ Spacing-only tightening closed the rest of the height gap: masthead top padding 
 ## Left for the owner
 
 - Publish dates are the editorial order now: 18 unique days from October 26 to November 19, 2026, one per note, grouped into November (13 rows) and October (5), with `ai-agents-for-small-business` newest so the featured card stays put. Filename order survives only as the tiebreak guard for a future same-day pair. Both `/blog` heights are unchanged by the reordering.
-- Title case is inconsistent across the 18 titles.
+- Titles are normalized to Title Case. The 12 that already used it are byte-identical; the 6 sentence-case ones (`ai-agents-for-small-business`, `ai-automation-for-small-business`, `lead-follow-up-automation-service-business`, `the-free-look`, `missed-calls-are-a-process-problem`, `ai-with-a-person-in-charge`) were recased. Five keep every word; `ai-automation-for-small-business` also drops a repeated "what to" ("Decide What to Automate and Keep Manual") because the full phrase tipped its 390 card from two lines to three. Slugs, dates and both `/blog` heights are unchanged.

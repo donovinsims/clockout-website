@@ -1,5 +1,5 @@
 ---
-title: "Find the work you’re losing before you buy another tool"
+title: "Find the Work You’re Losing Before You Buy Another Tool"
 description: "One conversation, one real job, followed from first inquiry to final payment. What we look for in about an hour, and why the written list is yours to keep."
 date: "October 29, 2026"
 category: "Process"

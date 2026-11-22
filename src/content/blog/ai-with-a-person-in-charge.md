@@ -1,5 +1,5 @@
 ---
-title: "Use AI for the repeat work. Keep the decisions yours."
+title: "Use AI for the Repeat Work. Keep the Decisions Yours."
 description: "An assistant should be trusted with real work only after its limits and its reviewer are written down. Three decisions to settle before anything goes live."
 date: "October 26, 2026"
 category: "Practical AI"

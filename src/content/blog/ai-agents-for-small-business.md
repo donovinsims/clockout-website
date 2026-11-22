@@ -1,5 +1,5 @@
 ---
-title: "AI agents for small business: build your first one safely"
+title: "AI Agents for Small Business: Build Your First One Safely"
 description: "A first AI agent should do one narrow, supervised job and hand the decision to a person. A practical sequence for owners who want to try one without letting software send, spend, or promise anything."
 date: "November 19, 2026"
 category: "Practical AI"

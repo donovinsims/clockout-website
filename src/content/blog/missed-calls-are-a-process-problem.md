@@ -1,5 +1,5 @@
 ---
-title: "Too busy to answer? Fix what happens after the missed call"
+title: "Too Busy to Answer? Fix What Happens After the Missed Call"
 description: "The missed call is rarely the whole problem. What happens after it, in the form, the inbox, and the texts, is what decides whether the job comes back."
 date: "October 28, 2026"
 category: "Operations"

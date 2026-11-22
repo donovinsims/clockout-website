@@ -415,17 +415,41 @@ function clock() {
   setInterval(tick, 1000);
 }
 
-/* ---------------- town marquee ---------------- */
+/* ---------------- article tables ---------------- */
 
-function marquee() {
-  const btn = $<HTMLButtonElement>('[data-marquee-toggle]');
-  const track = $<HTMLElement>('.tsl-marquee_track');
-  if (!btn || !track) return;
-  btn.addEventListener('click', () => {
-    const paused = track.classList.toggle('is-paused');
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.textContent = paused ? 'Play' : 'Pause';
-  });
+/* Tables in a phone column keep a readable cell width and scroll inside
+   their own box. The cue only exists when the table really is clipped. */
+function tableScroll() {
+  for (const table of $$<HTMLTableElement>('.prose table')) {
+    if (table.closest('.table_scroll')) continue;
+    const wrap = document.createElement('div');
+    const box = document.createElement('div');
+    const cue = document.createElement('span');
+    wrap.className = 'table_scroll';
+    box.className = 'table_scroll_box';
+    box.tabIndex = 0;
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Table, scrolls sideways');
+    cue.className = 'table_cue';
+    cue.setAttribute('aria-hidden', 'true');
+    cue.textContent = 'Scroll →';
+    table.replaceWith(wrap);
+    box.append(table);
+    wrap.append(cue, box);
+
+    const sync = () => {
+      const overflow = box.scrollWidth - box.clientWidth > 1;
+      wrap.classList.toggle('is-scrollable', overflow);
+      wrap.classList.toggle(
+        'is-end',
+        !overflow || box.scrollLeft + box.clientWidth >= box.scrollWidth - 2
+      );
+    };
+    box.addEventListener('scroll', sync, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(box);
+    else window.addEventListener('resize', sync, { passive: true });
+    sync();
+  }
 }
 
 function boot() {
@@ -436,7 +460,7 @@ function boot() {
   toc();
   inspector();
   stack();
-  marquee();
+  tableScroll();
   clock();
   mountCalc();
   copyBlocks();

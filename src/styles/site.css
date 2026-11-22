@@ -1053,6 +1053,56 @@ a.card:hover .card_num span:last-child {
   }
 }
 
+/* Script-wrapped tables: one scroll box, a fade on the clipped edge and a
+   small cue that only appears while there is another column to reach. */
+.table_scroll {
+  position: relative;
+  margin-top: 1.5rem;
+}
+.table_scroll table {
+  display: table;
+  width: 100%;
+  margin-top: 0;
+  overflow: visible;
+}
+.table_scroll_box {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.table_scroll_box:focus-visible {
+  outline: 2px solid var(--action-primary);
+  outline-offset: 2px;
+}
+.table_cue {
+  display: none;
+  margin-bottom: 0.4rem;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  line-height: 140%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 87.5;
+  color: var(--faint);
+}
+.table_scroll.is-scrollable .table_cue {
+  display: block;
+}
+.table_scroll.is-scrollable::after {
+  content: '';
+  position: absolute;
+  top: 1.4rem;
+  right: 0;
+  bottom: 0;
+  width: 2.25rem;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--paper));
+  transition: opacity 0.2s;
+}
+.table_scroll.is-end::after {
+  opacity: 0;
+}
+
 .related {
   border-top: 1px solid var(--line);
   padding-top: 2rem;

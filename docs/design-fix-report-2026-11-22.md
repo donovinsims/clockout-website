@@ -198,6 +198,20 @@ Measured after the cleanup: sticky holds at 96px, heading Fraunces 24px, step tr
 | V.3 | Done | 0px overflow at 1440/1280/1024/768/390/320 across the changed pages after the cleanup; no pricing amount, tier, inclusion or button was added or changed; no proof, review or testimonial copy exists; build contains no analytics. |
 | V.4 | Done | This file. |
 
+## After the audit
+
+Two owner-directed changes landed after this report's pass:
+
+- The town marquee's Pause button is gone from the homepage, leaving the label and
+  the moving row. The row still pauses on hover and does not animate at all under
+  reduced motion. Trade-off to know: there is no longer a visible pause control.
+- Article tables now say when they scroll. A script wraps each table in its own
+  scroll box, adds `tabindex="0"` and a region label, and shows a small mono
+  `Scroll →` line plus a fade on the right edge. Both cue and fade appear only when
+  the table really is clipped and clear at the end; a two-column table that fits
+  shows neither. Measured at 390: four-column matrix 358px visible over 576px,
+  page overflow 0.
+
 ## Owner-reserved, deliberately untouched
 
 - Tally form copy, field set and length (E.8) — dashboard work.
@@ -215,5 +229,5 @@ Measured after the cleanup: sticky holds at 96px, heading Fraunces 24px, step tr
   submitted and no test entry reached the dashboard.
 - Hover and pointer motion (button lift, canvas response to the pointer) was checked
   through computed styles and canvas pixel hashes, not recorded as video.
-- Article tables scroll horizontally on phones by design; that scroll affordance
-  has no visual hint beyond the clipped column edge.
+- Article tables scroll horizontally on phones; the cue appears with script on.
+  Without JavaScript the table still scrolls, but without the fade and label.

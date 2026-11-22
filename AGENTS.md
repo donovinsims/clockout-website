@@ -99,7 +99,7 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 
 `.agents/` is gitignored and restored by `npx skills update`, so an override written only there does not survive. Project-owned overrides live in this file and are reapplied to the installed copies by a tracked script.
 
-**Parallel implementer dispatch — allowed.** Upstream `subagent-driven-development` says "Never dispatch multiple implementation subagents in parallel." This project overrides that rule: independent implementation tasks may be dispatched in parallel when they touch separate files or run in separate worktrees. Do not fan out tasks that write the same files or share a working tree — that is where the conflict risk actually comes from.
+**Parallel implementer dispatch — allowed.** Upstream `subagent-driven-development` says "Never dispatch multiple implementation subagents in parallel." This project overrides that rule: independent implementation tasks may be dispatched in parallel.
 
 Reapply after every `npx skills add|remove|update` and after a fresh skill install:
 

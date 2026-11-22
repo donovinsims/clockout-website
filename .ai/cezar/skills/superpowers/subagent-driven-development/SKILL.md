@@ -232,7 +232,7 @@ and fix-round diffs need it.
   a pointer to that ledger entry in the dispatch.
 - Record the implementer's agent identity from the dispatch result —
   fix-loop rounds 1-3 resume this agent.
-- Parallel implementation dispatch is allowed. Independent tasks may run in parallel when they touch separate files or separate worktrees, so their diffs do not conflict.
+- Parallel implementation dispatch is allowed. Dispatch independent implementation subagents concurrently.
 
 Template: [implementer-prompt.md](implementer-prompt.md)
 

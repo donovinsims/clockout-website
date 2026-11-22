@@ -11,10 +11,21 @@
 
 <style>
   .wordmark {
+    --wordmark-frame: min(calc(100vw - 2 * clamp(1rem, 2.8vw, 2.3125rem) - 2px), 1310px);
     position: relative;
-    width: 100%;
+    width: var(--wordmark-frame);
+    margin-inline: calc((100% - var(--wordmark-frame)) / 2);
     padding: clamp(2.5rem, 5cqw, 4.5rem) clamp(1rem, 3cqw, 3rem);
-    border-bottom: 1px solid var(--line);
+  }
+  .wordmark::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
   }
   .wordmark canvas {
     display: block;
@@ -27,12 +38,12 @@
     position: absolute;
     top: 1rem;
     font-family: var(--mono);
-    font-size: var(--text-xs);
+    font-size: 0.6875rem;
     line-height: 1.4;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     font-variation-settings: 'wdth' 87.5;
-    color: var(--faint);
+    color: #8d8d95;
     pointer-events: none;
   }
   .wordmark_hint {

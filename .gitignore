@@ -22,3 +22,8 @@ data/skills/
 
 # superpowers plan/ledger scratch (never commit)
 .superpowers/
+
+# Local secrets and Vercel project state
+.env
+.env.*
+.vercel

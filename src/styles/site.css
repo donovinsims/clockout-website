@@ -1174,9 +1174,10 @@ a.card:hover .card_num span:last-child {
   color: var(--blue);
 }
 
-.notes_title { font-family: var(--sans); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 2rem 0 1rem; }
+.notes_title { font-family: var(--sans); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 1.5rem 0 0.75rem; }
 .notes { border-bottom: 1px solid var(--line); }
 .notes_group { display: contents; }
+.notes_group:first-child .notes_month { margin-top: 0; }
 .notes_month { margin: 0.75rem 0 0; padding-bottom: .5rem; font-family: var(--mono); font-size: var(--text-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--faint); font-variation-settings: 'wdth' 87.5; }
 .note_row { display: grid; gap: .5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); text-decoration: none; }
 .note_meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: var(--text-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--faint); font-variation-settings: 'wdth' 87.5; }
@@ -1191,7 +1192,7 @@ a.card:hover .card_num span:last-child {
 /* On a phone the row is a preview, not the deck: two lines is enough to
    choose a note, and four lines of it turned the list back into a wall. */
 @media (max-width: 600px) {
-  .note_row { gap: 0.25rem; padding-block: 0.875rem; }
+  .note_row { gap: 0.25rem; padding-block: 0.75rem; }
   .note_title { font-size: 1.25rem; }
   .note_deck {
     display: -webkit-box;
@@ -1255,7 +1256,7 @@ a.card:hover .card_num span:last-child {
 }
 @media (max-width: 809px) {
   .news {
-    padding-block: 2.5rem;
+    padding-block: 2rem;
   }
 }
 .news form {

@@ -184,7 +184,7 @@ export function mountWordmark(canvas: HTMLCanvasElement) {
       // is one column; one vertical cell is one two-unit cube row.
       const pointerColumn = (pointer[0] - left) / (2 * scale * COS30);
       const pointerHeight = (baseline - pointer[1]) / scale;
-      const dx = pointerColumn - (tile.x + 0.5);
+      const dx = pointerColumn - tile.x;
       const dy = (pointerHeight - (tile.y + 1)) / CUBE;
       const distance = Math.hypot(dx, dy);
       const falloff = Math.max(0, 1 - distance / 1.6);

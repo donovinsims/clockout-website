@@ -108,9 +108,25 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 
 ## Working conventions
 
-- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The one exception is the project overrides below, which a tracked script reapplies.
+- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The exceptions are the project overrides and the skill-exposure allowlist below, each of which a tracked script reapplies.
 - Do not add another build step, framework or dependency to this project without being asked.
 - `export.log` and `export-report.json` are artefacts of the site export, not source files.
+
+### Skill exposure — keep the listing small
+
+The 523 installed skills are a reference library, not a per-task reading list. Claude Code puts every skill's name and description into context on **every turn** (bodies load only when a skill is invoked), so the full index is ~191k characters before any work starts. `/skill-doctor` reports what each skill costs and how often it is used; `/doctor` reports the listing's total.
+
+`.claude/settings.json` therefore hides everything except the skills this project actually uses, via [`skillOverrides`](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings). A hidden skill is still installed and still available as `/skill-name`; `"user-invocable-only"` only stops the model from seeing it or choosing it on its own. Nothing is deleted, so `npx skills update` restores nothing.
+
+`.claude/` is gitignored, so the allowlist lives in `scripts/curate-skills.mjs` and is reapplied:
+
+    node scripts/curate-skills.mjs              # hide all but the allowlist
+    node scripts/curate-skills.mjs --name-only  # list the rest by name, no description
+    node scripts/curate-skills.mjs --check       # verify; exits 1 on drift
+
+Run it after every `npx skills add|remove|update` and after installing skills fresh. Add a name to `allowlist` in that script when a task genuinely needs a skill the model should pick on its own.
+
+This governs the Claude Code surface (`.claude/skills/`). Harnesses that read `.agents/skills/` directly have no such budget and see the whole index.
 
 ### Project skill overrides
 

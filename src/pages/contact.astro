@@ -37,7 +37,7 @@ const faqs = [
       <div class="hero_in">
         <div class="hero_copy" style="padding-bottom:2.5rem">
           <p class="tsl-mono" style="color:var(--muted)">Free look</p>
-          <h1 class="h1">Find the gaps. <span class="dim">Get your time back.</span></h1>
+          <h1 class="h1">Find the gaps.<br /><span class="dim">Get your time back.</span></h1>
           <p class="lead">
             You don’t need a project brief. Tell me about the missed call, late quote, or task you’re still
             doing after dinner. I’ll reply personally, usually the same business day, and we’ll arrange a
@@ -45,7 +45,7 @@ const faqs = [
           </p>
           <div class="btn_row">
             <Btn href="#form" arrow>Start the free look</Btn>
-            <Btn href="tel:+16087131651" variant="secondary">Call or text</Btn>
+            <Btn href="tel:+16087131651" variant="secondary">Call or text (608) 713-1651</Btn>
           </div>
         </div>
       </div>
@@ -100,6 +100,7 @@ const faqs = [
         </div>
 
         <div class="contact_form">
+          <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Free look request · about two minutes</p>
           <div class="tally" data-tally>
             <iframe
               src="https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
@@ -116,10 +117,16 @@ const faqs = [
             Trouble with the form? <a href="https://tally.so/r/e5QDAO" style="color:var(--blue)">Open it on Tally</a>
             or <a href="mailto:donovin@clockout.us" style="color:var(--blue)">email Clockout</a>.
           </p>
-          <p class="body" style="font-size:.875rem">This goes straight to Donovin. No sales team, no obligation.</p>
           <p class="body" style="font-size:.875rem">
             Prefer to talk? <a href="tel:+16087131651" style="color:var(--blue)">Call or text (608) 713-1651</a>.
           </p>
+          <div class="contact_next">
+            <h3 class="h4">What happens next</h3>
+            <p class="body" style="font-size:.9375rem">
+              I read it myself and reply personally, usually the same business day. If it looks like a fit,
+              we book about an hour. If it does not, I say so.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -145,12 +152,22 @@ const faqs = [
   .contact_layout {
     display: grid;
     grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    grid-template-areas: 'info form';
     gap: 4rem;
-    align-items: start;
+    align-items: stretch;
   }
   .contact_info {
+    grid-area: info;
     display: grid;
     gap: 2rem;
+    align-content: start;
+  }
+  .contact_next {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.5rem;
   }
   .contact_item {
     display: grid;
@@ -163,6 +180,7 @@ const faqs = [
     border-top: 0;
   }
   .contact_form {
+    grid-area: form;
     min-width: 0;
   }
   .tally {
@@ -177,6 +195,7 @@ const faqs = [
   @media (max-width: 991px) {
     .contact_layout {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'form' 'info';
       gap: 2.5rem;
     }
   }

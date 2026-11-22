@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Btn from '../../components/Btn.astro';
 import CategoryGlyph from '../../components/CategoryGlyph.astro';
 
 const posts = (await getCollection('blog'))
@@ -44,7 +43,7 @@ const catKind = (category: string): GlyphKind =>
   <section class="hero">
     <div class="wrap">
       <div class="hero_in">
-      <div class="hero_copy" style="max-width:44rem;padding-block:3.5rem 2rem">
+      <div class="hero_copy" style="max-width:44rem;padding-block:0 2rem">
         <p class="tsl-mono" style="color:var(--muted)">The blog</p>
         <h1 class="h1">Fix the work that <span class="dim">follows you home.</span></h1>
         <p class="lead">
@@ -79,7 +78,7 @@ const catKind = (category: string): GlyphKind =>
       </div>
     </a>
 
-    <h2 class="notes_title">All notes</h2>
+    <h2 class="notes_title" id="all-notes" style="scroll-margin-top:calc(var(--nav-h) + 1.5rem)">All notes</h2>
     <div class="notes">
       {groups.map((group) => (
         <div class="notes_group">
@@ -118,6 +117,11 @@ const catKind = (category: string): GlyphKind =>
 </Base>
 
 <style>
+  /* The site hero already carries its own top padding; the blog masthead
+     does not need a second one stacked under it. */
+  .hero {
+    padding-top: 3.5rem;
+  }
   .see_fix {
     color: var(--blue);
     font-size: 1rem;
@@ -126,20 +130,8 @@ const catKind = (category: string): GlyphKind =>
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
-  .notes_title { font-family: var(--sans); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 0 0 1rem; }
-  .notes { max-width: 62rem; border-bottom: 1px solid var(--line); }
-  .notes_group { display: contents; }
-  .notes_month { margin: 2rem 0 0; padding-bottom: .5rem; font-family: var(--mono); font-size: var(--text-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--faint); font-variation-settings: 'wdth' 87.5; }
-  .note_row { display: grid; gap: .5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); text-decoration: none; }
-  .note_meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: var(--text-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--faint); font-variation-settings: 'wdth' 87.5; }
-  .note_meta .cat { color: var(--blue); }
-  .note_title { margin: 0; font-family: var(--serif); font-weight: 360; font-size: 1.375rem; line-height: 1.25; color: var(--ink); text-wrap: balance; }
-  .note_deck { margin: 0; max-width: 48ch; font-size: 1rem; line-height: 1.5; color: var(--ink2); }
-  .note_row:hover .note_title, .note_row:focus-visible .note_title { color: var(--blue); }
-  @media (min-width: 900px) {
-    .notes { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 3rem; align-content: start; }
-    .notes_month { grid-column: 1 / -1; }
-  }
+  /* The notes list itself is styled in site.css so the responsive rules there
+     are not overridden by an equally specific scoped copy here. */
   @media (max-width: 600px) {
     .featured .post_meta .dot,
     .featured .post_meta .cat {

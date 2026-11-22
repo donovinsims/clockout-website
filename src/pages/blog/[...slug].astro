@@ -116,7 +116,10 @@ const iso = new Date(date).toISOString().slice(0, 10);
           </div>
 
           <section class="related">
-            <h2 class="h3" style="margin:0">More notes</h2>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap">
+              <h2 class="h3" style="margin:0">More notes</h2>
+              <a href="/blog" class="tsl-mono" style="color:var(--blue);text-decoration:none">All notes →</a>
+            </div>
             <div class="related_rows">
               {related.map((p) => (
                 <a class="related_row" href={`/blog/${p.id.replace(/\.md$/, '')}`}>
@@ -143,7 +146,7 @@ const iso = new Date(date).toISOString().slice(0, 10);
   .toc_m {
     display: none;
   }
-  @media (max-width: 768px) {
+  @media (max-width: 1099px) {
     .toc_m {
       display: block;
       border: 1px solid var(--line);

@@ -1,6 +1,6 @@
 ---
 title: "AI agents for small business: build your first one safely"
-description: "New estimate requests sit in the inbox overnight, get read twice in the morning, and still reach dispatch missing an address or a phone number. AI agents for…"
+description: "A first AI agent should do one narrow, supervised job and hand the decision to a person. A practical sequence for owners who want to try one without letting software send, spend, or promise anything."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 12

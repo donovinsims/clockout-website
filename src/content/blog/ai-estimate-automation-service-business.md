@@ -1,6 +1,6 @@
 ---
 title: "AI Estimate Automation for Service Businesses: From Job Notes to a Reviewable Quote"
-description: "The quote sits unfinished because the site notes are in one place, the prices are in another, and the person who can approve the number is out on a job. AI…"
+description: "The useful version of estimate automation drafts a quote for review; it never sets a price. A field list and approval path for roofing, HVAC, plumbing, and remodeling work."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 13
@@ -37,6 +37,16 @@ Fourth, a place where the sent version is kept, with its date and approver. Crea
 This sequence builds service business quote automation in an order that keeps control with your team, with a check at each step.
 
 ### Step 1: Write the field list on one page
+
+| Field | What the draft fills | Where the value may come from |
+| --- | --- | --- |
+| Service type | The trade and the work asked for | Your service list |
+| Measured quantity | Areas, counts, or linear feet as noted | Site notes and photos |
+| Site conditions | Access, height, removal, parking | Site notes |
+| Existing equipment | Make, model, and age where noted | Photos and notes |
+| Requested outcome | What the customer wants working | The customer message |
+| Exclusions | What the price will not cover | Your standard exclusions |
+| Unknowns | Nothing. Left blank on purpose | Marked unknown for the reviewer |
 
 List every field a complete estimate needs for your most common job type, starting with one service category: a roof repair, a system replacement, a water heater change. Keep it short enough for a technician to complete on site. Mark each field required or optional. An empty required field sends the draft to clarification instead of forward.
 

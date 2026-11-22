@@ -44,7 +44,7 @@ Before touching a file, state one line: `Routing: <superpowers skill> · <in-ses
 | --- | --- | --- |
 | Any task at all | Superpowers routing below | Always applies, however small |
 | One change, one agent, visible in this session | **In-session** with the relevant Superpowers skill | Worktrees add overhead for no isolation benefit |
-| 2+ genuinely independent pieces of work | **cezar** — one task per piece | Real parallel checkouts, not subagents sharing one tree |
+| 2+ genuinely independent pieces of work | **cezar** if one of its providers is authorized; otherwise the **opencode + worktree route** below — one task per worktree either way | Real parallel checkouts, not subagents sharing one tree |
 | Want the best of 2–3 approaches, or a second model's judgement | **cezar variants ×2/×3**, compare diffs, keep one | Superpowers cannot run Codex/Cursor inside Claude Code |
 | Long, mechanical or "come back later" work | **cezar autonomous** | A run that never stops to ask |
 | Risky change needing a clean revert | **cezar** | Isolated worktree; nothing auto-merges |
@@ -74,6 +74,23 @@ Do not skip a skill because a task looks small or because the answer seems obvio
 - An agent already running inside a cezar task must not dispatch more cezar tasks (`CEZ_DISPATCH=0`).
 - `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
 
+### Parallel agents without cezar (route verified on this machine)
+
+cezar needs a provider it knows — Claude Code, Codex or Cursor. On 2026-11-22 all three were unusable here (Claude OAuth expired, Codex over its usage limit, Cursor logged out), so `cezar run` tasks failed at start with "Claude Code credentials are unavailable". `opencode` did work, so this is the route that actually runs:
+
+    base=$(git rev-parse HEAD)
+    git worktree add -q -b task-a .superpowers/parallel/task-a "$base"
+    git worktree add -q -b task-b .superpowers/parallel/task-b "$base"
+    ( cd .superpowers/parallel/task-a && opencode run "<task A>" ) &
+    ( cd .superpowers/parallel/task-b && opencode run "<task B>" ) &
+    wait
+    bash .agents/skills/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-a <plan> "$base" HEAD
+    bash .agents/skills/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-b <plan> "$base" HEAD
+
+One worktree and one branch per agent, launched concurrently; each review package is built from its own `BASE..HEAD`, which is what keeps a task's diff out of another task's review. `.superpowers/` is gitignored, so the worktrees stay out of `git status`.
+
+Verified 2026-11-22 with two concurrent `opencode` agents: both exited 0, each committed only in its own branch, and each review package named only its own file. The model is third-party (`nvidia/nemotron-3-ultra-550b` via opencode), not a Freebuff model. Re-check provider availability before relying on this, and clean up with `git worktree remove --force` plus `git branch -D`.
+
 ## Verification for this project
 
 The whole check for a website change in `src/` is: `npm run build` succeeds, the built site is served from `dist/` on 4400, `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` says `astro`, and `bash .ai/cezar/verify-site.sh` passes. State plainly what was checked and what was not — a UI change that was never rendered is unverified.
@@ -91,6 +108,34 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 
 ## Working conventions
 
-- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead.
+- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The exceptions are the project overrides and the skill-exposure allowlist below, each of which a tracked script reapplies.
 - Do not add another build step, framework or dependency to this project without being asked.
 - `export.log` and `export-report.json` are artefacts of the site export, not source files.
+
+### Skill exposure — keep the listing small
+
+The 523 installed skills are a reference library, not a per-task reading list. Claude Code puts every skill's name and description into context on **every turn** (bodies load only when a skill is invoked), so the full index is ~191k characters before any work starts. `/skill-doctor` reports what each skill costs and how often it is used; `/doctor` reports the listing's total.
+
+`.claude/settings.json` therefore hides everything except the skills this project actually uses, via [`skillOverrides`](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings). A hidden skill is still installed and still available as `/skill-name`; `"user-invocable-only"` only stops the model from seeing it or choosing it on its own. Nothing is deleted, so `npx skills update` restores nothing.
+
+`.claude/` is gitignored, so the allowlist lives in `scripts/curate-skills.mjs` and is reapplied:
+
+    node scripts/curate-skills.mjs              # hide all but the allowlist
+    node scripts/curate-skills.mjs --name-only  # list the rest by name, no description
+    node scripts/curate-skills.mjs --check       # verify; exits 1 on drift
+
+Run it after every `npx skills add|remove|update` and after installing skills fresh. Add a name to `allowlist` in that script when a task genuinely needs a skill the model should pick on its own.
+
+This governs the Claude Code surface (`.claude/skills/`). Harnesses that read `.agents/skills/` directly have no such budget and see the whole index.
+
+### Project skill overrides
+
+`.agents/` is gitignored and restored by `npx skills update`, so an override written only there does not survive. Project-owned overrides live in this file and are reapplied to the installed copies by a tracked script.
+
+**Parallel implementer dispatch — allowed.** Upstream `subagent-driven-development` says "Never dispatch multiple implementation subagents in parallel." This project overrides that rule: independent implementation tasks may be dispatched in parallel. The mechanism is one worktree per implementer — cezar already does this per task. It matters because `scripts/review-package` builds each task's review from the `BASE..HEAD` range and implementers resume by agent identity; two implementers in one tree interleave commits, and the review package then mixes unrelated tasks without failing loudly.
+
+A plain `npx skills update` leaves this file alone while the skill already sits at its locked commit, but any command that re-materializes skills overwrites it — `npx skills experimental_install` put the upstream line back on 2026-11-22. Run this after every `npx skills` command that re-fetches or re-adds skills:
+
+    node scripts/apply-skill-overrides.mjs
+
+It patches `.agents/skills/subagent-driven-development/SKILL.md` and its tracked mirror `.ai/cezar/skills/superpowers/subagent-driven-development/SKILL.md`, is idempotent, accepts `--check`, and exits non-zero when upstream rewords the line so the drift is noticed instead of silently skipped. The `.ai/cezar/` mirror is tracked and survives updates on its own; the `.agents/` copy is the one that needs the script.

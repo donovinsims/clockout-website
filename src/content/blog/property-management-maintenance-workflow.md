@@ -1,6 +1,6 @@
 ---
 title: "Property Management Maintenance Workflow: From Tenant Report to Verified Repair"
-description: "A maintenance ticket stalls most often after it arrives, when no named person owns the next step and no date brings it back for review. A property management…"
+description: "A maintenance ticket stalls when no one owns the next step and no date brings it back. The stages from tenant report to verified repair, and where tickets usually wait."
 date: "November 19, 2026"
 category: "Operations"
 readTime: 12
@@ -31,6 +31,17 @@ Do not expand this review to your whole history. Three tickets are enough to see
 ## Step 2: Map the handoffs in a property management maintenance workflow
 
 A handoff is any point where work passes from one person to another, or from a person to a waiting state. Each handoff needs a trigger that starts it, an owner who moves it, and a condition that ends it. The table below sets out a complete route you can adapt to your own tools and staffing.
+
+| Stage | Trigger | Owner | Done when |
+| --- | --- | --- | --- |
+| Report received | Tenant submits by phone, text, email, or portal | Whoever takes the call | One ticket exists with unit, contact, and problem |
+| Acknowledged | Ticket created | System, message only | Tenant has a receipt; nothing is triaged yet |
+| Triaged | Ticket is in the queue | Maintenance coordinator | Priority, owner, and next action are set |
+| Assigned | Triage says a trade is needed | Coordinator | Vendor or technician accepts in writing |
+| Scheduled | Vendor accepts | Coordinator | Access and a window are confirmed with the tenant |
+| Work done | Vendor reports completion | Vendor, then coordinator | Notes and photos are on the ticket |
+| Verified | Completion recorded | Coordinator | Tenant confirms and the invoice matches the scope |
+| Closed | Verification passes | Coordinator | Ticket closes only with evidence attached |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 

@@ -1,6 +1,6 @@
 ---
 title: "Use AI for the repeat work. Keep the decisions yours."
-description: "Can you trust AI near your customers? Not just because it produces a convincing draft. Before an assistant gets real work, it needs clear limits and a person…"
+description: "An assistant should be trusted with real work only after its limits and its reviewer are written down. Three decisions to settle before anything goes live."
 date: "October 26, 2026"
 category: "Practical AI"
 readTime: 2

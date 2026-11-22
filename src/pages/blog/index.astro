@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Btn from '../../components/Btn.astro';
+import CategoryGlyph from '../../components/CategoryGlyph.astro';
 
 const posts = (await getCollection('blog'))
   .map((entry) => ({ ...entry, ...entry.data }))
@@ -13,6 +15,13 @@ const posts = (await getCollection('blog'))
 const [featured, ...rest] = posts;
 const categories = ['All', ...new Set(posts.map((p) => p.category))];
 const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
+const readLabel = (entry: { readTime: number }) =>
+  entry.readTime <= 3 ? 'Short note' : `${entry.readTime} min read`;
+
+// The glyph says what the note is about: calls, inquiries, scheduling, or flow.
+type GlyphKind = 'phone' | 'inbox' | 'calendar' | 'flow';
+const catKind = (category: string): GlyphKind =>
+  category === 'Practical AI' ? 'flow' : category === 'Operations' ? 'inbox' : category === 'Process' ? 'calendar' : 'phone';
 ---
 
 <Base
@@ -22,6 +31,7 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
 >
   <section class="hero">
     <div class="wrap">
+      <div class="hero_in">
       <div class="hero_copy" style="max-width:44rem;padding-block:5.5rem 3rem">
         <p class="tsl-mono" style="color:var(--muted)">The blog</p>
         <h1 class="h1">Fix the work that <span class="dim">follows you home.</span></h1>
@@ -29,6 +39,10 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
           Practical notes on missed inquiries, messy handoffs, and AI that stays in its lane. Written by
           Donovin Sims in Roscoe for owners who need a useful next step, not another trend.
         </p>
+        <p style="margin:0">
+          <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">New here? Start with the free look →</a>
+        </p>
+      </div>
       </div>
     </div>
   </section>
@@ -38,30 +52,23 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
       <div>
         <div class="post_meta">
           <span class="cat">{featured.category}</span>
-          <span>·</span>
-          <span>{featured.readTime} min read</span>
-          <span>·</span>
+          <span class="dot">·</span>
+          <span>{readLabel(featured)}</span>
+          <span class="dot">·</span>
           <span>Latest</span>
         </div>
         <h2>{featured.title}</h2>
-        <p class="body">{featured.description}</p>
+        <p class="body">
+          A first agent should do one narrow, supervised job: read a defined queue, check a record against
+          a written rule, and draft the next task for a person to approve. Not a replacement office.
+        </p>
         <div class="post_meta" style="justify-content:space-between">
           <span>{featured.date}</span>
-          <span style="color:var(--blue)">See the fix →</span>
+          <span class="see_fix">See the fix →</span>
         </div>
       </div>
       <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 240 200" fill="none" style="width:70%;height:auto">
-          {
-            [0, 1, 2, 3].map((i) => (
-              <g transform={`translate(${40 + i * 30},${130 - i * 22})`}>
-                <path d="M0 22 l34 -22 l34 22 l-34 22z" fill={i === 3 ? '#2337FF' : '#FFFFFF'} stroke="#0B0B0D" stroke-width="1.1" />
-                <path d="M0 22 v14 l34 22 v-14z" fill={i === 3 ? '#2337FF' : '#F0F0EE'} stroke="#0B0B0D" stroke-width="1.1" />
-                <path d="M34 36 v14 l34 -22 v-14z" fill={i === 3 ? '#1322C4' : '#DFDFDB'} stroke="#0B0B0D" stroke-width="1.1" />
-              </g>
-            ))
-          }
-        </svg>
+        <CategoryGlyph kind={catKind(featured.category)} size={140} />
       </div>
     </a>
 
@@ -80,17 +87,18 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
           ))
         }
       </div>
-      <span class="filter_count" data-count role="status" aria-live="polite">{rest.length} notes</span>
+      <span class="filter_count" data-count role="status" aria-live="polite">{posts.length} NOTES · LATEST FIRST</span>
     </div>
 
     <div class="posts">
       {
-        rest.map((post) => (
+        rest.map((post, i) => (
           <a class="post" href={`/blog/${slugOf(post)}`} data-post data-cat={post.category}>
+            <CategoryGlyph class="post_glyph" kind={catKind(post.category)} size={26} />
             <div class="post_meta">
               <span class="cat">{post.category}</span>
-              <span>·</span>
-              <span>{post.readTime} min read</span>
+              <span class="dot">·</span>
+              <span>{readLabel(post)}</span>
             </div>
             <h3>{post.title}</h3>
             <p>{post.description}</p>
@@ -98,7 +106,20 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
           </a>
         ))
       }
+      <a class="post post_cta" href="/contact">
+        <p class="tsl-mono" style="margin:0">Free look</p>
+        <h3 style="font-size:1.25rem;line-height:1.28">Your bottleneck isn’t here?</h3>
+        <p style="margin:0;color:var(--blue)">Get the free look →</p>
+      </a>
     </div>
+
+    <section class="lookband">
+      <div>
+        <p class="tsl-mono" style="margin:0 0 0.5rem;color:var(--faint)">Free look</p>
+        <h2 class="h2" style="font-size:clamp(1.5rem,2.4vw,2rem)">Want this run on your business?</h2>
+      </div>
+      <Btn href="/contact" arrow>Find my bottleneck</Btn>
+    </section>
 
     <section class="news" style="margin-block:4rem 5rem">
       <div>
@@ -116,7 +137,7 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
           <input type="text" name="company" tabindex="-1" autocomplete="one-time-code" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" />
         </div>
         <p class="status" data-status role="status" aria-live="polite"></p>
-        <p class="note">One useful email a month · Leave in one click</p>
+        <p class="note"><span>One useful email a month</span><span class="note_sep" aria-hidden="true"> · </span><span>Leave in one click</span></p>
       </form>
     </section>
   </div>
@@ -128,5 +149,45 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
   }
   .filter_count {
     white-space: nowrap;
+  }
+  .post_meta .cat::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+  .lookband {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero_in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .see_fix {
+    color: var(--blue);
+    font-size: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 600px) {
+    .featured .post_meta .dot,
+    .featured .post_meta .cat {
+      display: none;
+    }
+    .post_glyph {
+      width: 1.375rem;
+      height: 1.375rem;
+    }
   }
 </style>

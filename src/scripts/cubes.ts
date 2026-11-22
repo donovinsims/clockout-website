@@ -1,284 +1,303 @@
-/* Isometric canvas art: the footer wordmark and the homepage monolith.
-   Both are decorative, pause off-screen, and render a still frame when the
-   visitor asks for reduced motion. */
+/* Isometric canvas art: the footer wordmark. The geometry comes from the
+   live Framer component's own five-row voxel alphabet, laid out for
+   "clockout": 69 cubes across 38 columns. Each entry is { x: column,
+   y: height } in two-unit cube rows; a cube's depth is -x, which keeps the
+   word upright in the 30° projection. No font rasterisation or asset. */
 
 const COS30 = Math.cos(Math.PI / 6);
-const SIN30 = 0.5;
 
-type Cube = { x: number; y: number; z: number; tone: 0 | 1 | 2 | 3; lift: number };
+type Block = { x: number; y: number };
 
-function project(x: number, y: number, z: number, s: number) {
-  return { px: (x - y) * COS30 * s, py: (x + y) * SIN30 * s - z * s };
-}
+// c l o c k o u t, top row first. The reference component generates these
+// from its glyphs; this explicit map is the same 69-block result.
+const BLOCKS: Block[] = [
+  { x: 1, y: 8 },
+  { x: 2, y: 8 },
+  { x: 0, y: 6 },
+  { x: 0, y: 4 },
+  { x: 0, y: 2 },
+  { x: 1, y: 0 },
+  { x: 2, y: 0 },
+  { x: 5, y: 8 },
+  { x: 6, y: 8 },
+  { x: 6, y: 6 },
+  { x: 6, y: 4 },
+  { x: 6, y: 2 },
+  { x: 6, y: 0 },
+  { x: 7, y: 0 },
+  { x: 10, y: 8 },
+  { x: 11, y: 8 },
+  { x: 9, y: 6 },
+  { x: 12, y: 6 },
+  { x: 9, y: 4 },
+  { x: 12, y: 4 },
+  { x: 9, y: 2 },
+  { x: 12, y: 2 },
+  { x: 10, y: 0 },
+  { x: 11, y: 0 },
+  { x: 15, y: 8 },
+  { x: 16, y: 8 },
+  { x: 14, y: 6 },
+  { x: 14, y: 4 },
+  { x: 14, y: 2 },
+  { x: 15, y: 0 },
+  { x: 16, y: 0 },
+  { x: 19, y: 8 },
+  { x: 22, y: 8 },
+  { x: 19, y: 6 },
+  { x: 21, y: 6 },
+  { x: 19, y: 4 },
+  { x: 20, y: 4 },
+  { x: 19, y: 2 },
+  { x: 21, y: 2 },
+  { x: 19, y: 0 },
+  { x: 22, y: 0 },
+  { x: 25, y: 8 },
+  { x: 26, y: 8 },
+  { x: 24, y: 6 },
+  { x: 27, y: 6 },
+  { x: 24, y: 4 },
+  { x: 27, y: 4 },
+  { x: 24, y: 2 },
+  { x: 27, y: 2 },
+  { x: 25, y: 0 },
+  { x: 26, y: 0 },
+  { x: 29, y: 8 },
+  { x: 32, y: 8 },
+  { x: 29, y: 6 },
+  { x: 32, y: 6 },
+  { x: 29, y: 4 },
+  { x: 32, y: 4 },
+  { x: 29, y: 2 },
+  { x: 32, y: 2 },
+  { x: 30, y: 0 },
+  { x: 31, y: 0 },
+  { x: 35, y: 8 },
+  { x: 34, y: 6 },
+  { x: 35, y: 6 },
+  { x: 36, y: 6 },
+  { x: 35, y: 4 },
+  { x: 35, y: 2 },
+  { x: 35, y: 0 },
+  { x: 36, y: 0 },
+];
 
-function face(ctx: CanvasRenderingContext2D, pts: number[][], fill: string, stroke = '#0B0B0D') {
-  ctx.beginPath();
-  pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
-  ctx.closePath();
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 1;
-  ctx.stroke();
-}
+// The reference's fit uses the full 38-column advance minus the trailing
+// cell, then centres that span in the canvas and sits it just above the edge.
+const COLUMNS = 37;
+const CUBE = 2;
+const MAX_LIFT = 0.22 * CUBE;
 
-function drawCube(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  z: number,
-  s: number,
-  lift: number,
-  top: string,
-  left = '#F0F0EE',
-  right = '#DFDFDB'
-) {
-  const p = project(x, y, z, s);
-  const o = project(x + 1, y, z, s);
-  const q = project(x, y + 1, z, s);
-  const t = project(x + 1, y + 1, z, s);
-  const oy = project(x + 1, y, z - 1, s);
-  const qy = project(x, y + 1, z - 1, s);
-  const ty = project(x + 1, y + 1, z - 1, s);
-  const dy = -lift;
-  // top
-  face(ctx, [[p.px, p.py + dy], [o.px, o.py + dy], [t.px, t.py + dy], [q.px, q.py + dy]], top);
-  // left
-  face(ctx, [[q.px, q.py + dy], [t.px, t.py + dy], [ty.px, ty.py + dy], [qy.px, qy.py + dy]], left);
-  // right
-  face(ctx, [[o.px, o.py + dy], [t.px, t.py + dy], [ty.px, ty.py + dy], [oy.px, oy.py + dy]], right);
-}
-
-function fit(canvas: HTMLCanvasElement) {
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(1, Math.round(rect.width * dpr));
-  canvas.height = Math.max(1, Math.round(rect.height * dpr));
-  const ctx = canvas.getContext('2d')!;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { ctx, w: rect.width, h: rect.height };
-}
-
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------------- footer wordmark ---------------- */
+const COLORS = {
+  faceTop: '#FFFFFF',
+  faceLeft: '#F0F0EE',
+  faceRight: '#DFDFDB',
+  ink: '#0B0B0D',
+  accentTop: '#5767FF',
+  accent: '#2337FF',
+  accentSide: '#1322C4',
+};
 
 export function mountWordmark(canvas: HTMLCanvasElement) {
-  let cubes: Cube[] = [];
-  let s = 10;
-  let w = 0;
-  let h = 0;
-  let ctx: CanvasRenderingContext2D;
-  let pointer = { x: -999, y: -999 };
-  let still = reduced();
+  type Tile = Block & { lift: number; target: number };
 
-  function build() {
-    const size = fit(canvas);
-    ctx = size.ctx;
-    w = size.w;
-    h = size.h;
-    if (!w || !h) return;
+  const tiles: Tile[] = BLOCKS.map((block) => ({ ...block, lift: 0, target: 0 }));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let ctx: CanvasRenderingContext2D | null = null;
+  let width = 0;
+  let height = 0;
+  let scale = 1;
+  let left = 0;
+  let baseline = 0;
+  let pointer: [number, number] | null = null;
+  let raf = 0;
+  let lastFrame = 0;
 
-    const off = document.createElement('canvas');
-    const sample = 2;
-    off.width = Math.round(w / sample);
-    off.height = Math.round(h / sample);
-    const octx = off.getContext('2d')!;
-    const fontSize = Math.min(off.height * 0.62, off.width / 5.6);
-    octx.fillStyle = '#000';
-    octx.textAlign = 'center';
-    octx.textBaseline = 'middle';
-    octx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
-    octx.fillText('CLOCKOUT', off.width / 2, off.height / 2);
-    const data = octx.getImageData(0, 0, off.width, off.height).data;
-
-    const step = Math.max(4, Math.round(fontSize / 9));
-    cubes = [];
-    for (let gy = 0; gy < off.height; gy += step) {
-      for (let gx = 0; gx < off.width; gx += step) {
-        const alpha = data[(gy * off.width + gx) * 4 + 3];
-        if (alpha < 120) continue;
-        cubes.push({ x: gx / step, y: gy / step, z: 0, tone: 0, lift: 0 });
-      }
-    }
-
-    const spanX = Math.max(...cubes.map((c) => c.x - c.y), 1) - Math.min(...cubes.map((c) => c.x - c.y), 0);
-    const spanY = Math.max(...cubes.map((c) => c.x + c.y), 1);
-    s = Math.min(w / (spanX * COS30 * 2 + 2), h / (spanY * SIN30 + 2));
-    s = Math.max(3, s);
-    const mid = project(0, 0, 0, s);
-    const minX = Math.min(...cubes.map((c) => project(c.x, c.y, 0, s).px));
-    const maxX = Math.max(...cubes.map((c) => project(c.x + 1, c.y + 1, 0, s).px));
-    const minY = Math.min(...cubes.map((c) => project(c.x, c.y, 0, s).py));
-    const maxY = Math.max(...cubes.map((c) => project(c.x + 1, c.y + 1, -1, s).py));
-    canvas.dataset.offset = JSON.stringify([
-      (w - (maxX - minX)) / 2 - minX,
-      (h - (maxY - minY)) / 2 - minY,
-      mid.px,
-    ]);
+  function project(x: number, y: number, z: number): [number, number] {
+    return [
+      left + (x - y) * scale * COS30,
+      baseline + (x + y) * scale * 0.5 - z * scale,
+    ];
   }
 
-  function render(t: number) {
+  function face(points: [number, number][], fill: string) {
     if (!ctx) return;
-    const [ox, oy] = JSON.parse(canvas.dataset.offset || '[0,0,0]');
-    ctx.clearRect(0, 0, w, h);
-    ctx.save();
-    ctx.translate(ox, oy);
-    for (const c of cubes) {
-      const p = project(c.x, c.y, 0, s);
-      const dx = p.px - pointer.x + w / 2;
-      const dy = p.py - pointer.y + h / 2;
-      const near = Math.max(0, 1 - Math.hypot(dx, dy) / (s * 9));
-      const wave = still ? 0 : Math.sin(t / 700 + (c.x + c.y) * 0.28) * 1.5;
-      const lift = still ? 0 : near * 7 + wave;
-      const blue = near > 0.55;
-      drawCube(ctx, c.x, c.y, 1, s, lift, blue ? '#5767FF' : '#FFFFFF', blue ? '#2337FF' : '#F0F0EE', blue ? '#1322C4' : '#DFDFDB');
+    ctx.beginPath();
+    points.forEach(([px, py], i) => (i ? ctx!.lineTo(px, py) : ctx!.moveTo(px, py)));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  function draw() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 0.9;
+    ctx.strokeStyle = COLORS.ink;
+    ctx.lineJoin = 'round';
+
+    // The reference draws bottom rows first; lifting a cube can move it past
+    // its neighbour, so sort on the final height each frame.
+    const ordered = [...tiles].sort((a, b) => a.y + a.lift - (b.y + b.lift));
+
+    for (const tile of ordered) {
+      const h = tile.y + tile.lift;
+      const x = tile.x;
+      const y = -x;
+      const hovered = !reduced.matches && tile.lift > MAX_LIFT * 0.35;
+
+      // The cube is two height units tall, so its top face is at h + 2.
+      const top: [number, number][] = [
+        project(x, y, h + 2),
+        project(x + 1, y, h + 2),
+        project(x + 1, y + 1, h + 2),
+        project(x, y + 1, h + 2),
+      ];
+      const leftFace: [number, number][] = [
+        project(x, y + 1, h + 2),
+        project(x + 1, y + 1, h + 2),
+        project(x + 1, y + 1, h),
+        project(x, y + 1, h),
+      ];
+      const rightFace: [number, number][] = [
+        project(x + 1, y, h + 2),
+        project(x + 1, y + 1, h + 2),
+        project(x + 1, y + 1, h),
+        project(x + 1, y, h),
+      ];
+
+      face(leftFace, hovered ? COLORS.accent : COLORS.faceLeft);
+      face(rightFace, hovered ? COLORS.accentSide : COLORS.faceRight);
+      face(top, hovered ? COLORS.accentTop : COLORS.faceTop);
     }
-    ctx.restore();
   }
 
-  let raf = 0;
-  let visible = true;
-  function loop(t: number) {
-    render(t);
-    if (!still && visible) raf = requestAnimationFrame(loop);
-  }
-  function start() {
-    cancelAnimationFrame(raf);
-    render(performance.now());
-    if (!still) raf = requestAnimationFrame(loop);
-  }
+  function setTargets() {
+    for (const tile of tiles) {
+      if (!pointer || reduced.matches) {
+        tile.target = 0;
+        continue;
+      }
 
-  build();
-  start();
+      // Inverse-project the pointer onto the word plane. One horizontal cell
+      // is one column; one vertical cell is one two-unit cube row.
+      const pointerColumn = (pointer[0] - left) / (2 * scale * COS30);
+      const pointerHeight = (baseline - pointer[1]) / scale;
+      const dx = pointerColumn - tile.x;
+      const dy = (pointerHeight - (tile.y + 1)) / CUBE;
+      const distance = Math.hypot(dx, dy);
+      const falloff = Math.max(0, 1 - distance / 1.6);
 
-  canvas.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
-  });
-  canvas.addEventListener('pointerleave', () => {
-    pointer = { x: -999, y: -999 };
-  });
-
-  const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible && !still) start();
-        else cancelAnimationFrame(raf);
-      })
-    : null;
-  io?.observe(canvas);
-
-  let resizeTimer = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      build();
-      start();
-    }, 180);
-  });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
-    still = e.matches;
-    start();
-  });
-}
-
-/* ---------------- homepage monolith ---------------- */
-
-export function mountMonolith(canvas: HTMLCanvasElement) {
-  let ctx: CanvasRenderingContext2D;
-  let w = 0;
-  let h = 0;
-  let s = 26;
-  let still = reduced();
-  let pointer = { x: 0, y: 0 };
-  let ox = 0;
-  let oy = 0;
-
-  const layers = [
-    { z: 0, cells: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2]], tone: 'white' },
-    { z: 1, cells: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [0, 2], [2, 2]], tone: 'white' },
-    { z: 2, cells: [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1]], tone: 'blue' },
-    { z: 3, cells: [[0, 0], [1, 0], [2, 0], [1, 1]], tone: 'white' },
-    { z: 4, cells: [[0, 0], [1, 0], [2, 0]], tone: 'white' },
-    { z: 5, cells: [[1, 0]], tone: 'blue' },
-  ] as const;
-
-  function build() {
-    const size = fit(canvas);
-    ctx = size.ctx;
-    w = size.w;
-    h = size.h;
-    s = Math.max(12, Math.min(w, h) / 13);
-    ox = w / 2 + s * 0.5;
-    oy = h / 2 - s * 1.6;
+      tile.target = falloff * MAX_LIFT;
+    }
   }
 
-  function render(t: number) {
-    if (!ctx || !w) return;
-    ctx.clearRect(0, 0, w, h);
-    const bob = still ? 0 : Math.sin(t / 2600) * 4;
-    const tilt = still ? 0 : (pointer.x / Math.max(w, 1) - 0.5) * 6;
-    ctx.save();
-    ctx.translate(ox + tilt, oy + bob);
-    for (const layer of layers) {
-      for (const [x, y] of layer.cells) {
-        const blue = layer.tone === 'blue';
-        drawCube(
-          ctx,
-          x,
-          y,
-          layer.z * 1.0 + 0.999,
-          s,
-          0,
-          blue ? '#5767FF' : '#FFFFFF',
-          blue ? '#2337FF' : '#F0F0EE',
-          blue ? '#1322C4' : '#DFDFDB'
-        );
+  function animate(now: number) {
+    raf = 0;
+    if (!ctx) return;
+    if (!lastFrame) lastFrame = now;
+    const elapsed = Math.min(64, now - lastFrame) / 1000;
+    lastFrame = now;
+    let moving = false;
+
+    for (const tile of tiles) {
+      if (reduced.matches) {
+        tile.lift = 0;
+        tile.target = 0;
+        continue;
+      }
+      const diff = tile.target - tile.lift;
+      if (Math.abs(diff) > 0.002) {
+        tile.lift += diff * Math.min(1, elapsed * 12);
+        moving = true;
+      } else {
+        tile.lift = tile.target;
       }
     }
-    ctx.restore();
+
+    draw();
+    if (moving) raf = requestAnimationFrame(animate);
   }
 
-  let raf = 0;
-  let visible = true;
-  function loop(t: number) {
-    render(t);
-    if (!still && visible) raf = requestAnimationFrame(loop);
-  }
   function start() {
-    cancelAnimationFrame(raf);
-    render(performance.now());
-    if (!still) raf = requestAnimationFrame(loop);
+    if (raf) return;
+    if (reduced.matches) {
+      for (const tile of tiles) {
+        tile.lift = 0;
+        tile.target = 0;
+      }
+      draw();
+      return;
+    }
+    lastFrame = 0;
+    raf = requestAnimationFrame(animate);
   }
 
-  build();
-  start();
+  function fit() {
+    const nextWidth = canvas.clientWidth;
+    const nextHeight = canvas.clientHeight;
+    if (!nextWidth || !nextHeight) return;
 
-  canvas.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
-  });
+    width = nextWidth;
+    height = nextHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(width * dpr));
+    canvas.height = Math.max(1, Math.round(height * dpr));
 
-  const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible && !still) start();
-        else cancelAnimationFrame(raf);
-      })
-    : null;
-  io?.observe(canvas);
+    ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  let resizeTimer = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      build();
-      start();
-    }, 180);
-  });
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
-    still = e.matches;
+    scale = Math.min(
+      width / (COLUMNS * 2 * COS30 + 0.1),
+      height / 12.6,
+    );
+    left = (width - COLUMNS * 2 * scale * COS30) / 2 + scale * COS30;
+    baseline = height - 1.25 * scale;
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    if (reduced.matches) return;
+    const rect = canvas.getBoundingClientRect();
+    pointer = [event.clientX - rect.left, event.clientY - rect.top];
+    setTargets();
     start();
+  }
+
+  function onPointerLeave() {
+    pointer = null;
+    setTargets();
+    start();
+  }
+
+  function onMotionChange() {
+    if (reduced.matches) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      for (const tile of tiles) {
+        tile.lift = 0;
+        tile.target = 0;
+      }
+      draw();
+      return;
+    }
+    setTargets();
+    start();
+  }
+
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerleave', onPointerLeave);
+  reduced.addEventListener?.('change', onMotionChange);
+
+  const observer = new ResizeObserver(() => {
+    fit();
+    setTargets();
+    draw();
   });
+  observer.observe(canvas);
+
+  fit();
+  setTargets();
+  draw();
 }

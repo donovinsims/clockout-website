@@ -1,6 +1,6 @@
 ---
 title: "AI Automation ROI for Small Business: Run the Math Before You Sign"
-description: "A vendor quote lands in your inbox with a monthly price and a confident promise, and you have no honest way to tell whether the work it replaces is worth…"
+description: "A vendor quote is not a business case. How to compare the time a tool gives back with what it costs to run, using your own loaded hourly rate."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 13
@@ -30,6 +30,12 @@ Separate handling time from waiting time. A request can sit in an inbox for hour
 
 Use this matrix before you look at prices. It sorts a candidate task by the conditions that decide whether automation can pay, regardless of vendor.
 
+| Candidate task | Conditions | Risk | Decision |
+| --- | --- | --- | --- |
+| Repeat request, consistent input, output checkable in seconds | Enough volume to matter, little variation | A wrong draft is caught in review | Automate, with a person approving |
+| Repeat request, but ownership or the definition of done is unclear | Medium volume | Two people fix the same record, or nobody does | Fix the handoff first |
+| Judgment, pricing, or anything a customer would feel | Any volume | A plausible wrong answer looks fine on a quick read | Keep it manual |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Read the matrix from the risk column, not the cost column. Consistent inputs and an output that is easy to check make a reasonable candidate even at modest volume. A plausible but wrong answer that looks fine on a quick read makes a poor candidate at almost any volume, because the checking burden follows the tool home. When the middle row fits, clarify who owns each handoff and what a correct result looks like, then rerun the numbers. A general guide to [AI automation for small business](/blog/ai-automation-for-small-business) can help sort your tasks into rows before you request quotes.
@@ -37,6 +43,26 @@ Read the matrix from the risk column, not the cost column. Consistent inputs and
 ## A worked AI automation ROI calculator with hypothetical numbers
 
 The model below is the only arithmetic in this article, and every figure in it is an assumption chosen to show the method. Treat it as an AI automation ROI calculator you can rebuild with your own timed baseline, loaded rate, and actual quote.
+
+<div class="calc" data-calc>
+  <div class="calc_field">
+    <label for="roi-hours">Hours saved a week</label>
+    <input id="roi-hours" data-calc-a type="number" min="0" step="0.5" value="3" inputmode="decimal" />
+  </div>
+  <div class="calc_field">
+    <label for="roi-rate">Loaded cost per hour</label>
+    <input id="roi-rate" data-calc-b type="number" min="0" step="5" value="30" inputmode="decimal" />
+  </div>
+  <div class="calc_field">
+    <label for="roi-cost">Monthly tool cost</label>
+    <input id="roi-cost" data-calc-cost type="number" min="0" step="10" value="100" inputmode="decimal" />
+  </div>
+  <div class="calc_out">
+    <span class="tsl-mono">Time value a month</span>
+    <span class="calc_value" data-calc-out aria-live="polite">$360</span>
+    <p class="calc_note">After the monthly cost: <strong data-calc-net>$260</strong>. This is time value, not cash, until the hours are actually removed.</p>
+  </div>
+</div>
 
 **Hypothetical diagnostic math.** Suppose a service business receives 200 requests in a month that each take 6 minutes to handle by hand today. Suppose an automation drafts the routine part of each reply and a person checks the draft, so the total human time per request falls to 2 minutes. The time given back is 200 requests multiplied by (6 − 2) minutes saved, divided by 60, which equals 13⅓ hours in the month. Valued at a loaded rate of $30 per hour, that time is worth $400 per month. Subtract a recurring cost of $100 per month and the net time-value benefit is $300 per month. Against a one-time implementation cost of $900, the simple **automation payback period** is $900 divided by $300, which is 3 months.
 

@@ -1,6 +1,6 @@
 ---
 title: "AI for Property Management: Automate the Paperwork, Keep the Decisions"
-description: "A maintenance request arrives by text, gets retyped into a second system, and then sits waiting because nobody owns the next step. AI for property management…"
+description: "Property management AI belongs on preparation work: sorting requests, pulling unit details, drafting replies. The decisions about homes, money, and repairs stay with a person."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 12
@@ -21,6 +21,13 @@ Clockout works the same order on any process: Audit, then Optimize, then Automat
 ## AI for property management as a decision matrix
 
 Use the matrix below to sort a proposed use before you talk to a vendor. Read across each row: what the tool may prepare, what a person must still decide, and what goes wrong if you skip that person.
+
+| Proposed use | What the tool prepares | What a person decides | If you skip the person |
+| --- | --- | --- | --- |
+| Maintenance intake | Sorts the request, extracts the unit and the problem, drafts a reply | Priority, vendor, access, and whether it is an emergency | An urgent report waits in a routine queue |
+| Vendor follow-up | Summarises the thread, drafts the chase, lists open questions | Scope changes, approval to spend, whether the work is complete | The job is paid twice or never verified |
+| Tenant communication | Drafts an acknowledgment from wording you approved | Anything about rent, notice, or a dispute | A money or legal commitment goes out unread |
+| Record keeping | Pulls status from records you already hold | Whether the record is accurate enough to act on | A tidy summary hides a missing next step |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 

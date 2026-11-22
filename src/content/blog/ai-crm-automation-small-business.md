@@ -1,6 +1,6 @@
 ---
 title: "AI CRM Automation for a Small Service Business: Fix the Record First"
-description: "A customer asks for help by phone, follows up by email, and the CRM record still sits blank, with no owner, no service noted, and no next step anyone can act…"
+description: "Automation cannot rescue a record nobody trusts. Define what a complete CRM record contains, then let software draft and remind inside those limits."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 13
@@ -109,6 +109,15 @@ If a chat tool on your website feeds this CRM, it must meet the same record stan
 Decide, in writing, what the AI may read, what it may write, and what it must never do on its own. OWASP, in its guidance on excessive agency, describes the core risk plainly: an AI system given more permissions than its task needs can take actions the business never intended. Give the tool only the access its one handoff requires.
 
 A workable starting boundary for an AI CRM for small business use looks like this:
+
+| Action | The AI may | A person must |
+| --- | --- | --- |
+| Read a new inquiry | Read the one intake channel you connected | Grant access to any other system |
+| Create or update a record | Draft fields in propose mode | Approve a save that changes an existing record |
+| Merge two records | Flag a likely duplicate | Carry out the merge |
+| Delete a record | Nothing | Delete, and only with a written reason |
+| Message a customer | Draft the reply | Send it, until the drafts are trusted and the stop conditions are tested |
+| Set the next action | Suggest an owner and a date | Confirm the owner and the date |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 

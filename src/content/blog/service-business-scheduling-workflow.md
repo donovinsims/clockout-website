@@ -1,6 +1,6 @@
 ---
 title: "Service Business Scheduling Workflow: Gate Jobs First"
-description: "Jobs go wrong before a technician leaves the shop, when work that is not ready gets placed on the calendar and treated as a promise. A service business…"
+description: "Jobs go wrong before the truck leaves, when work that is not ready lands on the calendar as a promise. The readiness gate and status model that make a schedule trustworthy."
 date: "November 19, 2026"
 category: "Operations"
 readTime: 13
@@ -29,6 +29,13 @@ This inspection also shows where job details are born. If details arrive during 
 ## Step 2: Map the handoffs in the field service scheduling process
 
 A job changes hands several times between the first call and the closed work order. Each handoff needs a trigger, an owner, a record, and a clear test for done. The table below maps one workable version of the field service scheduling process. Adapt the rows to your trade. Keep the columns.
+
+| Handoff | Trigger | Owner | Record | Done when |
+| --- | --- | --- | --- | --- |
+| Request to booked | The customer accepts one specific window | Scheduler | Job record with scope, address, and access notes | The customer has the window in writing and the crew sees the same record |
+| Booked to dispatched | The workday before the visit | Dispatcher | Today's board, confirmed jobs only | The crew confirms the job and the customer has a reminder |
+| Dispatched to changed | The customer or the crew raises a change | Dispatcher | Change note on the job | The customer accepts the new window and the crew sees it |
+| Changed to closed | Work is complete | Crew lead | Completion notes and photos | The invoice matches the approved scope |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 

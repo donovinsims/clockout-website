@@ -232,7 +232,7 @@ and fix-round diffs need it.
   a pointer to that ledger entry in the dispatch.
 - Record the implementer's agent identity from the dispatch result —
   fix-loop rounds 1-3 resume this agent.
-- Never dispatch multiple implementation subagents in parallel (conflicts).
+- Parallel implementation dispatch is allowed. Give each parallel implementer its own git worktree (cezar already does this per task); the per-task BASE..HEAD review package and agent-identity resume below assume one implementer per tree, so two implementers must never share a worktree.
 
 Template: [implementer-prompt.md](implementer-prompt.md)
 

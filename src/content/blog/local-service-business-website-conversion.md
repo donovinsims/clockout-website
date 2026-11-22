@@ -1,6 +1,6 @@
 ---
 title: "Local Service Business Website: What Turns a Visit Into Booked Work"
-description: "A homeowner lands on your site, cannot tell whether you serve their street or how booking works, and calls the next company on the list. A local service…"
+description: "A local site turns a visit into booked work when the first screen names the service, the area, and the next step. One test for judging your site or a redesign quote."
 date: "November 19, 2026"
 category: "Operations"
 readTime: 14
@@ -77,6 +77,15 @@ Write down what fails, in the order a customer meets it. That order is your repa
 ## Fix or Rebuild: The Decision Table
 
 Use this table when a redesign quote is on the desk. Read each row against evidence from the phone test and your lead records, not against how the site feels in a meeting. A row points to a rebuild only when the fault is structural: the platform, access, or layout prevents the repair itself.
+
+| Evidence | Fix it | Rebuild it |
+| --- | --- | --- |
+| First screen | Cannot name the service, area, and next step in plain words | The layout cannot hold the copy at all |
+| Contact path | Form works but nothing routes or answers | The platform cannot send to a person you control |
+| Phone | Number hidden, or rings a line nobody staffs | The site cannot be edited to change it |
+| Service pages | Thin, generic, or missing the towns you serve | No page template exists to add them |
+| Speed and mobile | Slow images or a layout that breaks on a phone | The platform cannot be tuned or moved |
+| Access | Someone on your side can edit the copy | Nobody can reach the domain, hosting, or content |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 

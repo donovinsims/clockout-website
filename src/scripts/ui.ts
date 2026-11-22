@@ -1,6 +1,8 @@
 /* Interaction layer. Everything here is progressive: the markup works
    without it, and nothing depends on measured text or timed repairs. */
 
+import { mountCalc } from './calc';
+
 const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
 const inertWhen = (el: Element | null, on: boolean) => el?.toggleAttribute('inert', on);
@@ -264,7 +266,11 @@ function filters() {
       if (match) shown++;
     }
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === cat));
-    if (count) count.textContent = `${shown} ${shown === 1 ? 'note' : 'notes'}`;
+    if (count)
+      count.textContent =
+        cat === 'all'
+          ? `${shown} notes · latest first`
+          : `${shown} ${cat} notes · latest story stays above`;
   }
 
   for (const b of buttons) b.addEventListener('click', () => apply(b.dataset.filter || 'all'));
@@ -307,6 +313,7 @@ function inspector() {
   const title = $<HTMLElement>('[data-trace-title]', root);
   const owner = $<HTMLElement>('[data-trace-owner]', root);
   const ms = $<HTMLElement>('[data-trace-ms]', root);
+  const what = $<HTMLElement>('[data-trace-what]', root);
   if (!rows.length || !title) return;
 
   function select(row: HTMLButtonElement) {
@@ -318,6 +325,7 @@ function inspector() {
     title.textContent = row.dataset.h || '';
     if (owner) owner.textContent = row.dataset.owner || '';
     if (ms) ms.textContent = row.dataset.ms || '';
+    if (what) what.textContent = row.dataset.what || '';
   }
 
   for (const row of rows) row.addEventListener('click', () => select(row));
@@ -329,20 +337,66 @@ function stack() {
   const list = $<HTMLElement>('[data-stack]');
   if (!list) return;
   const items = $$<HTMLElement>('[data-stack-item]', list);
-  if (!items.length || !('IntersectionObserver' in window)) {
+  const stages = $$<HTMLElement>('[data-flow-stage]', list);
+  if (!items.length || !stages.length) return;
+
+  // The active step lights the matching stage in the work-flow diagram.
+  const setStep = (n: number) => {
+    for (const [i, stage] of stages.entries()) stage.classList.toggle('is-on', i === n);
+  };
+
+  if (!('IntersectionObserver' in window)) {
     for (const item of items) item.classList.add('is-active');
+    setStep(0);
     return;
   }
+
+  const setActive = (n: number) => {
+    for (const [i, item] of items.entries()) item.classList.toggle('is-active', i === n);
+    setStep(n);
+  };
+
   const io = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        const item = entry.target as HTMLElement;
-        item.classList.toggle('is-active', entry.isIntersecting);
-      }
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      // Between steps no item intersects the reading band; keep the last one
+      // active instead of clearing every number and stage.
+      if (!visible.length) return;
+      const item = visible[visible.length - 1].target as HTMLElement;
+      setActive(items.indexOf(item));
     },
     { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
   );
   for (const item of items) io.observe(item);
+  // The first stage is the resting state until the reader scrolls a step into
+  // view; without it, the mobile list has no active stage at the top.
+  setActive(0);
+}
+
+/* ---------------- copy to clipboard ---------------- */
+
+function copyBlocks() {
+  for (const btn of $$<HTMLButtonElement>('[data-copy]')) {
+    btn.addEventListener('click', async () => {
+      const block = btn.closest('[data-copy-block]');
+      const node = block?.querySelector<HTMLElement>('[data-copy-text]');
+      if (!node) return;
+      const label = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(node.innerText);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      btn.textContent = 'Copied';
+      window.setTimeout(() => {
+        btn.textContent = label;
+      }, 1600);
+    });
+  }
 }
 
 /* ---------------- footer clock ---------------- */
@@ -367,17 +421,41 @@ function clock() {
   setInterval(tick, 1000);
 }
 
-/* ---------------- town marquee ---------------- */
+/* ---------------- article tables ---------------- */
 
-function marquee() {
-  const btn = $<HTMLButtonElement>('[data-marquee-toggle]');
-  const track = $<HTMLElement>('.tsl-marquee_track');
-  if (!btn || !track) return;
-  btn.addEventListener('click', () => {
-    const paused = track.classList.toggle('is-paused');
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.textContent = paused ? 'Play' : 'Pause';
-  });
+/* Tables in a phone column keep a readable cell width and scroll inside
+   their own box. The cue only exists when the table really is clipped. */
+function tableScroll() {
+  for (const table of $$<HTMLTableElement>('.prose table')) {
+    if (table.closest('.table_scroll')) continue;
+    const wrap = document.createElement('div');
+    const box = document.createElement('div');
+    const cue = document.createElement('span');
+    wrap.className = 'table_scroll';
+    box.className = 'table_scroll_box';
+    box.tabIndex = 0;
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Table, scrolls sideways');
+    cue.className = 'table_cue';
+    cue.setAttribute('aria-hidden', 'true');
+    cue.textContent = 'Scroll →';
+    table.replaceWith(wrap);
+    box.append(table);
+    wrap.append(cue, box);
+
+    const sync = () => {
+      const overflow = box.scrollWidth - box.clientWidth > 1;
+      wrap.classList.toggle('is-scrollable', overflow);
+      wrap.classList.toggle(
+        'is-end',
+        !overflow || box.scrollLeft + box.clientWidth >= box.scrollWidth - 2
+      );
+    };
+    box.addEventListener('scroll', sync, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(box);
+    else window.addEventListener('resize', sync, { passive: true });
+    sync();
+  }
 }
 
 function boot() {
@@ -388,8 +466,10 @@ function boot() {
   toc();
   inspector();
   stack();
-  marquee();
+  tableScroll();
   clock();
+  mountCalc();
+  copyBlocks();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

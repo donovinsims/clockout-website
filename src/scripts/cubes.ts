@@ -86,7 +86,7 @@ const BLOCKS: Block[] = [
 // cell, then centres that span in the canvas and sits it just above the edge.
 const COLUMNS = 37;
 const CUBE = 2;
-const MAX_LIFT = 0.22 * CUBE;
+const MAX_LIFT = 0.16 * CUBE;
 
 const COLORS = {
   faceTop: '#FFFFFF',
@@ -187,7 +187,7 @@ export function mountWordmark(canvas: HTMLCanvasElement) {
       const dx = pointerColumn - tile.x;
       const dy = (pointerHeight - (tile.y + 1)) / CUBE;
       const distance = Math.hypot(dx, dy);
-      const falloff = Math.max(0, 1 - distance / 1.6);
+      const falloff = Math.max(0, 1 - distance / 1.15);
 
       tile.target = falloff * MAX_LIFT;
     }

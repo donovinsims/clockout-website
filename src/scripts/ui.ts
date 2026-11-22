@@ -337,30 +337,22 @@ function stack() {
   const list = $<HTMLElement>('[data-stack]');
   if (!list) return;
   const items = $$<HTMLElement>('[data-stack-item]', list);
-  const stages = $$<HTMLElement>('[data-flow-stage]', list);
-  if (!items.length || !stages.length) return;
-
-  // The active step lights the matching stage in the work-flow diagram.
-  const setStep = (n: number) => {
-    for (const [i, stage] of stages.entries()) stage.classList.toggle('is-on', i === n);
-  };
+  if (!items.length) return;
 
   if (!('IntersectionObserver' in window)) {
     for (const item of items) item.classList.add('is-active');
-    setStep(0);
     return;
   }
 
   const setActive = (n: number) => {
     for (const [i, item] of items.entries()) item.classList.toggle('is-active', i === n);
-    setStep(n);
   };
 
   const io = new IntersectionObserver(
     (entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting);
       // Between steps no item intersects the reading band; keep the last one
-      // active instead of clearing every number and stage.
+      // active instead of clearing every number.
       if (!visible.length) return;
       const item = visible[visible.length - 1].target as HTMLElement;
       setActive(items.indexOf(item));
@@ -368,8 +360,8 @@ function stack() {
     { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
   );
   for (const item of items) io.observe(item);
-  // The first stage is the resting state until the reader scrolls a step into
-  // view; without it, the mobile list has no active stage at the top.
+  // The first step is the resting state until the reader scrolls one into
+  // view; without it, the list has no active step at the top.
   setActive(0);
 }
 

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
-import WorkArt from '../components/WorkArt.astro';
+import CategoryGlyph from '../components/CategoryGlyph.astro';
 
 const steps = [
   { n: '01', h: 'Inquiry', p: 'A customer reaches out by phone, form, or message. Their next step should be clear, even when you’re busy.' },
@@ -31,7 +31,7 @@ const ways = [
   },
 ];
 
-const wayArt = ['capture', 'followup', 'booking', 'details'] as const;
+const wayGlyph = ['phone', 'inbox', 'calendar', 'flow'] as const;
 
 const guardrails = [
   {
@@ -199,7 +199,7 @@ const faqs = [
                   <a class="tsl-mono" href="/contact#form" style="color:var(--blue);text-decoration:none">Start with this →</a>
                 </p>
               </div>
-              <span class="row_glyph"><WorkArt scene={wayArt[i]} /></span>
+              <span class="row_glyph"><CategoryGlyph kind={wayGlyph[i]} size={56} /></span>
             </div>
           ))
         }

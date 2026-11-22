@@ -346,13 +346,13 @@ h4 {
   position: absolute;
   z-index: 1;
   right: 0;
-  top: 1rem;
-  width: min(48rem, 54vw);
-  height: min(38rem, 44vw);
+  top: 9rem;
+  width: min(42rem, 45vw);
+  height: min(15rem, 17vw);
   pointer-events: none;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1199px) {
   .hero {
     padding-top: 3.25rem;
   }
@@ -361,7 +361,7 @@ h4 {
     right: auto;
     top: auto;
     width: 100%;
-    height: 22rem;
+    height: 12rem;
     order: 2;
     pointer-events: auto;
   }
@@ -375,7 +375,7 @@ h4 {
 
 @media (max-width: 480px) {
   .hero_art {
-    height: 17rem;
+    height: 9rem;
   }
 }
 
@@ -533,8 +533,8 @@ a.card:hover .card_num span:last-child {
   color: var(--blue);
 }
 .row_glyph svg {
-  width: 100%;
-  height: 100%;
+  width: 4.5rem;
+  height: 4.5rem;
   overflow: visible;
 }
 
@@ -549,6 +549,10 @@ a.card:hover .card_num span:last-child {
     width: 4.5rem;
     height: 2.8rem;
     align-self: start;
+  }
+  .row_glyph svg {
+    width: 100%;
+    height: 100%;
   }
 }
 

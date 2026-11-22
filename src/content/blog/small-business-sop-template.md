@@ -1,6 +1,6 @@
 ---
 title: "Small Business SOP Template for One Repeatable Task"
-description: "When the owner steps away, the same job gets done three different ways and nobody can show which version is right. A small business SOP template fixes that…"
+description: "One task, one page, one owner, one definition of finished. A copy-paste template and a way to fill it in from records you already keep."
 date: "November 19, 2026"
 category: "Process"
 readTime: 12
@@ -61,6 +61,16 @@ If a line does not help someone start, decide, finish, or recover from a problem
 ## Example: the template filled in as a handoff
 
 The table below shows one routine handoff in the shape the template produces: moving an accepted estimate into the scheduling queue at a home service business.
+
+| Field | Filled in for this handoff |
+| --- | --- |
+| Task | Move an accepted estimate into the scheduling queue |
+| Starts when | The customer accepts the estimate in writing |
+| Owner | Office lead |
+| Steps | Confirm acceptance in the record; check the deposit or approval rule; create the job with scope and address; hand it to the scheduler; mark the estimate as scheduled |
+| Done when | The job sits on the calendar with the approved scope attached, and the customer has the window in writing |
+| If it breaks | Missing scope or deposit stops the handoff. The office lead calls the customer before any date is offered. |
+| Where the record lives | The job record, not an inbox |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 

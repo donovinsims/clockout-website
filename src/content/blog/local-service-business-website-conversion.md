@@ -1,6 +1,6 @@
 ---
 title: "Local Service Business Website: What Turns a Visit Into Booked Work"
-description: "A homeowner lands on your site, cannot tell whether you serve their street or how booking works, and calls the next company on the list. A local service…"
+description: "A local site turns a visit into booked work when the first screen names the service, the area, and the next step. One test for judging your site or a redesign quote."
 date: "November 19, 2026"
 category: "Operations"
 readTime: 14

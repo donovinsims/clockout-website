@@ -1,6 +1,6 @@
 ---
 title: "AI automation for small business: decide what to automate and what to keep manual"
-description: "The same inquiry gets read three times, typed into two systems, and still waits for a callback because nobody owns the next step. AI automation for small…"
+description: "Most automation projects fail because the step was never stable enough to automate. A way to sort work into automate, assist, or keep manual before you pay for anything."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 12

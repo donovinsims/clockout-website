@@ -1,6 +1,6 @@
 ---
 title: "AI Estimate Automation for Service Businesses: From Job Notes to a Reviewable Quote"
-description: "The quote sits unfinished because the site notes are in one place, the prices are in another, and the person who can approve the number is out on a job. AI…"
+description: "The useful version of estimate automation drafts a quote for review; it never sets a price. A field list and approval path for roofing, HVAC, plumbing, and remodeling work."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 13

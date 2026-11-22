@@ -1,6 +1,6 @@
 ---
 title: "Property Management Vendor Management: Keep Every Job on One Record"
-description: "Vendor work stalls and invoices get questioned because the approval, the scope, and the bill end up in three different places. Property management vendor…"
+description: "Approval, scope, and invoice live in three places until one record connects them. How to run vendor work from eligibility to payment match without an argument about memory."
 date: "November 19, 2026"
 category: "Operations"
 readTime: 12

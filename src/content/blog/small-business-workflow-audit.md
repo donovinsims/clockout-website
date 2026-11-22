@@ -1,6 +1,6 @@
 ---
 title: "Small Business Workflow Audit: Find Where Work Stops Moving"
-description: "Jobs stall between people, not inside them: a quote sits in a shared inbox, a work order waits for approval, and nobody can say whose turn it is. A small…"
+description: "Work stalls between people, not inside them. How to trace one process from start to finish and mark the exact handoff where jobs wait."
 date: "November 19, 2026"
 category: "Process"
 readTime: 13

@@ -1,6 +1,6 @@
 ---
 title: "Lead follow-up automation for service businesses: a setup that gives every inquiry an owner"
-description: "A new inquiry can sit untouched for hours while the person who should answer it is on a ladder, under a house, or driving between jobs. Lead follow-up…"
+description: "Every inquiry needs one record, one owner, and a clock that starts when it arrives. A follow-up setup for HVAC, plumbing, electrical, and roofing offices."
 date: "November 19, 2026"
 category: "Operations"
 readTime: 13

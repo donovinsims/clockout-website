@@ -930,6 +930,41 @@ h4 {
 .prose img {
   border: 1px solid var(--line);
 }
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.prose thead th {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-variation-settings: 'wdth' 87.5;
+  border-bottom: 1px solid var(--line2);
+}
+.prose tbody th {
+  color: var(--ink2);
+  font-weight: 500;
+  width: 28%;
+}
+@media (max-width: 700px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.875rem;
+  }
+}
 
 .related {
   border-top: 1px solid var(--line);

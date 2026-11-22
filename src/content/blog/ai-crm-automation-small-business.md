@@ -1,6 +1,6 @@
 ---
 title: "AI CRM Automation for a Small Service Business: Fix the Record First"
-description: "A customer asks for help by phone, follows up by email, and the CRM record still sits blank, with no owner, no service noted, and no next step anyone can act…"
+description: "Automation cannot rescue a record nobody trusts. Define what a complete CRM record contains, then let software draft and remind inside those limits."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 13

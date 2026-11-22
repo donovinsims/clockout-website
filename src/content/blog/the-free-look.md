@@ -1,6 +1,6 @@
 ---
 title: "Find the work you’re losing before you buy another tool"
-description: "You don’t need another tool recommendation. You need to know why the work keeps getting stuck. That’s where I start: one conversation, one real job, followed…"
+description: "One conversation, one real job, followed from first inquiry to final payment. What we look for in about an hour, and why the written list is yours to keep."
 date: "November 9, 2026"
 category: "Process"
 readTime: 2

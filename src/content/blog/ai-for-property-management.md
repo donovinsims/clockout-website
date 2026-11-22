@@ -1,6 +1,6 @@
 ---
 title: "AI for Property Management: Automate the Paperwork, Keep the Decisions"
-description: "A maintenance request arrives by text, gets retyped into a second system, and then sits waiting because nobody owns the next step. AI for property management…"
+description: "Property management AI belongs on preparation work: sorting requests, pulling unit details, drafting replies. The decisions about homes, money, and repairs stay with a person."
 date: "November 19, 2026"
 category: "Practical AI"
 readTime: 12

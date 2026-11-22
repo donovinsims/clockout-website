@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Btn from '../../components/Btn.astro';
 
 const posts = (await getCollection('blog'))
   .map((entry) => ({ ...entry, ...entry.data }))
@@ -13,6 +14,8 @@ const posts = (await getCollection('blog'))
 const [featured, ...rest] = posts;
 const categories = ['All', ...new Set(posts.map((p) => p.category))];
 const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
+const readLabel = (entry: { readTime: number }) =>
+  entry.readTime <= 3 ? 'Short note' : `${entry.readTime} min read`;
 ---
 
 <Base
@@ -29,6 +32,9 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
           Practical notes on missed inquiries, messy handoffs, and AI that stays in its lane. Written by
           Donovin Sims in Roscoe for owners who need a useful next step, not another trend.
         </p>
+        <p style="margin:0">
+          <a class="tsl-mono" href="/contact" style="color:var(--blue);text-decoration:none">Start with the free look →</a>
+        </p>
       </div>
     </div>
   </section>
@@ -39,12 +45,15 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
         <div class="post_meta">
           <span class="cat">{featured.category}</span>
           <span>·</span>
-          <span>{featured.readTime} min read</span>
+          <span>{readLabel(featured)}</span>
           <span>·</span>
           <span>Latest</span>
         </div>
         <h2>{featured.title}</h2>
-        <p class="body">{featured.description}</p>
+        <p class="body">
+          A first agent should do one narrow, supervised job: read a defined queue, check a record against
+          a written rule, and draft the next task for a person to approve. Not a replacement office.
+        </p>
         <div class="post_meta" style="justify-content:space-between">
           <span>{featured.date}</span>
           <span style="color:var(--blue)">See the fix →</span>
@@ -80,7 +89,7 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
           ))
         }
       </div>
-      <span class="filter_count" data-count role="status" aria-live="polite">{rest.length} notes</span>
+      <span class="filter_count" data-count role="status" aria-live="polite">{posts.length} notes · latest first</span>
     </div>
 
     <div class="posts">
@@ -90,7 +99,7 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
             <div class="post_meta">
               <span class="cat">{post.category}</span>
               <span>·</span>
-              <span>{post.readTime} min read</span>
+              <span>{readLabel(post)}</span>
             </div>
             <h3>{post.title}</h3>
             <p>{post.description}</p>
@@ -99,6 +108,14 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
         ))
       }
     </div>
+
+    <section class="lookband">
+      <div>
+        <p class="tsl-mono" style="margin:0 0 0.5rem;color:var(--faint)">Free look</p>
+        <h2 class="h2" style="font-size:clamp(1.5rem,2.4vw,2rem)">Want this run on your business?</h2>
+      </div>
+      <Btn href="/contact" arrow>Find my bottleneck</Btn>
+    </section>
 
     <section class="news" style="margin-block:4rem 5rem">
       <div>
@@ -128,5 +145,23 @@ const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
   }
   .filter_count {
     white-space: nowrap;
+  }
+  .post_meta .cat::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+  .lookband {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
   }
 </style>

@@ -335,47 +335,22 @@ h4 {
   padding-bottom: 4.5rem;
 }
 
-/* Match the reference wrap: the headline holds a narrow measure beside the art. */
+/* Keep the headline to a readable measure. */
 @media (min-width: 992px) {
   .hero h1 {
     max-width: 34.5rem;
   }
 }
 
-.hero_art {
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  top: 9rem;
-  width: min(42rem, 45vw);
-  height: min(15rem, 17vw);
-  pointer-events: none;
-}
-
 @media (max-width: 1199px) {
   .hero {
     padding-top: 3.25rem;
-  }
-  .hero_art {
-    position: relative;
-    right: auto;
-    top: auto;
-    width: 100%;
-    height: 12rem;
-    order: 2;
-    pointer-events: auto;
   }
   .hero_copy {
     padding-bottom: 0;
   }
   .hero_in {
     gap: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero_art {
-    height: 9rem;
   }
 }
 
@@ -682,6 +657,11 @@ a.card:hover .card_num span:last-child {
   color: #fff;
   font-variant-numeric: tabular-nums;
 }
+.metric_mark {
+  font-family: var(--sans);
+  font-size: 2.25rem;
+  line-height: 1.5;
+}
 .metric_l {
   font-family: var(--mono);
   font-size: var(--text-xs);
@@ -862,10 +842,6 @@ a.card:hover .card_num span:last-child {
 }
 .cta .lead {
   max-width: 38rem;
-}
-.cta_icon {
-  width: 4.5rem;
-  height: 4.5rem;
 }
 
 /* ---------- article ---------- */

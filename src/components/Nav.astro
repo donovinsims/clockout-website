@@ -50,7 +50,7 @@ const groups = [
             href: '/about',
             title: 'About',
             text: 'Meet the person who builds your fix.',
-            icon: '<path d="M8 1.5 13.5 4.6v6.8L8 14.5 2.5 11.4V4.6Z"/><path d="M2.5 4.6 8 7.7l5.5-3.1M8 7.7v6.8"/>',
+            icon: '<circle cx="8" cy="4.5" r="2.5"/><path d="M2.5 13.5a5.5 5.5 0 0 1 11 0"/>',
           },
           {
             href: '/contact',
@@ -152,10 +152,6 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                 {g.columns.map((col) => (
                   <div class="tsl-dd_col">
                     <div class="tsl-dd_label">
-                      <svg viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M6 .8 10.6 3.4 6 6 1.4 3.4Z" fill="#2337FF" />
-                        <path d="M1.4 3.4V8.6L6 11.2V6M10.6 3.4V8.6L6 11.2" fill="none" stroke="#0B0B0D" stroke-width="1" />
-                      </svg>
                       {col.label}
                     </div>
                     {col.links.map((l) => (

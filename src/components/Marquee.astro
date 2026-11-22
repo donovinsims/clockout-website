@@ -9,7 +9,6 @@ const towns = [
   { name: 'SOUTH BELOIT', cls: 'mono' },
   { name: 'Janesville', cls: 'bold' },
 ];
-const cube = '<path d="M6 .8 10.6 3.4 6 6 1.4 3.4Z" fill="#2337FF"/><path d="M1.4 3.4V8.6L6 11.2V6M10.6 3.4V8.6L6 11.2" fill="none" stroke="#0B0B0D" stroke-width="1"/>';
 ---
 
 <div class="tsl-logos">
@@ -23,7 +22,6 @@ const cube = '<path d="M6 .8 10.6 3.4 6 6 1.4 3.4Z" fill="#2337FF"/><path d="M1.
           <div class="tsl-marquee_group" aria-hidden={pass === 1 ? 'true' : undefined}>
             {towns.map((t) => (
               <span class:list={['tsl-wm', t.cls]}>
-                <svg viewBox="0 0 12 12" set:html={cube} />
                 {t.name}
               </span>
             ))}

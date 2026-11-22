@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
 import Marquee from '../components/Marquee.astro';
-import WorkArt from '../components/WorkArt.astro';
 
 const stack = [
   {
@@ -178,7 +177,6 @@ const faqs = [
             <Btn href="/services" variant="secondary">See the process</Btn>
           </div>
         </div>
-        <div class="hero_art"><WorkArt scene="bottleneck" /></div>
       </div>
       <Marquee />
     </div>
@@ -310,12 +308,7 @@ const faqs = [
           <span class="metric_l">Audit. Simplify. Then automate.</span>
         </div>
         <div>
-          <span class="metric_n" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="40" height="40" fill="none">
-              <path d="M12 2 21.5 7.5 12 13 2.5 7.5Z" fill="#2337FF" stroke="#F3F3F1" stroke-width="1" />
-              <path d="M2.5 7.5v9L12 22v-9M21.5 7.5v9L12 22" stroke="#F3F3F1" stroke-width="1" />
-            </svg>
-          </span>
+          <span class="metric_n metric_mark" aria-hidden="true">✓</span>
           <span class="metric_l">Documentation and training included</span>
         </div>
       </div>
@@ -450,10 +443,6 @@ const faqs = [
   <section class="sec">
     <div class="wrap">
       <div class="cta">
-        <svg class="cta_icon" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-          <path d="M36 8 64 24 36 40 8 24Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.4" stroke-linejoin="round" />
-          <path d="M8 24v24l28 16V40M64 24v24L36 64V40" stroke="#0B0B0D" stroke-width="1.4" stroke-linejoin="round" />
-        </svg>
         <h2 class="h2">Win the work. <span class="dim">Lose the busywork.</span></h2>
         <p class="lead" style="max-width:38rem">
           Tell me where work gets stuck. I’ll take a free look and give you a written list of what I’d fix

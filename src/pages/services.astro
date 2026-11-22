@@ -65,7 +65,7 @@ const trace = [
   { tag: 'Reply', h: 'Reply drafted for approval', ms: '2 min', owner: 'Assistant', w: 44 },
   { tag: 'Appr', h: 'Owner approval', ms: '1 min', owner: 'You', w: 54 },
   { tag: 'Out', h: 'Reply sent, job booked', ms: '1 min', owner: 'Assistant', w: 74 },
-  { tag: 'Out', h: 'Record updated', ms: '0 min', owner: 'Assistant', w: 86 },
+  { tag: 'Done', h: 'Record updated', ms: '0 min', owner: 'Assistant', w: 86 },
 ];
 
 const cells = [
@@ -132,8 +132,8 @@ const faqs = [
             they make sense.
           </p>
           <div class="btn_row">
-            <Btn href="#how" variant="secondary" arrow>See the process</Btn>
-            <Btn href="/contact">Find my bottleneck</Btn>
+            <Btn href="/contact" arrow>Find my bottleneck</Btn>
+            <Btn href="#how" variant="secondary">See the process</Btn>
           </div>
         </div>
         <div class="hero_art" aria-hidden="true">
@@ -212,6 +212,9 @@ const faqs = [
               <div class="row_main">
                 <h3 class="h3">{w.h}</h3>
                 <p class="body">{w.p}</p>
+                <p style="margin:0">
+                  <a class="tsl-mono" href="/contact#form" style="color:var(--blue);text-decoration:none">Start with this →</a>
+                </p>
               </div>
               <span class="row_glyph"><Glyph variant={(i + 1) as 1 | 2 | 3 | 4} /></span>
             </div>
@@ -231,11 +234,6 @@ const faqs = [
             AI can help with the repeat work. It shouldn’t take over your business. Before anything goes
             live, we agree on spending rules, access, and who approves its work.
           </p>
-          <div class="tsl-stack_specs">
-            <span class="tsl-chip">Every action logged</span>
-            <span class="tsl-chip">Your accounts, your data</span>
-            <span class="tsl-chip">Plain-English setup</span>
-          </div>
         </div>
         <div class="cards c2">
           {
@@ -268,6 +266,7 @@ const faqs = [
         </div>
       </div>
 
+      <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Select a step to inspect →</p>
       <div class="tsl-in" data-inspector>
         <div class="tsl-in_bar">
           <span class="tsl-in_status"><span class="tsl-in_dot"></span>Website inquiry · example record</span>
@@ -284,7 +283,8 @@ const faqs = [
               </button>
             ))
           }
-          <div class="tsl-in_axis"><span>Inquiry</span><span>Booked</span></div>
+          <div class="tsl-in_axis"><span>Inquiry received</span><span>Job booked</span></div>
+          <div class="tsl-in_axis" style="border-top:1px solid var(--line);color:var(--ink2)"><span>Total elapsed</span><span>8 min · one approval</span></div>
         </div>
         <div class="tsl-in_detail">
           <span class="tsl-in_label">Selected step</span>
@@ -333,7 +333,12 @@ const faqs = [
           <h2 class="h2">What you need to know <span class="dim">before we build.</span></h2>
           <p class="body" style="margin-top:1.25rem">Straight answers, no discovery-call theatre.</p>
         </div>
-        <Faq items={faqs} top />
+        <div>
+          <Faq items={faqs} top />
+          <p class="body" style="margin-top:1.5rem">
+            Still unsure? Start with the free look — about an hour, and the written list is yours.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -354,3 +359,17 @@ const faqs = [
     </div>
   </section>
 </Base>
+
+<style>
+  .sec_in {
+    padding-block: 3.3rem;
+  }
+  .hero_art {
+    right: 0;
+  }
+  @media (max-width: 991px) {
+    .hero_art {
+      height: 14rem;
+    }
+  }
+</style>

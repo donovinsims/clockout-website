@@ -22,7 +22,7 @@ curl -s https://clockout.us/services | grep -c 'id="agents"'   # 1
 curl -s https://clockout.us/sitemap.xml | grep -c '<lastmod>'  # 19
 curl -s https://clockout.us/rss.xml | grep -c '<item>'         # 18
 curl -sL -o /dev/null -w '%{http_code}\n' https://clockout.us/subpages/services.html  # 200 at /services
-bash .ai/cezar/verify-site.sh                                  # 14 checks
+bash .ai/cezar/verify-site.sh                                  # 15 checks
 ```
 
 ## What a cloud checkout has
@@ -62,7 +62,7 @@ Every Superpowers route in `AGENTS.md` therefore resolves inside a cloud checkou
 | Finding 8 — measurement | Gated off. No `PUBLIC_GA4_ID`, no consent UI, no `generate_lead` event. |
 | Finding 9 — proof | Blocked. No publishable named client result exists; nothing placeholder is rendered. |
 | Finding 15 — responsive | Rendered clean 2026-11-21; one rounding pixel on `/blog` at 720/768, no clipping. |
-| P2 — footer self-link | Removed 2026-11-23. |
+| P2 — footer self-link | Removed 2026-11-23. On every primary route the logo, nav cells and Elsewhere row render the current page as text, not a link; the gate checks all 7 routes. |
 | P2 — blog title case | Already true on all 18 notes. |
 | P2 — hover gating | Already true; every `:hover` sits inside `@media (hover: hover)`. |
 | P2 — price anchor | **Blocked** on two real numbers: a diagnosis fee or range, and a build floor. Do not invent one. |

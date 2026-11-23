@@ -78,7 +78,7 @@ Do not skip a skill because a task looks small or because the answer seems obvio
 - Nothing merges on its own. Review the diff, then merge deliberately.
 - cezar reads skills from `.ai/skills/` and `.ai/cezar/skills/`. The 523 UI skills in `.agents/skills/` are **not** visible to it — reference paths explicitly, or mirror a skill into `.ai/cezar/skills/` when a task needs one.
 - An agent already running inside a cezar task must not dispatch more cezar tasks (`CEZ_DISPATCH=0`).
-- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks the Astro build marker, the `id="agents"` anchor on `/services`, `<lastmod>` in `/sitemap.xml`, the item count in `/rss.xml`, an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
+- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks the Astro build marker, the `id="agents"` anchor on `/services`, `<lastmod>` in `/sitemap.xml`, the item count in `/rss.xml`, an `/_astro/*.css` asset, that no footer link points back at the page being served, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
 
 ### Parallel agents without cezar (route verified on this machine)
 

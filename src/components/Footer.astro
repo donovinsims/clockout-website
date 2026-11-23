@@ -6,6 +6,8 @@ const isCurrent = (href) => {
   if (href.includes('#')) return false;
   return (href.replace(/\/+$/, '') || '/') === path;
 };
+/* On the home page the wordmark is the current page, so it renders as text. */
+const LogoTag = isCurrent('/') ? 'span' : 'a';
 /* The blog index carries its own newsletter band above the footer, and the
    contact page's whole job is the form. Both get the offer instead of a
    second signup box. */
@@ -45,6 +47,13 @@ const cells = [
     ],
   },
 ];
+
+/* Same rule for the Elsewhere row: a page must not offer a link back to itself. */
+const elsewhere = [
+  { href: 'https://www.threads.com/@bydonovin', text: 'Threads', external: true },
+  { href: '/blog', text: 'Blog' },
+  { href: '/contact', text: 'Free look' },
+];
 ---
 
 <footer class="footer">
@@ -53,13 +62,13 @@ const cells = [
       {
         (
           <div class="footer_news">
-            <a class="tsl-logo" href="/" aria-label="Clockout home" aria-current={isCurrent('/') ? 'page' : undefined}>
+            <LogoTag class="tsl-logo" href={LogoTag === 'a' ? '/' : undefined} aria-label="Clockout home" aria-current={LogoTag === 'span' ? 'page' : undefined}>
               <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
                 <path class="lt" d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
                 <path d="M2.8 6.25V15.75L11 20.5V11M19.2 6.25V15.75L11 20.5" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
               </svg>
               clockout
-            </a>
+            </LogoTag>
             {isContact || isBlog ? (
               <>
                 <h3 class="h4" style="font-size:1.125rem;max-width:18rem">
@@ -106,7 +115,11 @@ const cells = [
           <div class="footer_cell">
             <p class="footer_label" style="margin:0">{cell.label}</p>
             <nav class="tsl-flinks" aria-label={cell.label}>
-              {cell.links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.text}</a>)}
+              {cell.links.map((l) =>
+                isCurrent(l.href)
+                  ? <span class="is-current" aria-current="page">{l.text}</span>
+                  : <a href={l.href}>{l.text}</a>
+              )}
             </nav>
           </div>
         ))}
@@ -120,9 +133,13 @@ const cells = [
       <div>
         <p class="footer_label" style="margin:0 0 0.75rem">Elsewhere</p>
         <div class="tsl-soc">
-          <a href="https://www.threads.com/@bydonovin" target="_blank" rel="noopener">Threads<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
-          <a href="/blog">Blog<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
-          <a href="/contact">Free look<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
+          {elsewhere.map((l) =>
+            isCurrent(l.href) ? (
+              <span class="is-current" aria-current="page">{l.text}<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></span>
+            ) : (
+              <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.text}<svg viewBox="0 0 11 11" fill="none" aria-hidden="true" style="width:9px;height:9px" set:html={arrow} /></a>
+            )
+          )}
         </div>
       </div>
     </div>

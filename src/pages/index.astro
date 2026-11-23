@@ -63,7 +63,7 @@ const leaks = [
 const math = [
   {
     h: 'One missed job a week',
-    p: 'Look at last month’s call log. One unanswered call is all it takes — and a job that quietly went somewhere else.',
+    p: 'Look at last month’s call log. One unanswered call is all it takes for a job to go quietly elsewhere.',
     meta: 'The leak × 1',
   },
   {
@@ -457,3 +457,14 @@ const faqs = [
     </div>
   </section>
 </Base>
+
+<style>
+  /* The shared 34.5rem measure is tuned for short hero lines. This headline is
+     two sentences long, so on desktop it needs a full sentence per line. */
+  @media (min-width: 992px) {
+    .hero .hero_copy,
+    .hero .hero_copy h1 {
+      max-width: 64rem;
+    }
+  }
+</style>

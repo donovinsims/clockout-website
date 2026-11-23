@@ -206,12 +206,12 @@ const faqs = [
     </div>
   </section>
 
-  <section class="sec" id="guardrails" style="background:var(--wash)">
+  <section class="sec" id="agents" style="background:var(--wash)">
     <div class="wrap sec_in">
       <div class="sec_tab"><span>03 · AI guardrails</span></div>
       <div class="split" style="padding-top:2rem">
         <div style="display:grid;gap:1.5rem;align-content:center">
-          <h2 class="h2">Let AI help. <span class="dim">Keep a person in charge.</span></h2>
+          <h2 class="h2 h2-guardrails">Let AI help. <span class="dim">Keep a person in charge.</span></h2>
           <p class="lead">
             AI can help with the repeat work. It shouldn’t take over your business. Before anything goes
             live, we agree on spending rules, access, and who approves its work.
@@ -358,7 +358,7 @@ const faqs = [
   /* Below 1440 the guardrails headline shares a line between sentences. Start
      the grey sentence on its own line; 1440 keeps its existing break. */
   @media (min-width: 992px) and (max-width: 1439px) {
-    #guardrails .h2 .dim {
+    .h2-guardrails .dim {
       display: block;
     }
   }

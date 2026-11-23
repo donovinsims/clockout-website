@@ -1,5 +1,7 @@
 # Website audit implementation status — 2026-11-21
 
+> **Historical snapshot.** This records the 2026-11-21 work, not current state. `UI ISSUES/` is tracked now, and later commits closed more items. Use [`current-state.md`](current-state.md) for what is live and what remains open.
+
 Implementation is paused at the user's request. The [combined audit](../UI%20ISSUES/AUDIT%20%E2%80%94%20combined%20findings.md) is historical evidence; the [remaining-work plan](superpowers/plans/2026-11-21-remaining-ui-cro-work.md) is the handoff for future execution.
 
 ## Verified checkout facts

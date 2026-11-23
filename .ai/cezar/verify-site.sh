@@ -99,6 +99,35 @@ else
   fail "home is missing the astro build marker (wrong artifact?)"
 fi
 
+# /services must carry the anchor the AI note links to.
+curl -sS --max-time 10 -o "$tmp/services" "$base/services" 2>/dev/null
+agents=$(grep -o 'id="agents"' "$tmp/services" | wc -l | tr -d ' ')
+if [ "$agents" = "1" ]; then
+  pass "/services carries id=\"agents\""
+else
+  fail "/services carries id=\"agents\" $agents time(s) (expected 1)"
+fi
+
+# The sitemap must date every note and the blog index.
+curl -sS --max-time 10 -o "$tmp/sitemap" "$base/sitemap.xml" 2>/dev/null
+posts=$(ls src/content/blog/*.md 2>/dev/null | wc -l | tr -d ' ')
+posts=${posts:-0}
+lastmods=$(grep -o '<lastmod>' "$tmp/sitemap" | wc -l | tr -d ' ')
+if [ "$posts" -gt 0 ] && [ "$lastmods" = "$((posts + 1))" ]; then
+  pass "sitemap lastmod ($lastmods entries)"
+else
+  fail "sitemap lastmod -> $lastmods (expected $((posts + 1)))"
+fi
+
+# The feed must carry every note.
+curl -sS --max-time 10 -o "$tmp/rss" "$base/rss.xml" 2>/dev/null
+items=$(grep -o '<item>' "$tmp/rss" | wc -l | tr -d ' ')
+if [ "$posts" -gt 0 ] && [ "$items" = "$posts" ] && grep -q '<rss ' "$tmp/rss"; then
+  pass "rss.xml carries $items items"
+else
+  fail "rss.xml -> $items items (expected $posts)"
+fi
+
 # A stylesheet emitted by the Astro build must resolve, not 404.
 asset=$(grep -oE '/_astro/[^"]+\.css' "$tmp/home" | head -1)
 if [ -z "$asset" ]; then

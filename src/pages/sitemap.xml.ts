@@ -1,22 +1,38 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-// The canonical URL set: the seven primary routes plus every article.
+// The canonical URL set: the seven primary routes plus every article. Posts
+// carry their editorial date as <lastmod>; /blog takes the newest of them.
+// Undated routes stay undated rather than claiming a build timestamp.
+const iso = (value: string) => new Date(value).toISOString().slice(0, 10);
+
 export const GET: APIRoute = async () => {
   const posts = await getCollection('blog');
-  const paths = [
-    '/',
-    '/services',
-    '/how-it-works',
-    '/about',
-    '/contact',
-    '/blog',
-    '/privacy',
-    ...posts.map((post) => `/blog/${post.id.replace(/\.md$/, '')}`),
+  const articles = posts
+    .map((post) => ({
+      path: `/blog/${post.id.replace(/\.md$/, '')}`,
+      lastmod: iso(post.data.date),
+    }))
+    .sort((a, b) => b.lastmod.localeCompare(a.lastmod));
+
+  const entries: { path: string; lastmod?: string }[] = [
+    { path: '/' },
+    { path: '/services' },
+    { path: '/how-it-works' },
+    { path: '/about' },
+    { path: '/contact' },
+    { path: '/blog', lastmod: articles[0]?.lastmod },
+    { path: '/privacy' },
+    ...articles,
   ];
 
-  const urls = paths
-    .map((path) => `  <url><loc>https://clockout.us${path === '/' ? '' : path}</loc></url>`)
+  const urls = entries
+    .map(({ path, lastmod }) => {
+      const loc = `https://clockout.us${path === '/' ? '' : path}`;
+      return lastmod
+        ? `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`
+        : `  <url><loc>${loc}</loc></url>`;
+    })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

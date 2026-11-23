@@ -142,6 +142,14 @@ const details = [
 </Base>
 
 <style>
+  /* The shared 34.5rem measure is tuned for short hero lines. This headline is
+     two sentences, so let it use the 46rem copy column and keep each sentence
+     on its own line. */
+  @media (min-width: 992px) {
+    .hero .hero_copy h1 {
+      max-width: 46rem;
+    }
+  }
   .hero_in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
     gap: 3rem;

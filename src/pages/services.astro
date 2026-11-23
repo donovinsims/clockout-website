@@ -345,6 +345,16 @@ const faqs = [
 </Base>
 
 <style>
+  /* Let the two-tone headline use the full copy column on desktop, and start
+     the grey sentence on its own line instead of splitting it at "More". */
+  @media (min-width: 992px) {
+    .hero .hero_copy h1 {
+      max-width: 46rem;
+    }
+    .hero .hero_copy h1 .dim {
+      display: block;
+    }
+  }
   .sec_in {
     padding-block: 3.3rem;
   }

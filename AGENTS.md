@@ -11,6 +11,8 @@ It is a git repo; `.agents/` (except the tracked marketing subset and context do
 
 **Tracked context doc.** `.agents/product-marketing.md` is committed on purpose so a cloud checkout inherits the positioning, audience and offer context. It is the one file in `.agents/` outside the marketing subset that belongs in git.
 
+**What a cloud checkout has.** A clean clone has `src/`, `public/`, `scripts/`, `docs/`, `UI ISSUES/`, the root Framer export (reference only), `.ai/cezar/` with the gate and the Superpowers mirror, the 53 tracked marketing skills under `.agents/skills/`, and `.agents/product-marketing.md`. It lacks the rest of the installed `.agents/skills/` library (523 skills, ~320 MB, restored with `npx skills add`), `.claude/`, `node_modules/` and `dist/`. `docs/current-state.md` records the live state and the open items.
+
 ## Audit of record
 
 The 15-finding [UI ISSUES audit](<UI ISSUES/AUDIT — combined findings.md>) is the task spec. Any finding number in a plan or handoff means that audit's numbering. Read its companion records before planning UI/CRO work:
@@ -37,7 +39,7 @@ Astro's own default port is 4321, which is why `astro.config.mjs` pins dev and p
 
 Work here is split into two independent layers. Neither replaces the other, and every task uses both:
 
-- **Superpowers — how an agent works.** Methodology: brainstorm, plan, debug systematically, verify before claiming done. Skills live in `.agents/skills/` (symlinked into `.claude/skills/`), sourced from [obra/superpowers](https://github.com/obra/superpowers).
+- **Superpowers — how an agent works.** Methodology: brainstorm, plan, debug systematically, verify before claiming done. The routed skills live at `.ai/cezar/skills/superpowers/<name>/SKILL.md`, which is tracked, so a cloud checkout has them. On the owner's machine the same skills also live in `.agents/skills/` (symlinked into `.claude/skills/`), sourced from [obra/superpowers](https://github.com/obra/superpowers); that full library is not in git.
 - **cezar — how work gets run.** Execution: parallel tasks, one git worktree each, queued, optionally unattended or raced between models. Local cockpit at `.ai/cezar/`, served at http://localhost:4321.
 
 ## Step 0 — route the task, out loud
@@ -57,16 +59,16 @@ If a piece of work could go either way, prefer in-session — it is faster and t
 
 ## Superpowers routing
 
-Before starting any implementation task, read `.agents/skills/using-superpowers/SKILL.md` and follow it. Announce the skill you are using and why, then follow that skill's process.
+Before starting any implementation task, read `.ai/cezar/skills/superpowers/using-superpowers/SKILL.md` and follow it. Announce the skill you are using and why, then follow that skill's process.
 
-- **Any new feature or unclear request** → `.agents/skills/brainstorming/SKILL.md` first, before writing code.
+- **Any new feature or unclear request** → `.ai/cezar/skills/superpowers/brainstorming/SKILL.md` first, before writing code.
 - **Non-trivial work** → `writing-plans` to produce a plan, then `executing-plans` to carry it out.
 - **Bug, failure or unexpected behaviour** → `systematic-debugging` before proposing a fix. Do not guess at a cause.
 - **2+ independent pieces of work inside one agent** → `dispatching-parallel-agents`.
 - **Work needing a second opinion or iteration** → `subagent-driven-development`.
 - **Before claiming anything is done** → `verification-before-completion`. Run the check; do not assert success from inspection alone.
 
-Do not skip a skill because a task looks small or because the answer seems obvious. If a skill in `.agents/skills/` clearly applies, use it. If one turns out to be wrong for the situation, say so and continue without it.
+Do not skip a skill because a task looks small or because the answer seems obvious. If a skill in `.ai/cezar/skills/superpowers/` clearly applies, use it. If one turns out to be wrong for the situation, say so and continue without it.
 
 ## cezar rules
 
@@ -76,7 +78,7 @@ Do not skip a skill because a task looks small or because the answer seems obvio
 - Nothing merges on its own. Review the diff, then merge deliberately.
 - cezar reads skills from `.ai/skills/` and `.ai/cezar/skills/`. The 523 UI skills in `.agents/skills/` are **not** visible to it — reference paths explicitly, or mirror a skill into `.ai/cezar/skills/` when a task needs one.
 - An agent already running inside a cezar task must not dispatch more cezar tasks (`CEZ_DISPATCH=0`).
-- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
+- `fix-and-verify` already verifies something real: its check runs `bash .ai/cezar/verify-site.sh`, which installs dependencies when the worktree has none, builds the Astro site to `dist/`, previews it on a free port, fetches `/`, `/about`, `/services`, `/how-it-works`, `/contact`, `/blog` and `/privacy`, checks the Astro build marker, the `id="agents"` anchor on `/services`, `<lastmod>` in `/sitemap.xml`, the item count in `/rss.xml`, an `/_astro/*.css` asset, and requires a bogus path to 404. Exit code 1 feeds the failing output back to the agent for up to two retries.
 
 ### Parallel agents without cezar (route verified on this machine)
 
@@ -88,8 +90,8 @@ cezar needs a provider it knows — Claude Code, Codex or Cursor. On 2026-11-22 
     ( cd .superpowers/parallel/task-a && opencode run "<task A>" ) &
     ( cd .superpowers/parallel/task-b && opencode run "<task B>" ) &
     wait
-    bash .agents/skills/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-a <plan> "$base" HEAD
-    bash .agents/skills/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-b <plan> "$base" HEAD
+    bash .ai/cezar/skills/superpowers/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-a <plan> "$base" HEAD
+    bash .ai/cezar/skills/superpowers/subagent-driven-development/scripts/review-package -C .superpowers/parallel/task-b <plan> "$base" HEAD
 
 One worktree and one branch per agent, launched concurrently; each review package is built from its own `BASE..HEAD`, which is what keeps a task's diff out of another task's review. `.superpowers/` is gitignored, so the worktrees stay out of `git status`.
 

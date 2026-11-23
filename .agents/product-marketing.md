@@ -2,7 +2,7 @@
 
 **Document version:** v1.1
 **Last updated:** 2026-11-23
-**Drafted from:** the Astro site of record in `src/` (home, services, how-it-works, about, contact, blog index plus 19 notes), `src/layouts/Base.astro` defaults, and the nav/footer copy. Two project records informed the proof and measurement sections: `docs/cro/proof-requirements.md` and `docs/cro/measurement.md`.
+**Drafted from:** the Astro site of record in `src/` (home, services, how-it-works, about, contact, blog index plus 18 notes), `src/layouts/Base.astro` defaults, and the nav/footer copy. Two project records informed the proof and measurement sections: `docs/cro/proof-requirements.md` and `docs/cro/measurement.md`.
 
 No interview was run. Every line marked **[iN]** is an inference or a gap, listed for correction under **Needs correction** at the end. Verbatim site copy appears in quotation marks; nothing in quotes is invented.
 
@@ -217,7 +217,7 @@ Five attributes, each taken from copy that is already on the site.
 **What exists and can be used today:**
 - Founder background: AI since the week ChatGPT launched in 2022, "hundreds of tools, agents, and workflows"; product operations at Uber; digital product at Walgreens; Northern Illinois University baseball; Roscoe-raised, Hononegah, county highway work before tech.
 - A defined free-look deliverable and a documented three-step process with acceptance checks.
-- Nineteen blog notes (Oct 2026) as a public body of practical method.
+- Eighteen blog notes (October–November 2026) as a public body of practical method.
 - One illustrative workflow record on `/services` — a website inquiry handled end to end in about 6 minutes — clearly labelled "Illustrative sequence · not customer results".
 - Local commitments: same-business-day personal reply, a direct phone number, on-site visits by appointment, a small number of clients at a time.
 
@@ -248,7 +248,7 @@ Five attributes, each taken from copy that is already on the site.
 | `/how-it-works` | The three-step ladder, comparison table, tool-cost rules, pricing FAQ |
 | `/contact` | The conversion page: Tally free-look form, phone, email, reply-time promise |
 | `/about` | The founder, and why one person is the offer |
-| `/blog` | Nineteen method notes plus the newsletter capture |
+| `/blog` | Eighteen method notes plus the newsletter capture |
 | `/privacy` | Policy page; matters before any analytics is switched on |
 
 ---
@@ -299,3 +299,4 @@ Resolved 2026-11-23, not an inference: the blog post `/blog/ai-with-a-person-in-
 
 - v1 (2026-11-23) — Initial context, auto-drafted from the Astro site copy and the two CRO records; no interview. Sixteen inferences flagged for correction.
 - v1.1 (2026-11-23) — Retired the broken-anchor note: `/services#agents` now lands on the AI guardrails section. No audience, positioning, offer or voice copy changed.
+- v1.2 (2026-11-23) — Corrected the note count from nineteen to eighteen and the date range to October–November 2026 after recounting `src/content/blog/`. No positioning or offer copy changed.

@@ -1,5 +1,7 @@
 # Vercel cutover runbook
 
+> **Historical, pre-cutover.** The cutover happened: `clockout.us` now serves the Astro build from `main` on Vercel. The "What is live now" section below describes the legacy Framer project before the move and is kept as the rollback record. For the current state use [`current-state.md`](current-state.md).
+
 Making the Astro build the live `clockout.us` site. Nothing in this document
 runs automatically; every step is manual and reversible.
 

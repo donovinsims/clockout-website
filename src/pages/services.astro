@@ -6,9 +6,9 @@ import CategoryGlyph from '../components/CategoryGlyph.astro';
 
 const steps = [
   { n: '01', h: 'Inquiry', p: 'A customer reaches out by phone, form, or message. Their next step should be clear, even when you’re busy.' },
-  { n: '02', h: 'Capture', p: 'Save the customer’s details in one shared place, so an inquiry doesn’t disappear into someone’s inbox.' },
+  { n: '02', h: 'Capture', p: 'Save the customer’s details in one shared place, so an inquiry doesn’t get lost in someone’s inbox.' },
   { n: '03', h: 'Answer', p: 'Send a reply you’ve approved in advance. Let customers know they’ve been heard, even after hours.' },
-  { n: '04', h: 'Book', p: 'Connect booking to your calendar, with confirmations and reminders that reduce the back-and-forth.' },
+  { n: '04', h: 'Book', p: 'Connect booking to your calendar, with confirmations and reminders that cut the back-and-forth.' },
   { n: '05', h: 'Record', p: 'Keep the conversation, booking, and next step in the job file. Your team can pick up without asking you.' },
 ];
 
@@ -38,7 +38,7 @@ const guardrails = [
     n: 'Guardrail 01',
     h: 'No surprises',
     p: 'You agree on the tools and spending rules first. Anything that would spend money or make a commitment waits for approval.',
-    value: 'Nothing spends without a yes',
+    value: 'Nothing spends without a written yes',
   },
   {
     n: 'Guardrail 02',
@@ -127,11 +127,10 @@ const faqs = [
       <div class="hero_in">
         <div class="hero_copy" style="padding-bottom:3rem">
           <p class="tsl-mono" style="color:var(--muted)">Services</p>
-          <h1 class="h1">Less chasing. <span class="dim">More work moving.</span></h1>
+          <h1 class="h1">Less chasing. <span class="dim">More jobs completed.</span></h1>
           <p class="lead">
             A better website won’t fix a missed inquiry. Automation won’t fix a broken process. I find the
-            step that’s costing you, simplify it, and build the right fix using your existing tools where
-            they make sense.
+            handoff that’s costing you, simplify it, and build the right fix with the tools you already have.
           </p>
           <div class="btn_row">
             <Btn href="/contact" arrow>Find my bottleneck</Btn>

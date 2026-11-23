@@ -63,7 +63,7 @@ const leaks = [
 const math = [
   {
     h: 'One missed job a week',
-    p: 'Look at last month’s call log. Most owners find at least one call, form, or message that never got an answer — and a job that quietly went somewhere else.',
+    p: 'Look at last month’s call log. One unanswered call is all it takes — and a job that quietly went somewhere else.',
     meta: 'The leak × 1',
   },
   {
@@ -166,16 +166,17 @@ const faqs = [
       <div class="hero_in">
         <div class="hero_copy">
           <p class="tsl-mono" style="color:var(--muted)">Clockout · Roscoe, Illinois</p>
-          <h1 class="h1">Find the bottleneck. <span class="dim">Fix the process. Automate the rest.</span></h1>
+          <h1 class="h1">Stop losing jobs to your voicemail. <span class="dim">Fix the handoffs. Automate the rest.</span></h1>
           <p class="lead">
-            Missed calls. Quotes you meant to follow up. Admin waiting after dinner. I help owner-led
-            businesses around Rockford and the Stateline fix that process, then automate the repeat work.
-            Start with a free look: about an hour, and the written list is yours to keep.
+            I help owner-led businesses around Rockford and the Stateline fix the handoffs that lose them
+            work — the missed call, the quiet quote, the job only one person knows about — then automate the
+            repeat work.
           </p>
           <div class="btn_row">
             <Btn href="/contact" arrow>Find my bottleneck</Btn>
             <Btn href="/services" variant="secondary">See the process</Btn>
           </div>
+          <p class="note" style="margin-top:-0.75rem">Free 1-hour look · Written list is yours to keep · No sales pressure</p>
         </div>
       </div>
       <Marquee />
@@ -271,7 +272,7 @@ const faqs = [
         <div class="calc_out">
           <span class="tsl-mono">Monthly leak</span>
           <span class="calc_value" data-calc-out aria-live="polite">$2,000</span>
-          <p class="calc_note">Four weeks. Your numbers, not a national average.</p>
+          <p class="calc_note">Illustrative. Four weeks. Your numbers, not a national average.</p>
         </div>
       </div>
     </div>
@@ -435,7 +436,7 @@ const faqs = [
             Prefer to talk first? <a href="tel:+16087131651" style="color:var(--blue)">Call or text (608) 713-1651</a>.
           </p>
         </div>
-        <Faq items={faqs} top open={1} />
+        <Faq items={faqs} top open={0} />
       </div>
     </div>
   </section>
@@ -443,7 +444,7 @@ const faqs = [
   <section class="sec">
     <div class="wrap">
       <div class="cta">
-        <h2 class="h2">Win the work. <span class="dim">Lose the busywork.</span></h2>
+        <h2 class="h2">Win the work. <span class="dim">Take your evenings back.</span></h2>
         <p class="lead" style="max-width:38rem">
           Tell me where work gets stuck. I’ll take a free look and give you a written list of what I’d fix
           first. Keep it. Hire me only if the next step makes sense.

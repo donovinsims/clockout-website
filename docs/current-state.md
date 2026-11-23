@@ -10,9 +10,8 @@
 - **Apex and www:** `clockout.us` is primary; `www.clockout.us` answers `307` to the apex.
 - **Routes:** 7 primary pages, `/404`, and 18 notes — 26 generated pages. `/sitemap.xml` lists 25 canonical URLs with `<lastmod>` on the notes and `/blog`; `/rss.xml` carries the 18 notes.
 - **Measurement:** off. The live home page loads no `googletagmanager` script; production does not set `PUBLIC_GA4_ID`. See [`docs/cro/measurement.md`](cro/measurement.md).
-- **Known live defects:**
-  - Legacy `.html` links resolve to `/subpages/<page>.html` → `308` → `/subpages/<page>` → `404`. The Astro app has no redirects for them.
-  - Diagnosis and implementation prices are published as "Flat" and "Scoped"; no figure appears (the P2 price anchor is blocked on real numbers).
+- **Legacy URLs:** the old export's 18 `.html` URLs (`/index.html`, `/subpages/*.html`, `/m/index.html`, `/m/subpages/*.html`) redirect to their Astro routes and all return `200`; verified 2026-11-23.
+- **Known live defect:** diagnosis and implementation prices are published as "Flat" and "Scoped"; no figure appears (the P2 price anchor is blocked on real numbers).
 - **Deploy path:** a push to `main` triggers a Vercel production build. Docs-only pushes still rebuild.
 
 Refresh the facts with:
@@ -22,7 +21,7 @@ curl -s https://clockout.us/ | grep -o 'name="clockout-build" content="astro"'
 curl -s https://clockout.us/services | grep -c 'id="agents"'   # 1
 curl -s https://clockout.us/sitemap.xml | grep -c '<lastmod>'  # 19
 curl -s https://clockout.us/rss.xml | grep -c '<item>'         # 18
-curl -sI https://clockout.us/subpages/services.html            # 308; the target 404s
+curl -sL -o /dev/null -w '%{http_code}\n' https://clockout.us/subpages/services.html  # 200 at /services
 bash .ai/cezar/verify-site.sh                                  # 14 checks
 ```
 

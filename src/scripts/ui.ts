@@ -15,6 +15,7 @@ function nav() {
 
   const dd = $<HTMLElement>('[data-dd]', root);
   const drop = $<HTMLElement>('[data-dd-drop]', root);
+  const panel = $<HTMLElement>('#tslNavPanel', root);
   const buttons = $$<HTMLButtonElement>('.tsl-dd_item', root);
   const panels = $$<HTMLElement>('.tsl-dd_panel', root);
   const hl = $<HTMLElement>('.tsl-dd_hl', root);
@@ -22,9 +23,19 @@ function nav() {
   let closeTimer = 0;
   let suppressFocusOpen = false;
 
+  /* The mobile panel is collapsed by CSS and inert. `inert` is missing in
+     Safari <17, so aria-hidden plus the stylesheet's visibility switch are
+     what keep the collapsed links out of the tab order there. */
+  function setPanelOpen(isOpen: boolean) {
+    if (!panel) return;
+    inertWhen(panel, !isOpen);
+    if (isOpen) panel.removeAttribute('aria-hidden');
+    else panel.setAttribute('aria-hidden', 'true');
+  }
+
   for (const p of panels) inertWhen(p, true);
   for (const list of $$('.tsl-dd_mlist', root)) inertWhen(list, true);
-  inertWhen($('#tslNavPanel', root), true);
+  setPanelOpen(false);
 
   function highlight(btn: HTMLButtonElement | null) {
     if (!hl || !btn) return;
@@ -122,7 +133,7 @@ function nav() {
   const toggle = $<HTMLButtonElement>('.tsl-nav_toggle', root);
   toggle?.addEventListener('click', () => {
     const isOpen = root.classList.toggle('is-open');
-    inertWhen($('#tslNavPanel', root), !isOpen);
+    setPanelOpen(isOpen);
     toggle.setAttribute('aria-expanded', String(isOpen));
     toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
@@ -141,8 +152,9 @@ function nav() {
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && root.classList.contains('is-open')) {
       root.classList.remove('is-open');
-      inertWhen($('#tslNavPanel', root), true);
+      setPanelOpen(false);
       toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.setAttribute('aria-label', 'Open menu');
       toggle?.focus();
     }
   });

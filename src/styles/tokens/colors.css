@@ -9,7 +9,7 @@
   --neutral-700: hsl(240 4.7% 29.2%);   /* #47474E (ink2) */
   --neutral-600: hsl(240 6.5% 39.4%);   /* #5E5E6B */
   --neutral-500: hsl(240 4.2% 41.8%);   /* #66666F (muted) */
-  --neutral-400: hsl(240 4% 44%);       /* #6C6C75 (faint, the AA fix) */
+  --neutral-400: hsl(240 4% 42.5%);     /* #686871 (faint) — 5.52:1 white, 5.05:1 wash, 4.89:1 surface */
   --neutral-200: hsl(240 6.8% 85.7%);   /* #D8D8DD */
   --neutral-100: hsl(228 20% 95.1%);    /* #F0F1F5 (surface) */
   --neutral-50: hsl(60 9.1% 95.7%);     /* #F5F5F3 (wash) */

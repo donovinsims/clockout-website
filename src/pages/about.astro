@@ -255,6 +255,17 @@ const marks = [
 </Base>
 
 <style>
+  /* Below 1100 the narrower type lets line one take the grey "the" from the
+     phrase. Give the headline the full copy column and start the grey phrase
+     on its own line; it stays two lines and the buttons stay put. */
+  @media (min-width: 992px) and (max-width: 1099px) {
+    .hero .hero_copy h1 {
+      max-width: 46rem;
+    }
+    .hero .hero_copy h1 .dim {
+      display: block;
+    }
+  }
   .builder {
     display: grid;
     grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);

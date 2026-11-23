@@ -318,6 +318,14 @@ const faqs = [
       max-width: 46rem;
     }
   }
+  /* At narrower desktop widths the two-tone FAQ headline shares a line between
+     sentences. Start the grey sentence on its own line; at 1440 it already
+     breaks there naturally, so the layout above 1439 is unchanged. */
+  @media (min-width: 992px) and (max-width: 1439px) {
+    .split .h2 .dim {
+      display: block;
+    }
+  }
   .compare_scroll {
     overflow-x: auto;
     border: 1px solid var(--line);

@@ -41,7 +41,7 @@ Spacing-only tightening closed the rest of the height gap: masthead top padding 
 
 ## Measured (served build on :4400, final tree `e0c7df4`)
 
-> **2026-11-23 — the heights moved after this capture.** The 44px tap-target pass (`c6e8507`) took every footer link from 29px to 44px and the footer wordmark from 22px to 44px, so `/blog` now measures **5,915px at 390** and **3,513px at 1440**. The tables below are the `e0c7df4` record and stay as measured. Only `<footer>` changed: hero, featured, notes and newsletter keep the same tops and heights, the footer's own top stays at 4,303 / 2,988, and the whole +208 / +41 is footer height. The article route moved above the footer as well — 15,469 → 15,762 at 390 and 10,217 → 10,338 at 1440 — because the 44px breadcrumb and "All notes" link make the header and related rows taller; prose height is unchanged.
+> **2026-11-23 — the heights moved after this capture.** The 44px tap-target pass (`c6e8507`) took every footer link from 29px to 44px and the footer wordmark from 22px to 44px, so `/blog` now measures **5,915px at 390** and **3,513px at 1440**. The tables below are the `e0c7df4` record and stay as measured. Only `<footer>` changed: hero, featured, notes and newsletter keep the same tops and heights, the footer's own top stays at 4,303 / 2,988, and the whole +208 / +41 is footer height. The article route moved above the footer as well — 15,469 → 15,762 at 390 and 10,217 → 10,338 at 1440 — because the 44px breadcrumb and "All notes" link make the header and related rows taller; prose height is unchanged. Both routes are now gated: `--expect blog-390=5915,blog-1440=3513,article-390=15762,article-1440=10338`.
 
 | Measure | Before | Shipped |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Spacing-only tightening closed the rest of the height gap: masthead top padding 
 
 ## Verification
 
-- **Reproduce the evidence**: `node scripts/capture-blog.mjs --expect blog-390=5915,blog-1440=3513` (the 2026-11-23 values; the 5,707 / 3,472 in the tables above belong to `e0c7df4`) drives headless Chrome over the DevTools protocol, walks the page, waits for every image to decode, writes the four full-page PNGs and their geometry JSON into `review-blog-ui/full/`, and exits 1 if either `/blog` height drifts. Requires the site on :4400.
+- **Reproduce the evidence**: `node scripts/capture-blog.mjs --expect blog-390=5915,blog-1440=3513,article-390=15762,article-1440=10338` (the 2026-11-23 values; the older numbers in the tables above belong to `e0c7df4`) drives headless Chrome over the DevTools protocol, walks the page, waits for every image to decode, writes the four full-page PNGs and their geometry JSON into `review-blog-ui/full/`, and exits 1 if any of the four heights drifts. Requires the site on :4400.
 - **Full-page renders, not viewport shots**: `review-blog-ui/full/` holds 390 and 1440 full-page PNGs plus slices for `/blog` and for `ai-automation-roi-small-business`, captured with `--captureBeyondViewport` at `clip.height = scrollHeight`, every image awaited, and read image by image.
   - 390 list: all 17 rows render, none clipped, overlapped, or under the wrong divider (`NOVEMBER 2026` holds 16, `OCTOBER 2026` holds 1).
   - 1440 list: two columns, both edges flush with the featured card; month dividers span the full width.

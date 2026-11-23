@@ -52,6 +52,7 @@ Every Superpowers route in `AGENTS.md` therefore resolves inside a cloud checkou
 | [`docs/superpowers/plans/`](superpowers/plans/) | 10 plans, 2026-11-20 to 2026-11-22. History; the two current execution records are the rescue/shipping plan and the remaining P2 plan. |
 | [`docs/superpowers/briefs/`](superpowers/briefs/) | 9 Framer page briefs (T1–T9) plus a template and a dispatch script. Legacy Framer content, not the Astro site. |
 | `2026-11-22-cube-art-direction.md`, `2026-11-22-framer-wordmark-clone.md` | Proposals only: `WorkArt.astro`, `Wordmark.astro` and `src/scripts/cubes.ts` are not in this tree. |
+| [`docs/microinteractions-audit-2026-11-23.md`](microinteractions-audit-2026-11-23.md) | Interaction audit against the microinteractions framework. Proposals only; it changes nothing under `src/` and uses no UI ISSUES finding numbers. |
 
 ## UI/CRO open items (audit numbering)
 

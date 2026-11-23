@@ -3,6 +3,14 @@
 // data only; behaviour lives in scripts/ui.ts.
 const chev = 'M1.5 3 4 5.5 6.5 3';
 
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+/* Only exact pages are "current": /services#how is an in-page anchor, and a
+   hash link should never claim the reader is already on that page. */
+const isCurrent = (href) => {
+  if (href.includes('#')) return false;
+  return (href.replace(/\/+$/, '') || '/') === path;
+};
+
 const groups = [
   {
     id: 'services',
@@ -112,7 +120,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
   <div class="tsl-nav_wrap">
     <div class="tsl-nav_container">
       <div class="tsl-nav_inner">
-        <a class="tsl-logo" href="/" aria-label="Clockout home">
+        <a class="tsl-logo" href="/" aria-label="Clockout home" aria-current={isCurrent('/') ? 'page' : undefined}>
           <svg viewBox="0 0 22 22" fill="none" aria-hidden="true" set:html={cube} />
           clockout
         </a>
@@ -134,7 +142,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
         </nav>
 
         <div class="tsl-nav_actions">
-          <a class="tsl-nav_signin" href="/contact">Contact</a>
+          <a class="tsl-nav_signin" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
           <a class="tsl-btn" href="/contact">
             Find my bottleneck
             <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
@@ -155,7 +163,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                       {col.label}
                     </div>
                     {col.links.map((l) => (
-                      <a class="tsl-dd_link" href={l.href}>
+                      <a class="tsl-dd_link" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                         <span class="tsl-dd_tile">
                           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
                         </span>
@@ -196,7 +204,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                     <div class="tsl-dd_mgrid">
                       {g.columns.flatMap((c) =>
                         c.links.map((l) => (
-                          <a class="tsl-dd_mlink" href={l.href}>
+                          <a class="tsl-dd_mlink" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                             <span class="tsl-dd_tile">
                               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
                             </span>

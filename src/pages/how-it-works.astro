@@ -367,9 +367,11 @@ const faqs = [
     color: var(--ink);
     width: 22%;
   }
-  .compare tbody tr:hover th,
-  .compare tbody tr:hover td {
-    background: #fcfcfa;
+  @media (hover: hover) {
+    .compare tbody tr:hover th,
+    .compare tbody tr:hover td {
+      background: #fcfcfa;
+    }
   }
   .compare tr.group th {
     font-family: var(--mono);

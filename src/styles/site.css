@@ -433,14 +433,19 @@ h4 {
 a.card {
   transition: transform 0.15s ease-out, background-color 0.25s;
 }
-a.card:hover,
 a.card:focus-visible {
   transform: translate(-2px, -2px);
   background: #fcfcfa;
 }
-a.card:hover .card_num:last-child,
-a.card:hover .card_num span:last-child {
-  color: var(--action-primary);
+@media (hover: hover) {
+  a.card:hover {
+    transform: translate(-2px, -2px);
+    background: #fcfcfa;
+  }
+  a.card:hover .card_num:last-child,
+  a.card:hover .card_num span:last-child {
+    color: var(--action-primary);
+  }
 }
 .card_num {
   font-family: var(--mono);
@@ -504,11 +509,13 @@ a.card:hover .card_num span:last-child {
   height: 5rem;
   color: var(--line2);
 }
-.row:hover {
-  background: #fcfcfa;
-}
-.row:hover .row_num {
-  color: var(--blue);
+@media (hover: hover) {
+  .row:hover {
+    background: #fcfcfa;
+  }
+  .row:hover .row_num {
+    color: var(--blue);
+  }
 }
 .row_glyph svg {
   width: 4.5rem;
@@ -929,8 +936,10 @@ a.card:hover .card_num span:last-child {
   text-decoration: none;
   border-bottom: 1px solid rgba(35, 55, 255, 0.35);
 }
-.prose a:hover {
-  border-color: var(--blue);
+@media (hover: hover) {
+  .prose a:hover {
+    border-color: var(--blue);
+  }
 }
 .prose ul,
 .prose ol {
@@ -1025,9 +1034,11 @@ a.card:hover .card_num span:last-child {
   text-transform: uppercase;
   cursor: pointer;
 }
-.copy_btn:hover {
-  color: var(--action-primary);
-  border-color: var(--action-primary);
+@media (hover: hover) {
+  .copy_btn:hover {
+    color: var(--action-primary);
+    border-color: var(--action-primary);
+  }
 }
 .prose table {
   width: 100%;
@@ -1150,8 +1161,10 @@ a.card:hover .card_num span:last-child {
   line-height: 1.3;
   color: var(--ink);
 }
-.related_row:hover .related_title {
-  color: var(--blue);
+@media (hover: hover) {
+  .related_row:hover .related_title {
+    color: var(--blue);
+  }
 }
 .share_row {
   display: flex;
@@ -1191,7 +1204,10 @@ a.card:hover .card_num span:last-child {
 .note_meta .cat { color: var(--blue); }
 .note_title { margin: 0; font-family: var(--serif); font-weight: 360; font-size: 1.375rem; line-height: 1.25; color: var(--ink); text-wrap: balance; }
 .note_deck { margin: 0; max-width: 48ch; font-size: 1rem; line-height: 1.5; color: var(--ink2); }
-.note_row:hover .note_title, .note_row:focus-visible .note_title { color: var(--blue); }
+.note_row:focus-visible .note_title { color: var(--blue); }
+@media (hover: hover) {
+  .note_row:hover .note_title { color: var(--blue); }
+}
 @media (min-width: 900px) {
   .notes { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 3rem; align-content: start; }
   .notes_month { grid-column: 1 / -1; }

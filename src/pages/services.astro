@@ -381,10 +381,14 @@ const faqs = [
     width: 8px;
     background: var(--ink);
   }
-  :global(.tsl-faq_q:hover .tsl-faq_icon::before),
-  :global(.tsl-faq_q:hover .tsl-faq_icon::after),
   :global(.tsl-faq_item.is-open .tsl-faq_icon::before),
   :global(.tsl-faq_item.is-open .tsl-faq_icon::after) {
     background: var(--action-primary);
+  }
+  @media (hover: hover) {
+    :global(.tsl-faq_q:hover .tsl-faq_icon::before),
+    :global(.tsl-faq_q:hover .tsl-faq_icon::after) {
+      background: var(--action-primary);
+    }
   }
 </style>

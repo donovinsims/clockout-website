@@ -12,8 +12,10 @@
 // Usage
 //   node scripts/capture-blog.mjs
 //     the four canonical shots into review-blog-ui/full
-//   node scripts/capture-blog.mjs --expect blog-390=5707,blog-1440=3472
-//     same, but exits 1 when a page height has drifted
+//   node scripts/capture-blog.mjs --expect blog-390=5915,blog-1440=3513
+//     same, but exits 1 when a page height has drifted. Values current as of
+//     2026-11-23: the 44px tap-target pass made the footer links taller, which
+//     added 208px at 390 and 41px at 1440, all of it inside <footer>.
 //   node scripts/capture-blog.mjs --path /blog --width 390 --height 844 --out /tmp/x
 //     one ad-hoc shot
 //   node scripts/capture-blog.mjs --slice 0

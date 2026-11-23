@@ -5,6 +5,8 @@
 # installed agent skills (523 skills, ~320 MB) — restored with `npx skills add`
 # Exception: the 53 marketing skills under .agents/skills/ are tracked (see .agents/skills/README.md)
 .agents/*
+# Exception: the product marketing context doc is tracked so cloud sessions inherit it
+!.agents/product-marketing.md
 !.agents/skills/
 .agents/skills/*
 !.agents/skills/README.md

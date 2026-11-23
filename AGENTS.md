@@ -5,9 +5,11 @@ This repo holds two artifacts:
 - **The site of record — Astro.** Source in `src/`, built to `dist/`. This is what the user means by "the website". There is no test suite.
 - **The pre-rebuild Framer export — reference only.** Root `index.html`, `subpages/`, `styles/`, `assets/`, served by `serve.js`. Keep it for comparison; never treat it as the site.
 
-It is a git repo; `.agents/` (except the tracked marketing subset described below), `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
+It is a git repo; `.agents/` (except the tracked marketing subset and context doc described below), `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
 
 **Tracked skills subset.** The 53 marketing skills under `.agents/skills/` come from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) at the SHA pinned in `.agents/skills/README.md`; that tracked subset is committed on purpose and is the source of truth for cloud sessions. Everything else in `.agents/` remains ignored, and the Clockout overrides in the README beat any skill.
+
+**Tracked context doc.** `.agents/product-marketing.md` is committed on purpose so a cloud checkout inherits the positioning, audience and offer context. It is the one file in `.agents/` outside the marketing subset that belongs in git.
 
 ## Audit of record
 
@@ -104,7 +106,7 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 ## Saving work
 
 - **Commit before you finish.** cezar builds each task's worktree from `git HEAD`, so anything uncommitted is invisible to every task and is destroyed when its worktree is removed. Uncommitted work is lost work.
-- Commit with a message that says why the change was made, not what changed. Never commit `.agents/` (except the tracked marketing skills), `.claude/` or `export.log`; `.gitignore` excludes the rest.
+- Commit with a message that says why the change was made, not what changed. Never commit `.agents/` except the tracked marketing subset and `.agents/product-marketing.md`; never commit `.claude/` or `export.log`. `.gitignore` excludes the rest.
 - This file, `.ai/cezar/` and the conventions below travel with the repo, so a future session inherits the same routing without being told again.
 - Not reproducible from this repo: 50 of the 523 skills in `.agents/skills/` predate `skills-lock.json` (473 entries), so `npx skills update` cannot rebuild them. Keep a copy of `.agents/` somewhere outside this folder.
 

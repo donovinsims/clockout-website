@@ -150,9 +150,10 @@ const details = [
       max-width: 46rem;
     }
   }
-  /* At 1200 the two-tone FAQ headline shares a line between sentences. Start
-     the grey sentence on its own line; at 1440 the layout is unchanged. */
-  @media (min-width: 992px) and (max-width: 1439px) {
+  /* From 1139 to 1439 the two-tone FAQ headline shares a line between
+     sentences. Start the grey sentence on its own line; 1440 keeps its
+     existing break. */
+  @media (min-width: 1139px) and (max-width: 1439px) {
     .split .h2 .dim {
       display: block;
     }

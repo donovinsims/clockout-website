@@ -206,7 +206,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="sec" style="background:var(--wash)">
+  <section class="sec" id="guardrails" style="background:var(--wash)">
     <div class="wrap sec_in">
       <div class="sec_tab"><span>03 · AI guardrails</span></div>
       <div class="split" style="padding-top:2rem">
@@ -352,6 +352,13 @@ const faqs = [
       max-width: 46rem;
     }
     .hero .hero_copy h1 .dim {
+      display: block;
+    }
+  }
+  /* Below 1440 the guardrails headline shares a line between sentences. Start
+     the grey sentence on its own line; 1440 keeps its existing break. */
+  @media (min-width: 992px) and (max-width: 1439px) {
+    #guardrails .h2 .dim {
       display: block;
     }
   }

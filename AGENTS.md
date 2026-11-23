@@ -5,7 +5,9 @@ This repo holds two artifacts:
 - **The site of record — Astro.** Source in `src/`, built to `dist/`. This is what the user means by "the website". There is no test suite.
 - **The pre-rebuild Framer export — reference only.** Root `index.html`, `subpages/`, `styles/`, `assets/`, served by `serve.js`. Keep it for comparison; never treat it as the site.
 
-It is a git repo; `.agents/`, `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
+It is a git repo; `.agents/` (except the tracked marketing subset described below), `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
+
+**Tracked skills subset.** The 53 marketing skills under `.agents/skills/` come from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) at the SHA pinned in `.agents/skills/README.md`; that tracked subset is committed on purpose and is the source of truth for cloud sessions. Everything else in `.agents/` remains ignored, and the Clockout overrides in the README beat any skill.
 
 ## Audit of record
 
@@ -102,13 +104,13 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 ## Saving work
 
 - **Commit before you finish.** cezar builds each task's worktree from `git HEAD`, so anything uncommitted is invisible to every task and is destroyed when its worktree is removed. Uncommitted work is lost work.
-- Commit with a message that says why the change was made, not what changed. Never commit `.agents/`, `.claude/` or `export.log`; `.gitignore` already excludes them.
+- Commit with a message that says why the change was made, not what changed. Never commit `.agents/` (except the tracked marketing skills), `.claude/` or `export.log`; `.gitignore` excludes the rest.
 - This file, `.ai/cezar/` and the conventions below travel with the repo, so a future session inherits the same routing without being told again.
 - Not reproducible from this repo: 50 of the 523 skills in `.agents/skills/` predate `skills-lock.json` (473 entries), so `npx skills update` cannot rebuild them. Keep a copy of `.agents/` somewhere outside this folder.
 
 ## Working conventions
 
-- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The exceptions are the project overrides and the skill-exposure allowlist below, each of which a tracked script reapplies.
+- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The exceptions are the project overrides, the skill-exposure allowlist below, and the tracked marketing subset under `.agents/skills/` (re-copied from a pinned SHA, never edited by hand); each exception has its own tracked source of truth.
 - Do not add another build step, framework or dependency to this project without being asked.
 - `export.log` and `export-report.json` are artefacts of the site export, not source files.
 

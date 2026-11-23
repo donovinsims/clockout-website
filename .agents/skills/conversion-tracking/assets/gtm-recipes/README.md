@@ -2,9 +2,11 @@
 
 Importable Google Tag Manager containers that produce one import-ready file per tool and destination, no manual tag building (26 detectors x 6 destinations).
 
+This repo vendors Markdown only, so the `detect/` and `send/` containers, `event-map.json` and `scripts/build_recipe.py` are not here — fetch them from [the pinned upstream skill](https://github.com/coreyhaines31/marketingskills/tree/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/skills/conversion-tracking/assets/gtm-recipes). The descriptions below still tell you what each contains.
+
 ## The 2 layers
 
-**`detect/` (26 recipes, ready to import as-is).** Each contains a listener tag that detects one tool's conversion moment (form submitted, meeting booked) and pushes a canonical dataLayer event, plus a custom event trigger on that event and dataLayer variables for the form or booking ID. The event names are listed in `../snippets/README.md` and in `event-map.json`.
+**`detect/` (26 recipes, ready to import as-is).** Each contains a listener tag that detects one tool's conversion moment (form submitted, meeting booked) and pushes a canonical dataLayer event, plus a custom event trigger on that event and dataLayer variables for the form or booking ID. The event names are listed in [`../snippets/README.md`](../snippets/README.md); the machine-readable `event-map.json` is upstream-only.
 
 **`send/` (6 templates, need values filled in before import).** Each contains the tag that actually records the conversion, wired to a placeholder trigger:
 

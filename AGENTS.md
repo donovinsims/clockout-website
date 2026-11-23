@@ -7,7 +7,7 @@ This repo holds two artifacts:
 
 It is a git repo; `.agents/` (except the tracked marketing subset described below), `.claude/` and `node_modules/` are ignored, and `dist/` is generated.
 
-**Tracked skills subset.** The 53 marketing skills under `.agents/skills/` come from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) at the SHA pinned in `.agents/skills/README.md`; that tracked subset is committed on purpose and is the source of truth for cloud sessions. Everything else in `.agents/` remains ignored, and the Clockout overrides in the README beat any skill.
+**Tracked skills subset.** The 53 marketing skills under `.agents/skills/` come from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) at the SHA pinned in `.agents/skills/README.md`; that tracked subset is committed on purpose and is the pinned source of truth. Freebuff Cloud resolves `/skill:<name>` from a skill set stored with the account, not from this checkout, so a committed skill must be mirrored there to be invocable — `cro` is, and `copywriting` is in the account library copied from these files; its README records the measurements. Everything else in `.agents/` remains ignored, and the Clockout overrides in the README beat any skill.
 
 ## Audit of record
 
@@ -110,7 +110,7 @@ This gate applies to cezar tasks too: a task is not done because the agent says 
 
 ## Working conventions
 
-- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The exceptions are the project overrides, the skill-exposure allowlist below, and the tracked marketing subset under `.agents/skills/` (re-copied from a pinned SHA, never edited by hand); each exception has its own tracked source of truth.
+- Preserve `.agents/`, `.claude/` and `skills-lock.json` as installed; do not hand-edit them. Use `npx skills add|remove|update` instead. The exceptions are the project overrides, the skill-exposure allowlist below, and the tracked marketing subset under `.agents/skills/` (re-copied from a pinned SHA; its README lists the only hand edits, which fix links to assets the subset does not vendor); each exception has its own tracked source of truth.
 - Do not add another build step, framework or dependency to this project without being asked.
 - `export.log` and `export-report.json` are artefacts of the site export, not source files.
 

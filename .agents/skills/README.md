@@ -5,11 +5,45 @@ The 53 skills in this directory are vendored from
 at commit `5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1` (2026-11-19), MIT licensed,
 © Corey Haines.
 
-This is the one part of `.agents/` that is tracked in git. It exists so that a
-fresh Freebuff Cloud session, which starts from a clean checkout, can discover
-and load these skills without running `npx skills add` first. Everything else
+This is the one part of `.agents/` that is tracked in git: a pinned, reviewable
+copy that survives a clean checkout without `npx skills add`. Everything else
 in `.agents/` (the ~470 UI/design skills, ~320 MB) stays ignored. See
 `.gitignore` for the per-folder negations.
+
+## How Freebuff Cloud resolves these
+
+**A Cloud chat does not discover skills in this directory.** It resolves
+`/skill:<name>` from a skill set stored with the account, and `cloud_read_skill`
+answers from that set, not from the checkout. Measured on this branch on
+2026-11-23:
+
+- `cloud_manage_skills list` returned 22 skills, and the chat's available-skill
+  list was exactly those 22 — while 53 `SKILL.md` files sat in this directory.
+- `cloud_read_skill("cro")` resolved, because `cro` is one of the 22 in the
+  account library.
+- `cloud_read_skill("copywriting")` failed with `Error: Cloud skill not found`,
+  although `copywriting/SKILL.md` is tracked here and present on disk.
+
+Freebuff's source has a sandbox `skillsLoader` for Cloud
+(`sdk/src/run-state.ts`), so a deployment that uses it can read
+`.agents/skills/`. The Cloud chat measured here did not.
+
+What that means in practice:
+
+- **Committing a skill here does not make it invocable in Cloud.** It also has
+  to be in the account's skill library. `copywriting` was saved there from the
+  tracked files on 2026-11-23, with its three `references/*.md`, and
+  `cloud_manage_skills list` then returned 23 entries including it. Nothing
+  here is hand-edited to achieve that: the save copies the tracked contents.
+- **`cloud_read_skill` did not resolve the new entry inside the same chat**, so a
+  chat's set is fixed when it starts (or is scoped to the project). Confirm
+  `copywriting` in a fresh chat; if it is still missing there, add it in the
+  project's Skills panel, where the account library it now sits in is available
+  to copy from.
+- **The library is capped at 50 skills per account**
+  (`ACCOUNT_SKILLS_MAX_COUNT`), and holds 23. All 53 cannot be mirrored at once,
+  so this directory stays the full, reviewable source: mirror the skills a task
+  needs and keep the rest here for harnesses that do scan `.agents/skills/`.
 
 ## License
 
@@ -46,11 +80,26 @@ upstream work:
   every non-Markdown file (`.json`, `.js`, `.mjs`, `.py`, `.html`, `.csv`).
   Nothing outside the 53 skill folders is copied.
 
-Two skills reference a non-Markdown local asset that is deliberately absent
-under that rule: `conversion-tracking` points at
+Two skills referenced a non-Markdown local asset that is deliberately absent
+under that rule: `conversion-tracking` at
 `assets/gtm-recipes/event-map.json` and `ad-creative` at
-`assets/creative-review-template.html`. The prose and guidance in those skills
-still load; the local asset links do not resolve.
+`assets/creative-review-template.html`. Those references now point at the pinned
+upstream file instead of a missing local path, so no tracked file links to a
+path that is not here — see below.
+
+## Local fixes to upstream files
+
+These files are not verbatim upstream. Each link to an asset this repo does not
+vendor was repointed at the pinned upstream file (or at a tracked file that
+carries the same information), so no tracked Markdown links to a missing path.
+
+| File | Change |
+| --- | --- |
+| `ad-creative/SKILL.md` | review-page template link → upstream `assets/creative-review-template.html` |
+| `ad-creative/references/creative-review-page.md` | same link in the intro and in the delivery step |
+| `conversion-tracking/SKILL.md` | `event-map.json` link → tracked `assets/snippets/README.md#canonical-event-names`; containers and `build_recipe.py` marked upstream-only |
+| `conversion-tracking/assets/snippets/README.md` | the machine-readable-copy sentence now says `event-map.json` is upstream-only |
+| `conversion-tracking/assets/gtm-recipes/README.md` | containers and `event-map.json` marked upstream-only; event names point at the tracked snippets table |
 
 ## Clockout overrides
 
@@ -130,7 +179,8 @@ All 53 share the source `coreyhaines31/marketingskills@5b2b400eec1e7e1cec76245a7
 
 ## Updating
 
-Re-copy from a newly pinned commit; do not edit files here by hand and do not
-run `npx skills update` against this directory. Bump the SHA above, refresh the
+Re-copy from a newly pinned commit; do not edit files here by hand except to
+re-apply the link fixes in "Local fixes to upstream files", and do not run
+`npx skills update` against this directory. Bump the SHA above, refresh the
 subset with the same Markdown-only rule, and update the Clockout overrides if a
 new skill introduces a claim or visual pattern they forbid.

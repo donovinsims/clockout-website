@@ -51,7 +51,7 @@ Four universal patterns cover the moments no form tool owns:
 | Thank-you page | `thank-you-page.js` | Confirmation page | `thank_you_page_view` |
 | Generic AJAX form | `generic-ajax-form.js` | Form submission | `form_submitted` |
 
-The machine-readable version of this table is `../gtm-recipes/event-map.json`.
+This table is the local source of truth. The upstream machine-readable `../gtm-recipes/event-map.json` is not vendored here.
 
 ## How sure each snippet is
 

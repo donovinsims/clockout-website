@@ -1256,6 +1256,26 @@ a.card:active {
   border: 1px solid var(--line);
   text-decoration: none;
   margin-top: 1.5rem;
+  transition: transform 0.15s ease-out;
+}
+/* The background is the 1px grid line, so a hover background like a.card's
+   would erase the separators. Respond with the same lift and an arrow cue. */
+.featured:focus-visible {
+  transform: translate(-2px, -2px);
+}
+.featured:active {
+  transform: scale(0.99);
+}
+.see_fix {
+  transition: color 0.2s;
+}
+@media (hover: hover) {
+  .featured:hover {
+    transform: translate(-2px, -2px);
+  }
+  .featured:hover .see_fix {
+    color: var(--action-primary);
+  }
 }
 .featured > div {
   background: var(--paper);

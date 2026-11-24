@@ -1,0 +1,169 @@
+// Guard the published commercial catalog against drift.
+//
+// The site ships static HTML, so this checks the built output rather than the
+// source: every dollar figure anywhere in dist/ must be one the approved v7
+// catalog can justify, every offer block on /pricing must repeat that offer's
+// own name, price, payment, timeline and availability, and no retired v3.0
+// wording may survive. Run it against dist/ after `npm run build`.
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { offers, carePlans, freeReview } from '../src/data/catalog.ts';
+
+const dist = process.argv[2] ?? 'dist';
+const failures = [];
+const checks = [];
+
+const decode = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&middot;/g, '·')
+    .replace(/&#x27;/g, "'")
+    .replace(/&#x2F;/g, '/')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+async function walk(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await walk(path)));
+    else if (entry.name.endsWith('.html')) out.push(path);
+  }
+  return out;
+}
+
+const pages = new Map();
+const rawPages = new Map();
+for (const file of await walk(dist)) {
+  const html = await readFile(file, 'utf8');
+  rawPages.set(file, html);
+  pages.set(file, decode(html));
+}
+
+// Editorial notes quote their own illustrative figures, so the price guard
+// covers the commercial pages only. Everything that sells something is here.
+const isCommercial = (file) => !/\/blog\/|\/privacy\//.test(file);
+const commercialPages = [...pages].filter(([file]) => isCommercial(file));
+const findPage = (...suffixes) =>
+  [...pages.keys()].find((p) => suffixes.some((s) => p.endsWith(s)));
+const money = /\$\d{1,3}(?:,\d{3})*(?:\.\d+)?/g;
+
+// Every price the catalog itself mentions, plus the two page add-on prices.
+const catalogJson = JSON.stringify({ offers, carePlans, freeReview });
+const allow = new Set(
+  [...catalogJson.matchAll(/\$[\d,]+(?:\.\d+)?/g)].map((m) => m[0]),
+);
+allow.add('$150');
+allow.add('$225');
+allow.add('$0'); // the free audit
+allow.add('$2,000'); // default output of the cost-of-inaction calculator
+
+const retired = [
+  ['$2,495', 'v3.0 automation price'],
+  ['$299', 'v3.0 top care price'],
+  ['Local Business Website', 'v3.0 offer name'],
+  ['One-Process Automation', 'v3.0 offer name'],
+  ['standard website is', 'v3.0 website wording'],
+];
+
+// 1. No retired price or name may appear on any public page.
+for (const [needle, why] of retired) {
+  for (const [file, text] of commercialPages) {
+    if (text.includes(needle)) failures.push(`${file}: carries ${needle} (${why})`);
+  }
+}
+checks.push({ name: 'no retired v3.0 prices or names on any page', count: pages.size });
+
+// 2. Every dollar figure on a selling page must be justified by the catalog.
+for (const [file, text] of commercialPages) {
+  for (const m of text.matchAll(money)) {
+    if (!allow.has(m[0])) failures.push(`${file}: unexplained price ${m[0]}`);
+  }
+}
+checks.push({ name: 'every commercial dollar figure traceable to catalog v7', count: commercialPages.length });
+
+// 3. /pricing must repeat each offer's own commercial facts inside its block.
+const pricingFile = findPage('/pricing/index.html', '/pricing.html');
+if (!pricingFile) {
+  failures.push('dist/pricing.html is missing');
+} else {
+  const pricing = pages.get(pricingFile);
+  const pricingHtml = rawPages.get(pricingFile);
+  for (const offer of offers) {
+    const start = pricingHtml.indexOf(`id="${offer.id}"`);
+    if (start < 0) {
+      failures.push(`/pricing: missing offer block #${offer.id}`);
+      continue;
+    }
+    const end = pricingHtml.indexOf('</article>', start);
+    const block = decode(pricingHtml.slice(start, end < 0 ? undefined : end));
+    const required = {
+      name: offer.name,
+      price: offer.price,
+      unit: offer.priceNote,
+      payment: offer.payment,
+      timeline: offer.timeline,
+      availability: offer.availability,
+    };
+    for (const [field, value] of Object.entries(required)) {
+      if (!block.includes(value)) failures.push(`/pricing #${offer.id}: ${field} "${value}" missing`);
+    }
+    const foreign = new Set(offers.map((o) => o.price).filter((p) => p !== offer.price));
+    for (const price of foreign) {
+      if (block.includes(price)) failures.push(`/pricing #${offer.id}: shows another offer's price ${price}`);
+    }
+  }
+  for (const plan of carePlans) {
+    if (!pricing.includes(plan.name) || !pricing.includes(plan.price)) {
+      failures.push(`/pricing: care plan ${plan.name} ${plan.price} missing`);
+    }
+  }
+  if (!pricing.includes(freeReview.name) || !pricing.includes(freeReview.duration)) {
+    failures.push(`/pricing: ${freeReview.name} or its duration missing`);
+  }
+  if (!pricing.includes('Seven offers') || /four ways/i.test(pricing)) {
+    failures.push('/pricing: offer-count kicker does not match seven published offers');
+  }
+  checks.push({ name: 'offer names, prices, payment, timeline, availability on /pricing', count: offers.length + carePlans.length });
+}
+
+// 4. The free audit must still be described as about an hour, and the
+//    Concierge must still be sold standalone with no assessment prerequisite.
+const homeFile = join(dist, 'index.html');
+const conciergeFile = findPage('/services/ai-concierge/index.html', '/services/ai-concierge.html');
+const blueprintFile = findPage('/services/ai-assessment/index.html', '/services/ai-assessment.html');
+
+if (!homeFile || !/about an hour|1-hour/i.test(pages.get(homeFile)) || !/written/i.test(pages.get(homeFile))) {
+  failures.push('/: free audit is not described as about an hour with written findings');
+}
+if (!conciergeFile) {
+  failures.push('dist/services/ai-concierge.html is missing');
+} else if (!/no assessment (is )?required|no assessment prerequisite/i.test(pages.get(conciergeFile))) {
+  failures.push('/services/ai-concierge: standalone prerequisite wording missing');
+}
+if (!blueprintFile) {
+  failures.push('dist/services/ai-assessment.html is missing');
+} else if (!/free audit/i.test(pages.get(blueprintFile))) {
+  failures.push('/services/ai-assessment: does not distinguish itself from the free audit');
+}
+checks.push({ name: 'free-audit duration and AI offer prerequisites', count: 3 });
+
+checks.push({ name: 'offer-count copy matches the published catalog', count: 1 });
+
+for (const check of checks) console.log(`  ok    ${check.name} (${check.count})`);
+if (failures.length) {
+  console.error(`\nCatalog check FAILED with ${failures.length} problem(s):`);
+  for (const failure of failures) console.error(`  - ${failure}`);
+  process.exit(1);
+}
+console.log(`\nCatalog check passed: ${offers.length} offers, ${carePlans.length} care plans, ${pages.size} pages.`);

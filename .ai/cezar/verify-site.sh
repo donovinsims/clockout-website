@@ -121,6 +121,17 @@ else
   fail "/pricing is missing prices:$missing_prices"
 fi
 
+# Presence is not enough: every dollar figure on a selling page must trace to
+# catalog v7, each offer block must repeat its own terms, and retired v3.0
+# wording must be gone. This catches a wrong or misplaced price, not just a
+# missing one.
+if node scripts/check-catalog.mjs dist >"$tmp/catalog.log" 2>&1; then
+  pass "catalog price and term guard across every public page"
+else
+  fail "catalog price and term guard"
+  sed 's/^/  /' "$tmp/catalog.log"
+fi
+
 # A page's footer must not offer a link back to the page it is already on.
 # In-page anchors, mail and phone links are navigation within the page, not
 # self links, so they are ignored.

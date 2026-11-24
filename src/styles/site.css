@@ -1648,6 +1648,12 @@ a.card:active {
   line-height: 1.5;
   color: var(--ink2);
 }
+.calc_note strong.is-negative {
+  color: var(--action-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
 @media (max-width: 600px) {
   .calc {
     grid-template-columns: minmax(0, 1fr);

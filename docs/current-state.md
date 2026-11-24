@@ -22,7 +22,7 @@ curl -s https://clockout.us/services | grep -c 'id="agents"'   # 1
 curl -s https://clockout.us/sitemap.xml | grep -c '<lastmod>'  # 19
 curl -s https://clockout.us/rss.xml | grep -c '<item>'         # 18
 curl -sL -o /dev/null -w '%{http_code}\n' https://clockout.us/subpages/services.html  # 200 at /services
-bash .ai/cezar/verify-site.sh                                  # 15 checks
+bash .ai/cezar/verify-site.sh                                  # 17 checks
 ```
 
 ## What a cloud checkout has

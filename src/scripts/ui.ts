@@ -65,7 +65,12 @@ function nav() {
     }
     drop.style.width = `${width}px`;
     drop.style.height = `${height}px`;
-    drop.style.transform = `translateX(${btn.offsetLeft - 8}px)`;
+    /* offsetLeft is measured against .tsl-dd, but the drop is positioned
+       against .tsl-nav_inner, so the two numbers were never in the same
+       coordinate space. Measure both against the drop's own container. */
+    const container = drop.offsetParent as HTMLElement | null;
+    const origin = container ? container.getBoundingClientRect().left : 0;
+    drop.style.transform = `translateX(${btn.getBoundingClientRect().left - origin}px)`;
     drop.classList.add('is-open');
     highlight(btn);
   }
@@ -118,6 +123,12 @@ function nav() {
     const next = e.relatedTarget as Node | null;
     if (next && (dd?.contains(next) || drop?.contains(next))) return;
     hide();
+  });
+
+  /* The panel is placed from measured geometry, so a resize while it is open
+     would leave it under the wrong trigger. Re-anchor instead of hiding it. */
+  window.addEventListener('resize', () => {
+    if (open) showPanel(open);
   });
 
   document.addEventListener('keydown', (e) => {

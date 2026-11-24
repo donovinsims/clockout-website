@@ -141,17 +141,9 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
           ))}
         </nav>
 
-        <div class="tsl-nav_actions">
-          <a class="tsl-nav_signin" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
-          <a class="tsl-btn" href="/contact">
-            Find my bottleneck
-            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-          </a>
-          <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
-            <span></span><span></span>
-          </button>
-        </div>
-
+        <!-- The panel must follow its triggers in the DOM so Tab reaches its
+             links before the Contact link and CTA; focusout closes the panel as
+             soon as focus leaves both subtrees. -->
         <div class="tsl-dd_drop" data-dd-drop>
           <span class="tsl-dd_bridge"></span>
           <div class="tsl-dd_skin">
@@ -187,6 +179,17 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
               </div>
             ))}
           </div>
+        </div>
+
+        <div class="tsl-nav_actions">
+          <a class="tsl-nav_signin" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
+          <a class="tsl-btn" href="/contact">
+            Find my bottleneck
+            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+          </a>
+          <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
         </div>
       </div>
 

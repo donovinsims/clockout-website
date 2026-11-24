@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-// The canonical URL set: the seven primary routes plus every article. Posts
+// The canonical URL set: the eight primary routes plus every article. Posts
 // carry their editorial date as <lastmod>; /blog takes the newest of them.
 // Undated routes stay undated rather than claiming a build timestamp.
 const iso = (value: string) => new Date(value).toISOString().slice(0, 10);
@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
   const entries: { path: string; lastmod?: string }[] = [
     { path: '/' },
     { path: '/services' },
+    { path: '/pricing' },
     { path: '/how-it-works' },
     { path: '/about' },
     { path: '/contact' },

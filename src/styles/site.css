@@ -767,6 +767,10 @@ a.card:active {
   background: var(--line);
   border: 1px solid var(--line);
 }
+/* Four offers read as a 2×2 on desktop; three-step pages keep the 3-up row. */
+.plans.is-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .plan {
   background: var(--paper);
   padding: 1.75rem 1.5rem 2rem;
@@ -861,7 +865,8 @@ a.card:active {
   outline-color: #fff;
 }
 @media (max-width: 900px) {
-  .plans {
+  .plans,
+  .plans.is-four {
     grid-template-columns: minmax(0, 1fr);
   }
 }

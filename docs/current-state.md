@@ -8,10 +8,10 @@
 
 - **Production:** `https://clockout.us` serves the Astro build from `main` on Vercel. The home page carries `<meta name="clockout-build" content="astro">`.
 - **Apex and www:** `clockout.us` is primary; `www.clockout.us` answers `307` to the apex.
-- **Routes:** 7 primary pages, `/404`, and 18 notes — 26 generated pages. `/sitemap.xml` lists 25 canonical URLs with `<lastmod>` on the notes and `/blog`; `/rss.xml` carries the 18 notes.
+- **Routes:** 8 primary pages, `/404`, and 18 notes — 27 generated pages. `/sitemap.xml` lists 26 canonical URLs with `<lastmod>` on the notes and `/blog`; `/rss.xml` carries the 18 notes.
 - **Measurement:** off. The live home page loads no `googletagmanager` script; production does not set `PUBLIC_GA4_ID`. See [`docs/cro/measurement.md`](cro/measurement.md).
 - **Legacy URLs:** the old export's 18 `.html` URLs (`/index.html`, `/subpages/*.html`, `/m/index.html`, `/m/subpages/*.html`) redirect to their Astro routes and all return `200`; verified 2026-11-23.
-- **Known live defect:** diagnosis and implementation prices are published as "Flat" and "Scoped"; no figure appears (the P2 price anchor is waiting on an owner-supplied number, promised 2026-11-23).
+- **Pricing:** the four offers and three care plans are published at `/pricing` with fixed prices, deposits, timelines, and exclusions; the home, services and how-it-works pricing surfaces read from `src/data/catalog.ts`. Verified 2026-11-24.
 - **Deploy path:** a push to `main` triggers a Vercel production build. Docs-only pushes still rebuild.
 
 Refresh the facts with:
@@ -66,7 +66,7 @@ Every Superpowers route in `AGENTS.md` therefore resolves inside a cloud checkou
 | P2 — footer self-link | Removed 2026-11-23. On every primary route the logo, nav cells and Elsewhere row render the current page as text, not a link; the gate checks all 7 routes. |
 | P2 — blog title case | Already true on all 18 notes. |
 | P2 — hover gating | Already true; every `:hover` sits inside `@media (hover: hover)`. |
-| P2 — price anchor | **Deferred** 2026-11-23 by the owner, who will supply a diagnosis fee or range and a build floor. Do not invent a figure; when the numbers arrive, publish both on the home and how-it-works pricing sections with a scope note. |
+| P2 — price anchor | **Done** 2026-11-24. The approved catalog v3.0 replaced the "Flat"/"Scoped" labels with four priced offers ($750, $1,495, $695, from $2,495), three optional care plans, and `/pricing`. |
 
 ## Blog and feed
 

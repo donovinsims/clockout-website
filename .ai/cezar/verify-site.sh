@@ -86,7 +86,7 @@ page() {
   fi
 }
 
-for route in / /about /services /how-it-works /contact /blog /privacy; do
+for route in / /about /services /pricing /how-it-works /contact /blog /privacy; do
   page "$route"
 done
 
@@ -108,6 +108,19 @@ else
   fail "/services carries id=\"agents\" $agents time(s) (expected 1)"
 fi
 
+# The pricing page must carry every published figure, so a regression back to
+# "Flat"/"Scoped" or a truncated card fails the gate.
+curl -sS --max-time 10 -o "$tmp/pricing" "$base/pricing" 2>/dev/null
+missing_prices=""
+for price in '$750' '$1,495' '$695' '$2,495'; do
+  grep -qF -- "$price" "$tmp/pricing" || missing_prices="$missing_prices $price"
+done
+if [ -z "$missing_prices" ]; then
+  pass "/pricing carries all four published prices"
+else
+  fail "/pricing is missing prices:$missing_prices"
+fi
+
 # A page's footer must not offer a link back to the page it is already on.
 # In-page anchors, mail and phone links are navigation within the page, not
 # self links, so they are ignored.
@@ -115,7 +128,7 @@ selflinks=$(BASE="$base" node - <<'NODE'
 (async () => {
   const base = process.env.BASE;
   const origin = new URL(base).origin;
-  const routes = ['/', '/about', '/services', '/how-it-works', '/contact', '/blog', '/privacy'];
+  const routes = ['/', '/about', '/services', '/pricing', '/how-it-works', '/contact', '/blog', '/privacy'];
   const bad = [];
   for (const route of routes) {
     const html = await (await fetch(base + route)).text();
@@ -138,7 +151,7 @@ selflinks=$(BASE="$base" node - <<'NODE'
 NODE
 )
 if [ $? -eq 0 ]; then
-  pass "footer has no link to the current page on 7 routes"
+  pass "footer has no link to the current page on 8 routes"
 else
   fail "footer links to the current page: $selflinks"
 fi

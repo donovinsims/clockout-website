@@ -260,7 +260,7 @@ const faqs = [
             trace.map((row, i) => (
               <button type="button" data-trace-row data-h={row.h} data-owner={row.owner} data-ms={row.ms} data-what={row.what} data-tag={row.tag} aria-pressed={i === 0 ? 'true' : 'false'} class:list={['tsl-in_row', i === 0 && 'is-active']}>
                 <span class="tsl-in_name"><span class="tsl-in_tag">{row.tag}</span><span>{row.h}</span></span>
-                <span class="tsl-in_track"><span class="tsl-in_seg" style={`width:${row.w}%`} /></span>
+                <span class="tsl-in_track"><span class="tsl-in_seg" style={`--w:${row.w}%`} /></span>
                 <span class="tsl-in_ms">{row.ms}</span>
               </button>
             ))

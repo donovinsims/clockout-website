@@ -311,6 +311,15 @@ function inspector() {
   const what = $<HTMLElement>('[data-trace-what]', root);
   if (!rows.length || !title) return;
 
+  /* Arm the bars only when JS is here to finish the reveal; without this
+     class they stay at full width, so a blocked script cannot erase them. */
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('is-armed');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => root.classList.add('is-ready'));
+    });
+  }
+
   function select(row: HTMLButtonElement) {
     for (const r of rows) {
       const on = r === row;

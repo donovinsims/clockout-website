@@ -13,15 +13,16 @@ a.tsl-mono{display:inline-flex;align-items:center;min-height:44px;min-width:44px
 .tsl-btn::before,.tsl-btn::after{content:"";position:absolute;border:1px solid var(--edge);pointer-events:none;box-sizing:border-box}
 .tsl-btn::before{top:-1px;left:calc(100% + 1px);width:calc(var(--d) + 1px);height:calc(100% + 2px);background:var(--side-2);border-left:0;transform-origin:0 0;transform:skewY(45deg)}
 .tsl-btn::after{left:-1px;top:calc(100% + 1px);width:calc(100% + 2px);height:calc(var(--d) + 1px);background:var(--side);border-top:0;transform-origin:0 0;transform:skewX(45deg)}
-@media (hover:hover){.tsl-btn:hover{--d:8px}}
+@media (hover:hover){.tsl-btn:not(:disabled):hover{--d:8px}}
 .tsl-btn:active{--d:0px;transform:translate(calc(6px - var(--d)),calc(6px - var(--d))) scale(.98)}
 a.card:active{transform:scale(.99)}
 .tsl-btn:focus-visible{outline:2px solid var(--action-primary);outline-offset:3px}
 .tsl-btn_arrow{width:.6875rem;height:.6875rem;transition:transform .35s cubic-bezier(.2,.7,.1,1);flex:none}
-@media (hover:hover){.tsl-btn:hover .tsl-btn_arrow{transform:translate(2px,-2px)}}
+@media (hover:hover){.tsl-btn:not(:disabled):hover .tsl-btn_arrow{transform:translate(2px,-2px)}}
 .tsl-btn.is-secondary{--face:var(--bg-primary);--fg:var(--text-primary);--side:#F0F0EE;--side-2:#DFDFDB}
 @media (hover:hover){.tsl-btn.is-secondary:hover{--side:var(--action-primary);--side-2:var(--action-active)}}
 .tsl-btn.is-full{width:calc(100% - 6px)}
+.tsl-btn:disabled,[aria-busy="true"] .tsl-btn{opacity:.55;cursor:progress}
 @media (prefers-reduced-motion:reduce){.tsl-btn,.tsl-btn_arrow{transition-duration:.01ms!important}}
 @property --tsl-d{syntax:"<length>";inherits:true;initial-value:0px}
 .tsl-nav{position:relative;z-index:100;container-type:inline-size;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(11,11,13,.085);font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;color:var(--text-primary)}

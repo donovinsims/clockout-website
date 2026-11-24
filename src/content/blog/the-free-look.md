@@ -26,7 +26,7 @@ How does a customer choose a time? Who confirms it? Who sends the reminder? If i
 
 You get the bottlenecks in writing, with my recommendation for what to fix first. Keep the list whether we work together or not. If a quick change will solve the first problem, I’ll tell you how to make it.
 
-You can stop there. If the next step needs a paid diagnosis or build, you’ll see the scope and price first. Start with the free look: [send one example of where the work gets stuck](/contact). That’s enough.
+You can stop there. If the next step needs a paid project, you’ll see the scope and price first. Start with the free look: [send one example of where the work gets stuck](/contact). That’s enough.
 
 Follow one real job with me. Keep the bottlenecks and fix-first recommendation in writing.
 

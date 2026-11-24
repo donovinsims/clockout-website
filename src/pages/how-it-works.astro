@@ -15,73 +15,26 @@ const steps = [
     featured: false,
   },
   {
-    name: 'Diagnosis',
-    badge: 'When it is worth it',
-    price: 'Flat',
-    unit: 'quoted before we start',
-    text: 'A deeper paid diagnosis when the free look finds something worth fixing properly.',
-    items: ['A map of the problem process', 'What to fix first, and why', 'Scope and price you approve', 'Acceptance checks agreed upfront'],
-    cta: { href: '/contact', label: 'Plan my fix' },
+    name: 'Choose your offer',
+    badge: 'Fixed price',
+    price: 'From $695',
+    unit: 'published',
+    text: 'The free look points to one of four offers, each with a published price and a written scope.',
+    items: ['Website launch: $750 or $1,495', 'Existing-site fix: $695', 'Automation: from $2,495', 'Scope and acceptance agreed in writing'],
+    cta: { href: '/pricing', label: 'See the prices' },
     featured: true,
   },
   {
-    name: 'Implementation',
+    name: 'Build and handoff',
     badge: '',
-    price: 'Scoped',
-    unit: 'before we start',
-    text: 'Hands-on building, installed in your business and handed over to your team.',
-    items: ['Websites, systems and automations', 'Built with tools you can keep', 'Training and clear handoff', 'A person to call when it breaks'],
-    cta: { href: '/contact', label: 'Talk about my project' },
+    price: 'Included',
+    unit: 'in the agreed price',
+    text: 'The agreed work is built, tested against the acceptance checks, and handed over to your team.',
+    items: ['Built in your accounts', 'Checks agreed before work starts', 'Documentation and training', 'Thirty days of defect correction'],
+    cta: { href: '/contact', label: 'Start with a free look' },
     featured: false,
   },
 ];
-
-/* Only the rows that differ between steps. Everything true of all three lives
-   in the strip under the table, so the table stays one screen tall. */
-const comparison = [
-  {
-    group: 'The work',
-    rows: [
-      ['What gets looked at', 'Whole business', 'One process', 'The agreed scope'],
-      ['Tools reviewed', 'Yours', 'Yours', 'Yours + new'],
-      ['Disruption to your day', 'None', 'One session', 'Planned with you'],
-    ],
-  },
-  {
-    group: 'What you get',
-    rows: [
-      ['Process map', '—', '✓', '✓'],
-      ['Bounded quote', '—', '✓', '✓'],
-      ['Acceptance checks', '—', '✓', '✓'],
-    ],
-  },
-  {
-    group: 'The build',
-    rows: [
-      ['Websites and systems built', '—', '—', '✓'],
-      ['Automations with limits', '—', '—', '✓'],
-      ['A person approves AI output', '—', '✓', '✓'],
-      ['Training for your team', '—', '—', '✓'],
-      ['Documentation and handoff', '—', '—', '✓'],
-    ],
-  },
-  {
-    group: 'Afterwards',
-    rows: [
-      ['Direct line to the builder', '—', '✓', '✓'],
-      ['Fixes if it breaks', '—', '—', '✓'],
-      ['Team training sessions', '—', '—', '✓'],
-    ],
-  },
-];
-
-const stepNames = ['Free look', 'Diagnosis', 'Implementation'];
-const mobileCards = stepNames.map((name, col) => ({
-  name,
-  rows: comparison.flatMap((g) =>
-    g.rows.filter((r) => r[col + 1] !== '—').map((r) => [r[0], r[col + 1]] as [string, string])
-  ),
-}));
 
 const costs = [
   ['My markup on tools', 'I don’t add a markup.', 'Pay the provider directly in your own account.'],
@@ -92,35 +45,35 @@ const costs = [
 
 const faqs = [
   {
-    q: 'Why isn’t there a standard project price?',
-    a: 'A missed inquiry and a whole office workflow are different jobs. The free look helps define what you need. You get a clear scope and quote before any paid work starts.',
+    q: 'What does a website cost?',
+    a: 'A founding website is $750 for up to five pages, limited to the first three eligible projects. A standard website is $1,495 for up to ten pages. A sprint to fix an existing site is $695. All three are one-time prices with half due to start.',
   },
   {
-    q: 'What does the diagnosis cost?',
-    a: 'I quote a flat price after the free look, once the problem is clear. You see the exact price and what you’ll receive before deciding.',
-  },
-  {
-    q: 'How do you price the build?',
-    a: 'By project, against an agreed scope. We decide what will be built and how we’ll test it before work starts. If the scope changes, you approve the new quote first.',
+    q: 'How do you price automation?',
+    a: 'One-process automation builds start at $2,495. The final price depends on the process, the integrations, and the approvals it needs. I verify the APIs, access, and a recovery path before quoting.',
   },
   {
     q: 'Will there be monthly costs?',
-    a: 'There may be tool subscriptions or AI usage, plus support if you choose it. You get a list of recurring costs before signing up, and tool accounts stay in your name.',
+    a: 'Only if you choose a care plan ($99 to $299 a month) or the work needs a paid tool. Tool accounts stay in your name and you pay the provider directly. No one-time project requires a care plan.',
   },
   {
     q: 'What if the setup doesn’t pass the checks?',
-    a: 'We agree on acceptance checks before building. If a step fails, we fix it or stop and agree on what happens next before moving on.',
+    a: 'We agree on acceptance checks before building. If a step fails, we fix it or stop and agree on what happens next before moving on. In-scope defects are corrected for thirty days after completion.',
   },
   {
     q: 'Do I have to buy the whole process?',
-    a: 'No. Start with the free look. Choose a diagnosis or build only when it makes sense. You can stop after any step and keep the work you’ve received.',
+    a: 'No. The free look is free. Choose an offer only when it makes sense, and approve the scope and price before work starts. You can stop after any step and keep what you’ve received.',
+  },
+  {
+    q: 'Do I need a subscription to keep the work?',
+    a: 'No. Care plans are optional and month to month. Your accounts, domain, and data stay yours, and the work is documented so your team can run it.',
   },
 ];
 ---
 
 <Base
   title="How it works — Clockout"
-  description="Start with a free look. You get a written bottleneck list. Any paid diagnosis or build comes with a scope and price you approve first."
+  description="Start with a free look. You get a written bottleneck list. Every offer then has a published price and a scope you approve first."
   path="/how-it-works"
 >
   <section class="hero">
@@ -131,8 +84,8 @@ const faqs = [
           <h1 class="h1">Start with a free look. <span class="dim">Choose the next step.</span></h1>
           <p class="lead">
             You shouldn’t have to buy a project to find out what’s wrong. We start by walking through your
-            business, so you leave with a written bottleneck list. Any paid diagnosis or build comes with a
-            scope and price you approve first.
+            business, so you leave with a written bottleneck list. Every offer then has a published price,
+            and you approve the scope before any paid work starts.
           </p>
           <div class="btn_row">
             <Btn href="/contact" arrow>Find my bottleneck</Btn>
@@ -143,8 +96,8 @@ const faqs = [
 
       <dl class="facts" style="margin-top:1rem">
         <div><dt>The first step</dt><dd>Is free</dd></div>
-        <div><dt>Every price</dt><dd>Quoted before work starts</dd></div>
-        <div><dt>You own</dt><dd>Everything I build</dd></div>
+        <div><dt>Every price</dt><dd>Published before work starts</dd></div>
+        <div><dt>You own</dt><dd>Your accounts, domain and data</dd></div>
       </dl>
     </div>
   </section>
@@ -175,74 +128,7 @@ const faqs = [
           ))
         }
       </div>
-      <p class="tsl-mono" style="margin:1.25rem 0 0;color:var(--faint)">Every step is quoted and approved before it starts.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="compare">
-    <div class="wrap sec_in" style="border-top:1px solid var(--line)">
-      <div class="sec_head" style="padding-top:2rem">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Compare</p></div>
-        <div class="sec_body">
-          <h2 class="h2">Know what you’re getting. <span class="dim">Before you say yes.</span></h2>
-          <p class="lead">
-            Compare the free look, diagnosis, and build. See what each includes before you choose your next
-            step.
-          </p>
-        </div>
-      </div>
-
-      <p class="tsl-mono compare_hint" style="margin:0 0 0.75rem;color:var(--faint)">Scroll to compare →</p>
-      <div class="compare_scroll" role="region" aria-label="Plan comparison, scroll horizontally" tabindex="0">
-        <table class="compare">
-          <thead>
-            <tr>
-              <th scope="col">Step includes</th>
-              <th scope="col">Free look</th>
-              <th scope="col">Diagnosis</th>
-              <th scope="col">Implementation</th>
-            </tr>
-          </thead>
-          {
-            comparison.map((g) => (
-              <tbody>
-                <tr class="group"><th scope="colgroup" colspan="4">{g.group}</th></tr>
-                {g.rows.map((r) => (
-                  <tr>
-                    <th scope="row">{r[0]}</th>
-                    {[1, 2, 3].map((c) => (
-                      <td data-label={stepNames[c - 1]}>
-                        {r[c] === '✓' ? <span class="yes">✓</span> : r[c] === '—' ? <span class="no">·</span> : r[c]}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            ))
-          }
-        </table>
-      </div>
-      <div class="cmp_cards">
-        {
-          mobileCards.map((card) => (
-            <div class="cmp_card">
-              <p class="tsl-mono">{card.name}</p>
-              <ul>
-                {card.rows.map(([k, v]) => (
-                  <li>
-                    <span>{k}</span>
-                    <strong>{v}</strong>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-      <div class="compare_foot">
-        <p class="tsl-mono" style="margin:0;color:var(--ink2)">Every step: built in your accounts · access you can revoke · same person throughout</p>
-        <Btn href="/contact" arrow>Start with the free look</Btn>
-      </div>
+      <p class="tsl-mono" style="margin:1.25rem 0 0;color:var(--faint)">Every price is published. Nothing starts until you approve the scope.</p>
     </div>
   </section>
 
@@ -326,148 +212,10 @@ const faqs = [
       display: block;
     }
   }
-  .compare_scroll {
-    overflow-x: auto;
-    border: 1px solid var(--line);
-  }
-  .compare_scroll:focus {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-  }
-  .compare_hint {
-    display: none;
-  }
-  @media (max-width: 900px) {
-    .compare_hint {
-      display: block;
-    }
-  }
-  .compare {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 40rem;
-    font-size: 0.9375rem;
-  }
-  .compare thead th {
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--faint);
-    text-align: left;
-    padding: 0.875rem 1rem;
-    border-bottom: 1px solid var(--line2);
-    font-weight: 400;
-    vertical-align: bottom;
-  }
-  .compare thead th:first-child {
-    color: var(--ink);
-  }
-  .compare tbody th,
-  .compare tbody td {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-    vertical-align: top;
-    font-weight: 400;
-  }
-  .compare tbody th[scope='row'] {
-    color: var(--ink2);
-    width: 34%;
-  }
-  .compare tbody td {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink);
-    width: 22%;
-  }
-  @media (hover: hover) {
-    .compare tbody tr:hover th,
-    .compare tbody tr:hover td {
-      background: #fcfcfa;
-    }
-  }
-  .compare tr.group th {
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--faint);
-    padding-top: 1.5rem;
-    border-bottom: 1px solid var(--line2);
-    background: #fcfcfa;
-  }
-  .compare tbody:first-of-type tr.group th {
-    padding-top: 0.875rem;
-  }
-  .compare {
-    table-layout: fixed;
-  }
-  .compare thead th:first-child,
-  .compare tbody th[scope='row'] {
-    width: 300px;
-  }
-  .compare thead th:nth-child(2) {
-    color: var(--blue);
-    border-bottom-color: var(--blue);
-  }
-  .compare tbody td:nth-child(2) {
-    background: var(--action-tint);
-  }
-  .compare_foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
   .plans .plan {
     padding: 1.05rem 0.9rem 1.2rem;
   }
   .cta {
     padding-block: 4.5rem 4rem;
-  }
-  .cmp_cards {
-    display: none;
-  }
-  @media (max-width: 767px) {
-    .compare_scroll {
-      display: none;
-    }
-    .cmp_cards {
-      display: grid;
-      gap: 1rem;
-    }
-    .cmp_card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 1.25rem;
-    }
-    .cmp_card p.tsl-mono {
-      margin: 0 0 0.5rem;
-      font-size: var(--text-xs);
-      color: var(--blue);
-    }
-    .cmp_card ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 0.5rem;
-    }
-    .cmp_card li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.875rem;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 0.375rem;
-    }
-    .cmp_card li strong {
-      color: var(--ink);
-    }
   }
 </style>

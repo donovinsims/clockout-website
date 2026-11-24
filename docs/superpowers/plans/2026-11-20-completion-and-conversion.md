@@ -176,7 +176,7 @@ Live blog HTML has `h1`/`h2`; this export has none. Google can render, but AI cr
 
 ### P3 — polish, only after the above
 
-- "See the process" points to `/services` in some places and `/how-it-works` in others. Pick one label/destination.
+- ~~"See the process" points to `/services` in some places and `/how-it-works` in others. Pick one label/destination.~~ **Done 2026-11-24** — all 30 links across the built pages go to `/how-it-works` (`36063a4`); the label is unchanged.
 - The newsletter is dead and its value ("Send me the notes") is vague. Wire it or remove it; a dead form is worse than no form.
 - At 1280 the hero's right half holds only a faint dashed diamond. A portrait or a compact proof card would earn that space; do not add decoration for its own sake.
 - On a 320×700 phone the hero CTA sits below the fold (nav CTA remains visible). Tighten the mobile hero after the proof layer lands.
@@ -211,7 +211,7 @@ Live blog HTML has `h1`/`h2`; this export has none. Google can render, but AI cr
 12. Make the hero CTA concrete; test "Book the free look" against "Find my bottleneck" (one primary action, not two).
 13. Add click-to-call on mobile (header or sticky bar).
 14. Build the leak calculator; carry its result into the form.
-15. Unify "See the process" label and destination.
+15. ~~Unify "See the process" label and destination.~~ **Done 2026-11-24** — every instance goes to `/how-it-works` (`36063a4`).
 
 **Gate:** form completion and CTA click-through measurable for one full week; calculator used on mobile.
 

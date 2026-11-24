@@ -121,7 +121,7 @@ a.card:active{transform:scale(.99)}
      alone does not take descendants out of the tab order. The delay lets
      the max-height collapse finish before the panel is hidden. */
   .tsl-nav_panel{display:block;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .45s cubic-bezier(.2,.7,.1,1),visibility 0s linear .45s}
-  .tsl-nav.is-open .tsl-nav_panel{max-height:36rem;visibility:visible;transition:max-height .45s cubic-bezier(.2,.7,.1,1),visibility 0s}
+  .tsl-nav.is-open .tsl-nav_panel{max-height:36rem;max-height:calc(100dvh - 4rem);overflow-y:auto;overscroll-behavior:contain;visibility:visible;transition:max-height .45s cubic-bezier(.2,.7,.1,1),visibility 0s}
 }
 @container (max-width:479px){.tsl-dd_mgrid{grid-template-columns:1fr}}
 @media (max-width:359px){.tsl-nav_actions .tsl-btn{display:none}}

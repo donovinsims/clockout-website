@@ -107,7 +107,7 @@ a.card:active{transform:scale(.99)}
 .tsl-dd_mlist.is-open .tsl-dd_mlink{opacity:1;transform:none;transition:opacity .3s cubic-bezier(.2,.7,.1,1),transform .3s cubic-bezier(.2,.7,.1,1)}
 .tsl-dd_mlink .tsl-dd_tile{width:1.75rem;height:1.75rem}
 .tsl-dd_mlink .tsl-dd_tile svg{width:.875rem;height:.875rem}
-.tsl-nav_panel-inner .tsl-btn{justify-self:start;margin-top:1.5rem}
+.tsl-nav_panel-inner .tsl-btn{justify-self:start;margin:0 0 1.25rem}
 @container (max-width:991px){
   .tsl-dd,.tsl-dd_drop,.tsl-nav_signin{display:none}
   .tsl-nav.is-open .tsl-nav_actions .tsl-btn{display:none}

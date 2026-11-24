@@ -46,7 +46,7 @@ const details = [
   <section class="hero">
     <div class="wrap">
       <div class="hero_in">
-        <div class="hero_copy" style="padding-bottom:2.5rem">
+        <div class="hero_copy">
           <p class="tsl-mono" style="color:var(--muted)">Free look</p>
           <h1 class="h1">Tell me what’s slipping. <span class="dim">Get the list in writing.</span></h1>
           <p class="lead">
@@ -174,14 +174,17 @@ const details = [
   }
   .hero_steps li {
     background: var(--paper);
-    padding: 1rem;
+    padding: 1.125rem 1rem;
     display: grid;
-    gap: 0.3rem;
+    gap: 0.4rem;
     font-size: 0.9375rem;
     line-height: 1.4;
   }
   .hero_steps .tsl-mono {
     color: var(--blue);
+  }
+  .hero_copy {
+    padding-bottom: 2.5rem;
   }
   .contact_layout {
     display: grid;
@@ -193,9 +196,18 @@ const details = [
   @media (max-width: 991px) {
     .hero_in {
       grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+    .hero_copy {
+      padding-bottom: 0;
     }
     .hero_steps {
-      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .hero_steps {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .contact_info {

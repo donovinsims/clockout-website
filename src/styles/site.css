@@ -254,6 +254,16 @@ a {
   }
 }
 
+@media (min-width: 992px) {
+  .sec_head {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .sec_head > .sec_body:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---------- type ---------- */
 
 h1,

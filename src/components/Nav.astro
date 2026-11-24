@@ -199,6 +199,10 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
       <div class="tsl-nav_panel" id="tslNavPanel">
         <div>
           <div class="tsl-nav_panel-inner">
+            <a class="tsl-btn" href="/contact">
+              Find my bottleneck
+              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+            </a>
             {groups.map((g) => (
               <>
                 <button type="button" class="tsl-dd_mrow" aria-expanded="false">
@@ -223,10 +227,6 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                 </div>
               </>
             ))}
-            <a class="tsl-btn" href="/contact">
-              Find my bottleneck
-              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-            </a>
           </div>
         </div>
       </div>

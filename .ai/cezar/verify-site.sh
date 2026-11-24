@@ -108,6 +108,41 @@ else
   fail "/services carries id=\"agents\" $agents time(s) (expected 1)"
 fi
 
+# A page's footer must not offer a link back to the page it is already on.
+# In-page anchors, mail and phone links are navigation within the page, not
+# self links, so they are ignored.
+selflinks=$(BASE="$base" node - <<'NODE'
+(async () => {
+  const base = process.env.BASE;
+  const origin = new URL(base).origin;
+  const routes = ['/', '/about', '/services', '/how-it-works', '/contact', '/blog', '/privacy'];
+  const bad = [];
+  for (const route of routes) {
+    const html = await (await fetch(base + route)).text();
+    const start = html.indexOf('<footer');
+    const end = html.indexOf('</footer>');
+    if (start < 0 || end < 0) { bad.push(`${route} has no footer`); continue; }
+    const footer = html.slice(start, end);
+    for (const m of footer.matchAll(/href="([^"]*)"/g)) {
+      const href = m[1];
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
+      const link = new URL(href, base + route);
+      if (link.origin !== origin) continue;
+      if (link.pathname.replace(/\/+$/, '') === route.replace(/\/+$/, '')) {
+        bad.push(`${route} -> ${href}`);
+      }
+    }
+  }
+  if (bad.length) { console.log(bad.join('; ')); process.exit(1); }
+})();
+NODE
+)
+if [ $? -eq 0 ]; then
+  pass "footer has no link to the current page on 7 routes"
+else
+  fail "footer links to the current page: $selflinks"
+fi
+
 # The sitemap must date every note and the blog index.
 curl -sS --max-time 10 -o "$tmp/sitemap" "$base/sitemap.xml" 2>/dev/null
 posts=$(ls src/content/blog/*.md 2>/dev/null | wc -l | tr -d ' ')

@@ -354,7 +354,8 @@ h4 {
   padding-bottom: 4.5rem;
 }
 
-.hero_note {
+/* `.note` further down also sets a margin, so this has to outrank it. */
+.note.hero_note {
   margin: calc(var(--space-2) * -1) 0 0;
 }
 

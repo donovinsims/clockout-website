@@ -2,7 +2,7 @@
 
 > The single current-state record. If another document disagrees about what is
 > live or what remains open, this page wins; the audits and plans keep their own
-> history. Last verified **2026-11-23**.
+> history. Last verified **2026-11-24**.
 
 ## Live now
 
@@ -13,6 +13,7 @@
 - **Legacy URLs:** the old export's 18 `.html` URLs (`/index.html`, `/subpages/*.html`, `/m/index.html`, `/m/subpages/*.html`) redirect to their Astro routes and all return `200`; verified 2026-11-23.
 - **Pricing:** the four offers and three care plans are published at `/pricing` with fixed prices, deposits, timelines, and exclusions; the home, services and how-it-works pricing surfaces read from `src/data/catalog.ts`. Verified 2026-11-24.
 - **Deploy path:** a push to `main` triggers a Vercel production build. Docs-only pushes still rebuild.
+- **Deploy verified 2026-11-24:** `main` at `58fe534` (the section-rhythm, flow and hero-note commits) deployed by Vercel; the commit status reads `Vercel — Deployment has completed` (success) at 19:18 UTC. The live `/_astro/about.ByOA94Ni.css` is byte-identical to the local build of that commit (52,761 bytes, sha256 `b54b29cb…`). The homepage hero and `/pricing` rendered clean at 375 and 1440: no horizontal overflow, the hero fine print sits 24px under the buttons, and the price-to-unit gap is 8px.
 
 Refresh the facts with:
 

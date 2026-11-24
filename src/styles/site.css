@@ -40,7 +40,7 @@
   --space-12: 16rem;    /* 256px */
 
   /* Section rhythm — one fluid scale, no breakpoint jump. */
-  --section-y: clamp(3rem, 2rem + 5vw, 5.5rem);
+  --section-y: clamp(2.5rem, 1.25rem + 4.5vw, 5.5rem);
   --section-y-tight: clamp(2.5rem, 1.5rem + 4vw, 4rem);
 
   /* Type scale — 12/14/16/18/20/24/36/56. Display clamp() headings stay fluid. */

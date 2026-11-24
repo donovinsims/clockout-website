@@ -1,10 +1,13 @@
 // The published commercial catalog. Every page that shows a price reads from
 // here, so the same offer cannot drift between the home page, /services,
 // /how-it-works and /pricing. Figures and terms come from the founder-approved
-// catalog v3.0 (2026-11-23); change them only with a new founder decision.
+// catalog v7 (2026-11-24), which supersedes v3.0; change them only with a new
+// founder decision.
 
 export interface Offer {
   id: string;
+  /** Which pricing group the offer belongs to. */
+  group?: 'ai' | 'website';
   tag: string;
   name: string;
   badge: string;
@@ -29,7 +32,147 @@ export interface Offer {
 
 export const offers: Offer[] = [
   {
+    id: 'blueprint',
+    group: 'ai',
+    tag: 'Assessment',
+    name: 'Business & AI Blueprint',
+    badge: 'Written roadmap',
+    price: '$995',
+    priceNote: 'one time',
+    payment: 'One-time payment',
+    timeline: 'Written deliverable, then a 30-minute walkthrough',
+    availability: 'Standalone · implementation sold separately',
+    headline: 'Know what to fix first — and what it will take.',
+    who: 'Owners who need a prioritized plan before spending on tools, automation, or a build.',
+    outcome:
+      'A written assessment of how the business runs, the bottlenecks worth fixing first, and a roadmap you can act on with or without me.',
+    summary: ['Written assessment and prioritized roadmap', 'Tool, cost, and risk analysis', '30-minute walkthrough'],
+    includes: [
+      'A review of how work moves through the business today',
+      'A prioritized roadmap: what to fix first, and why',
+      'Tool, cost, and risk analysis for each recommended step',
+      'A written deliverable you keep',
+      'A 30-minute walkthrough of the findings',
+      'Implementation sold separately, with no obligation to buy it',
+    ],
+    bonuses: [],
+    owner: [
+      'Access to the people who run the work',
+      'One working session to walk through the business',
+      'Any process notes you already keep',
+    ],
+    assurance:
+      'The deliverable is the written assessment and roadmap. Implementation is sold separately, and nothing further is required to use the plan.',
+    exclusions: [
+      'Implementation, configuration, or tool setup',
+      'Ongoing support or maintenance',
+      'Guaranteed revenue or productivity results',
+    ],
+    note: 'The free audit is a first look. The Blueprint is the deeper written assessment and prioritized plan.',
+    cta: { href: '/contact?service=blueprint', label: 'Ask about the Blueprint' },
+  },
+  {
+    id: 'system-build',
+    group: 'ai',
+    tag: 'Implementation',
+    name: 'Done-for-You System Build',
+    badge: 'Bounded workflow',
+    price: 'From $2,995',
+    priceNote: 'one time',
+    payment: '50% deposit · balance after acceptance, before activation',
+    timeline: 'Subject to verified scope',
+    availability: 'No Blueprint required for clearly scoped projects',
+    headline: 'The fix, built and handed over.',
+    who: 'Businesses with one clearly scoped workflow to implement.',
+    outcome:
+      'One bounded workflow implemented in the tools you already use, tested, with safeguards and a documented handoff.',
+    summary: ['Bounded workflow implementation', 'Testing, safeguards, and handoff', 'No mandatory assessment purchase'],
+    includes: [
+      'One defined business process, mapped current versus improved',
+      'One bounded workflow implementation',
+      'Up to two supported integrations',
+      'Defined human approval points and exception handling',
+      'Testing and a recovery path before go-live',
+      'Documentation and owner training',
+      'Thirty days of in-scope defect correction',
+    ],
+    bonuses: [
+      {
+        name: 'Before-and-After Workflow Blueprint',
+        text: 'The original process and the improved workflow, in plain English.',
+      },
+      {
+        name: 'Exception & Escalation Map',
+        text: 'What happens when information is missing, something errors, or a person needs to decide.',
+      },
+      {
+        name: 'Owner Control Guide',
+        text: 'How to monitor, pause, review, or stop the workflow.',
+      },
+      {
+        name: 'Manual Fallback Procedure',
+        text: 'How to keep the essential process running when the automation is unavailable.',
+      },
+    ],
+    owner: [
+      'Access to the systems involved',
+      'Approval of the exact actions the system may take',
+      'The people who run the process today',
+      'Final acceptance before activation',
+    ],
+    assurance:
+      'No production activation until the approved tests, permissions, and human oversight controls pass. You get the documentation and the manual fallback before go-live.',
+    exclusions: [
+      'Unlimited integrations or unbounded AI agents',
+      'Sensitive-data automation without compliance review',
+      'Guaranteed revenue or productivity results',
+      'Ongoing support beyond a care plan',
+    ],
+    note: 'A Blueprint is not required to start. For a clearly scoped workflow, the build can be quoted directly.',
+    cta: { href: '/contact?service=system-build', label: 'Ask about a build' },
+  },
+  {
+    id: 'concierge',
+    group: 'ai',
+    tag: 'Done with you',
+    name: 'AI Concierge',
+    badge: 'Standalone',
+    price: '$1,000',
+    priceNote: 'per month',
+    payment: 'Monthly',
+    timeline: 'Starts with a kickoff session',
+    availability: 'Standalone · no assessment required',
+    headline: 'One priority at a time, worked on together.',
+    who: 'Owners who want to improve how the business runs, with someone alongside them rather than doing it for them.',
+    outcome:
+      'A shared workspace, two working sessions a month, and one active priority moving forward at a time.',
+    summary: ['Two 45-minute sessions a month', 'One active priority', 'Up to 60 minutes of async support'],
+    includes: [
+      'Two 45-minute working sessions each month',
+      'One active priority at a time',
+      'A shared workspace for notes, decisions, and progress',
+      'Up to 60 minutes of asynchronous support each month',
+      'Done with you: you keep the accounts and the decisions',
+    ],
+    bonuses: [],
+    owner: [
+      'Access to the shared workspace',
+      'The people involved in the active priority',
+      'Decisions on what to try next',
+    ],
+    assurance:
+      'Month to month. No assessment or implementation purchase is required to start, and you keep the work and the accounts.',
+    exclusions: [
+      'Done-for-you implementation',
+      'Unlimited sessions or same-day response',
+      'Guaranteed revenue or productivity results',
+    ],
+    note: 'This is not an AI receptionist and not a maintenance subscription. It is a working partnership on one priority at a time.',
+    cta: { href: '/contact?service=concierge', label: 'Start with the Concierge' },
+  },
+  {
     id: 'web-founding',
+    group: 'website',
     tag: 'Website launch',
     name: 'Founding Website Launch',
     badge: 'First three projects',
@@ -76,12 +219,46 @@ export const offers: Offer[] = [
     assurance:
       'You review the agreed site and its contact path before the final payment. In-scope defects are corrected for thirty days after launch. If a material deliverable cannot be completed, the signed agreement sets out correction, termination, and refund rights.',
     exclusions: ['Ecommerce, booking systems, or CRM integrations', 'More than five pages', 'Unlimited revisions', 'Full SEO campaigns or ranking guarantees', 'Ongoing maintenance'],
-    cta: { href: '/contact', label: 'Start with a free look' },
+    cta: { href: '/contact', label: 'Start with a free audit' },
+  },
+  {
+    id: 'web-five',
+    group: 'website',
+    tag: 'Website launch',
+    name: 'Five-Page Website',
+    badge: 'Five pages',
+    price: '$995',
+    priceNote: 'one time',
+    payment: '50% to start · 50% after acceptance, before launch',
+    timeline: '10 business days after complete onboarding',
+    availability: 'Standalone · no assessment required',
+    headline: 'Five pages that explain the business and make the next step obvious.',
+    who: 'Businesses that need a focused site covering the essentials: services, proof, and one clear inquiry path.',
+    outcome:
+      'A five-page website with the pages customers actually use, written and built around the real business.',
+    summary: ['Five complete pages', 'One primary inquiry path', 'Built and tested before launch'],
+    includes: [
+      'Five complete responsive pages',
+      'A page plan based on your services and how customers choose',
+      'Initial copy drafts based on verified business information',
+      'One primary contact or inquiry form, with click-to-call where it fits',
+      'Foundational technical SEO and a sitemap',
+      'Domain connection, deployment, and browser and mobile checks',
+      'One consolidated revision round',
+      'Thirty days of in-scope defect correction',
+    ],
+    bonuses: [],
+    owner: ['Accurate business information', 'Logo and photos if you have them', 'Access to the accounts we need', 'One organized feedback round', 'Final acceptance before launch'],
+    assurance:
+      'You review the agreed pages and contact path before the final payment. In-scope defects are corrected for thirty days after launch.',
+    exclusions: ['More than five pages', 'Ecommerce, booking systems, or CRM integrations', 'Unlimited revisions', 'Full SEO campaigns or ranking guarantees'],
+    cta: { href: '/contact', label: 'Ask about a five-page site' },
   },
   {
     id: 'web-standard',
+    group: 'website',
     tag: 'Website launch',
-    name: 'Local Business Website Launch',
+    name: 'Business Website',
     badge: 'Ten-page site',
     price: '$1,495',
     priceNote: 'one time',
@@ -94,7 +271,7 @@ export const offers: Offer[] = [
       'A professional, service-focused website that explains what you do clearly, establishes trust, and makes the next step obvious.',
     summary: ['Up to ten pages', 'Service pages that earn their place', 'Analytics and Search Console setup'],
     includes: [
-      'Everything in the Founding Website Launch',
+      'Everything in the Five-Page Website',
       'Up to ten complete pages',
       'A site plan based on your services and how customers choose',
       'Dedicated service pages where they earn their place',
@@ -133,10 +310,11 @@ export const offers: Offer[] = [
       'Unlimited pages or revisions',
     ],
     addons: 'Additional standard page $150. Additional researched service or location page from $225. Custom features or new integrations are quoted separately.',
-    cta: { href: '/contact', label: 'Start with a free look' },
+    cta: { href: '/contact', label: 'Start with a free audit' },
   },
   {
     id: 'opt-sprint',
+    group: 'website',
     tag: 'Existing website',
     name: 'Website Fix Sprint',
     badge: 'Existing sites',
@@ -186,65 +364,6 @@ export const offers: Offer[] = [
     note: 'A working website is usually a sprint, not a rebuild. I only quote a new site when a sprint cannot solve the actual problem.',
     cta: { href: '/contact', label: 'Ask for a website check' },
   },
-  {
-    id: 'auto-core',
-    tag: 'Automation',
-    name: 'One-Process Automation Build',
-    badge: 'Readiness check',
-    price: 'From $2,495',
-    priceNote: 'one time',
-    payment: '50% deposit · balance after acceptance, before activation',
-    timeline: '15–25 business days, subject to verified scope',
-    availability: 'Starts with a readiness check',
-    headline: 'Stop doing the same work twice.',
-    who: 'Businesses losing time to one repetitive process: lead intake, maintenance requests, or an administrative handoff.',
-    outcome:
-      'One defined process, simplified and connected in the tools you already use, with clear steps, sensible safeguards, and a documented handoff.',
-    summary: ['One process, mapped and built', 'Up to two integrations', 'Approval points and logs'],
-    includes: [
-      'One defined business process',
-      'A current-versus-improved process map',
-      'One primary intake source',
-      'Up to two supported integrations',
-      'Up to three core automated actions',
-      'Defined human approval points',
-      'Logging and exception handling',
-      'Basic failure and recovery tests',
-      'Documentation and owner training',
-      'Two in-scope refinements',
-      'Thirty days of in-scope defect correction',
-    ],
-    bonuses: [
-      {
-        name: 'Before-and-After Workflow Blueprint',
-        text: 'The original process and the improved workflow, in plain English.',
-      },
-      {
-        name: 'Exception & Escalation Map',
-        text: 'What happens when information is missing, something errors, or a person needs to decide.',
-      },
-      {
-        name: 'Owner Control Guide',
-        text: 'How to monitor, pause, review, or stop the workflow.',
-      },
-      {
-        name: 'Manual Fallback Procedure',
-        text: 'How to keep the essential process running when the automation is unavailable.',
-      },
-    ],
-    owner: ['Access to the systems involved', 'Approval of the exact actions the system may take', 'The people who run the process today', 'Two refinement rounds and final acceptance'],
-    assurance:
-      'No production activation until the approved tests, permissions, and human oversight controls pass. You get the documentation and the manual fallback before go-live.',
-    exclusions: [
-      'Unlimited integrations or unbounded AI agents',
-      'Sensitive-data automation without compliance review',
-      'Emergency dispatch promises',
-      'Guaranteed revenue or productivity results',
-      'Ongoing support beyond a care plan',
-    ],
-    note: 'Before quoting, I check the APIs, access, testability, privacy requirements, approvals, and a recovery path. A demonstration is not proof of production readiness.',
-    cta: { href: '/contact', label: 'Ask about one process' },
-  },
 ];
 
 export interface CarePlan {
@@ -272,24 +391,11 @@ export const carePlans: CarePlan[] = [
     ],
   },
   {
-    id: 'care-local',
-    name: 'Local Visibility Care',
-    price: '$299',
+    id: 'care-system',
+    name: 'System Care',
+    price: 'From $249',
     unit: 'per month',
-    text: 'Keep essential local business information maintained without checking every detail yourself.',
-    includes: [
-      'A monthly review of one eligible Google Business Profile',
-      'Monitoring of agreed local visibility fundamentals',
-      'One bounded, approved improvement a month',
-      'A concise summary of activity and issues',
-    ],
-  },
-  {
-    id: 'care-auto',
-    name: 'Workflow Care',
-    price: 'From $299',
-    unit: 'per month',
-    text: 'Keep an approved workflow monitored, documented, and manageable.',
+    text: 'Keep an approved system monitored, documented, and manageable.',
     includes: [
       'Monitoring of the contracted workflow',
       'Routine error investigation',
@@ -300,8 +406,12 @@ export const carePlans: CarePlan[] = [
 ];
 
 export const freeReview = {
-  name: 'Free Business Opportunity Review',
-  cta: 'Get a Free Look at Your Business',
+  name: 'Free Business Audit',
+  cta: 'Get a free audit',
   duration: 'About an hour',
   promise: 'A written list of what is slowing the business down and what to fix first. You keep it either way.',
 };
+
+/** The offers the pricing page shows in full; website offers stay grouped. */
+export const aiOffers = offers.filter((offer) => offer.group === 'ai');
+export const websiteOffers = offers.filter((offer) => offer.group === 'website');

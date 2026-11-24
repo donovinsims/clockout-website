@@ -233,8 +233,8 @@ const details = [
   .contact_item {
     display: grid;
     grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 0.875rem;
-    padding-block: 1.25rem;
+    gap: 1rem;
+    padding-block: 1.5rem;
     border-bottom: 1px solid var(--line);
   }
   .contact_item:last-child {
@@ -247,7 +247,7 @@ const details = [
   }
   .contact_item_body {
     display: grid;
-    gap: 0.5rem;
+    gap: 0.625rem;
   }
   .contact_help {
     margin: 0.75rem 0;
@@ -264,7 +264,6 @@ const details = [
   }
   .contact_faq .sec_in {
     border-top: 1px solid var(--line);
-    padding-block: 4rem;
   }
   .contact_form {
     grid-area: form;
@@ -291,7 +290,7 @@ const details = [
     .contact_layout {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: 'form' 'info';
-      gap: 2.5rem;
+      gap: 3rem;
       width: 100%;
       max-width: 47.375rem;
       margin-inline: auto;
@@ -301,9 +300,6 @@ const details = [
     }
     .contact_form {
       max-width: none;
-    }
-    .contact_faq .sec_in {
-      padding-block: 3rem;
     }
   }
 </style>

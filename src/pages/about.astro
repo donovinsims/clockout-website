@@ -95,7 +95,7 @@ const marks = [
   <section class="sec">
     <div class="wrap">
       <p
-        style="margin:0;padding-block:3.6rem;max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em;border-top:1px solid var(--line)"
+        style="margin:0;padding-block:var(--section-y-tight);max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em;border-top:1px solid var(--line)"
       >
         A missed call. A late quote. A job detail only you know. None of those means you’re bad at running a
         business. <span class="dim">They mean the process needs attention. Clockout exists to fix those gaps, so good work doesn’t get lost between steps.</span>
@@ -129,7 +129,7 @@ const marks = [
   </section>
 
   <section class="sec night">
-    <div class="wrap sec_in" style="padding-block:3rem">
+    <div class="wrap sec_in">
       <div class="metrics">
         <div><span class="metric_n">1</span><span class="metric_l">Person doing the work</span></div>
         <div><span class="metric_n" style="color:var(--blue)">815</span><span class="metric_l">Area code · Roscoe, Illinois</span></div>
@@ -280,9 +280,6 @@ const marks = [
     position: relative;
     z-index: 1;
   }
-  .sec_in {
-    padding-block: 3.3rem;
-  }
   .hero_face {
     margin: 0;
     display: flex;
@@ -319,15 +316,6 @@ const marks = [
     text-transform: uppercase;
     color: #f3f3f1;
     font-variation-settings: 'wdth' 87.5;
-  }
-  .row {
-    gap: 2rem;
-  }
-  .cta {
-    padding-block: 4.55rem 5rem;
-  }
-  .sec.night .sec_in {
-    padding-block: 2.1rem;
   }
   .builder_fig {
     margin: 0;
@@ -386,7 +374,7 @@ const marks = [
       gap: 1px;
     }
     .builder_mark {
-      padding: 0.75rem 0.625rem;
+      padding: 1rem 0.875rem;
     }
   }
 </style>

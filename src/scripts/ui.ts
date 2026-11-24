@@ -110,6 +110,16 @@ function nav() {
   drop?.addEventListener('pointerenter', cancelHide);
   drop?.addEventListener('pointerleave', scheduleHide);
 
+  /* Focus can move from a trigger into the drop, and the drop is a sibling of
+     the menu rather than a child. Check both subtrees before closing, or
+     tabbing into a panel would dismiss it. */
+  root.addEventListener('focusout', (e) => {
+    if (!open) return;
+    const next = e.relatedTarget as Node | null;
+    if (next && (dd?.contains(next) || drop?.contains(next))) return;
+    hide();
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (open) {

@@ -453,9 +453,6 @@ a.card:focus-visible {
   transform: translate(-2px, -2px);
   background: #fcfcfa;
 }
-a.card:active {
-  transform: scale(0.99);
-}
 @media (hover: hover) {
   a.card:hover {
     transform: translate(-2px, -2px);
@@ -465,6 +462,11 @@ a.card:active {
   a.card:hover .card_num span:last-child {
     color: var(--action-primary);
   }
+}
+/* Declared after the hover rule so a press wins while the pointer is over
+   the card; the transform transition carries it back down. */
+a.card:active {
+  transform: scale(0.99);
 }
 .card_num {
   font-family: var(--mono);
@@ -1263,9 +1265,6 @@ a.card:active {
 .featured:focus-visible {
   transform: translate(-2px, -2px);
 }
-.featured:active {
-  transform: scale(0.99);
-}
 .see_fix {
   transition: color 0.2s;
 }
@@ -1276,6 +1275,11 @@ a.card:active {
   .featured:hover .see_fix {
     color: var(--action-primary);
   }
+}
+/* Declared after the hover rule so a press wins while the pointer is over
+   the card. The background stays: it paints the grid separators. */
+.featured:active {
+  transform: scale(0.99);
 }
 .featured > div {
   background: var(--paper);

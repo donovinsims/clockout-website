@@ -356,22 +356,28 @@ function stack() {
 
 function copyBlocks() {
   for (const btn of $$<HTMLButtonElement>('[data-copy]')) {
+    const label = btn.textContent ?? 'Copy';
+    let resetTimer = 0;
     btn.addEventListener('click', async () => {
       const block = btn.closest('[data-copy-block]');
       const node = block?.querySelector<HTMLElement>('[data-copy-text]');
       if (!node) return;
-      const label = btn.textContent;
+      let copied = true;
       try {
         await navigator.clipboard.writeText(node.innerText);
       } catch {
+        copied = false;
+        // The write failed, so select the text for a manual copy and report
+        // the failure. Never show a success label for a copy that did not happen.
         const range = document.createRange();
         range.selectNodeContents(node);
         const sel = window.getSelection();
         sel?.removeAllRanges();
         sel?.addRange(range);
       }
-      btn.textContent = 'Copied';
-      window.setTimeout(() => {
+      clearTimeout(resetTimer);
+      btn.textContent = copied ? 'Copied' : 'Copy failed';
+      resetTimer = window.setTimeout(() => {
         btn.textContent = label;
       }, 1600);
     });

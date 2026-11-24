@@ -28,7 +28,7 @@ const uid = Math.random().toString(36).slice(2, 8);
             <span>{item.q}</span>
             <span class="tsl-faq_icon" aria-hidden="true" />
           </button>
-          <div class="tsl-faq_a" id={`faq-${uid}-${i}-a`} hidden={!isOpen}>
+          <div class="tsl-faq_a" id={`faq-${uid}-${i}-a`}>
             <div>
               <p>{item.a}</p>
             </div>

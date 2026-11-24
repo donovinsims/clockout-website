@@ -179,8 +179,6 @@ function faq() {
     btn.addEventListener('click', () => {
       const isOpen = item.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', String(isOpen));
-      const answer = $<HTMLElement>('.tsl-faq_a', item);
-      if (answer) answer.hidden = !isOpen;
     });
   }
 }

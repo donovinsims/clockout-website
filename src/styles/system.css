@@ -157,14 +157,14 @@ a.card:active{transform:scale(.99)}
 .tsl-faq_q{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;padding-block:1.375rem;cursor:pointer;font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:1.125rem;line-height:140%;font-weight:500;letter-spacing:-.01em;color:var(--text-primary)}
 .tsl-faq_q:focus-visible{outline:2px solid var(--action-primary);outline-offset:2px}
 .tsl-faq_icon{width:1.5rem;height:1.5rem;position:relative;display:block;border:1px solid rgba(11,11,13,.22);flex:none}
-.tsl-faq_icon::before,.tsl-faq_icon::after{content:"";position:absolute;left:.375rem;top:50%;width:.75rem;height:1px;background:var(--text-primary);transition:transform .05s,background-color .15s}
+.tsl-faq_icon::before,.tsl-faq_icon::after{content:"";position:absolute;left:.375rem;top:50%;width:.75rem;height:1px;background:var(--text-primary);transition:transform .18s,background-color .15s}
 .tsl-faq_icon::after{transform:rotate(90deg)}
 .tsl-faq_item.is-open .tsl-faq_icon::after{transform:rotate(0)}
 .tsl-faq_item.is-open .tsl-faq_icon::before,.tsl-faq_item.is-open .tsl-faq_icon::after{background:var(--action-primary)}
 @media (hover:hover){.tsl-faq_q:hover .tsl-faq_icon::before,.tsl-faq_q:hover .tsl-faq_icon::after{background:var(--action-primary)}}
-.tsl-faq_a{display:grid}
-.tsl-faq_a[hidden]{display:none}
-.tsl-faq_a > div{overflow:hidden}
+.tsl-faq_a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,.7,.1,1),visibility 0s linear .32s}
+.tsl-faq_item.is-open .tsl-faq_a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .32s cubic-bezier(.2,.7,.1,1),visibility 0s}
+.tsl-faq_a > div{overflow:hidden;min-height:0}
 .tsl-faq_a p{margin:0;padding-bottom:1.5rem;max-width:var(--measure);color:#47474E;font-size:1rem;line-height:150%;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.tsl-faq *{transition-duration:.01ms!important}}
 .tsl-flinks{display:grid;gap:.5rem;align-content:start}

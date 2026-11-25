@@ -1,0 +1,25 @@
+# Website architecture and verification
+
+[Website current state](current-state.md) records the observed revision, release and open work. [ClockoutHQ](https://github.com/donovinsims/clockouthq/blob/main/Clockout%20Context/docs/README.md) owns business strategy, quote authority and operations.
+
+| Area | Source and behavior |
+| --- | --- |
+| Build and routes | [Astro config](../astro.config.mjs) sets static directory output in `dist/`, canonical site `clockout.us`, no trailing slashes and port 4400 for local dev and preview. [Package manifest](../package.json) declares Astro 5 and [lockfile](../package-lock.json) pins 5.18.2 on the reviewed baseline. [`src/pages/`](../src/pages/) generates routes. |
+| Layout and styles | [Base](../src/layouts/Base.astro) renders common metadata and assets. [Navigation](../src/components/Nav.astro), [footer](../src/components/Footer.astro), shared [styles and tokens](../src/styles/) and page-scoped CSS handle layout and interaction. Assets live in [`public/`](../public/). |
+| Offers | [Catalog](../src/data/catalog.ts) owns public price and scope. Home, [services](../src/pages/services.astro), [pricing](../src/pages/pricing.astro) and [how it works](../src/pages/how-it-works.astro) use it. The [Blueprint](../src/pages/services/ai-assessment.astro) and [Concierge](../src/pages/services/ai-concierge.astro) pages have distinct routes and scope. |
+| Blog and discovery | [Content collections](../src/content.config.ts) validate [Markdown posts](../src/content/blog/). The blog route generates article pages. [Sitemap](../src/pages/sitemap.xml.ts) and [RSS](../src/pages/rss.xml.ts) generate their own XML. Base provides canonical and social metadata. The static robots policy links to the sitemap. |
+| Inquiry | [Contact](../src/pages/contact.astro) embeds Tally with a standalone fallback and copies the `service` query into the iframe URL. A matching provider hidden field is required to store attribution. Inquiry receipt, delivery and qualification are different events. |
+| Newsletter and analytics | [UI script](../src/scripts/ui.ts) posts newsletter requests to a Cloudflare Worker. [Analytics](../src/scripts/analytics.ts) requires `PUBLIC_GA4_ID` and validates Tally origin and form ID for its submit event. Follow the [consent and event policy](cro/measurement.md). |
+| Hosting | [Vercel configuration](../vercel.json) supplies clean URLs and legacy redirects. The production project name reflects the Framer era. Its active site uses Astro. Root HTML, export assets and `serve.js` remain available for reference. |
+
+## Verify the website
+
+Run `npm ci` and `npm run build` from a clean worktree. Run `node scripts/check-catalog.mjs dist` to detect price and prerequisite drift. Use `npm run preview` and `node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro` to identify the built artifact.
+
+The [full gate](../.ai/cezar/verify-site.sh) builds, previews, and checks routes, catalog, footer links, sitemap, RSS, CSS and missing-route handling. See the [tracked Bash failure](current-state.md#open-follow-up-shell-verification-gate). For visible changes, check the relevant journeys in a browser and record tested widths. A successful deployment alone establishes neither parity nor funnel delivery.
+
+## Agent tooling
+
+The clean clone has the [tracked Superpowers mirror](../.ai/cezar/skills/superpowers/) and [53 pinned marketing skills](../.agents/skills/README.md). The owner’s larger installed library, `.claude/`, `node_modules/` and `dist/` have separate local or generated lifecycles. Restore only required tools.
+
+Optional cezar execution requires an installed runner and an authorized provider. The [fix-and-verify workflow](../.ai/cezar/workflows/fix-and-verify.yaml) uses the full gate. A parallel runner needs a separate branch and worktree per task. Historical OpenCode launch, review-package and skill visibility procedures are available in the [previous agent instructions](https://github.com/donovinsims/clockout-website/blob/d9dfabec937de329d00189cd4778fc426dc75968/AGENTS.md). Use [curation](../scripts/curate-skills.mjs) and [project overlays](../scripts/apply-skill-overrides.mjs) only when the task changes the installed skill surface.

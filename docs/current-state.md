@@ -1,5 +1,21 @@
 # Current state
 
+## Workspace and release update — 2026-11-25
+
+[The workspace handoff](workspace-handoff.md) records the completed separation
+from HQ, the rename/consolidation sequence, active SEO routing and recovery.
+GitHub main at this inspection is `c0abd2c`, merged PR #16: catalog v7 and the
+AI Assessment/AI Concierge pages supersede the earlier pricing narrative below.
+Production was observed READY at `dpl_6VefZYt2JRsU62KRUNNqT5SLMEZ9`.
+The local consolidation build passed (29 pages); the full shell gate failed and
+browser parity remains unverified. These are separate checks.
+
+The remaining release/UI observations below were last verified on their stated
+dates. In particular, the earlier `36063a4` deployment and older catalog references
+are historical, not the latest release. Do not infer that old open items or
+provider states were freshly tested by this documentation update.
+
+
 > The single current-state record. If another document disagrees about what is
 > live or what remains open, this page wins; the audits and plans keep their own
 > history. Last verified **2026-11-24**.

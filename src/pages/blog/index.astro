@@ -17,17 +17,9 @@ const posts = (await getCollection('blog'))
 const [featured, ...rest] = posts;
 const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
 
-// Build groups of CONSECUTIVE posts by month/year
-const groups: { label: string; posts: typeof rest }[] = [];
-for (const post of rest) {
-  const label = new Date(post.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-  const last = groups[groups.length - 1];
-  if (last && last.label === label) {
-    last.posts.push(post);
-  } else {
-    groups.push({ label, posts: [post] });
-  }
-}
+// Keep newest-first order within each category.
+const categories = [...new Set(rest.map((post) => post.category))];
+const categoryId = (category: string) => `topic-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 const latest = new Date(posts[0].date);
 const updated = latest.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -82,18 +74,23 @@ const catKind = (category: string): GlyphKind =>
     </a>
 
     <h2 class="notes_title" id="all-notes" style="scroll-margin-top:calc(var(--nav-h) + 1.5rem)">All notes</h2>
+    <nav class="note_topics" aria-label="Browse by topic">
+      {categories.map((category) => (
+        <a class="tsl-tap" href={`#${categoryId(category)}`}>{category}</a>
+      ))}
+    </nav>
     <div class="notes">
-      {groups.map((group) => (
-        <div class="notes_group">
-          <p class="notes_month">{group.label}</p>
-          {group.posts.map((post) => (
+      {categories.map((category) => (
+        <section class="notes_group" aria-labelledby={categoryId(category)}>
+          <h3 class="notes_month" id={categoryId(category)}>{category}</h3>
+          {rest.filter((post) => post.category === category).map((post) => (
             <a class="note_row" href={`/blog/${slugOf(post)}`}>
               <span class="note_meta"><span class="cat">{post.category}</span><span>{post.readTime} min read</span></span>
-              <h3 class="note_title">{post.title}</h3>
+              <h4 class="note_title">{post.title}</h4>
               <p class="note_deck">{post.description}</p>
             </a>
           ))}
-        </div>
+        </section>
       ))}
     </div>
 
@@ -144,4 +141,11 @@ const catKind = (category: string): GlyphKind =>
       display: none;
     }
   }
+</style>
+
+
+<style>
+  .note_topics { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: 1rem; }
+  .note_topics a { color: var(--action-primary); }
+  .notes_month { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
 </style>

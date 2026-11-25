@@ -1,0 +1,18 @@
+---
+interface Props {
+  headings: { slug: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+---
+
+<ul class="tsl-toc_list">
+  {headings.map((heading, i) => (
+    <li>
+      <a class="tsl-toc_link" href={`#${heading.slug}`}>
+        <span class="tsl-toc_n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span>{heading.text}</span>
+      </a>
+    </li>
+  ))}
+</ul>

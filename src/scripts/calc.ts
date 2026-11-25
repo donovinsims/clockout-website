@@ -37,9 +37,30 @@ export function mountCalc() {
       return Number.isFinite(n) ? n : 0;
     };
 
-    const render = () => {
+    const feedback = root.hasAttribute('data-calc-feedback');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let emphasis: Animation | undefined;
+
+    const render = (event?: Event) => {
+      if (feedback && [a, b].some((input) => !input.value || !input.validity.valid)) {
+        emphasis?.cancel();
+        if (out.textContent !== 'Enter valid values') out.textContent = 'Enter valid values';
+        out.classList.add('is-empty');
+        return;
+      }
       const gross = weeklyToMonthly(read(a), read(b));
-      out.textContent = money(gross);
+      const result = money(gross);
+      if (out.textContent !== result) {
+        out.textContent = result;
+        emphasis?.cancel();
+        if (feedback && event && !reducedMotion.matches && out.animate) {
+          emphasis = out.animate(
+            [{ color: 'var(--action-primary)' }, { color: 'var(--text-primary)' }],
+            { duration: 150, easing: 'ease-out' }
+          );
+        }
+      }
+      out.classList.remove('is-empty');
       if (net) {
         const spend = cost ? read(cost) : 0;
         const value = monthlyNet(gross, spend);

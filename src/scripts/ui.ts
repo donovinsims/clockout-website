@@ -321,6 +321,7 @@ function inspector() {
   if (!root) return;
   const rows = $$<HTMLButtonElement>('[data-trace-row]', root);
   const title = $<HTMLElement>('[data-trace-title]', root);
+  const detail = $<HTMLElement>('#trace-detail', root);
   const owner = $<HTMLElement>('[data-trace-owner]', root);
   const ms = $<HTMLElement>('[data-trace-ms]', root);
   const what = $<HTMLElement>('[data-trace-what]', root);
@@ -331,6 +332,8 @@ function inspector() {
       const on = r === row;
       r.classList.toggle('is-active', on);
       r.setAttribute('aria-pressed', String(on));
+      const cue = $<HTMLElement>('[data-trace-cue]', r);
+      if (cue) cue.hidden = !on || !detail || detail.getBoundingClientRect().top < window.innerHeight;
     }
     title.textContent = row.dataset.h || '';
     if (owner) owner.textContent = row.dataset.owner || '';
@@ -440,7 +443,7 @@ function tableScroll() {
     box.setAttribute('aria-label', 'Table, scrolls sideways');
     cue.className = 'table_cue';
     cue.setAttribute('aria-hidden', 'true');
-    cue.textContent = 'Scroll →';
+    cue.textContent = 'Scroll table sideways →';
     table.replaceWith(wrap);
     box.append(table);
     wrap.append(cue, box);

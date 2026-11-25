@@ -225,7 +225,7 @@ const faqs = [
       <div class="sec_head">
         <div class="sec_aside"><p class="tsl-mono" style="margin:0">Pick one</p></div>
         <div class="sec_body">
-          <h2 class="h2">Five ways to remove <span class="dim">the next bottleneck.</span></h2>
+          <h2 class="h2">Four ways to remove <span class="dim">the next bottleneck.</span></h2>
         </div>
       </div>
 
@@ -238,7 +238,7 @@ const faqs = [
                 <h3 class="h3">{w.h}</h3>
                 <p class="body">{w.p}</p>
                 <p style="margin:0;text-align:right">
-                  <a class="tsl-mono tsl-tap" href="/contact#form" style="color:var(--blue);text-decoration:none">Start with this →</a>
+                  <a class="tsl-mono tsl-tap" href="/contact#form" aria-label={`Start with this: ${w.h}`} style="color:var(--blue);text-decoration:none">Start with this →</a>
                 </p>
               </div>
               <span class="row_glyph"><CategoryGlyph kind={wayGlyph[i]} size={56} /></span>
@@ -350,17 +350,18 @@ const faqs = [
           <div class="tsl-in_head"><span>Step</span><span>Where it is</span><span>Time</span></div>
           {
             trace.map((row, i) => (
-              <button type="button" data-trace-row data-h={row.h} data-owner={row.owner} data-ms={row.ms} data-what={row.what} data-tag={row.tag} aria-pressed={i === 0 ? 'true' : 'false'} class:list={['tsl-in_row', i === 0 && 'is-active']}>
+              <button type="button" data-trace-row data-h={row.h} data-owner={row.owner} data-ms={row.ms} data-what={row.what} data-tag={row.tag} aria-controls="trace-detail" aria-pressed={i === 0 ? 'true' : 'false'} class:list={['tsl-in_row', i === 0 && 'is-active']}>
                 <span class="tsl-in_name"><span class="tsl-in_tag">{row.tag}</span><span>{row.h}</span></span>
                 <span class="tsl-in_track"><span class="tsl-in_seg" style={`width:${row.w}%`} /></span>
                 <span class="tsl-in_ms">{row.ms}</span>
+                <span class="tsl-in_cue" data-trace-cue hidden>Updated below</span>
               </button>
             ))
           }
           <div class="tsl-in_axis"><span>IN</span><span>WORKING</span><span>DONE</span></div>
           <div class="tsl-in_axis" style="border-top:1px solid var(--line);color:var(--ink2)"><span>Total</span><span>6 min · inquiry to booked</span></div>
         </div>
-        <div class="tsl-in_detail">
+        <div class="tsl-in_detail" id="trace-detail" aria-live="polite" aria-atomic="true">
           <span class="tsl-in_label">Selected step</span>
           <h3 class="tsl-in_title" data-trace-title>{trace[0].h}</h3>
           <div class="tsl-in_meta">

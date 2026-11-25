@@ -2,6 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
+import { offers } from '../data/catalog';
+
+const inquiryOffers = Object.fromEntries(
+  offers.filter((offer) => offer.cta.href.includes('?service=')).map((offer) => [offer.id, offer.name])
+);
 
 const faqs = [
   {
@@ -48,6 +53,7 @@ const details = [
       <div class="hero_in">
         <div class="hero_copy">
           <p class="tsl-mono" style="color:var(--muted)">Free look</p>
+          <p class="tsl-mono inquiry_offer" data-inquiry-offer hidden></p>
           <h1 class="h1">Tell me what’s slipping. <span class="dim">Get the list in writing.</span></h1>
           <p class="lead">
             You don’t need a project brief. Tell me about the missed call, late quote, or task you’re still
@@ -104,6 +110,7 @@ const details = [
         </div>
 
         <div class="contact_form">
+          <p class="body inquiry_offer" data-inquiry-offer hidden></p>
           <div class="tally" data-tally>
             <iframe
               src="https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
@@ -115,20 +122,8 @@ const details = [
               loading="lazy"
             ></iframe>
           </div>
-          <script is:inline>
-            /* Pass a service name from the URL into the embedded form. Tally only
-               uses it when the form has a hidden field with that key. */
-            (() => {
-              const service = new URLSearchParams(location.search).get('service');
-              if (!service) return;
-              const frame = document.querySelector('.tally iframe');
-              if (frame && !frame.src.includes('service=')) {
-                frame.src = frame.src + '&service=' + encodeURIComponent(service.slice(0, 40));
-              }
-            })();
-          </script>
           <p class="contact_help">
-            Trouble with the form? <a href="https://tally.so/r/e5QDAO">Open it on Tally</a>,
+            Trouble with the form? <a href="https://tally.so/r/e5QDAO" data-tally-fallback>Open it on Tally</a>,
             <a href="tel:+16087131651">call or text (608) 713-1651</a>, or
             <a href="mailto:donovin@clockout.us">email donovin@clockout.us</a>.
           </p>
@@ -137,6 +132,25 @@ const details = [
     </div>
   </section>
 
+  <script is:inline define:vars={{ inquiryOffers }}>
+    (() => {
+      const service = new URLSearchParams(location.search).get('service');
+      if (!service || !Object.hasOwn(inquiryOffers, service)) return;
+      for (const label of document.querySelectorAll('[data-inquiry-offer]')) {
+        label.textContent = 'Inquiry about ' + inquiryOffers[service];
+        label.hidden = false;
+      }
+      const frame = document.querySelector('[data-tally] iframe');
+      const fallback = document.querySelector('[data-tally-fallback]');
+      for (const element of [frame, fallback]) {
+        if (!element) continue;
+        const url = new URL(element instanceof HTMLIFrameElement ? element.src : element.href);
+        url.searchParams.set('service', service);
+        if (element instanceof HTMLIFrameElement) element.src = url.href;
+        else element.href = url.href;
+      }
+    })();
+  </script>
   <!-- Tally measures the form and keeps the iframe height in sync. The src above
        is eager on purpose: a data-tally-src iframe waits on Tally's lazy observer. -->
   <script is:inline async src="https://tally.so/widgets/embed.js"></script>
@@ -154,6 +168,15 @@ const details = [
 </Base>
 
 <style>
+  /* Keep the form jump stable while the embedded form measures its height. */
+  :global(html:has(.contact_form)) {
+    scroll-behavior: auto;
+    overflow-anchor: none;
+  }
+
+  .inquiry_offer { color: var(--blue); margin: 0 0 .75rem; }
+  #form { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+
   /* The shared 34.5rem measure is tuned for short hero lines. This headline is
      two sentences, so let it use the 46rem copy column and keep each sentence
      on its own line. */

@@ -64,7 +64,7 @@ const marks = [
 >
   <section class="hero">
     <div class="wrap">
-      <div class="hero_in">
+      <div class="hero_in about_hero">
         <div class="hero_copy" style="padding-bottom:3rem">
           <p class="tsl-mono" style="color:var(--muted)">About</p>
           <h1 class="h1">Work directly with <span class="dim">the person who builds your fix.</span></h1>
@@ -74,10 +74,17 @@ const marks = [
             work directly with me.
           </p>
           <div class="btn_row">
-            <Btn href="/services" variant="secondary" arrow>See the services</Btn>
-            <Btn href="/contact">Find my bottleneck</Btn>
+            <Btn href="/contact" arrow>Find my bottleneck</Btn>
+            <Btn href="/services" variant="secondary">See the services</Btn>
           </div>
         </div>
+        <figure class="builder_fig">
+          <img src="/img/founder-photo.jpg" alt="Donovin Sims, founder of Clockout" width="560" height="560" />
+          <figcaption>
+            Hononegah, NIU baseball, county highway work before the tech jobs — the same ground I work in
+            now.
+          </figcaption>
+        </figure>
       </div>
 
       <dl class="facts" style="margin-top:1rem">
@@ -124,16 +131,6 @@ const marks = [
     </div>
   </section>
 
-  <section class="sec night">
-    <div class="wrap sec_in">
-      <div class="metrics">
-        <div><span class="metric_n">1</span><span class="metric_l">Person doing the work</span></div>
-        <div><span class="metric_n" style="color:var(--blue)">815</span><span class="metric_l">Area code · Roscoe, Illinois</span></div>
-        <div><span class="metric_n">3</span><span class="metric_l">Steps in every job</span><span class="metric_s">Audit · Optimize · Automate</span></div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec">
     <div class="wrap sec_in">
       <div class="sec_tab"><span>02 · Background</span></div>
@@ -165,36 +162,25 @@ const marks = [
         <div class="sec_body">
           <h2 class="h2">Meet your builder. <span class="dim">Not an account manager.</span></h2>
           <p class="lead">
-            No rotating team and no mystery about who’s doing the work. Here’s the background of the person
-            you’ll actually work with.
+            Bring questions directly to me from the first call through handoff.
+            We’ll agree on what to test together and what your team needs to run the fix.
           </p>
         </div>
       </div>
 
-      <div class="builder">
-        <figure class="builder_fig">
-          <img src="/img/founder-photo.jpg" alt="Donovin Sims, founder of Clockout" width="560" height="560" loading="lazy" />
-          <figcaption>
-            Hononegah, NIU baseball, county highway work before the tech jobs — the same ground I work in
-            now.
-          </figcaption>
-        </figure>
-        <div class="builder_side">
-          <div class="builder_marks">
-            {
-              marks.map((m) => (
-                <div class="builder_mark">
-                  <span class="builder_label">{m.label}</span>
-                  <span class="builder_sub">{m.sub}</span>
-                </div>
-              ))
-            }
-          </div>
-          <p style="margin:1.5rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Start with a free look →</a>
-          </p>
-        </div>
+      <div class="builder_marks">
+        {
+          marks.map((m) => (
+            <div class="builder_mark">
+              <span class="builder_label">{m.label}</span>
+              <span class="builder_sub">{m.sub}</span>
+            </div>
+          ))
+        }
       </div>
+      <p style="margin:1.5rem 0 0">
+        <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Start with a free look →</a>
+      </p>
     </div>
   </section>
 
@@ -262,14 +248,11 @@ const marks = [
       display: block;
     }
   }
-  .builder {
+  .about_hero {
     display: grid;
-    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-    gap: 3rem;
-    align-items: stretch;
-  }
-  .builder_marks {
-    height: 100%;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
   }
   .builder_mark:first-child {
     box-shadow: 3px 3px 0 var(--action-primary);
@@ -305,14 +288,6 @@ const marks = [
       display: inline;
     }
   }
-  .metric_s {
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #f3f3f1;
-    font-variation-settings: 'wdth' 87.5;
-  }
   .builder_fig {
     margin: 0;
     display: flex;
@@ -322,9 +297,8 @@ const marks = [
   }
   .builder_fig img {
     width: 100%;
-    flex: 1;
-    min-height: 22rem;
-    height: 100%;
+    max-width: 22rem;
+    height: auto;
     object-fit: cover;
     border: 1px solid var(--line);
     filter: grayscale(1) contrast(1.02);
@@ -360,7 +334,7 @@ const marks = [
     color: var(--muted);
   }
   @media (max-width: 991px) {
-    .builder {
+    .about_hero {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.5rem;
     }

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T22:00:06Z",
+  "title": "Design System: Clockout",
+  "extensions": {
+    "colorMeta": {
+      "action-primary": {
+        "role": "primary",
+        "displayName": "Clockout blue",
+        "canonical": "hsl(234 100% 56.5%)",
+        "tonalRamp": [
+          "hsl(235 82% 42.2%)",
+          "hsl(234 100% 50%)",
+          "hsl(234 100% 56.5%)",
+          "hsl(234 100% 62%)",
+          "hsl(234 100% 67%)"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "hsl(240 8% 5%)",
+        "tonalRamp": [
+          "hsl(240 8% 5%)",
+          "hsl(240 4.7% 29.2%)",
+          "hsl(240 6.5% 39.4%)",
+          "hsl(240 4.2% 41.8%)",
+          "hsl(240 4% 42.5%)",
+          "hsl(240 6.8% 85.7%)",
+          "hsl(228 20% 95.1%)",
+          "hsl(60 9.1% 95.7%)",
+          "hsl(0 0% 100%)"
+        ]
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-2",
+        "value": "0 6px 16px rgba(11, 11, 13, 0.08), 0 2px 4px rgba(11, 11, 13, 0.05)",
+        "purpose": "Dropdown elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-depth",
+        "value": "150ms cubic-bezier(.2,.7,.1,1)",
+        "purpose": "Tactile button depth."
+      },
+      {
+        "name": "calculator-result",
+        "value": "150ms ease-out",
+        "purpose": "Acknowledges a valid change after the result updates."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "offer-index-single-column",
+        "value": "767px"
+      },
+      {
+        "name": "desktop-section-grid",
+        "value": "992px"
+      },
+      {
+        "name": "desktop-article-contents",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "description": "Blue primary action with a dimensional edge.",
+      "refersTo": "button-primary",
+      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-btn\">Find my bottleneck</button></div>",
+      "css": ".ds-preview{--action-active:hsl(235 82% 42.2%);--action-primary:hsl(234 100% 56.5%);--bg-primary:hsl(0 0% 100%);--text-base:1rem;--text-primary:hsl(240 8% 5%);padding:8px;}.ds-btn{--d:6px;--face:var(--action-primary);--fg:#FFFFFF;--side:var(--action-active);--side-2:var(--action-active);--edge:var(--text-primary);\n  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.75rem;padding-inline:1.125rem;margin:0 6px 6px 0;box-sizing:border-box;\n  font-family:\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", sans-serif;font-size:var(--text-base);line-height:100%;font-weight:500;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;\n  background:var(--face);color:var(--fg);border:1px solid var(--edge);border-radius:0;cursor:pointer;\n  transform:translate(calc(6px - var(--d)),calc(6px - var(--d)));transition:--d .15s cubic-bezier(.2,.7,.1,1),background-color .2s,color .2s,transform .15s}.ds-btn::before,.ds-btn::after{content:\"\";position:absolute;border:1px solid var(--edge);pointer-events:none;box-sizing:border-box}.ds-btn::before{top:-1px;left:calc(100% + 1px);width:calc(var(--d) + 1px);height:calc(100% + 2px);background:var(--side-2);border-left:0;transform-origin:0 0;transform:skewY(45deg)}.ds-btn::after{left:-1px;top:calc(100% + 1px);width:calc(100% + 2px);height:calc(var(--d) + 1px);background:var(--side);border-top:0;transform-origin:0 0;transform:skewX(45deg)}.ds-btn:active{--d:0px;transform:translate(calc(6px - var(--d)),calc(6px - var(--d))) scale(.98)}.ds-btn:focus-visible{outline:2px solid var(--action-primary);outline-offset:3px}.ds-btn.is-secondary{--face:var(--bg-primary);--fg:var(--text-primary);--side:#F0F0EE;--side-2:#DFDFDB}@media (hover:hover){.ds-btn:hover{--d:8px}}@media (prefers-reduced-motion:reduce){.ds-btn{transition:none}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "description": "White face with the same depth and press feedback.",
+      "refersTo": "button-secondary",
+      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-btn is-secondary\">See the process</button></div>",
+      "css": ".ds-preview{--action-active:hsl(235 82% 42.2%);--action-primary:hsl(234 100% 56.5%);--bg-primary:hsl(0 0% 100%);--text-base:1rem;--text-primary:hsl(240 8% 5%);padding:8px;}.ds-btn{--d:6px;--face:var(--action-primary);--fg:#FFFFFF;--side:var(--action-active);--side-2:var(--action-active);--edge:var(--text-primary);\n  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.75rem;padding-inline:1.125rem;margin:0 6px 6px 0;box-sizing:border-box;\n  font-family:\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", sans-serif;font-size:var(--text-base);line-height:100%;font-weight:500;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;\n  background:var(--face);color:var(--fg);border:1px solid var(--edge);border-radius:0;cursor:pointer;\n  transform:translate(calc(6px - var(--d)),calc(6px - var(--d)));transition:--d .15s cubic-bezier(.2,.7,.1,1),background-color .2s,color .2s,transform .15s}.ds-btn::before,.ds-btn::after{content:\"\";position:absolute;border:1px solid var(--edge);pointer-events:none;box-sizing:border-box}.ds-btn::before{top:-1px;left:calc(100% + 1px);width:calc(var(--d) + 1px);height:calc(100% + 2px);background:var(--side-2);border-left:0;transform-origin:0 0;transform:skewY(45deg)}.ds-btn::after{left:-1px;top:calc(100% + 1px);width:calc(100% + 2px);height:calc(var(--d) + 1px);background:var(--side);border-top:0;transform-origin:0 0;transform:skewX(45deg)}.ds-btn:active{--d:0px;transform:translate(calc(6px - var(--d)),calc(6px - var(--d))) scale(.98)}.ds-btn:focus-visible{outline:2px solid var(--action-primary);outline-offset:3px}.ds-btn.is-secondary{--face:var(--bg-primary);--fg:var(--text-primary);--side:#F0F0EE;--side-2:#DFDFDB}@media (hover:hover){.ds-btn:hover{--d:8px}}@media (prefers-reduced-motion:reduce){.ds-btn{transition:none}}"
+    },
+    {
+      "name": "Calculator field",
+      "kind": "input",
+      "description": "Visible label and focus outline for a number input.",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-calc-field\"><label for=\"ds-jobs\">Missed jobs a week</label><input id=\"ds-jobs\" type=\"number\" min=\"0\" value=\"1\"></div></div>",
+      "css": ".ds-preview{--blue:hsl(234 100% 56.5%);--faint:hsl(240 4% 42.5%);--ink:hsl(240 8% 5%);--line2:rgba(11, 11, 13, 0.22);--mono:'Martian Mono', ui-monospace, 'SF Mono', Menlo, monospace;--paper:hsl(0 0% 100%);--serif:'Fraunces', 'Iowan Old Style', 'Times New Roman', serif;--text-xs:0.75rem;padding:8px;}.ds-calc-field {\n  background: var(--paper);\n  padding: 1.25rem;\n  display: grid;\n  gap: 0.5rem;\n}.ds-calc-field label {\n  font-family: var(--mono);\n  font-size: var(--text-xs);\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n  color: var(--faint);\n  font-variation-settings: 'wdth' 87.5;\n}.ds-calc-field input {\n  width: 100%;\n  min-width: 0;\n  height: 2.75rem;\n  padding: 0.5rem 0.75rem;\n  font-family: var(--serif);\n  font-size: 1.5rem;\n  font-variant-numeric: tabular-nums;\n  color: var(--ink);\n  background: #fff;\n  border: 1px solid var(--line2);\n  border-radius: 0;\n}.ds-calc-field input:focus {\n  outline: 2px solid var(--blue);\n  outline-offset: 1px;\n}"
+    },
+    {
+      "name": "Section label",
+      "kind": "chip",
+      "description": "Compact mono label for a section or supporting metadata.",
+      "html": "<div class=\"ds-preview\"><span class=\"ds-mono\">Where it leaks</span></div>",
+      "css": ".ds-preview{--text-xs:0.75rem;padding:8px;}.ds-mono{font-family:\"Martian Mono\", ui-monospace, \"SF Mono\", Menlo, monospace;font-size:var(--text-xs);line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:\"wdth\" 87.5;font-weight:400;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Navigation trigger",
+      "kind": "nav",
+      "description": "Quiet navigation with a visible focus outline.",
+      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-nav-item\">Services</button></div>",
+      "css": ".ds-preview{--action-primary:hsl(234 100% 56.5%);padding:8px;}.ds-nav-item{position:relative;z-index:1;display:flex;align-items:center;gap:.375rem;height:2.75rem;padding:0 .75rem;margin:0;background:none;border:0;\n  font-family:\"Inter Tight\", system-ui, -apple-system, \"Segoe UI\", sans-serif;font-size:.875rem;line-height:100%;font-weight:500;color:#47474E;cursor:pointer;transition:color .2s}.ds-nav-item:focus-visible{outline:2px solid var(--action-primary);outline-offset:2px}@media (hover:hover){.ds-nav-item:hover{color:var(--action-primary)}}"
+    },
+    {
+      "name": "Service example card",
+      "kind": "card",
+      "description": "Square bordered card with a serif title.",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-card\"><h3 class=\"ds-title\">Calls you can’t answer</h3><p class=\"ds-body\">Give every inquiry a place to land.</p></div></div>",
+      "css": ".ds-preview{--ink:hsl(240 8% 5%);--ink2:hsl(240 4.7% 29.2%);--paper:hsl(0 0% 100%);--sans:'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;--serif:'Fraunces', 'Iowan Old Style', 'Times New Roman', serif;padding:8px;}.ds-card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  padding: 1.75rem 1.5rem 2rem;\n  background: var(--paper);\n}.ds-title {\n  font-size: clamp(1.25rem, 1.7vw, 1.5rem);\n  line-height: 1.25;\n}.ds-body {\n  margin: 0;\n  font-size: 1rem;\n  line-height: 1.55;\n  color: var(--ink2);\n  text-wrap: pretty;\n}.ds-title{margin:0;font-family:var(--serif);font-weight:360;letter-spacing:-.02em;color:var(--ink)}.ds-body{font-family:var(--sans)}"
+    }
+  ],
+  "narrative": {
+    "overview": "Clockout uses editorial headings, an ink-on-paper palette, and blue dimensional buttons. The type hierarchy carries the story. Familiar service-business examples, a founder portrait, and a working demo give readers concrete details to evaluate.",
+    "dos": [
+      "Do keep section copy readable and one main action easy to spot.",
+      "Do keep keyboard focus visible and honor reduced-motion settings.",
+      "Do use motion to acknowledge an interaction."
+    ]
+  }
+}

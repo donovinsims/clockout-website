@@ -144,7 +144,7 @@ The audit follows jobs through records, not people through a shift. It compares 
 
 **The next move:** Pick the one route that frustrates you most, pull three jobs from last month, and write down the time each handoff happened, using only the records you already have. The longest gap you find is your starting point, and it costs nothing to find it today.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+Want a second set of eyes on that handoff? [Start with the free look](/contact).
 
 Trace one real process with me, from first request to finished work. Keep the bottlenecks and the fix-first order in writing.
 

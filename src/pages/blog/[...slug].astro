@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArticleContents from '../../components/ArticleContents.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -39,16 +40,7 @@ const iso = new Date(date).toISOString().slice(0, 10);
             toc.length >= 3 && (
               <nav class="tsl-toc" data-toc aria-label="On this page">
                 <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">On this page</p>
-                <ul class="tsl-toc_list">
-                  {toc.map((h, i) => (
-                    <li>
-                      <a class="tsl-toc_link" href={`#${h.slug}`}>
-                        <span class="tsl-toc_n">{String(i + 1).padStart(2, '0')}</span>
-                        <span>{h.text}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <ArticleContents headings={toc} />
               </nav>
             )
           }
@@ -71,6 +63,15 @@ const iso = new Date(date).toISOString().slice(0, 10);
             <h1 class="h1">{title}</h1>
             <p class="lead" style="max-width:var(--measure)">{description}</p>
           </header>
+
+          {toc.length >= 3 && (
+            <details class="article_contents">
+              <summary>On this page</summary>
+              <nav class="tsl-toc" aria-label="On this page">
+                <ArticleContents headings={toc} />
+              </nav>
+            </details>
+          )}
 
           <div class="prose">
             <Content />
@@ -123,6 +124,24 @@ const iso = new Date(date).toISOString().slice(0, 10);
 </Base>
 
 <style>
+  .article_contents { display: none; }
+  @media (max-width: 1099px) {
+    .article_contents {
+      display: block;
+      margin-bottom: 1.5rem;
+      border-block: 1px solid var(--line);
+    }
+    .article_contents summary {
+      padding-block: .75rem;
+      color: var(--action-primary);
+      cursor: pointer;
+    }
+    .article_contents summary:focus-visible {
+      outline: 2px solid var(--action-primary);
+      outline-offset: 2px;
+    }
+  }
+
   .article_head .tsl-mono {
     font-size: 0.75rem;
   }

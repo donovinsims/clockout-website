@@ -26,8 +26,6 @@ Finally, set up a reply you’ve approved in advance for when you can’t respon
 
 ## Start by testing your own contact form
 
-[Ask me to check the path from inquiry to reply with you.](/contact)
-
 You don’t need a software project to find the first gap. Test one contact route today and follow the message to its next step. If nobody owns it, start there. Want help checking the rest? Ask for a free look on the [contact page](/contact) and keep the written bottleneck list.
 
 Find who sees each inquiry and who owns the reply. Keep a written list of the gaps to fix first.

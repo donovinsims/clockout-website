@@ -138,7 +138,7 @@ Stop when the customer books, declines, replies and a person takes over, asks yo
 
 **The next move:** Open last week's inquiries and, for ten of them, write down the owner, the time of the first staff action, and how the request ended. Any inquiry where you cannot fill in all three is a gap in intake, ownership, or closing, and you can fix it this week with a rule change rather than a purchase.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+Want help finding where inquiries stall? [Start with the free look](/contact).
 
 Find who sees each new inquiry and how fast the reply goes out. Keep a written list of the gaps to fix first.
 

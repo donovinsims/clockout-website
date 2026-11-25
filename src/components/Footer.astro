@@ -20,14 +20,12 @@ const cells = [
     links: [
       { href: '/services', text: 'Services' },
       { href: '/pricing', text: 'Pricing' },
-      { href: '/how-it-works', text: 'Working together' },
       { href: '/blog', text: 'Blog' },
     ],
   },
   {
     label: 'Start',
     links: [
-      { href: '/contact', text: 'Free look' },
       { href: '/services/ai-assessment', text: 'AI Assessment' },
       { href: '/services/ai-concierge', text: 'AI Concierge' },
       { href: '/how-it-works', text: 'How it works' },
@@ -37,15 +35,13 @@ const cells = [
     label: 'Company',
     links: [
       { href: '/about', text: 'About' },
-      { href: '/contact', text: 'Contact' },
       { href: '/privacy', text: 'Privacy' },
     ],
   },
   {
     label: 'Start here',
     links: [
-      { href: '/contact', text: 'Find my bottleneck' },
-      { href: '/how-it-works', text: 'See the process' },
+      ...(!isBlog && !isContact ? [{ href: '/contact', text: 'Find my bottleneck' }] : []),
       { href: 'tel:+16087131651', text: '(608) 713-1651' },
     ],
   },
@@ -54,8 +50,6 @@ const cells = [
 /* Same rule for the Elsewhere row: a page must not offer a link back to itself. */
 const elsewhere = [
   { href: 'https://www.threads.com/@bydonovin', text: 'Threads', external: true },
-  { href: '/blog', text: 'Blog' },
-  { href: '/contact', text: 'Free look' },
 ];
 ---
 

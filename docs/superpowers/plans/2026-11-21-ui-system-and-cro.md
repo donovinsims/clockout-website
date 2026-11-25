@@ -10,7 +10,7 @@
 
 **Tech Stack:** Astro 5.0.2, vanilla TypeScript, CSS custom properties, Google Analytics 4 (gtag.js), Astro content collections (testimonials), existing component architecture.
 
-**Spec:** [UI ISSUES/AUDIT — combined findings.md](/Users/forex/clockout-export/UI%20ISSUES/AUDIT%20—%20combined%20findings.md) rows 5–15; this plan implements all 11 unapplied findings.
+**Spec:** [UI ISSUES/AUDIT — combined findings.md](../../../UI%20ISSUES/AUDIT%20%E2%80%94%20combined%20findings.md) rows 5–15; this plan implements all 11 unapplied findings.
 
 ## Global Constraints
 
@@ -996,7 +996,7 @@ git commit -m "Document design tokens and CRO instrumentation requirements"
 
 ## Execution Handoff
 
-Plan complete and saved to [docs/superpowers/plans/2026-11-21-ui-system-and-cro.md](/Users/forex/clockout-export/docs/superpowers/plans/2026-11-21-ui-system-and-cro.md).
+Plan complete and saved to [docs/superpowers/plans/2026-11-21-ui-system-and-cro.md](2026-11-21-ui-system-and-cro.md).
 
 **Important prerequisite:** The `fix/a11y-high-blockers` branch at `/Users/forex/.local/share/opencode/worktree/368ecc/a11y-high-fixes` (commits `ab33d88..c492cc2`) must be merged into `codex/clockout-astro-rebuild` before starting this plan, otherwise Task 2 (color tokens) will conflict with the `--muted` token already redefined in that branch.
 

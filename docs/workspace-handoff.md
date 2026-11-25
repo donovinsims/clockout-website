@@ -83,22 +83,9 @@ existing worktrees resolved correctly; the SEO pointer changed without resetting
 its ledger or SearchOS pin. Older working changes and clean nested static history
 were retained in private recovery storage.
 
-Full website QA is **not** established by these checks. The local run of
-`.ai/cezar/verify-site.sh` failed with an unmatched-quote shell error; browser parity
-remains a separate unverified dependency. No code fix for that issue is included
-in this documentation change. Earlier PR test claims and later local results are
-separate dated observations, not interchangeable proof.
+At consolidation, the shell gate failed and browser parity was outstanding. Vercel observed the Astro production site READY on deployment `dpl_6VefZYt2JRsU62KRUNNqT5SLMEZ9`. These are dated consolidation observations. Use [current state](current-state.md) for current release identity and QA.
 
-The domain `https://clockout.us` remains on Vercel project `clockout-framer-export`.
-The project name is historical: it serves Astro. Production was observed READY at
-`dpl_6VefZYt2JRsU62KRUNNqT5SLMEZ9` on 2026-11-25, unchanged by consolidation.
-This records deployment identity, not a new end-to-end review of production.
-The stale local link to a different Vercel project was quarantined earlier.
-
-Consolidation performed no push, merge, deployment, domain/account change or website
-content change. Publishing this documentation branch is a later, separate action;
-merging website docs to `main` may trigger a normal Vercel production rebuild.
-Do not merge or deploy merely to inspect or resume the workspace.
+Consolidation performed no push, merge, deployment, domain/account change or website content change. Publishing a documentation branch is a separate action. A push may trigger preview or production builds under the linked Git settings.
 
 ## Recovery and historical paths
 

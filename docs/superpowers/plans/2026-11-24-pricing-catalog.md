@@ -1,5 +1,7 @@
 # Pricing Catalog Implementation Plan
 
+> **Superseded by v7.** This plan records the v3 rollout. Use the [current catalog](../../../src/data/catalog.ts), [v7 merge](https://github.com/donovinsims/clockout-website/pull/16) and [current state](../../current-state.md) for public terms and new work.
+
 > **For agentic workers:** This plan was executed on 2026-11-24 on branch `feat/pricing`. Steps are recorded as complete. Use `superpowers:executing-plans` to extend it.
 
 **Goal:** Replace the site's unpublished "Flat"/"Scoped" three-stage pricing with the founder-approved v3.0 catalog: a free review, four fixed-price offers, and three optional care plans.

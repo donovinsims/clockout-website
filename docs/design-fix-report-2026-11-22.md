@@ -1,5 +1,7 @@
 # Design fix pass — final report
 
+> **Historical branch review, November 22, 2026.** The observations below refer to the branch at the time of the audit. Later design work merged in [PR #12](https://github.com/donovinsims/clockout-website/pull/12). Use [current state](current-state.md) for today’s source, production and open items.
+
 Branch `design-fix-pass-2026-11-22`, cut from `origin/main` @ `186dac0`.
 Scope: `design-audit-v2/TASKS.json` under `design-audit-v2/OVERRIDES.md`.
 Nothing pushed, merged, or deployed.

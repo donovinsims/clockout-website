@@ -1,5 +1,11 @@
 # Project instructions
 
+**Returning agents:** read [the workspace handoff](docs/workspace-handoff.md) and
+[the current website state](docs/current-state.md) first. The active owner-machine
+checkout is `~/clockout-website`, outside HQ. That folder move is complete. Old
+plans and paths are dated evidence; do not restore the earlier nested layout.
+
+
 This repo holds two artifacts:
 
 - **The site of record — Astro.** Source in `src/`, built to `dist/`. This is what the user means by "the website". There is no test suite.

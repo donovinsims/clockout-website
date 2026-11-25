@@ -115,6 +115,18 @@ const details = [
               loading="lazy"
             ></iframe>
           </div>
+          <script is:inline>
+            /* Pass a service name from the URL into the embedded form. Tally only
+               uses it when the form has a hidden field with that key. */
+            (() => {
+              const service = new URLSearchParams(location.search).get('service');
+              if (!service) return;
+              const frame = document.querySelector('.tally iframe');
+              if (frame && !frame.src.includes('service=')) {
+                frame.src = frame.src + '&service=' + encodeURIComponent(service.slice(0, 40));
+              }
+            })();
+          </script>
           <p class="contact_help">
             Trouble with the form? <a href="https://tally.so/r/e5QDAO">Open it on Tally</a>,
             <a href="tel:+16087131651">call or text (608) 713-1651</a>, or

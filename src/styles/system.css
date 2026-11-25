@@ -64,7 +64,7 @@ a.card:active{transform:scale(.99)}
 .tsl-dd_drop::before,.tsl-dd_drop::after{content:"";position:absolute;border:1px solid var(--text-primary);pointer-events:none;box-sizing:border-box}
 .tsl-dd_drop::before{top:-1px;left:calc(100% + 1px);width:calc(var(--tsl-d) + 1px);height:calc(100% + 2px);background:var(--action-active);border-left:0;transform-origin:0 0;transform:skewY(45deg)}
 .tsl-dd_drop::after{left:-1px;top:calc(100% + 1px);width:calc(100% + 2px);height:calc(var(--tsl-d) + 1px);background:var(--action-primary);border-top:0;transform-origin:0 0;transform:skewX(45deg)}
-.tsl-dd_skin{position:absolute;inset:0;overflow:hidden;background:var(--bg-primary);box-shadow:0 0 0 1px var(--text-primary), var(--shadow-2)}
+.tsl-dd_skin{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 4.5rem);background:var(--bg-primary);box-shadow:0 0 0 1px var(--text-primary), var(--shadow-2)}
 .tsl-dd_panel{position:absolute;top:0;left:0;width:max-content;display:grid;padding:.5rem;opacity:0;visibility:hidden;filter:blur(2px);
   transition:opacity .15s ease,transform .15s ease,filter .15s ease,visibility 0s linear .15s}
 .tsl-dd_panel.is-on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .28s cubic-bezier(.2,.7,.1,1) .06s,transform .28s cubic-bezier(.2,.7,.1,1) .06s,filter .28s cubic-bezier(.2,.7,.1,1) .06s}
@@ -140,7 +140,7 @@ a.card:active{transform:scale(.99)}
 @media (prefers-reduced-motion:reduce){.tsl-marquee{overflow:visible;-webkit-mask-image:none;mask-image:none}.tsl-marquee_track{width:auto;animation:none}.tsl-marquee_group{width:100%;flex-wrap:wrap;gap:.5rem 1.5rem}.tsl-marquee_group[aria-hidden="true"]{display:none}}
 .tsl-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem;font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif}
 .tsl-stack_list{display:grid;max-width:46rem}
-.tsl-stack_item{min-height:38vh;display:grid;align-content:center;gap:1rem;padding-block:1rem;border-top:1px solid rgba(11,11,13,.085)}
+.tsl-stack_item{min-height:26vh;display:grid;align-content:center;gap:1rem;padding-block:1rem;border-top:1px solid rgba(11,11,13,.085)}
 .tsl-stack_item:first-child{border-top:0}
 .tsl-stack_num{color:var(--faint);font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:var(--text-xs);line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5}
 .tsl-stack_item.is-active .tsl-stack_num{color:var(--action-primary)}
@@ -149,7 +149,7 @@ a.card:active{transform:scale(.99)}
 .tsl-stack_specs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
 .tsl-chip{display:inline-flex;align-items:center;height:1.625rem;padding-inline:.5rem;border:1px solid rgba(11,11,13,.085);color:#47474E;font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:var(--text-xs);line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5}
 @media (max-width:900px){.tsl-stack{gap:2rem}.tsl-stack_item{min-height:auto;padding-block:1.5rem}}
-@media (prefers-reduced-motion:reduce){.tsl-stack_item{min-height:25vh}}
+@media (prefers-reduced-motion:reduce){.tsl-stack_item{min-height:18vh}}
 .tsl-faq{font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;color:var(--text-primary)}
 .tsl-faq.is-top{border-top:1px solid rgba(11,11,13,.085)}
 .tsl-faq_item{border-bottom:1px solid rgba(11,11,13,.085)}

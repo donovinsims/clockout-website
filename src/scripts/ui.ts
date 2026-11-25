@@ -99,12 +99,35 @@ function nav() {
       if (suppressFocusOpen) return;
       if (btn.dataset.item) showPanel(btn.dataset.item);
     });
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const id = btn.dataset.item!;
-      if (open === id) hide();
-      else showPanel(id);
+      // Focus already opens the panel, so a keyboard activation of the
+      // trigger would otherwise toggle it straight back shut.
+      const keyboard = (e as MouseEvent).detail === 0;
+      if (open === id) {
+        if (!keyboard) hide();
+      } else {
+        showPanel(id);
+      }
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      showPanel(btn.dataset.item!);
+      panels
+        .find((p) => p.dataset.panel === btn.dataset.item)
+        ?.querySelector<HTMLElement>('a, button')
+        ?.focus();
     });
   }
+
+  // Close when focus leaves the trigger and its panel altogether, so a
+  // keyboard user is never left with an orphaned open menu.
+  drop?.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && (drop?.contains(next) || dd?.contains(next))) return;
+    hide();
+  });
 
   dd?.addEventListener('pointerleave', scheduleHide);
   drop?.addEventListener('pointerenter', cancelHide);

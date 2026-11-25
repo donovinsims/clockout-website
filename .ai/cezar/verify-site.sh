@@ -86,7 +86,7 @@ page() {
   fi
 }
 
-for route in / /about /services /pricing /how-it-works /contact /blog /privacy; do
+for route in / /about /services /services/ai-assessment /services/ai-concierge /pricing /how-it-works /contact /blog /privacy; do
   page "$route"
 done
 
@@ -112,13 +112,24 @@ fi
 # "Flat"/"Scoped" or a truncated card fails the gate.
 curl -sS --max-time 10 -o "$tmp/pricing" "$base/pricing" 2>/dev/null
 missing_prices=""
-for price in '$750' '$1,495' '$695' '$2,495'; do
+for price in '$995' '$2,995' '$1,000' '$750' '$1,495' '$695'; do
   grep -qF -- "$price" "$tmp/pricing" || missing_prices="$missing_prices $price"
 done
 if [ -z "$missing_prices" ]; then
-  pass "/pricing carries all four published prices"
+  pass "/pricing carries every published price"
 else
   fail "/pricing is missing prices:$missing_prices"
+fi
+
+# Presence is not enough: every dollar figure on a selling page must trace to
+# catalog v7, each offer block must repeat its own terms, and retired v3.0
+# wording must be gone. This catches a wrong or misplaced price, not just a
+# missing one.
+if node scripts/check-catalog.mjs dist >"$tmp/catalog.log" 2>&1; then
+  pass "catalog price and term guard across every public page"
+else
+  fail "catalog price and term guard"
+  sed 's/^/  /' "$tmp/catalog.log"
 fi
 
 # A page's footer must not offer a link back to the page it is already on.
@@ -128,7 +139,7 @@ selflinks=$(BASE="$base" node - <<'NODE'
 (async () => {
   const base = process.env.BASE;
   const origin = new URL(base).origin;
-  const routes = ['/', '/about', '/services', '/pricing', '/how-it-works', '/contact', '/blog', '/privacy'];
+  const routes = ['/', '/about', '/services', '/services/ai-assessment', '/services/ai-concierge', '/pricing', '/how-it-works', '/contact', '/blog', '/privacy'];
   const bad = [];
   for (const route of routes) {
     const html = await (await fetch(base + route)).text();
@@ -151,7 +162,7 @@ selflinks=$(BASE="$base" node - <<'NODE'
 NODE
 )
 if [ $? -eq 0 ]; then
-  pass "footer has no link to the current page on 8 routes"
+  pass "footer has no link to the current page on 10 routes"
 else
   fail "footer links to the current page: $selflinks"
 fi

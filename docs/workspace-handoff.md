@@ -3,6 +3,9 @@
 Verified 2026-11-25 (America/Chicago). This record explains local topology and the
 recent migration; `docs/current-state.md` owns website release/UI status.
 
+**For returning Codex/AI agents:** read [Current Astro and v7 operating context](CODEX-OPERATING-CONTEXT.md) after this handoff. It identifies the source of public offers, the live-site code paths, QA and Tally limitations, stale documentation, and required review gates.
+
+
 ## Current layout
 
 | Location on the owner's Mac | Role |

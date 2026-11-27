@@ -1,4 +1,5 @@
 ---
+import ExampleWorkflow from '../components/ExampleWorkflow.astro';
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
@@ -60,15 +61,7 @@ const guardrails = [
   },
 ];
 
-const trace = [
-  { tag: 'Trig', h: 'Website form submitted', ms: '0 min', owner: 'System', w: 8, what: 'The customer submits the form and the record is created.' },
-  { tag: 'In', h: 'Details captured in one place', ms: '1 min', owner: 'Assistant', w: 18, what: 'Name, number, address, and job type land in one record.' },
-  { tag: 'Check', h: 'Checked against your calendar', ms: '1 min', owner: 'Assistant', w: 28, what: 'The requested window is compared with the live calendar.' },
-  { tag: 'Reply', h: 'Reply drafted for approval', ms: '2 min', owner: 'Assistant', w: 44, what: 'A reply in your voice waits for a yes. Nothing has sent.' },
-  { tag: 'Appr', h: 'Owner approval', ms: '1 min', owner: 'You', w: 54, what: 'You read, edit, and approve. The send is yours.' },
-  { tag: 'Out', h: 'Reply sent, job booked', ms: '1 min', owner: 'Assistant', w: 74, what: 'The reply goes out and the slot is held on the calendar.' },
-  { tag: 'Done', h: 'Record updated', ms: '0 min', owner: 'Assistant', w: 86, what: 'The job record shows the same details the customer was sent.' },
-];
+
 
 const cells = [
   {
@@ -325,57 +318,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="sec" id="trace">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>06 · Example workflow</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The record</p></div>
-        <div class="sec_body">
-          <h2 class="h2">See what happened. <span class="dim">Know what happens next.</span></h2>
-          <p class="lead">
-            See the inquiry, the reply, the booking, and what happens next in one job record. This is an
-            example workflow, not a claim about customer results. We test your setup on real examples
-            before it goes live.
-          </p>
-        </div>
-      </div>
-
-      <p class="tsl-mono" style="margin:0 0 0.75rem;color:var(--faint)">Select a step to inspect →</p>
-      <div class="tsl-in" data-inspector>
-        <div class="tsl-in_bar">
-          <span class="tsl-in_status"><span class="tsl-in_dot"></span>Website inquiry · example record</span>
-          <span style="color:#F3F3F1">Illustrative sequence · not customer results</span>
-        </div>
-        <div class="tsl-in_rows">
-          <div class="tsl-in_head"><span>Step</span><span>Where it is</span><span>Time</span></div>
-          {
-            trace.map((row, i) => (
-              <button type="button" data-trace-row data-h={row.h} data-owner={row.owner} data-ms={row.ms} data-what={row.what} data-tag={row.tag} aria-pressed={i === 0 ? 'true' : 'false'} class:list={['tsl-in_row', i === 0 && 'is-active']}>
-                <span class="tsl-in_name"><span class="tsl-in_tag">{row.tag}</span><span>{row.h}</span></span>
-                <span class="tsl-in_track"><span class="tsl-in_seg" style={`width:${row.w}%`} /></span>
-                <span class="tsl-in_ms">{row.ms}</span>
-              </button>
-            ))
-          }
-          <div class="tsl-in_axis"><span>IN</span><span>WORKING</span><span>DONE</span></div>
-          <div class="tsl-in_axis" style="border-top:1px solid var(--line);color:var(--ink2)"><span>Total</span><span>6 min · inquiry to booked</span></div>
-        </div>
-        <div class="tsl-in_detail">
-          <span class="tsl-in_label">Selected step</span>
-          <h3 class="tsl-in_title" data-trace-title>{trace[0].h}</h3>
-          <div class="tsl-in_meta">
-            <div><span class="k">Owner</span><span data-trace-owner>{trace[0].owner}</span></div>
-            <div><span class="k">Time</span><span data-trace-ms>{trace[0].ms}</span></div>
-          </div>
-          <p class="body" style="font-size:.875rem" data-trace-what>{trace[0].what}</p>
-          <p class="body" style="font-size:.875rem">
-            Example workflow. The assistant prepares work inside the limits you set; you approve anything
-            customer-facing or spend-related.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ExampleWorkflow />
 
   <section class="sec night" id="security">
     <div class="wrap sec_in">

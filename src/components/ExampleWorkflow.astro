@@ -1,0 +1,63 @@
+<section id="trace" class="sec" aria-labelledby="workflow-title">
+  <div class="wrap sec_in">
+    <div class="sec_tab"><span>06 · Example workflow</span></div>
+    <h2 id="workflow-title" class="h2">Keep new inquiries moving while you’re on a job</h2>
+    <p class="intro">Your system checks your calendar and drafts a reply. You approve it before the customer sees it.</p>
+    <ol class="path">
+      <li class="request">
+        <span class="actor">Customer</span>
+        <h3>Asks for a visit</h3>
+        <blockquote>“My garage door stops halfway up. Can someone come Thursday afternoon?”</blockquote>
+      </li>
+      <li class="prepare">
+        <span class="actor">Your system</span>
+        <h3>Finds an opening</h3>
+        <p>Your system saves the note, finds a free slot Thursday at 2, and drafts a reply.</p>
+      </li>
+      <li class="approve">
+        <span class="actor">You</span>
+        <h3>Review the reply</h3>
+        <blockquote>“We have Thursday at 2 open. Does that work for you?”</blockquote>
+        <p>Edit the draft or approve it to send.</p>
+      </li>
+      <li class="booked">
+        <span class="actor">Customer</span>
+        <h3>Confirms the time</h3>
+        <blockquote>“Thursday at 2 works.”</blockquote>
+        <p>That books the visit for Thursday at 2. The original note goes on your calendar with it.</p>
+      </li>
+    </ol>
+    <p class="next-copy">Tell me where inquiries get stuck. I’ll give you a written list of what to fix first.</p>
+    <a class="next" href="/contact">Find my bottleneck <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<style>
+  h2 { margin: clamp(2rem,4vw,3rem) 0 .75rem; text-wrap: balance; }
+  .sec_in { container-type: inline-size; }
+  .path { --rule: var(--line); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem clamp(1.25rem,2cqi,2rem); }
+  li { position: relative; padding: 1.25rem .875rem; border-top: 1px solid var(--rule); }
+  li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .actor { display: block; font-size: .875rem; color: var(--ink2); margin-bottom: .5rem; }
+  h3 { text-wrap: balance; font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
+  h3 { font-size: clamp(1.45rem,2cqi,1.85rem); line-height: 1.12; margin: 0 0 .75rem; }
+  p, blockquote { text-wrap: pretty; font-size: 1rem; line-height: 1.5; margin: 0; }
+  blockquote + p { margin-top: .75rem; }
+  .intro { max-width: 60ch; color: var(--ink2); margin-bottom: clamp(2rem,3vw,3rem); }
+  .next-copy { margin-top: 1.25rem; color: var(--ink2); }
+  .next { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: .25rem; text-decoration: underline; text-underline-offset: .22em; }
+  .approve { --rule: var(--action-primary); background: var(--action-tint); }
+  .approve::before { background: var(--action-primary); }
+  .approve .actor { color: var(--action-primary); }
+  @container (min-width: 60rem) {
+    .path { grid-template-columns: repeat(4,minmax(14rem,1fr)); }
+  }
+  @container (max-width: 42rem) {
+    .path { display: block; padding-left: .3rem; }
+    li, .approve { border-top: 0; border-left: 1px solid var(--rule); padding: 0 0 1.75rem 1.25rem; }
+    li::before { left: -4px; top: .45rem; }
+    .approve { padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+    .approve::before { top: 1.45rem; }
+    .booked { padding-bottom: 0; }
+    .actor { margin-bottom: .5rem; }
+  }
+</style>

@@ -1,47 +1,53 @@
 <section id="trace" class="sec" aria-labelledby="workflow-title">
   <div class="wrap sec_in">
     <div class="sec_tab"><span>06 · Example workflow</span></div>
-    <h2 id="workflow-title" class="h2">A customer asks for Thursday.<br/><span class="dim">Here’s where you come in.</span></h2>
+    <h2 id="workflow-title" class="h2">From a website inquiry to a booked visit</h2>
+    <p class="intro">While you’re on a job, your system can check your calendar and draft a reply. You decide what gets sent.</p>
     <ol class="path">
       <li class="request">
         <span class="actor">Customer</span>
-        <h3>A request comes in</h3>
-        <blockquote>“My garage door stops halfway up. Could someone come out Thursday afternoon?”</blockquote>
+        <h3>Asks for a visit</h3>
+        <blockquote>“My garage door stops halfway up. Can someone come Thursday afternoon?”</blockquote>
       </li>
       <li class="prepare">
         <span class="actor">Your system</span>
-        <h3>A reply takes shape</h3>
-        <p>The system saves the request, checks your calendar, and drafts a reply with an available time.</p>
+        <h3>Finds an opening</h3>
+        <p>It saves the customer’s note, finds Thursday at 2 on your calendar, and drafts a reply.</p>
       </li>
       <li class="approve">
         <span class="actor">You</span>
-        <h3>You give the go-ahead</h3>
-        <blockquote>“We have an opening Thursday at 2. Would that work for you?”</blockquote>
-        <p>Edit the draft if needed. Once you approve it, the reply goes out.</p>
+        <h3>Review the reply</h3>
+        <blockquote>“We have Thursday at 2 open. Does that work for you?”</blockquote>
+        <p>Edit the draft or approve it to send.</p>
       </li>
       <li class="booked">
         <span class="actor">Customer</span>
-        <h3>“Thursday at 2 works.”</h3>
-        <p>The customer confirms. The visit and their original note go on your calendar.</p>
+        <h3>Confirms the time</h3>
+        <blockquote>“Thursday at 2 works.”</blockquote>
+        <p>The visit goes on your calendar with the customer’s original note.</p>
         <details>
-          <summary>See what was saved</summary>
-          <dl><dt>Appointment</dt><dd>Thursday, 2 pm · Garage door visit</dd><dt>Customer note</dt><dd>“My garage door stops halfway up. Could someone come out Thursday afternoon?”</dd></dl>
+          <summary>View booking details</summary>
+          <dl><dt>Appointment</dt><dd>Thursday, 2 pm · Garage door visit</dd><dt>Customer note</dt><dd>“My garage door stops halfway up. Can someone come Thursday afternoon?”</dd></dl>
         </details>
       </li>
     </ol>
+    <a class="next" href="/contact">Find my bottleneck <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <style>
-  h2 { margin-block: clamp(2rem,5vw,4rem); }
+  h2 { margin: clamp(2rem,4vw,3rem) 0 .75rem; text-wrap: balance; }
   .sec_in { container-type: inline-size; }
   .path { --rule: var(--line); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem clamp(1.25rem,2cqi,2rem); }
   li { position: relative; padding: 1.25rem .875rem; border-top: 1px solid var(--rule); }
   li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-  .actor { display: block; font-size: .875rem; color: var(--ink2); margin-bottom: .75rem; }
-  h3, blockquote { font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
+  .actor { display: block; font-size: .875rem; color: var(--ink2); margin-bottom: .5rem; }
+  h3 { text-wrap: balance; font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
   h3 { font-size: clamp(1.45rem,2cqi,1.85rem); line-height: 1.12; margin: 0 0 .75rem; }
-  p, dd { line-height: 1.5; margin: 0; }
-  blockquote { margin: .5rem 0 .9rem; font-size: 1.2rem; line-height: 1.4; }
+  p, dd, blockquote { text-wrap: pretty; font-size: 1rem; line-height: 1.5; margin: 0; }
+  blockquote + p { margin-top: .75rem; }
+  .intro { max-width: 60ch; color: var(--ink2); margin-bottom: clamp(2rem,3vw,3rem); }
+  details { margin-top: 1rem; }
+  .next { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; text-decoration: underline; text-underline-offset: .22em; }
   .approve { --rule: var(--action-primary); background: var(--action-tint); }
   .approve::before { background: var(--action-primary); }
   .approve .actor { color: var(--action-primary); }
@@ -68,6 +74,6 @@
     .approve { padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
     .approve::before { top: 1.45rem; }
     .booked { padding-bottom: 0; }
-    .actor { margin-bottom: .4rem; }
+    .actor { margin-bottom: .5rem; }
   }
 </style>

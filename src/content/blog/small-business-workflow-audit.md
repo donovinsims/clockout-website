@@ -1,12 +1,12 @@
 ---
 title: "Small Business Workflow Audit: Find Where Work Stops Moving"
-description: "Work stalls between people, not inside them. How to trace one process from start to finish and mark the exact handoff where jobs wait."
+description: "Trace one job from start to finish and mark the exact handoff where the work starts waiting."
 date: "October 30, 2026"
 category: "Process"
 readTime: 13
 ---
 
-Jobs stall between people, not inside them: a quote sits in a shared inbox, a work order waits for approval, and nobody can say whose turn it is. A small business workflow audit is a short inspection of one process that traces real jobs from start to finish and marks the exact handoff where work waits. It answers where the delay lives and who should own that step, before you spend money on software to speed the route up. This guide walks owner-operators and office leads at local service businesses through the full audit, from picking a route to deciding what to fix first, using only records you already keep.
+Pick a quote that sat in a shared inbox or a work order that waited for approval. Walk it back until you can point to the step where nobody knew whose turn it was. A small business workflow audit is a short inspection of one process that traces real jobs from start to finish and marks the exact handoff where work waits. It answers where the delay lives and who should own that step, before you spend money on software to speed the route up. This guide walks owner-operators and office leads at local service businesses through the full audit, from picking a route to deciding what to fix first, using only records you already keep.
 
 ## What a small business workflow audit covers
 

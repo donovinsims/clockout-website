@@ -1,6 +1,6 @@
 ---
 title: "Too Busy to Answer? Fix What Happens After the Missed Call"
-description: "The missed call is rarely the whole problem. What happens after it, in the form, the inbox, and the texts, is what decides whether the job comes back."
+description: "Trace a missed call through voicemail, texts, and the inbox to find who should call back and where the request stalls."
 date: "October 28, 2026"
 category: "Operations"
 readTime: 2

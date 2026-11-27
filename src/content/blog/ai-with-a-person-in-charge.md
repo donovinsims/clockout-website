@@ -1,6 +1,6 @@
 ---
 title: "Use AI for the Repeat Work. Keep the Decisions Yours."
-description: "An assistant should be trusted with real work only after its limits and its reviewer are written down. Three decisions to settle before anything goes live."
+description: "Before AI touches customer work, decide what it can do, when it needs approval, and who reviews the result."
 date: "October 26, 2026"
 category: "Practical AI"
 readTime: 2

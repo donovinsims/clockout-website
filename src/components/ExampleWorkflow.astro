@@ -1,8 +1,8 @@
 <section id="trace" class="sec" aria-labelledby="workflow-title">
   <div class="wrap sec_in">
     <div class="sec_tab"><span>06 · Example workflow</span></div>
-    <h2 id="workflow-title" class="h2">From a website inquiry to a booked visit</h2>
-    <p class="intro">While you’re on a job, your system can check your calendar and draft a reply. You decide what gets sent.</p>
+    <h2 id="workflow-title" class="h2">Keep new inquiries moving while you’re on a job</h2>
+    <p class="intro">Your system checks your calendar and drafts a reply. You approve it before the customer sees it.</p>
     <ol class="path">
       <li class="request">
         <span class="actor">Customer</span>
@@ -12,7 +12,7 @@
       <li class="prepare">
         <span class="actor">Your system</span>
         <h3>Finds an opening</h3>
-        <p>It saves the customer’s note, finds Thursday at 2 on your calendar, and drafts a reply.</p>
+        <p>Your system saves the note, finds a free slot Thursday at 2, and drafts a reply.</p>
       </li>
       <li class="approve">
         <span class="actor">You</span>
@@ -24,13 +24,10 @@
         <span class="actor">Customer</span>
         <h3>Confirms the time</h3>
         <blockquote>“Thursday at 2 works.”</blockquote>
-        <p>The visit goes on your calendar with the customer’s original note.</p>
-        <details>
-          <summary>View booking details</summary>
-          <dl><dt>Appointment</dt><dd>Thursday, 2 pm · Garage door visit</dd><dt>Customer note</dt><dd>“My garage door stops halfway up. Can someone come Thursday afternoon?”</dd></dl>
-        </details>
+        <p>That books the visit for Thursday at 2. The original note goes on your calendar with it.</p>
       </li>
     </ol>
+    <p class="next-copy">Tell me where inquiries get stuck. I’ll give you a written list of what to fix first.</p>
     <a class="next" href="/contact">Find my bottleneck <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -43,29 +40,16 @@
   .actor { display: block; font-size: .875rem; color: var(--ink2); margin-bottom: .5rem; }
   h3 { text-wrap: balance; font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
   h3 { font-size: clamp(1.45rem,2cqi,1.85rem); line-height: 1.12; margin: 0 0 .75rem; }
-  p, dd, blockquote { text-wrap: pretty; font-size: 1rem; line-height: 1.5; margin: 0; }
+  p, blockquote { text-wrap: pretty; font-size: 1rem; line-height: 1.5; margin: 0; }
   blockquote + p { margin-top: .75rem; }
   .intro { max-width: 60ch; color: var(--ink2); margin-bottom: clamp(2rem,3vw,3rem); }
-  details { margin-top: 1rem; }
-  .next { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; text-decoration: underline; text-underline-offset: .22em; }
+  .next-copy { margin-top: 1.25rem; color: var(--ink2); }
+  .next { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-top: .25rem; text-decoration: underline; text-underline-offset: .22em; }
   .approve { --rule: var(--action-primary); background: var(--action-tint); }
   .approve::before { background: var(--action-primary); }
   .approve .actor { color: var(--action-primary); }
   @container (min-width: 60rem) {
     .path { grid-template-columns: repeat(4,minmax(14rem,1fr)); }
-  }
-  summary { cursor: pointer; width: fit-content; padding: .75rem 0; min-height: 44px; display: flex; gap: .65rem; align-items: center; font-weight: 550; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: ''; width: .45rem; height: .45rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
-  details[open] summary::after { transform: rotate(135deg); }
-  summary:focus-visible { outline: 2px solid var(--action-primary); outline-offset: 3px; }
-  dl { background: var(--bg-secondary); padding: 1rem 1.25rem; margin: .25rem 0 0; }
-  dt { font-weight: 600; margin-bottom: .25rem; }
-  dd + dt { margin-top: .75rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    summary::after { transition: transform 160ms ease-out; }
-    details[open] dl { animation: record-in 160ms ease-out; }
-    @keyframes record-in { from { opacity: 0; transform: translateY(3px); } }
   }
   @container (max-width: 42rem) {
     .path { display: block; padding-left: .3rem; }

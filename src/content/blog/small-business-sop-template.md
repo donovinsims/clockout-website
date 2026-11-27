@@ -1,6 +1,6 @@
 ---
 title: "Small Business SOP Template for One Repeatable Task"
-description: "One task, one page, one owner, one definition of finished. A copy-paste template and a way to fill it in from records you already keep."
+description: "Write a one-page SOP for a task you already do. Copy the template and use a real job to define what finished looks like."
 date: "October 31, 2026"
 category: "Process"
 readTime: 12

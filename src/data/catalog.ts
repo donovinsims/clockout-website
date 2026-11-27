@@ -181,7 +181,7 @@ export const offers: Offer[] = [
     payment: '$500 to start · $250 after acceptance, before launch',
     timeline: '10 business days after complete onboarding',
     availability: 'Limited to the first three eligible paid projects',
-    headline: 'Your business deserves a website that makes it easy to get hired.',
+    headline: 'Show customers what you do and make it easy to request a quote.',
     who: 'Owner-led businesses that need a credible website and do not have one yet.',
     outcome:
       'A professional website people can trust, so customers know what you do and how to reach you, without a long or complicated project.',
@@ -265,7 +265,7 @@ export const offers: Offer[] = [
     payment: '$747.50 to start · $747.50 after acceptance, before launch',
     timeline: '10–15 business days after complete onboarding',
     availability: 'Up to ten complete pages',
-    headline: 'A better home for everything your business offers.',
+    headline: 'Give customers a clear path from the service they need to an inquiry.',
     who: 'Businesses that need to explain a fuller range of services, or reach more than one kind of customer.',
     outcome:
       'A professional, service-focused website that explains what you do clearly, establishes trust, and makes the next step obvious.',
@@ -323,7 +323,7 @@ export const offers: Offer[] = [
     payment: '$347.50 to start · $347.50 after acceptance, before publication',
     timeline: '5–10 business days after required access',
     availability: 'Requires a verified, in-scope problem',
-    headline: 'Already have a website? Let’s make it work better.',
+    headline: 'Fix the parts of your current site that make it hard to contact you.',
     who: 'Businesses with an existing site and a specific, fixable problem — not a need for a rebuild.',
     outcome:
       'The problems that stop customers finding, understanding, or contacting you get identified, approved, fixed, and verified. No full rebuild.',

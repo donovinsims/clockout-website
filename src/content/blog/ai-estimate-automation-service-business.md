@@ -1,6 +1,6 @@
 ---
 title: "AI Estimate Automation for Service Businesses: From Job Notes to a Reviewable Quote"
-description: "The useful version of estimate automation drafts a quote for review; it never sets a price. A field list and approval path for roofing, HVAC, plumbing, and remodeling work."
+description: "Turn field notes into a quote someone can check. Use this field list and approval path to keep pricing decisions with your team."
 date: "November 12, 2026"
 category: "Practical AI"
 readTime: 13

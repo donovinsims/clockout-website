@@ -1,6 +1,6 @@
 ---
 title: "Service Business Scheduling Workflow: Gate Jobs First"
-description: "Jobs go wrong before the truck leaves, when work that is not ready lands on the calendar as a promise. The readiness gate and status model that make a schedule trustworthy."
+description: "Check what a job needs before promising a date. Use clear statuses to show what is ready to put on the calendar."
 date: "November 5, 2026"
 category: "Operations"
 readTime: 13

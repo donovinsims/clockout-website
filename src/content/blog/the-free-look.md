@@ -1,12 +1,12 @@
 ---
 title: "Find the Work You’re Losing Before You Buy Another Tool"
-description: "One conversation, one real job, followed from first inquiry to final payment. What we look for in about an hour, and why the written list is yours to keep."
+description: "Bring one real job. In about an hour, we’ll follow it together and identify what to fix first. You keep the written list."
 date: "October 29, 2026"
 category: "Process"
 readTime: 2
 ---
 
-You don’t need another tool recommendation. You need to know why the work keeps getting stuck. That’s where I start: one conversation, one real job, followed from first inquiry to final payment. It takes about an hour. Here’s what we look for.
+Bring a job you remember getting stuck. In about an hour, we’ll follow it from first inquiry to final payment and look for where it waited. You’ll leave with a written list of bottlenecks and a recommendation for what to fix first.
 
 ## Start with the inquiry
 

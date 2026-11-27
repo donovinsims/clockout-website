@@ -314,33 +314,6 @@ function toc() {
   for (const t of targets) io.observe(t.el);
 }
 
-/* ---------------- example workflow inspector ---------------- */
-
-function inspector() {
-  const root = $<HTMLElement>('[data-inspector]');
-  if (!root) return;
-  const rows = $$<HTMLButtonElement>('[data-trace-row]', root);
-  const title = $<HTMLElement>('[data-trace-title]', root);
-  const owner = $<HTMLElement>('[data-trace-owner]', root);
-  const ms = $<HTMLElement>('[data-trace-ms]', root);
-  const what = $<HTMLElement>('[data-trace-what]', root);
-  if (!rows.length || !title) return;
-
-  function select(row: HTMLButtonElement) {
-    for (const r of rows) {
-      const on = r === row;
-      r.classList.toggle('is-active', on);
-      r.setAttribute('aria-pressed', String(on));
-    }
-    title.textContent = row.dataset.h || '';
-    if (owner) owner.textContent = row.dataset.owner || '';
-    if (ms) ms.textContent = row.dataset.ms || '';
-    if (what) what.textContent = row.dataset.what || '';
-  }
-
-  for (const row of rows) row.addEventListener('click', () => select(row));
-}
-
 /* ---------------- stack highlight ---------------- */
 
 function stack() {
@@ -465,7 +438,6 @@ function boot() {
   faq();
   newsletter();
   toc();
-  inspector();
   stack();
   tableScroll();
   clock();

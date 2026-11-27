@@ -1,0 +1,73 @@
+<section id="trace" class="sec" aria-labelledby="workflow-title">
+  <div class="wrap sec_in">
+    <div class="sec_tab"><span>06 · Example workflow</span></div>
+    <h2 id="workflow-title" class="h2">A customer asks for Thursday.<br/><span class="dim">Here’s where you come in.</span></h2>
+    <ol class="path">
+      <li class="request">
+        <span class="actor">Customer</span>
+        <h3>A request comes in</h3>
+        <blockquote>“My garage door stops halfway up. Could someone come out Thursday afternoon?”</blockquote>
+      </li>
+      <li class="prepare">
+        <span class="actor">Your system</span>
+        <h3>A reply takes shape</h3>
+        <p>The system saves the request, checks your calendar, and drafts a reply with an available time.</p>
+      </li>
+      <li class="approve">
+        <span class="actor">You</span>
+        <h3>You give the go-ahead</h3>
+        <blockquote>“We have an opening Thursday at 2. Would that work for you?”</blockquote>
+        <p>Edit the draft if needed. Once you approve it, the reply goes out.</p>
+      </li>
+      <li class="booked">
+        <span class="actor">Customer</span>
+        <h3>“Thursday at 2 works.”</h3>
+        <p>The customer confirms. The visit and their original note go on your calendar.</p>
+        <details>
+          <summary>See what was saved</summary>
+          <dl><dt>Appointment</dt><dd>Thursday, 2 pm · Garage door visit</dd><dt>Customer note</dt><dd>“My garage door stops halfway up. Could someone come out Thursday afternoon?”</dd></dl>
+        </details>
+      </li>
+    </ol>
+  </div>
+</section>
+<style>
+  h2 { margin-block: clamp(2rem,5vw,4rem); }
+  .sec_in { container-type: inline-size; }
+  .path { --rule: var(--line); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem clamp(1.25rem,2cqi,2rem); }
+  li { position: relative; padding: 1.25rem .875rem; border-top: 1px solid var(--rule); }
+  li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .actor { display: block; font-size: .875rem; color: var(--ink2); margin-bottom: .75rem; }
+  h3, blockquote { font-family: 'Fraunces', Georgia, serif; font-weight: 400; }
+  h3 { font-size: clamp(1.45rem,2cqi,1.85rem); line-height: 1.12; margin: 0 0 .75rem; }
+  p, dd { line-height: 1.5; margin: 0; }
+  blockquote { margin: .5rem 0 .9rem; font-size: 1.2rem; line-height: 1.4; }
+  .approve { --rule: var(--action-primary); background: var(--action-tint); }
+  .approve::before { background: var(--action-primary); }
+  .approve .actor { color: var(--action-primary); }
+  @container (min-width: 60rem) {
+    .path { grid-template-columns: repeat(4,minmax(14rem,1fr)); }
+  }
+  summary { cursor: pointer; width: fit-content; padding: .75rem 0; min-height: 44px; display: flex; gap: .65rem; align-items: center; font-weight: 550; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; width: .45rem; height: .45rem; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  details[open] summary::after { transform: rotate(135deg); }
+  summary:focus-visible { outline: 2px solid var(--action-primary); outline-offset: 3px; }
+  dl { background: var(--bg-secondary); padding: 1rem 1.25rem; margin: .25rem 0 0; }
+  dt { font-weight: 600; margin-bottom: .25rem; }
+  dd + dt { margin-top: .75rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after { transition: transform 160ms ease-out; }
+    details[open] dl { animation: record-in 160ms ease-out; }
+    @keyframes record-in { from { opacity: 0; transform: translateY(3px); } }
+  }
+  @container (max-width: 42rem) {
+    .path { display: block; padding-left: .3rem; }
+    li, .approve { border-top: 0; border-left: 1px solid var(--rule); padding: 0 0 1.75rem 1.25rem; }
+    li::before { left: -4px; top: .45rem; }
+    .approve { padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+    .approve::before { top: 1.45rem; }
+    .booked { padding-bottom: 0; }
+    .actor { margin-bottom: .4rem; }
+  }
+</style>

@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { COMMUNITY_INDEXABLE, COMMUNITY_PATH } from '../data/community/release';
 
-// The canonical URL set: the eight primary routes plus every article. Posts
+// The canonical URL set includes primary routes plus every article. Posts
 // carry their editorial date as <lastmod>; /blog takes the newest of them.
 // Undated routes stay undated rather than claiming a build timestamp.
 const iso = (value: string) => new Date(value).toISOString().slice(0, 10);
@@ -26,6 +27,7 @@ export const GET: APIRoute = async () => {
     { path: '/contact' },
     { path: '/blog', lastmod: articles[0]?.lastmod },
     { path: '/privacy' },
+    ...(COMMUNITY_INDEXABLE ? [{ path: COMMUNITY_PATH }] : []),
     ...articles,
   ];
 

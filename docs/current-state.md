@@ -11,11 +11,19 @@ Verified November 25, 2026. See [architecture](architecture.md) for technical ow
 | Contact and measurement | **VERIFIED** the Concierge CTA reaches contact and passes its service slug into the rendered Tally iframe at 390 px and 1440 px browser widths. Submission delivery and persisted attribution are **UNVERIFIED**. No GA4 script was observed on the sampled live pages. [Measurement and consent](cro/measurement.md) govern activation. Newsletter provider delivery was not checked. |
 | QA | **FAIL** tracked shell gate on the macOS Bash parser. Build, catalog and targeted smoke checks passed separately. Full browser parity remains **UNVERIFIED**. |
 
+## Community migration
+
+The local Astro implementation ports the [community source at `99aa130`](https://github.com/donovinsims/clockout-community-landing/tree/99aa13069bdcbf7249d5614403b3dfd2857ef7ec) to `/community`. The shared header and footer use the main site’s branding. The page retains its editorial styling, browser-only assessment, free Whop destination, and five allowed campaign parameters.
+
+The community repository’s [skill manifest](https://github.com/donovinsims/clockout-community-landing/blob/99aa13069bdcbf7249d5614403b3dfd2857ef7ec/.agents/skill-manifest.md) guided visual refinement, copy and signup review, accessibility, and SEO. The local verification gate passes 23 checks in both preview and production build modes. Browser checks covered desktop and mobile navigation, keyboard focus through the assessment, native FAQ disclosure, the JavaScript-disabled fallback, the sticky CTA, and handoff to the free Whop listing.
+
+Preview builds emit `noindex` and omit the community route from the sitemap. The Vercel production build includes the canonical route in the sitemap. After deploying, verify the new live page and Whop entry and update any public links still using the old address. In the old AI Studio app, check for unsynced changes, disconnect its GitHub sync, and unpublish it. Keep the original GitHub history as the archive. Verify the old address signed out.
+
 ## Open follow-up: shell verification gate
 
 **Severity: high for repeatable release verification.** The inline Node footer link check in [`.ai/cezar/verify-site.sh`](../.ai/cezar/verify-site.sh) uses `/href="([^"]*)"/g` inside a heredoc embedded in command substitution. macOS Bash reports an unmatched double quote and unexpected EOF. On November 25, the syntax check and full gate both returned 2 on macOS Bash 3.2.57. The full run passed the build, ten route checks, Astro marker, services anchor and pricing checks before the parser error. The approved base still builds and its standalone catalog test passes.
 
-A local-only edit rewrites the regex using `/href=\x22([^\x22]*)\x22/g` and passes syntax. In a separate tooling change, apply the equivalent one-line fix, verify syntax with the deployed Bash versions, then run the complete gate on a clean worktree. Confirm the footer check examines all ten routes and catches self-links. Record the actual count and browser receipts. Previous gate reports belong to their tested revisions.
+The community worktree incorporates the quote-safe regex and adds the new route to the footer check. The full gate now passes on macOS Bash across 11 routes, including the community canonical, signup link, and preview/production indexing checks. The earlier failure above describes the November 25 baseline.
 
 ## UI and CRO follow-ups
 

@@ -23,6 +23,8 @@ On December 14, 2026, branch `release/clockout-final-recovery` integrated PR #29
 
 The preview and production-equivalent builds each passed all 23 checks in `.ai/cezar/verify-site.sh`, and `scripts/check-catalog.mjs` passed for 7 offers, 2 care plans and 30 built pages (29 content routes plus the 404 page). Preview builds mark `/community` noindex and omit it from the sitemap; production builds include it. Local browser checks at 1440 and 390 CSS px found no horizontal overflow and confirmed the shared dropdown, mobile menu and Community page render. Merge to main, production deployment and closure of PR #28 or PR #29 remain pending owner authorization.
 
+The final acceptance pass added a layout matrix of 150 checks across all 30 routes and five widths with no findings, fourteen reviewed desktop and mobile captures, a three-run performance comparison against `3de5558` with no regression, and scripted journeys for navigation, Tally attribution, Whop links, FAQ, sticky join, reduced motion and discovery. Consent, Tally delivery and Whop activation could not be re-checked here; see the [acceptance report](release/acceptance-2026-12-14.md) for the exact limits and the release and rollback sequence.
+
 ## Community migration
 
 The local Astro implementation ports the [community source at `99aa130`](https://github.com/donovinsims/clockout-community-landing/tree/99aa13069bdcbf7249d5614403b3dfd2857ef7ec) to `/community`. The shared header and footer use the main site’s branding. The page retains its editorial styling, browser-only assessment, free Whop destination, and five allowed campaign parameters.

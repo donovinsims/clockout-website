@@ -1,0 +1,26 @@
+{
+  "candidate": "be7db5e334e58dcecdb5003dacf62bb879086203",
+  "branch": "release/clockout-final-recovery",
+  "base": "3de5558be8164e540de1688494bec610d5962f68",
+  "generatedAt": "2026-12-14",
+  "method": "Production-equivalent Astro build (VERCEL_ENV=production) served as static dist/, driven by headless Chromium through the Freebuff cloud browser. Check logic matches scripts/release-audit.mjs.",
+  "widths": [320, 390, 768, 1024, 1440],
+  "routesChecked": 30,
+  "checks": 150,
+  "checksWithoutFindings": 150,
+  "findings": [],
+  "uncheckedByDesign": [
+    "Cross-origin iframe internals (Tally form body)",
+    "Lazy images outside the viewport before scroll; each page was scrolled to the end first"
+  ],
+  "screenshots": {
+    "directory": "docs/release/evidence/screenshots",
+    "files": 14,
+    "viewports": ["1440x900", "390x844"],
+    "routes": ["/", "/pricing/", "/services/", "/contact/", "/community/", "/how-it-works/", "/about/"]
+  },
+  "limitations": [
+    "Chromium could not be installed inside the VM (no root for libglib/libnss), so the tracked harness ran through the cloud browser instead of scripts/release-audit.mjs directly.",
+    "The preview hostname is not clockout.us, so the consent banner did not render; privacy journeys are recorded separately in journeys.json."
+  ]
+}

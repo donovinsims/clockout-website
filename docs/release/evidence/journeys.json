@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-14",
+  "candidate": "be7db5e334e58dcecdb5003dacf62bb879086203",
+  "method": "Headless Chromium against the production-equivalent build. Interactive checks ran in one authenticated tab because the preview host requires its own session cookie.",
+  "passed": 18,
+  "total": 18,
+  "results": [
+    { "name": "header shows commercial navigation", "detail": "Services | Pricing | How it works | About" },
+    { "name": "header keeps the Free Business Audit call to action", "detail": "present" },
+    { "name": "Resources dropdown opens on hover", "detail": "aria-expanded=true, one panel" },
+    { "name": "Resources dropdown lists Blog and Community", "detail": "/blog, /community visible" },
+    { "name": "Escape closes the dropdown", "detail": "aria-expanded=false" },
+    { "name": "skip link becomes visible on focus", "detail": "165x46 at 8,8" },
+    { "name": "mobile menu button present", "detail": ".tsl-nav_toggle" },
+    { "name": "mobile menu opens with 7 links", "detail": "aria-expanded=true" },
+    { "name": "Escape closes the mobile menu", "detail": "aria-expanded=false" },
+    { "name": "pricing keeps the published catalog terms", "detail": "care plans, one-hour free audit and inquiry links present; exact prices enforced by scripts/check-catalog.mjs" },
+    { "name": "contact renders the Tally embed", "detail": "https://tally.so/embed/e5QDAO" },
+    { "name": "Tally embed carries the selected service", "detail": "service=web-five" },
+    { "name": "Tally embed carries the source page", "detail": "originPage=/pricing" },
+    { "name": "every community join link targets the free Whop listing", "detail": "5 of 5 to https://whop.com/clockout-59ae/clockout-local-business-owners-10" },
+    { "name": "join links add no unapproved tracking parameters", "detail": "none" },
+    { "name": "community FAQ opens as a native disclosure", "detail": "8 details elements" },
+    { "name": "community sticky join appears mid-page on mobile", "detail": "height 81 px at scrollY 2200" },
+    { "name": "community sticky join stays hidden at the hero", "detail": "hidden=true" }
+  ],
+  "notVerifiedHere": [
+    {
+      "name": "analytics consent: allow, decline and withdrawal",
+      "reason": "src/scripts/posthog-site.ts only initialises on clockout.us, or on localhost when PUBLIC_POSTHOG_LOCAL_TEST=true. The VM browser cannot open localhost and the preview hostname is neither. Source changes from PR #29 touch this file, so the earlier fixture result does not automatically carry over.",
+      "next": "Run one pass on clockout.us after deployment, or locally with PUBLIC_POSTHOG_LOCAL_TEST=true served on http://localhost:4400."
+    },
+    { "name": "Tally submission delivery and receipt fields", "reason": "Requires an authorized form submission against the live provider." },
+    { "name": "first-time Whop membership activation and cross-platform attribution", "reason": "Requires a real signup with phone verification." },
+    { "name": "physical mobile device and assistive technology pass", "reason": "Browser emulation only." }
+  ]
+}

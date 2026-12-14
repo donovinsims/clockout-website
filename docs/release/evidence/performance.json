@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-14",
+  "method": "Headless Chromium, fresh browser context per run (cold cache), PerformanceObserver for LCP/CLS/FCP and the navigation timing entry for TTFB. Mobile profile: 390x844, 4x CPU throttle, 150 ms latency, 1.6 Mbps down / 750 kbps up. Desktop profile: 1440x900, no throttle. Both builds served from the same host in turn. Three runs per route and profile; median reported.",
+  "profiles": {
+    "desktop": { "viewport": "1440x900", "throttle": false },
+    "mobile-slow4g": { "viewport": "390x844", "cpuThrottle": 4, "latencyMs": 150, "downloadMbps": 1.6 }
+  },
+  "baseline": {
+    "revision": "3de5558be8164e540de1688494bec610d5962f68",
+    "routes": {
+      "/": { "desktop": { "lcpMs": [192, 156, 140], "lcpMedianMs": 156, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [252, 260, 232], "lcpMedianMs": 252, "cls": [0, 0, 0] } },
+      "/pricing/": { "desktop": { "lcpMs": [276, 156, 156], "lcpMedianMs": 156, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [224, 236, 228], "lcpMedianMs": 228, "cls": [0, 0, 0] } },
+      "/contact/": { "desktop": { "lcpMs": [188, 156, 160], "lcpMedianMs": 160, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [228, 244, 240], "lcpMedianMs": 240, "cls": [0, 0, 0] } }
+    }
+  },
+  "candidate": {
+    "revision": "be7db5e334e58dcecdb5003dacf62bb879086203",
+    "routes": {
+      "/": { "desktop": { "lcpMs": [172, 168, 152], "lcpMedianMs": 168, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [240, 232, 248], "lcpMedianMs": 240, "cls": [0, 0, 0] } },
+      "/pricing/": { "desktop": { "lcpMs": [156, 168, 160], "lcpMedianMs": 160, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [232, 240, 224], "lcpMedianMs": 232, "cls": [0, 0, 0] } },
+      "/contact/": { "desktop": { "lcpMs": [148, 160, 164], "lcpMedianMs": 160, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [236, 232, 256], "lcpMedianMs": 236, "cls": [0, 0, 0] } },
+      "/blog/small-business-workflow-audit/": { "desktop": { "lcpMs": [144, 140, 304], "lcpMedianMs": 144, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [232, 232, 224], "lcpMedianMs": 232, "cls": [0, 0, 0] } }
+    }
+  },
+  "comparison": {
+    "/": { "desktopDeltaMs": 12, "mobileDeltaMs": -12 },
+    "/pricing/": { "desktopDeltaMs": 4, "mobileDeltaMs": 4 },
+    "/contact/": { "desktopDeltaMs": 0, "mobileDeltaMs": -4 }
+  },
+  "interpretation": "All differences are smaller than the run-to-run spread. Cumulative layout shift was zero on every run. These are laboratory measurements on a local host, not field Core Web Vitals and not evidence of a conversion change. The article route was measured on the candidate only.",
+  "limitations": [
+    "The baseline build was measured from the same VM and host to keep the comparison like for like; TTFB therefore reflects a local Python static server, not Vercel edge latency.",
+    "The candidate contact page loads the live Tally iframe; its timing depends on tally.so and is not controlled by this repository."
+  ]
+}

@@ -436,9 +436,9 @@ a.community-topic-card:focus-visible,
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-variation-settings: "wdth" 87.5;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.25;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 }
@@ -990,6 +990,12 @@ body:has([data-privacy-notice]:not([hidden])) .community-sticky { display: none;
   .community-join-strip .community-join:not(.tsl-btn) { width: 100%; }
   .community-join-strip .community-join.tsl-btn { width: calc(100% - 6px); }
   .community-workflow dl { grid-template-columns: minmax(0, 1fr); }
+  .community-workflow dl > div:last-child { border-block-end: 0; }
+  .community-facts > div:last-child,
+  .community-differentiators > li:last-child { grid-column: 1 / -1; }
+  .community-founder img { float: none; display: block; margin: 0 0 1rem; }
+  .community-sticky small { display: none; }
+  .community-progress button { font-size: 0.6875rem; padding-inline: 0.25rem; }
   .community-workflow dl > div:nth-child(even) { padding-inline-start: 0; border-inline-start: 0; }
   .community-faq-item p { padding-inline-end: 0; }
 }

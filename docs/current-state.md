@@ -17,6 +17,12 @@ The December 14, 2026 commercial worktree is based on Astro commit `3de5558`. It
 
 One authorized Five-Page Website test verified the selected service and source page in the Tally receipt and the owner notification. PostHog recorded the corresponding consented submission in the local test environment. See the [commercial review](review/commercial-site/verification.md) for browser evidence and remaining checks, and [measurement and consent](cro/measurement.md) for the analytics contract.
 
+## Integrated release candidate
+
+On December 14, 2026, branch `release/clockout-final-recovery` integrated PR #29 (`34b12e1`) and PR #28 (`63932b3`) over `origin/main` (`3de5558`) with an ancestry-preserving merge. Conflicts in `Nav.astro` and `vercel.json` were resolved around the shared commercial navigation and Community's own header and footer slots. Deployment stays disabled for both source branches and the recovery branch.
+
+The preview and production-equivalent builds each passed all 23 checks in `.ai/cezar/verify-site.sh`, and `scripts/check-catalog.mjs` passed for 7 offers, 2 care plans and 30 built pages (29 content routes plus the 404 page). Preview builds mark `/community` noindex and omit it from the sitemap; production builds include it. Local browser checks at 1440 and 390 CSS px found no horizontal overflow and confirmed the shared dropdown, mobile menu and Community page render. Merge to main, production deployment and closure of PR #28 or PR #29 remain pending owner authorization.
+
 ## Community migration
 
 The local Astro implementation ports the [community source at `99aa130`](https://github.com/donovinsims/clockout-community-landing/tree/99aa13069bdcbf7249d5614403b3dfd2857ef7ec) to `/community`. The shared header and footer use the main site’s branding. The page retains its editorial styling, browser-only assessment, free Whop destination, and five allowed campaign parameters.

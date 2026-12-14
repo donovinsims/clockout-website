@@ -19,6 +19,14 @@ The community repository’s [skill manifest](https://github.com/donovinsims/clo
 
 Preview builds emit `noindex` and omit the community route from the sitemap. The Vercel production build includes the canonical route in the sitemap. After deploying, verify the new live page and Whop entry and update any public links still using the old address. In the old AI Studio app, check for unsynced changes, disconnect its GitHub sync, and unpublish it. Keep the original GitHub history as the archive. Verify the old address signed out.
 
+### Community page redesign
+
+The redesign puts the free offer first and follows it with membership benefits, three resource previews, the founder, five FAQs and a closing invitation. The route uses its own header and footer with a privacy preference link. The assessment component, styles and logic remain available for reuse. The redesign does not publish an assessment route.
+
+On December 14, 2026, the [Whop listing](https://whop.com/clockout-59ae/clockout-local-business-owners-10/) showed **Clockout Local Business Owners** and a Free checkout that required an email and verified phone number. The owner dashboard confirmed **Free access** and showed Start Here, Introductions, Workflows & Resources, General Discussion, Wins & Lessons and Ask Clockout assigned to the product. The resource previews use the published estimate follow-up templates, one-page answer sheet and AI tool evaluation scorecard. The Start Here space contains onboarding and house rules. Check that future resource claims match published posts assigned to the free product. Verify a completed first-time signup separately before relying on new-member activation or cross-platform attribution.
+
+Join links go directly to the listing and preserve the five approved UTM keys. See [measurement](cro/measurement.md#events) for consented pageviews, outbound clicks and disclosure opens.
+
 ## Open follow-up: shell verification gate
 
 **Severity: high for repeatable release verification.** The inline Node footer link check in [`.ai/cezar/verify-site.sh`](../.ai/cezar/verify-site.sh) uses `/href="([^"]*)"/g` inside a heredoc embedded in command substitution. macOS Bash reports an unmatched double quote and unexpected EOF. On November 25, the syntax check and full gate both returned 2 on macOS Bash 3.2.57. The full run passed the build, ten route checks, Astro marker, services anchor and pricing checks before the parser error. The approved base still builds and its standalone catalog test passes.

@@ -23,6 +23,8 @@ The SDK is gated to clockout.us and explicit localhost testing. [Privacy prefere
 | phone_clicked, email_clicked | Clicks to call, text, or email. |
 | enquiry_submitted | Successful Tally message from the embedded form, once per page. Origin, source window, event name, and form ID must match. |
 | newsletter_confirmation_requested | The newsletter bridge accepted a non-honeypot request for a confirmation email. |
+| community_join_clicked | A Community page link opens Whop. The placement identifies the header, hero, benefits, final invitation or sticky CTA. |
+| community_resource_preview_opened, community_faq_opened | A visitor opens a resource preview or FAQ answer on the Community page. The area identifies the item. |
 | $exception | A scrubbed first-party script failure or newsletter-service failure, with an error code and the release SHA when available. |
 
 Use [Clockout Website Performance](https://us.posthog.com/project/719733/dashboard/2501951) for consented traffic and funnel reporting. The pinned “Clockout enquiry submitted” action is the Web Analytics goal and matches just the verified Tally event. Enquiries, qualified opportunities, and won work are distinct. Use Tally for total submissions, including standalone submissions and visitors who declined analytics.

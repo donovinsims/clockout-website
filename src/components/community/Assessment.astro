@@ -9,6 +9,8 @@ import {
 } from '../../data/community/bottleneck-assessment';
 import { ASSESSMENT_COPY as copy } from '../../data/community/landing-copy';
 import JoinLink from './JoinLink.astro';
+import '../../styles/community.css';
+import '../../styles/community-assessment.css';
 
 const stages = [
   {
@@ -43,7 +45,7 @@ const stages = [
   },
 ];
 ---
-<section id="inside" class="community-section community-tinted" aria-labelledby="assessment-heading">
+<section id="inside" class="community-page community-section community-assessment-section" data-assessment-root aria-labelledby="assessment-heading">
   <div class="community-wrap community-assessment">
     <h2 id="assessment-heading">{copy.heading}</h2>
     <p class="community-intro">{copy.intro}</p>
@@ -105,3 +107,16 @@ const stages = [
     </div>
   </div>
 </section>
+
+<script>
+  import { initAssessment } from '../../scripts/community-assessment';
+  import { buildWhopJoinUrl } from '../../data/community/config';
+
+  document.querySelectorAll<HTMLElement>('[data-assessment-root]').forEach((assessment) => {
+    initAssessment(assessment);
+    const url = buildWhopJoinUrl(window.location.search);
+    assessment.querySelectorAll<HTMLAnchorElement>('[data-community-join]').forEach((link) => {
+      link.href = url;
+    });
+  });
+</script>

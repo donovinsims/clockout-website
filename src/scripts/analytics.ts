@@ -15,6 +15,9 @@ export const eventNames = {
   email: 'email_clicked',
   enquiry: 'enquiry_submitted',
   newsletter: 'newsletter_confirmation_requested',
+  communityJoin: 'community_join_clicked',
+  communityResource: 'community_resource_preview_opened',
+  communityFaq: 'community_faq_opened',
 } as const;
 
 export type SiteEvent = typeof eventNames[keyof typeof eventNames];

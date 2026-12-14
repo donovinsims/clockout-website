@@ -66,11 +66,11 @@ const release = import.meta.env.VERCEL_GIT_COMMIT_SHA;
   </head>
   <body id="top" data-analytics-release={release}>
     <a class="skip" href="#main">Skip to content</a>
-    <Nav />
+    <slot name="header"><Nav /></slot>
     <main id="main">
       <slot />
     </main>
-    <Footer privacyPreferences={analyticsEnabled} />
+    <slot name="footer"><Footer privacyPreferences={analyticsEnabled} /></slot>
     {analyticsEnabled && <PrivacyPreferences diagnosticsAvailable={diagnosticsAvailable} />}
     <script>
       import '../scripts/ui.ts';

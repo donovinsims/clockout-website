@@ -1,0 +1,65 @@
+{
+  "source": "f91618b20e5e1374ca58c5d5b905fdc964a1630b",
+  "intercepted": true,
+  "realProviderWrites": false,
+  "checks": [
+    {
+      "name": "fresh mobile visitor: visible notice, no preference, network, or identifiers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "decline persists through reload and navigation with no SDK requests or identifiers",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "allow exercises real SDK, one pageview per visit, diagnostics off",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "withdrawal stops newly initiated collection and persists across reload",
+      "passed": true,
+      "details": {
+        "remainingStorageKeys": [
+          "__ph_opt_in_out_phc_ClockoutSyntheticFixture",
+          "__ph_opt_in_out_phc_ClockoutSyntheticFixture_out_at"
+        ]
+      }
+    },
+    {
+      "name": "real recorder requires separate diagnostic consent, masks input and blocks form, and stops on withdrawal",
+      "passed": true,
+      "details": {
+        "replayPayloadVerified": true,
+        "heatmapPayloadVerified": true,
+        "syntheticPublicMarkerRecorded": true,
+        "blockedFormOrInputLeaked": false,
+        "productionReplayConfigurationVerified": false
+      }
+    },
+    {
+      "name": "preview-like alias, disabled local flag, and missing token fail closed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "consented CTA, newsletter fixture, Whop click, and validated Tally event once",
+      "passed": true,
+      "details": {
+        "emittedEvents": [
+          "$pageview",
+          "newsletter_confirmation_requested",
+          "$pageleave",
+          "$pageview",
+          "contact_cta_clicked",
+          "$pageview",
+          "enquiry_submitted",
+          "$pageview",
+          "community_join_clicked"
+        ]
+      }
+    }
+  ]
+}

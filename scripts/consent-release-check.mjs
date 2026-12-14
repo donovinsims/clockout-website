@@ -79,7 +79,7 @@ async function fixture(width = 390, replay = false) {
       trace.push({ type: 'mock-request', path: url.pathname });
       const headers = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': '*' };
       if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-      if (replay && request.resourceType() === 'script' && /^\/static\/(lazy-recorder|recorder-v2|recorder)\.js$/.test(url.pathname)) {
+      if (replay && request.resourceType() === 'script' && /^\/static\/(?:[0-9.]+\/)?(lazy-recorder|recorder-v2|recorder)\.js$/.test(url.pathname)) {
         return route.fulfill({ status: 200, contentType: 'application/javascript', path: new URL('../node_modules/posthog-js/dist/' + url.pathname.split('/').pop(), import.meta.url).pathname, headers });
       }
       if (replay && url.pathname.endsWith('/config')) {
@@ -192,13 +192,23 @@ try {
       await save(f.page);
       assert.deepEqual(await pref(f.page), {analytics:true,diagnostics:true});
       await until(() => f.trace.some(x => /recorder[^/]*\.js/.test(x.path ?? '')), 'local pinned recorder bundle');
-      await until(() => f.trace.some(x => x.type === 'replay-probe' && x.matched.includes('public')), 'recorded public marker', 14000);
+      await settle(600);
+      await f.page.mouse.click(180, 260);
+      await f.page.keyboard.press('ArrowDown');
+      await f.page.evaluate((m) => {
+        document.querySelector('main > section:first-child p').textContent = m.public + ' replay mutation';
+      }, markers);
+      await f.page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+      try { await until(() => f.trace.some(x => x.type === 'replay-probe' && x.matched.includes('public')), 'recorded public marker', 12000); }
+      catch (err) { throw new Error(err.message + '; observed: ' + JSON.stringify(f.trace.map(x => x.name ?? x.path?.replace(/phc_[^/]+/g, 'fixture') ?? x.matched ?? x.type))); }
       assert.ok(f.events('$snapshot').length > 0);
+      await until(() => f.events('$$heatmap').length > 0, 'mock ingestion receives a consented heatmap');
       assert.equal(f.trace.some(x => x.type === 'replay-probe' && x.matched.some(k => k !== 'public')), false);
       await nav(f.page, consent, '/contact/?service=web-five');
       await until(() => f.events('$pageview').length === 2, 'contact visit');
       await settle();
       const count = f.events('$snapshot').length;
+      const heatmaps = f.events('$$heatmap').length;
       await settle(1200);
       assert.equal(f.events('$snapshot').length, count);
       await opener(f.page).click(); await dialog(f.page).locator('[name=diagnostics]').uncheck(); await save(f.page);
@@ -206,7 +216,8 @@ try {
       assert.deepEqual(await pref(f.page), {analytics:true,diagnostics:false});
       await settle(1200);
       assert.equal(f.events('$snapshot').length, count);
-      return { replayPayloadVerified: true, syntheticPublicMarkerRecorded: true, blockedFormOrInputLeaked: false, productionReplayConfigurationVerified: false };
+      assert.equal(f.events('$$heatmap').length, heatmaps);
+      return { replayPayloadVerified: true, heatmapPayloadVerified: true, syntheticPublicMarkerRecorded: true, blockedFormOrInputLeaked: false, productionReplayConfigurationVerified: false };
     } finally { await f.ctx.close(); }
   });
   await test('preview-like alias, disabled local flag, and missing token fail closed', async () => {

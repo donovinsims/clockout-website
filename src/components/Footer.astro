@@ -2,6 +2,7 @@
 const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-width="1.2"/>';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const { privacyPreferences = false } = Astro.props;
 const isCurrent = (href) => {
   if (href.includes('#')) return false;
   return (href.replace(/\/+$/, '') || '/') === path;
@@ -150,7 +151,10 @@ const elsewhere = [
     <div class="footer_base">
       <div>© 2026 CLOCKOUT · ROSCOE, IL</div>
       <div>Roscoe <span data-clock style="font-variant-numeric:tabular-nums;margin-left:0.35rem">--:--:--</span></div>
-      <div class="end"><a class="tsl-top" href="#top">Back to top ↑</a></div>
+      <div class="end">
+        {privacyPreferences && <a class="tsl-top" href={isCurrent('/privacy') ? '#website-analytics' : '/privacy#website-analytics'} data-privacy-open>Privacy preferences</a>}
+        <a class="tsl-top" href="#top">Back to top ↑</a>
+      </div>
     </div>
   </div>
 </footer>

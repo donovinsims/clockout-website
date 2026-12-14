@@ -4,15 +4,15 @@ import Base from '../layouts/Base.astro';
 
 <Base
   title="How Clockout handles your information — Clockout"
-  description="Short version: I collect what I need to reply to you and do the work we agree on. Nothing more — and I never sell it, rent it, or hand it to advertisers."
+  description="How Clockout handles enquiries, newsletter signups, and optional website analytics."
   path="/privacy"
 >
   <article class="wrap" style="max-width:52rem;padding-block:4rem 6rem">
     <p class="tsl-mono" style="color:var(--muted)">Privacy</p>
     <h1 class="h1" style="margin-top:1rem">Privacy, plainly.</h1>
     <p class="lead" style="margin-top:1.5rem;max-width:38rem">
-      Short version: I collect what I need to reply to you and do the work we agree on. Nothing more — and I
-      never sell it, rent it, or hand it to advertisers.
+      I use the details you share to reply and do the work we agree on. You can also choose to allow
+      PostHog analytics. I never sell your information, rent it, or hand it to advertisers.
     </p>
 
     <div class="prose" style="margin-top:3rem">
@@ -39,12 +39,24 @@ import Base from '../layouts/Base.astro';
       <p>
         Tally hosts and processes the contact form. Newsletter signup sends your email through a Cloudflare
         Worker to Sequenzy. Sequenzy sends a confirmation email: you join only after confirming, and can
-        unsubscribe from any newsletter. Vercel hosts this website. These providers process information
+        unsubscribe from any newsletter. Vercel hosts this website and measures aggregate traffic without cookies. These providers process information
         needed to deliver their services, including technical request information.
       </p>
       <p>
         Newsletter forms include hidden spam-trap fields, and a request that fills them is dropped without
         being recorded.
+      </p>
+
+      <h2 id="website-analytics">Website analytics</h2>
+      <p>
+        If you allow analytics, PostHog measures how people find and use the site, how quickly pages load,
+        and whether something breaks. It uses a browser identifier and stores your choices in this browser.
+        It can count that the enquiry form was submitted without receiving your answers or contact details.
+      </p>
+      <p>
+        Where available, a separate choice allows masked recordings and heatmaps on the homepage, Services,
+        and How It Works. Recordings exclude the contact page, form fields, and what you type. You can change
+        or withdraw either choice using Privacy preferences in the footer when analytics is available.
       </p>
 
       <h2>Choices and deletion</h2>

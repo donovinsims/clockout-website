@@ -1,6 +1,7 @@
 ---
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import PrivacyPreferences from '../components/PrivacyPreferences.astro';
 import '../styles/system.css';
 import '../styles/site.css';
 
@@ -22,6 +23,10 @@ const {
 
 const site = 'https://clockout.us';
 const canonical = new URL(path ?? Astro.url.pathname, site).href;
+const analyticsEnabled = /^phc_[a-zA-Z0-9]+$/.test(import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN ?? '') &&
+  /^https:\/\/(us|eu)\.i\.posthog\.com$/.test(import.meta.env.PUBLIC_POSTHOG_HOST ?? '');
+const diagnosticsAvailable = import.meta.env.PUBLIC_POSTHOG_DIAGNOSTICS === 'true';
+const release = import.meta.env.VERCEL_GIT_COMMIT_SHA;
 ---
 
 <!doctype html>
@@ -54,17 +59,18 @@ const canonical = new URL(path ?? Astro.url.pathname, site).href;
     <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body id="top">
+  <body id="top" data-analytics-release={release}>
     <a class="skip" href="#main">Skip to content</a>
     <Nav />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer privacyPreferences={analyticsEnabled} />
+    {analyticsEnabled && <PrivacyPreferences diagnosticsAvailable={diagnosticsAvailable} />}
     <script>
       import '../scripts/ui.ts';
-      import { initAnalytics } from '../scripts/analytics.ts';
-      initAnalytics();
+      import { initPostHog } from '../scripts/posthog-site.ts';
+      initPostHog();
     </script>
   </body>
 </html>

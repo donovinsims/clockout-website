@@ -86,4 +86,5 @@ data/skills/
 # Local secrets and Vercel project state
 .env
 .env.*
+!.env.example
 .vercel

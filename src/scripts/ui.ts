@@ -48,6 +48,7 @@ function nav() {
     const panel = panels.find((p) => p.dataset.panel === id);
     const btn = buttons.find((b) => b.dataset.item === id);
     if (!panel || !btn || !drop) return;
+    const wasOpen = open !== null && open !== id;
     open = id;
     for (const p of panels) {
       const on = p === panel;
@@ -65,7 +66,16 @@ function nav() {
     }
     drop.style.width = `${width}px`;
     drop.style.height = `${height}px`;
-    drop.style.transform = `translateX(${btn.offsetLeft - 8}px)`;
+    // The dropdown and trigger have different offset parents. Measure in
+    // the dropdown's row, leaving room for its decorative 8px side and border.
+    const row = drop.offsetParent as HTMLElement | null;
+    const triggerX = row
+      ? btn.getBoundingClientRect().left - row.getBoundingClientRect().left - row.clientLeft - 8
+      : 0;
+    const maxX = row ? Math.max(0, row.clientWidth - width - 10) : 0;
+    const x = Math.min(Math.max(0, triggerX), maxX);
+    drop.classList.toggle('is-glide', wasOpen);
+    drop.style.transform = `translateX(${x}px)`;
     drop.classList.add('is-open');
     highlight(btn);
   }
@@ -129,6 +139,21 @@ function nav() {
     hide();
   });
 
+  if (dd && drop?.parentElement) {
+    // Run after layout so container-query changes and late font metrics
+    // are reflected before positioning an already-open dropdown again.
+    const layoutObserver = new ResizeObserver(() => {
+      if (!open) return;
+      if (!dd.offsetParent) {
+        cancelHide();
+        hide();
+        return;
+      }
+      showPanel(open);
+    });
+    layoutObserver.observe(drop.parentElement);
+    layoutObserver.observe(dd);
+  }
   dd?.addEventListener('pointerleave', scheduleHide);
   drop?.addEventListener('pointerenter', cancelHide);
   drop?.addEventListener('pointerleave', scheduleHide);

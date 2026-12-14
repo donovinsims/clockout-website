@@ -1,5 +1,7 @@
 # Website current state
 
+**Production released December 14, 2026.** [PR #30](https://github.com/donovinsims/clockout-website/pull/30) merged at `f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc`. Vercel deployment `dpl_3ghUbpw9Ps9eDmCs5XGEDwVKXsZ1` is READY on `clockout.us`; both original PR histories are on main. See [production verification and follow-ups](release/acceptance-2026-12-14.md#final-production-handoff).
+
 The release table below records the November 25, 2026 verification. See [architecture](architecture.md) for technical ownership and the [workspace handoff](workspace-handoff.md) for checkout history and local dependencies.
 
 | Layer | Status and evidence |
@@ -21,9 +23,9 @@ One authorized Five-Page Website test verified the selected service and source p
 
 On December 14, 2026, branch `release/clockout-final-recovery` integrated PR #29 (`34b12e1`) and PR #28 (`63932b3`) over `origin/main` (`3de5558`) with an ancestry-preserving merge. Conflicts in `Nav.astro` and `vercel.json` were resolved around the shared commercial navigation and Community's own header and footer slots. Deployment stays disabled for both source branches and the recovery branch.
 
-The preview and production-equivalent builds each passed all 23 checks in `.ai/cezar/verify-site.sh`, and `scripts/check-catalog.mjs` passed for 7 offers, 2 care plans and 30 built pages (29 content routes plus the 404 page). Preview builds mark `/community` noindex and omit it from the sitemap; production builds include it. Local browser checks at 1440 and 390 CSS px found no horizontal overflow and confirmed the shared dropdown, mobile menu and Community page render. Merge to main, production deployment and closure of PR #28 or PR #29 remain pending owner authorization.
+The preview and production-equivalent builds each passed all 23 checks in `.ai/cezar/verify-site.sh`, and `scripts/check-catalog.mjs` passed for 7 offers, 2 care plans and 30 built pages (29 content routes plus the 404 page). Preview builds mark `/community` noindex and omit it from the sitemap; production builds include it. Local browser checks at 1440 and 390 CSS px found no horizontal overflow and confirmed the shared dropdown, mobile menu and Community page render. These were pre-merge checks; see the production handoff above for the released state.
 
-The subsequent Mac reconciliation recovered unpublished implementation and the 12-test suite from the original recovery checkout. The measured source is `f91618b`; the [final acceptance report](release/acceptance-2026-12-14.md) records local network-level PostHog verification, updated browser evidence and the distinction between this candidate and historical measurements. Live Tally delivery was not rerun; Whop signup and membership attribution were not performed. Use [draft PR #30](https://github.com/donovinsims/clockout-website/pull/30) for the current release head. Merge and deployment remain owner-controlled.
+The subsequent Mac reconciliation recovered unpublished implementation and the 12-test suite from the original recovery checkout. The measured source is `f91618b`; the [final acceptance report](release/acceptance-2026-12-14.md) records local network-level PostHog verification, updated browser evidence and the distinction between this candidate and historical measurements. Live Tally delivery was not rerun; Whop signup and membership attribution were not performed. See [PR #30](https://github.com/donovinsims/clockout-website/pull/30) for the approved head and actual merge commit.
 
 ## Community migration
 

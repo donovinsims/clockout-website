@@ -1,9 +1,10 @@
-# Recovery checkpoint
+# Recovery and production checkpoint
 
-Updated December 14, 2026 · integrated release [PR #30](https://github.com/donovinsims/clockout-website/pull/30). Stop at the owner approval gate; do not merge, deploy, close source PRs or submit live provider tests without authorization.
+December 14, 2026 · [PR #30](https://github.com/donovinsims/clockout-website/pull/30) merged with both original histories on explicit owner authorization.
 
-- Mac-only recovery: both original worktrees inspected and left intact; 48 unstaged tracked and six untracked recovery files accounted for from a private backup. Isolated candidate based on fetched PR head `577a79e`; `34b12e1`, `63932b3` and `3de5558` are preserved as ancestors.
-- Measured production source: `f91618b20e5e1374ca58c5d5b905fdc964a1630b`. The synced review branch can gain evidence-only commits without changing that measured source. The PR records the reviewed head.
-- Completed: 12 unit tests, clean Astro diagnostics, 30 HTML pages, catalog, both 23-check gates, 150 automated layout checks, 23 scripted journeys and seven local mocked-network consent scenarios. The consent pass exercised the built SDK and pinned replay recorder, including decline, withdrawal, opt-in, host restriction, diagnostic masking and conversion event handling.
-- Production remains on the pre-release deployment. Tally and Whop public paths rendered; no new receipt, newsletter confirmation, or Whop signup was sent. Prior delivery evidence is not evidence of current end-to-end delivery. Physical-device and full screen-reader tests remain follow-ups.
-- Evidence and exact next steps: [acceptance report](acceptance-2026-12-14.md), [consent](evidence/consent.json), [journeys](evidence/journeys.json), [layout](evidence/render.json), and [historical lab performance](evidence/performance.json).
+- Accepted PR head: `1630b6845610286225055a9320efa998be2caa8e`; measured source: `f91618b20e5e1374ca58c5d5b905fdc964a1630b`. The inherited Mac worktrees and stashes remain untouched.
+- The actual merge is `f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc`. Vercel deployment `dpl_3ghUbpw9Ps9eDmCs5XGEDwVKXsZ1` is READY and is the verified deployment serving `clockout.us`. Previous rollback deployment is `dpl_2xQH9KSgytusK2TTMNayhoAv8hMV`. No rollback was needed.
+- 11 production smoke checks passed from the Mac. The real production consent UI was run in normal Chrome with PostHog ingestion mocked, without writing synthetic events to the live project. Tally and Whop paths were read-only; no record, account, subscriber or email was created.
+- GitHub recognized both original PRs as merged by ancestry. No separate merge, manual closure, branch removal or stash change.
+- See [release report](acceptance-2026-12-14.md), [production smoke](evidence/production-smoke.json), [production laboratory performance](evidence/production-performance.json), [pre-merge consent](evidence/consent.json), and [pre-merge layout](evidence/render.json).
+- Follow-ups requiring separate approval or later real-user data: one real Tally delivery check, one Whop activation and membership attribution check, a live newsletter confirmation check, physical-mobile and full screen-reader testing, and field performance assessment. Do not initiate another production deployment for this evidence update.

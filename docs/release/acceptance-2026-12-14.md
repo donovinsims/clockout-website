@@ -38,3 +38,32 @@ The remote-only commits since `be7db5e` had no net production changes. The recov
 3. Verify Vercel builds the new main revision and it becomes READY and serves the production domain. Smoke-test home, pricing, services, the Five-Page Website contact path, Community, sitemap, RSS, and a missing URL. Verify consent, navigation and integrations without live writes unless authorized.
 4. Only after successful smoke checks, inspect whether GitHub already recognizes #28/#29 as merged. Close any obsolete remaining PRs only as authorized; preserve their branches until the release is verified.
 5. If rollback is needed and authorized, restore the previous READY deployment through Vercel and repeat smoke checks. This does not change Git. For source rollback, create a reviewed revert of the actual merge commit using `git revert -m 1 <actual-merge-sha>` and deploy that reverted main normally. Do not redeploy the faulty main revision while Vercel temporarily serves the previous deployment.
+
+## Final production handoff
+
+**GO: deployed and verified.** The owner authorized PR #30 head `1630b6845610286225055a9320efa998be2caa8e` and verified source `f91618b20e5e1374ca58c5d5b905fdc964a1630b`. From the Mac, confirmed an exact head match, base `3de5558be8164e540de1688494bec610d5962f68`, clean mergeability, both original source heads and the active READY rollback target. Marked only #30 ready and merged it as a two-parent merge commit at 20:42:37 UTC. Its first parent is the verified old main and its second is the approved PR head. No production source changed during the merge.
+
+| Item | Verified result |
+| --- | --- |
+| Merge commit and production revision | `f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc` |
+| Vercel | `dpl_3ghUbpw9Ps9eDmCs5XGEDwVKXsZ1`, **READY**, production, Git ref `main`. Vercel reports success on the merged commit and the custom domain resolves to this exact deployment. |
+| Production smoke | **11/11** groups passed. Home, Services, Pricing, How it works, Contact and Community served the expected release marker, canonicals and indexability. Sitemap, 18-item RSS, real 404/noindex, desktop and mobile nav, assets, and site JavaScript checks passed. |
+| Analytics | Fresh/decline: zero PostHog requests; allow: one pageview; after withdrawal and navigation: zero new requests. Tested the live production SDK in ordinary Mac Chrome, with ingestion intercepted. The SDK's expected WebDriver suppression was not changed. The separate Vercel cookieless aggregate analytics setup remains unchanged. |
+| External flows | Live Tally embed/input and fallback passed, with `service=web-five` and `originPage=/pricing`. The five Community links preserved approved attribution and the Whop listing loaded free. Newsletter UI correctly rejected invalid input locally. No live receipt was newly generated, membership activated, subscriber created, or email sent. |
+| Original PRs | GitHub marked [#28](https://github.com/donovinsims/clockout-website/pull/28) and [#29](https://github.com/donovinsims/clockout-website/pull/29) merged by ancestry; both source commits verified in main. No separate merge or manual closure. |
+| Rollback | Not needed. Last verified rollback deployment `dpl_2xQH9KSgytusK2TTMNayhoAv8hMV` remains the previous READY candidate. |
+
+### Targeted production laboratory performance
+
+The four routes were sampled in cold Chrome contexts on the Mac, with three sequential runs for each desktop (1440 px) and mobile (390 px) viewport. The mobile viewport is emulated, not a physical device. CPU and network were not throttled. PostHog ingestion and beacon submissions to Vercel Web Analytics were intercepted so synthetic visits were not recorded. LCP is reported in milliseconds and CLS is unitless. These runs are not field Core Web Vitals or evidence of a comparative improvement.
+
+| Route | Desktop median LCP / CLS | Mobile median LCP / CLS |
+| --- | ---: | ---: |
+| Home | 468 ms / 0.0010 | 448 ms / 0.0000 |
+| Pricing | 440 ms / 0.0796 | 440 ms / 0.0000 |
+| Contact | 416 ms / 0.0078 | 416 ms / 0.1370 |
+| Community | 444 ms / 0.0000 | 428 ms / 0.0000 |
+
+**Performance follow-up:** Mobile Contact had median CLS 0.137. A targeted trace found the contact information and fallback/help text moved as the form area settled. The form and fallback remained usable; no critical regression was observed. Avoid claiming this is a new regression without a comparable baseline.
+
+Remaining follow-ups: confirm a real inquiry reaches the current watched inbox, a Whop signup activates and attributes correctly, and a newsletter confirmation arrives only in a separately authorized test. Physical-device and full screen-reader passes and real-user performance are not established by this release. [Production smoke evidence](evidence/production-smoke.json) · [Production laboratory samples](evidence/production-performance.json)

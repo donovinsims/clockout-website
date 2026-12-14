@@ -1,0 +1,173 @@
+{
+  "merge": {
+    "headRefOid": "1630b6845610286225055a9320efa998be2caa8e",
+    "isDraft": false,
+    "mergeCommit": {
+      "oid": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc"
+    },
+    "mergedAt": "2026-12-14T20:42:37Z",
+    "state": "MERGED",
+    "url": "https://github.com/donovinsims/clockout-website/pull/30"
+  },
+  "deployment": {
+    "id": "dpl_3ghUbpw9Ps9eDmCs5XGEDwVKXsZ1",
+    "url": "clockout-framer-export-iy3ujkfdp-teamdonovin.vercel.app",
+    "target": "production",
+    "state": "READY",
+    "sha": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+    "ref": "main"
+  },
+  "previousProduction": {
+    "id": "dpl_2xQH9KSgytusK2TTMNayhoAv8hMV",
+    "url": "clockout-framer-export-3ojo9q0nc-teamdonovin.vercel.app",
+    "target": "production",
+    "state": "READY",
+    "gitSource": null
+  },
+  "aliasVerified": "https://clockout.us",
+  "outgoingLiveSubmissions": 0,
+  "smokeChecks": [
+    {
+      "name": "page, canonical, indexing, assets: /",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "heading": "Stop losing work to missed calls, slow follow-ups and busywork.",
+        "h1s": 1,
+        "canonical": "https://clockout.us/",
+        "robots": "",
+        "sha": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+        "assets": 0,
+        "broken": []
+      }
+    },
+    {
+      "name": "page, canonical, indexing, assets: /services",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "heading": "Less chasing. Start with the step that slows you down.",
+        "h1s": 1,
+        "canonical": "https://clockout.us/services",
+        "robots": "",
+        "sha": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+        "assets": 0,
+        "broken": []
+      }
+    },
+    {
+      "name": "page, canonical, indexing, assets: /pricing",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "heading": "See what each option costs.",
+        "h1s": 1,
+        "canonical": "https://clockout.us/pricing",
+        "robots": "",
+        "sha": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+        "assets": 0,
+        "broken": []
+      }
+    },
+    {
+      "name": "page, canonical, indexing, assets: /how-it-works",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "heading": "Start with a Free Business Audit. Get the first fix in writing.",
+        "h1s": 1,
+        "canonical": "https://clockout.us/how-it-works",
+        "robots": "",
+        "sha": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+        "assets": 0,
+        "broken": []
+      }
+    },
+    {
+      "name": "page, canonical, indexing, assets: /contact",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "heading": "Free Business Audit",
+        "h1s": 1,
+        "canonical": "https://clockout.us/contact",
+        "robots": "",
+        "sha": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+        "assets": 0,
+        "broken": []
+      }
+    },
+    {
+      "name": "page, canonical, indexing, assets: /community",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "heading": "Put AI to work in your business.",
+        "h1s": 1,
+        "canonical": "https://clockout.us/community",
+        "robots": "",
+        "sha": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+        "assets": 2,
+        "broken": []
+      }
+    },
+    {
+      "name": "sitemap, RSS, and intentional 404",
+      "passed": true,
+      "details": {
+        "sitemapUrls": 29,
+        "rssItems": 18,
+        "missing": 404
+      }
+    },
+    {
+      "name": "desktop and mobile navigation and newsletter interface",
+      "passed": true,
+      "details": {
+        "desktopResources": [
+          "/blog",
+          "/community"
+        ],
+        "mobileMenu": true,
+        "newsletterLocalInvalidInput": true,
+        "noSignupAttempt": true
+      }
+    },
+    {
+      "name": "live Tally embed, fallback and inquiry attribution",
+      "passed": true,
+      "details": {
+        "providerInputRendered": true,
+        "service": "web-five",
+        "originPage": "/pricing",
+        "submitted": false
+      }
+    },
+    {
+      "name": "Community mobile sticky CTA, FAQ, and five free Whop links",
+      "passed": true,
+      "details": {
+        "joinLinks": 5,
+        "freeDestination": 200,
+        "providerUrl": "https://whop.com/clockout-59ae/clockout-local-business-owners-10/?utm_source=release-check",
+        "newsletterOrSignup": false
+      }
+    },
+    {
+      "name": "live PostHog: fresh, decline, allow, withdraw; ingestion intercepted",
+      "passed": true,
+      "details": {
+        "webdriver": false,
+        "normalMacChrome": true,
+        "freshOrDeclinedRequests": 0,
+        "allowedPageviews": 1,
+        "requestsAfterWithdrawal": 0,
+        "productionIngestion": "intercepted; no synthetic event delivered"
+      }
+    }
+  ],
+  "verificationNotes": [
+    "The sitemap root may omit the trailing slash; normalized as the same HTTPS URL.",
+    "PostHog intentionally suppresses WebDriver sessions; the allow/withdraw test passed in normal local Chrome with production SDK requests intercepted, without altering production safeguards."
+  ]
+}

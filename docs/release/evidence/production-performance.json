@@ -1,0 +1,317 @@
+{
+  "source": "f2df7ffe7801ee077b878d3004cdfef9c5b5c8fc",
+  "origin": "https://clockout.us",
+  "observedAt": "2026-12-14T20:46:33.929Z",
+  "mode": "performance",
+  "probes": [],
+  "labDescription": "Cold contexts on local Mac Chrome; desktop/mobile viewports, unthrottled CPU and connection, three sequential runs per route/viewport. Cross-origin PostHog ingestion and Vercel beacon sends intercepted. Not field data.",
+  "summary": [
+    {
+      "route": "/",
+      "width": 1440,
+      "n": 3,
+      "lcpMs": 468,
+      "fcpMs": 468,
+      "ttfbMs": 171.89999997615814,
+      "cls": 0.001
+    },
+    {
+      "route": "/pricing",
+      "width": 1440,
+      "n": 3,
+      "lcpMs": 440,
+      "fcpMs": 440,
+      "ttfbMs": 166,
+      "cls": 0.0796
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "n": 3,
+      "lcpMs": 416,
+      "fcpMs": 416,
+      "ttfbMs": 216.5,
+      "cls": 0.0078
+    },
+    {
+      "route": "/community",
+      "width": 1440,
+      "n": 3,
+      "lcpMs": 444,
+      "fcpMs": 444,
+      "ttfbMs": 241.10000002384186,
+      "cls": 0
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "n": 3,
+      "lcpMs": 448,
+      "fcpMs": 448,
+      "ttfbMs": 231.89999997615814,
+      "cls": 0
+    },
+    {
+      "route": "/pricing",
+      "width": 390,
+      "n": 3,
+      "lcpMs": 440,
+      "fcpMs": 440,
+      "ttfbMs": 171.79999995231628,
+      "cls": 0
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "n": 3,
+      "lcpMs": 416,
+      "fcpMs": 416,
+      "ttfbMs": 161.29999995231628,
+      "cls": 0.137
+    },
+    {
+      "route": "/community",
+      "width": 390,
+      "n": 3,
+      "lcpMs": 428,
+      "fcpMs": 428,
+      "ttfbMs": 164.89999997615814,
+      "cls": 0
+    }
+  ],
+  "samples": [
+    {
+      "route": "/",
+      "width": 1440,
+      "run": 1,
+      "lcp": 440,
+      "cls": 0.001,
+      "ttfb": 198.5,
+      "fcp": 440
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "run": 2,
+      "lcp": 480,
+      "cls": 0.001,
+      "ttfb": 171.89999997615814,
+      "fcp": 480
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "run": 3,
+      "lcp": 468,
+      "cls": 0.0006,
+      "ttfb": 167.60000002384186,
+      "fcp": 468
+    },
+    {
+      "route": "/pricing",
+      "width": 1440,
+      "run": 1,
+      "lcp": 440,
+      "cls": 0.0795,
+      "ttfb": 166,
+      "fcp": 440
+    },
+    {
+      "route": "/pricing",
+      "width": 1440,
+      "run": 2,
+      "lcp": 468,
+      "cls": 0.0796,
+      "ttfb": 158.70000004768372,
+      "fcp": 468
+    },
+    {
+      "route": "/pricing",
+      "width": 1440,
+      "run": 3,
+      "lcp": 420,
+      "cls": 0.0796,
+      "ttfb": 208.5,
+      "fcp": 420
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "run": 1,
+      "lcp": 416,
+      "cls": 0.0078,
+      "ttfb": 216.5,
+      "fcp": 416
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "run": 2,
+      "lcp": 436,
+      "cls": 0.0078,
+      "ttfb": 226.39999997615814,
+      "fcp": 436
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "run": 3,
+      "lcp": 388,
+      "cls": 0.0078,
+      "ttfb": 194.70000004768372,
+      "fcp": 388
+    },
+    {
+      "route": "/community",
+      "width": 1440,
+      "run": 1,
+      "lcp": 408,
+      "cls": 0,
+      "ttfb": 187.30000007152557,
+      "fcp": 408
+    },
+    {
+      "route": "/community",
+      "width": 1440,
+      "run": 2,
+      "lcp": 444,
+      "cls": 0,
+      "ttfb": 241.10000002384186,
+      "fcp": 444
+    },
+    {
+      "route": "/community",
+      "width": 1440,
+      "run": 3,
+      "lcp": 444,
+      "cls": 0,
+      "ttfb": 241.5,
+      "fcp": 444
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "run": 1,
+      "lcp": 460,
+      "cls": 0,
+      "ttfb": 231.89999997615814,
+      "fcp": 460
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "run": 2,
+      "lcp": 416,
+      "cls": 0,
+      "ttfb": 193.19999992847443,
+      "fcp": 416
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "run": 3,
+      "lcp": 448,
+      "cls": 0,
+      "ttfb": 234.80000007152557,
+      "fcp": 448
+    },
+    {
+      "route": "/pricing",
+      "width": 390,
+      "run": 1,
+      "lcp": 404,
+      "cls": 0,
+      "ttfb": 156.29999995231628,
+      "fcp": 404
+    },
+    {
+      "route": "/pricing",
+      "width": 390,
+      "run": 2,
+      "lcp": 464,
+      "cls": 0,
+      "ttfb": 171.79999995231628,
+      "fcp": 464
+    },
+    {
+      "route": "/pricing",
+      "width": 390,
+      "run": 3,
+      "lcp": 440,
+      "cls": 0,
+      "ttfb": 214.09999990463257,
+      "fcp": 440
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "run": 1,
+      "lcp": 324,
+      "cls": 0.137,
+      "ttfb": 151.09999990463257,
+      "fcp": 324
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "run": 2,
+      "lcp": 444,
+      "cls": 0.137,
+      "ttfb": 161.29999995231628,
+      "fcp": 444
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "run": 3,
+      "lcp": 416,
+      "cls": 0.137,
+      "ttfb": 170.80000007152557,
+      "fcp": 416
+    },
+    {
+      "route": "/community",
+      "width": 390,
+      "run": 1,
+      "lcp": 424,
+      "cls": 0,
+      "ttfb": 166.10000002384186,
+      "fcp": 424
+    },
+    {
+      "route": "/community",
+      "width": 390,
+      "run": 2,
+      "lcp": 444,
+      "cls": 0,
+      "ttfb": 161.5,
+      "fcp": 444
+    },
+    {
+      "route": "/community",
+      "width": 390,
+      "run": 3,
+      "lcp": 428,
+      "cls": 0,
+      "ttfb": 164.89999997615814,
+      "fcp": 428
+    }
+  ],
+  "diagnosticFollowUp": {
+    "route": "/contact",
+    "width": 390,
+    "oneAdditionalTrace": {
+      "atMs": 1292,
+      "clsContribution": 0.1370397375,
+      "shifted": [
+        "contact information aside",
+        "Tally fallback/help text"
+      ],
+      "verticalMovementPx": [
+        -762,
+        -694
+      ]
+    },
+    "assessment": "Isolated to the contact form area while it settled. First Tally input, fallback, and attribution all passed; no critical conversion blocker was observed. Prior production was not measured in the same conditions, so this is not a confirmed regression."
+  }
+}

@@ -5,7 +5,8 @@ Last updated: 2026-12-14
 ## State
 
 - Branch: `release/clockout-final-recovery`
-- Candidate: `be7db5e` (this commit adds the evidence package)
+- Head: `9314c7c` (evidence commit)
+- Measured source candidate: `be7db5e`; source and configuration are identical between the two
 - Base: `main` at `3de5558`
 - Integrated: PR #29 `34b12e1`, PR #28 `63932b3`, merged with `721d53c` (`--no-ff`)
 - Release PR: #30, open, draft, mergeable

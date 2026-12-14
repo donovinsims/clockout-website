@@ -1,6 +1,7 @@
 {
   "generatedAt": "2026-12-14",
   "candidate": "be7db5e334e58dcecdb5003dacf62bb879086203",
+  "evidenceCommit": "9314c7c9ab20eafa7e0f5331b1c50683d59c133b",
   "method": "Headless Chromium against the production-equivalent build. Interactive checks ran in one authenticated tab because the preview host requires its own session cookie.",
   "passed": 18,
   "total": 18,

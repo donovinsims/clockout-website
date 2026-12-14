@@ -1,5 +1,7 @@
 {
   "candidate": "be7db5e334e58dcecdb5003dacf62bb879086203",
+  "evidenceCommit": "9314c7c9ab20eafa7e0f5331b1c50683d59c133b",
+  "note": "The source tree measured here is identical to the evidence commit; only documentation and audit scripts differ.",
   "branch": "release/clockout-final-recovery",
   "base": "3de5558be8164e540de1688494bec610d5962f68",
   "generatedAt": "2026-12-14",

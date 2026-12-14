@@ -15,6 +15,7 @@
   },
   "candidate": {
     "revision": "be7db5e334e58dcecdb5003dacf62bb879086203",
+    "evidenceCommit": "9314c7c9ab20eafa7e0f5331b1c50683d59c133b",
     "routes": {
       "/": { "desktop": { "lcpMs": [172, 168, 152], "lcpMedianMs": 168, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [240, 232, 248], "lcpMedianMs": 240, "cls": [0, 0, 0] } },
       "/pricing/": { "desktop": { "lcpMs": [156, 168, 160], "lcpMedianMs": 160, "cls": [0, 0, 0] }, "mobile-slow4g": { "lcpMs": [232, 240, 224], "lcpMedianMs": 232, "cls": [0, 0, 0] } },

@@ -1,6 +1,8 @@
 # Release candidate acceptance — integrated commercial and community work
 
-December 14, 2026 · branch `release/clockout-final-recovery` · final candidate `be7db5e` · base `main` at `3de5558`
+December 14, 2026 · branch `release/clockout-final-recovery` · final head `9314c7c` · measured source candidate `be7db5e` · base `main` at `3de5558`
+
+Every gate below ran against the source tree of `be7db5e`. The evidence commit `9314c7c` changes documentation and audit scripts only: `src/`, `public/`, `package.json`, `package-lock.json`, `astro.config.mjs` and `vercel.json` are identical between the two commits.
 
 This record closes the interrupted recovery session. It separates what was verified against the final candidate from what was verified earlier against the source branches, and from what could not be checked here.
 
@@ -12,7 +14,8 @@ This record closes the interrupted recovery session. It separates what was verif
 | Commercial implementation | `34b12e1f4513ed2b7fc3fab64d92e747694bda27` (PR #29) |
 | Community implementation | `63932b3733573f9f2a56e2b6249ab0a125438b84` (PR #28) |
 | Integration | `721d53c` — ancestry-preserving `--no-ff` merge |
-| Evidence commit | `be7db5e` — this package |
+| Measured source candidate | `be7db5e` |
+| Evidence commit | `9314c7c` — this package |
 | Release PR | [#30](https://github.com/donovinsims/clockout-website/pull/30) |
 
 `git merge-base --is-ancestor` confirms that `3de5558`, `34b12e1` and `63932b3` are all ancestors of the candidate. No history was rewritten, squashed or copied by hand.

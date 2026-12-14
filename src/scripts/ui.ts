@@ -48,7 +48,6 @@ function nav() {
     const panel = panels.find((p) => p.dataset.panel === id);
     const btn = buttons.find((b) => b.dataset.item === id);
     if (!panel || !btn || !drop) return;
-    const wasOpen = open !== null && open !== id;
     open = id;
     for (const p of panels) {
       const on = p === panel;
@@ -66,17 +65,7 @@ function nav() {
     }
     drop.style.width = `${width}px`;
     drop.style.height = `${height}px`;
-    /* The drop is positioned from the left edge of .tsl-nav_inner, but
-       btn.offsetLeft is measured from .tsl-dd (the button's offset parent),
-       which sits after the logo. Add the menu bar's own offset or every
-       panel opens that far too far left, under the logo. Clamp to the nav
-       row so a wide panel (Resources) cannot run off the right edge. */
-    const row = drop.offsetParent as HTMLElement | null;
-    const triggerX = (dd?.offsetLeft ?? 0) + btn.offsetLeft - 8;
-    const maxX = row ? Math.max(0, row.clientWidth - width) : triggerX;
-    const x = Math.min(Math.max(0, triggerX), maxX);
-    drop.classList.toggle('is-glide', wasOpen);
-    drop.style.transform = `translateX(${x}px)`;
+    drop.style.transform = `translateX(${btn.offsetLeft - 8}px)`;
     drop.classList.add('is-open');
     highlight(btn);
   }
@@ -140,9 +129,6 @@ function nav() {
     hide();
   });
 
-  window.addEventListener('resize', () => {
-    if (open) showPanel(open);
-  });
   dd?.addEventListener('pointerleave', scheduleHide);
   drop?.addEventListener('pointerenter', cancelHide);
   drop?.addEventListener('pointerleave', scheduleHide);

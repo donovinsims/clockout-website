@@ -1,0 +1,58 @@
+{
+  "source": "f91618b20e5e1374ca58c5d5b905fdc964a1630b",
+  "environment": "clean Git archive on Mac; Node 26.7.0, npm 11.19.0; separate local Chrome fixtures",
+  "npmCiExit": 0,
+  "tests": {
+    "exit": 0,
+    "passed": 12,
+    "total": 12
+  },
+  "astro": {
+    "exit": 0,
+    "files": 54,
+    "errors": 0,
+    "warnings": 0,
+    "hints": 0
+  },
+  "build": {
+    "html": 30,
+    "contentRoutes": 29,
+    "notFoundPages": 1
+  },
+  "catalog": {
+    "exit": 0,
+    "offers": 7,
+    "carePlans": 2
+  },
+  "previewGate": {
+    "exit": 0,
+    "passed": 23,
+    "total": 23,
+    "communityIndexable": false
+  },
+  "productionGate": {
+    "exit": 0,
+    "passed": 23,
+    "total": 23,
+    "communityIndexable": true,
+    "missingRouteStatus": 404,
+    "rssItems": 18,
+    "sitemapLastmodEntries": 19
+  },
+  "liveProviderReadOnly": {
+    "tallyEmbedStatus": 200,
+    "tallyStandaloneStatus": 200,
+    "tallyInputRenderedAt": [
+      390,
+      1440
+    ],
+    "attribution": {
+      "service": "web-five",
+      "originPage": "/pricing"
+    },
+    "fallbackWorksWithoutJavaScript": true,
+    "whopListingStatus": 200,
+    "whopUtmPreservedOnRedirect": true,
+    "liveSubmissions": 0
+  }
+}

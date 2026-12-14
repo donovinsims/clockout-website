@@ -1,5 +1,5 @@
 ---
-title: "AI for Property Management: Automate the Paperwork, Keep the Decisions"
+title: "AI for Property Management: Keep the Decisions"
 description: "Use AI to sort requests, pull unit details, and draft replies. Give staff a clear point to review decisions about homes and money."
 date: "November 11, 2026"
 category: "Practical AI"
@@ -79,7 +79,7 @@ A related use is internal policy lookup, where a staff member gets the passage o
 
 Tenant screening decides who gets housing. That puts it in a different class from sorting a work order, and makes it the wrong place to test a new tool.
 
-In May 2024, the U.S. Department of Housing and Urban Development announced guidance stating that fair housing rules apply to AI-supported tenant screening and to housing advertising. Using a tool or a vendor score does not move responsibility elsewhere. If a process contributes to a denial, the decision still needs accountable human review, accurate information, and the notices and correction routes that apply.
+In May 2024, the U.S. Department of Housing and Urban Development announced guidance stating that fair housing rules apply to AI-supported tenant screening and to housing advertising. HUD has since archived the announcement page; the guidance it describes still reflects the Fair Housing Act’s application to screening and advertising. Using a tool or a vendor score does not move responsibility elsewhere. If a process contributes to a denial, the decision still needs accountable human review, accurate information, and the notices and correction routes that apply.
 
 The Consumer Financial Protection Bureau's explainer on rental applications denied because of a tenant screening report sets out, in general terms, rights an applicant may have, including adverse-action context and a way to dispute information they believe is wrong. Read it as background, not as a checklist for your property. Requirements vary by situation and place, and this article is general information, not legal advice.
 
@@ -139,7 +139,7 @@ Ask what the tool may read and change, where data is stored, how long it is kept
 
 ## Sources and further reading
 
-- [HUD, May 2024 announcement on Fair Housing Act guidance for AI in tenant screening and housing advertising](https://archives.hud.gov/news/2024/pr24-098.cfm)
+- [HUD, May 2024 announcement on Fair Housing Act guidance for AI in tenant screening and housing advertising (archived page)](https://archives.hud.gov/news/2024/pr24-098.cfm)
 
 - [CFPB explainer on what to do if a rental application is denied because of a tenant screening report](https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-my-rental-application-is-denied-because-of-a-tenant-screening-report-en-2105/)
 
@@ -151,8 +151,8 @@ Ask what the tool may read and change, where data is stored, how long it is kept
 
 **The next move:** Take last week's maintenance requests and, for each one, note how many times its details were retyped, who owned the next step, and whether its status is backed by evidence in the record. That one-page count shows which single queue, if any, is worth a draft-only test, and which problem is an ownership gap no tool will fix.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fai-for-property-management).
 
 Sort your property-management work into what AI can draft and what a person must decide. Keep the boundaries in writing.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-for-property-management) · No obligation · Approve any paid work first

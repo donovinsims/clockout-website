@@ -1,9 +1,10 @@
 ---
+import { freeReview } from '../data/catalog';
 const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-width="1.2"/>';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const { privacyPreferences = false } = Astro.props;
-const isCurrent = (href) => {
+const isCurrent = (href: string) => {
   if (href.includes('#')) return false;
   return (href.replace(/\/+$/, '') || '/') === path;
 };
@@ -14,6 +15,8 @@ const LogoTag = isCurrent('/') ? 'span' : 'a';
    second signup box. */
 const isBlog = path === '/blog';
 const isContact = path === '/contact';
+const isCommunity = path === '/community';
+const FooterHeading = isCommunity ? 'h3' : 'h2';
 
 const cells = [
   {
@@ -28,8 +31,8 @@ const cells = [
   {
     label: 'Start',
     links: [
-      { href: '/contact', text: 'Free look' },
-      { href: '/services/ai-assessment', text: 'AI Assessment' },
+      { href: '/contact', text: isCommunity ? 'Free look' : freeReview.name },
+      { href: '/services/ai-assessment', text: isCommunity ? 'AI Assessment' : 'Business & AI Blueprint' },
       { href: '/services/ai-concierge', text: 'AI Concierge' },
       { href: '/how-it-works', text: 'How it works' },
     ],
@@ -46,7 +49,7 @@ const cells = [
   {
     label: 'Start here',
     links: [
-      { href: '/contact', text: 'Find my bottleneck' },
+      { href: '/contact', text: isCommunity ? 'Find my bottleneck' : freeReview.cta },
       { href: '/how-it-works', text: 'See the process' },
       { href: 'tel:+16087131651', text: '(608) 713-1651' },
     ],
@@ -57,7 +60,7 @@ const cells = [
 const elsewhere = [
   { href: 'https://www.threads.com/@bydonovin', text: 'Threads', external: true },
   { href: '/blog', text: 'Blog' },
-  { href: '/contact', text: 'Free look' },
+  { href: '/contact', text: isCommunity ? 'Free look' : freeReview.name },
 ];
 ---
 
@@ -67,7 +70,7 @@ const elsewhere = [
       {
         (
           <div class="footer_news">
-            <LogoTag class="tsl-logo" href={LogoTag === 'a' ? '/' : undefined} aria-label="Clockout home" aria-current={LogoTag === 'span' ? 'page' : undefined}>
+            <LogoTag class="tsl-logo" href={LogoTag === 'a' ? '/' : undefined} aria-label={LogoTag === 'a' ? 'Clockout home' : undefined}>
               <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
                 <path class="lt" d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
                 <path d="M2.8 6.25V15.75L11 20.5V11M19.2 6.25V15.75L11 20.5" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
@@ -76,14 +79,14 @@ const elsewhere = [
             </LogoTag>
             {isContact || isBlog ? (
               <>
-                <h3 class="h4" style="font-size:1.125rem;max-width:18rem">
+                <FooterHeading class="h4" style="font-size:1.125rem;max-width:18rem">
                   {isContact ? 'Ready when you are.' : 'Want this run on your business?'}
-                </h3>
+                </FooterHeading>
                 <p class="body" style="max-width:18rem">
                   One conversation, one real job, about an hour. The written list is yours either way.
                 </p>
                 <a class="tsl-btn is-full" href={isContact ? '#form' : '/contact'}>
-                  Start the free look
+                  {freeReview.cta}
                   <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
                 </a>
                 {isContact && (
@@ -95,7 +98,7 @@ const elsewhere = [
               </>
             ) : (
               <>
-                <h3 class="h4" style="font-size:1.125rem;max-width:18rem">One practical workflow fix in your inbox each month.</h3>
+                <FooterHeading class="h4" style="font-size:1.125rem;max-width:18rem">One practical workflow fix in your inbox each month.</FooterHeading>
                 <form data-newsletter novalidate>
                   <label class="footer_label" for="nl-email">Email</label>
                   <div class="field">

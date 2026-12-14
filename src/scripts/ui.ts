@@ -16,7 +16,7 @@ function nav() {
   const dd = $<HTMLElement>('[data-dd]', root);
   const drop = $<HTMLElement>('[data-dd-drop]', root);
   const panel = $<HTMLElement>('#tslNavPanel', root);
-  const buttons = $$<HTMLButtonElement>('.tsl-dd_item', root);
+  const buttons = $$<HTMLButtonElement>('button.tsl-dd_item[data-item]', root);
   const panels = $$<HTMLElement>('.tsl-dd_panel', root);
   const hl = $<HTMLElement>('.tsl-dd_hl', root);
   let open: string | null = null;
@@ -66,14 +66,13 @@ function nav() {
     }
     drop.style.width = `${width}px`;
     drop.style.height = `${height}px`;
-    /* The drop is positioned from the left edge of .tsl-nav_inner, but
-       btn.offsetLeft is measured from .tsl-dd (the button's offset parent),
-       which sits after the logo. Add the menu bar's own offset or every
-       panel opens that far too far left, under the logo. Clamp to the nav
-       row so a wide panel (Resources) cannot run off the right edge. */
+    // The dropdown and trigger have different offset parents. Measure in
+    // the dropdown's row, leaving room for its decorative 8px side and border.
     const row = drop.offsetParent as HTMLElement | null;
-    const triggerX = (dd?.offsetLeft ?? 0) + btn.offsetLeft - 8;
-    const maxX = row ? Math.max(0, row.clientWidth - width) : triggerX;
+    const triggerX = row
+      ? btn.getBoundingClientRect().left - row.getBoundingClientRect().left - row.clientLeft - 8
+      : 0;
+    const maxX = row ? Math.max(0, row.clientWidth - width - 10) : 0;
     const x = Math.min(Math.max(0, triggerX), maxX);
     drop.classList.toggle('is-glide', wasOpen);
     drop.style.transform = `translateX(${x}px)`;
@@ -140,9 +139,21 @@ function nav() {
     hide();
   });
 
-  window.addEventListener('resize', () => {
-    if (open) showPanel(open);
-  });
+  if (dd && drop?.parentElement) {
+    // Run after layout so container-query changes and late font metrics
+    // are reflected before positioning an already-open dropdown again.
+    const layoutObserver = new ResizeObserver(() => {
+      if (!open) return;
+      if (!dd.offsetParent) {
+        cancelHide();
+        hide();
+        return;
+      }
+      showPanel(open);
+    });
+    layoutObserver.observe(drop.parentElement);
+    layoutObserver.observe(dd);
+  }
   dd?.addEventListener('pointerleave', scheduleHide);
   drop?.addEventListener('pointerenter', cancelHide);
   drop?.addEventListener('pointerleave', scheduleHide);
@@ -175,7 +186,7 @@ function nav() {
     toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
 
-  for (const row of $$<HTMLButtonElement>('.tsl-dd_mrow', root)) {
+  for (const row of $$<HTMLButtonElement>('button.tsl-dd_mrow', root)) {
     row.addEventListener('click', () => {
       const list = row.nextElementSibling as HTMLElement | null;
       const wasOpen = row.getAttribute('aria-expanded') === 'true';
@@ -446,7 +457,7 @@ function tableScroll() {
       );
     };
     box.addEventListener('scroll', sync, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(box);
+    if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(box);
     else window.addEventListener('resize', sync, { passive: true });
     sync();
   }

@@ -167,8 +167,8 @@ When the manual workflow runs cleanly and job volume makes the handoffs hard to 
 
 **The next move:** Print tomorrow's schedule and, for each job, check the record for the address, access notes, contact, duration, and required parts. Count the jobs that fail one check. That count is the size of your readiness problem.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Map one week of scheduling from request to confirmed visit. Keep the readiness checks and the plan owner in writing.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fservice-business-scheduling-workflow) · No obligation · Approve any paid work first

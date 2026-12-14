@@ -1,7 +1,8 @@
 ---
 import { WHOP_COMMUNITY_URL } from '../../data/community/config';
-const { label, compact = false, class: className } = Astro.props as {
+const { label, placement, compact = false, class: className } = Astro.props as {
   label: string;
+  placement?: 'header' | 'hero' | 'benefits' | 'final' | 'sticky';
   compact?: boolean;
   class?: string;
 };
@@ -9,7 +10,7 @@ const { label, compact = false, class: className } = Astro.props as {
 <a
   class:list={['tsl-btn', 'community-join', className, { 'community-join-compact': compact }]}
   href={WHOP_COMMUNITY_URL}
-  data-community-join
+  data-community-join={placement ?? ''}
   data-ph-no-capture
 >
   {label}

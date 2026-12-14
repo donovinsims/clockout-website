@@ -1,17 +1,18 @@
 ---
+import { freeReview } from '../data/catalog';
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
 
 const steps = [
   {
-    name: 'Free look',
+    name: 'Free Business Audit',
     badge: 'The first step',
     price: '$0',
     unit: 'to start',
     text: 'A look at how your business actually runs, and where it leaks.',
     items: ['We walk your workflow together', 'You get the bottleneck list', 'Plain-English summary', 'No obligation to hire me'],
-    cta: null,
+    cta: { href: '/contact', label: freeReview.cta },
     featured: false,
   },
   {
@@ -19,8 +20,8 @@ const steps = [
     badge: 'Fixed price',
     price: 'From $695',
     unit: 'published',
-    text: 'The free audit points to one of the published offers, each with a price and a written scope.',
-    items: ['Assessment: $995 Blueprint', 'Implementation: from $2,995', 'Concierge: $1,000 a month', 'Websites: from $750', 'Scope and acceptance agreed in writing'],
+    text: 'The Free Business Audit points to one of the published offers, each with a price and a written scope.',
+    items: ['Assessment: $995 Blueprint', 'Implementation: from $2,995', 'Concierge: $1,000 a month', 'New websites: from $750; website fixes from $695', 'Scope and acceptance agreed in writing'],
     cta: { href: '/pricing', label: 'See the prices' },
     featured: true,
   },
@@ -31,7 +32,7 @@ const steps = [
     unit: 'in the agreed price',
     text: 'The agreed work is built, tested against the acceptance checks, and handed over to your team.',
     items: ['Built in your accounts', 'Checks agreed before work starts', 'Documentation and training', 'Thirty days of defect correction'],
-    cta: { href: '/contact', label: 'Start with a free look' },
+    cta: { href: '/contact', label: 'Start with a Free Business Audit' },
     featured: false,
   },
 ];
@@ -46,7 +47,7 @@ const costs = [
 const faqs = [
   {
     q: 'What does a website cost?',
-    a: 'A founding website is $750 for up to five pages, limited to the first three eligible projects. A five-page website is $995, and a business website is $1,495 for up to ten pages. A sprint to fix an existing site is $695. These are one-time prices with half due to start.',
+    a: 'A founding website is $750 for up to five pages, limited to the first three eligible projects. A five-page website is $995, and a business website is $1,495 for up to ten pages. A sprint to fix an existing site is $695. These are one-time prices; most are split half to start and half at handoff, while the founding website is $500 to start and $250 after acceptance.',
   },
   {
     q: 'How do you price automation?',
@@ -62,7 +63,7 @@ const faqs = [
   },
   {
     q: 'Do I have to buy the whole process?',
-    a: 'No. The free look is free. Choose an offer only when it makes sense, and approve the scope and price before work starts. You can stop after any step and keep what you’ve received.',
+    a: 'No. There’s no charge for the Free Business Audit. Choose an offer only when it makes sense, and approve the scope and price before work starts. You can stop after any step and keep what you’ve received.',
   },
   {
     q: 'Do I need a subscription to keep the work?',
@@ -72,7 +73,7 @@ const faqs = [
 ---
 
 <Base
-  title="How it works — Clockout"
+  title="How Working With Clockout Works"
   description="Walk through one real job. You get a written bottleneck list. Every offer then has a published price and a scope you approve first."
   path="/how-it-works"
 >
@@ -81,14 +82,14 @@ const faqs = [
       <div class="hero_in">
         <div class="hero_copy" style="padding-bottom:3rem">
           <p class="tsl-mono" style="color:var(--muted)">Working together</p>
-          <h1 class="h1">Start with a free look. <span class="dim">Get the first fix in writing.</span></h1>
+          <h1 class="h1">Start with a Free Business Audit. <span class="dim">Get the first fix in writing.</span></h1>
           <p class="lead">
             You shouldn’t have to buy a project to find out what’s wrong. We start by walking through your
             business, so you leave with a written bottleneck list. Every offer then has a published price,
             and you approve the scope before any paid work starts.
           </p>
           <div class="btn_row">
-            <Btn href="/contact" arrow>Find my bottleneck</Btn>
+            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
             <Btn href="/services" variant="secondary">See the services</Btn>
           </div>
         </div>
@@ -170,7 +171,7 @@ const faqs = [
             quoted and approved before it starts.
           </p>
           <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Start with the free look →</a>
+            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">{freeReview.cta} →</a>
           </p>
         </div>
         <Faq items={faqs} top />
@@ -181,13 +182,13 @@ const faqs = [
   <section class="sec">
     <div class="wrap">
       <div class="cta">
-        <h2 class="h2">Not sure where to start? <span class="dim">That’s what the free look is for.</span></h2>
+        <h2 class="h2">Not sure where to start? <span class="dim">That’s what the Free Business Audit is for.</span></h2>
         <p class="lead" style="max-width:var(--measure)">
           One messy handoff or a whole office workflow. Tell me what’s happening. The first conversation is
           free, you don’t need to know the fix, and one example is enough.
         </p>
         <div class="btn_row" style="justify-content:center">
-          <Btn href="/contact" arrow>Find my bottleneck</Btn>
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
           <Btn href="/services" variant="secondary">See the services</Btn>
         </div>
       </div>

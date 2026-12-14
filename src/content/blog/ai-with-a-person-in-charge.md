@@ -24,10 +24,10 @@ A draft isn’t a decision. Replies, quotes, and changes customers will see shou
 
 Keep a record of what the assistant did, when, and why. Review real examples together before going live. Guardrails reduce risk, but they don’t make AI infallible or remove the need to check its work.
 
-That’s the role I want AI to play in a small business: useful help with a defined job, not a new boss. If you’re unsure which tasks belong there, start with a free look through the [contact page](/contact). We look at the process first. An assistant comes second, if at all.
+That’s the role I want AI to play in a small business: useful help with a defined job, not a new boss. If you’re unsure which tasks belong there, [see how Clockout keeps people in charge of automated work](/services#agents).
 
 [See how approvals and access limits work in a Clockout setup.](/services#agents)
 
 Find the repeat task worth handing over, with clear access and approval rules. Keep your written starting point.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-with-a-person-in-charge) · No obligation · Approve any paid work first

@@ -1,6 +1,5 @@
 ---
-import JoinLink from './community/JoinLink.astro';
-import { HEADER_COPY } from '../data/community/landing-copy';
+import { freeReview } from '../data/catalog';
 import { COMMUNITY_PATH } from '../data/community/release';
 
 // Ported from the site's own tsl-nav markup. The dropdowns are presentational
@@ -8,15 +7,14 @@ import { COMMUNITY_PATH } from '../data/community/release';
 const chev = 'M1.5 3 4 5.5 6.5 3';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isCommunity = path === COMMUNITY_PATH;
 /* Only exact pages are "current": /services#how is an in-page anchor, and a
    hash link should never claim the reader is already on that page. */
-const isCurrent = (href) => {
+const isCurrent = (href: string) => {
   if (href.includes('#')) return false;
   return (href.replace(/\/+$/, '') || '/') === path;
 };
 
-const groups = [
+const legacyGroups = [
   {
     id: 'services',
     label: 'Services',
@@ -141,6 +139,17 @@ const groups = [
   },
 ];
 
+const commercialPages = [
+  { href: '/services', title: 'Services' },
+  { href: '/pricing', title: 'Pricing' },
+  { href: '/how-it-works', title: 'How it works' },
+  { href: '/about', title: 'About' },
+];
+const resources = legacyGroups[2];
+const groups = [
+  { id: resources.id, label: resources.label, columns: [resources.columns[0]] },
+];
+
 const cube = '<path d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.8 6.25V15.75L11 20.5V11M19.2 6.25V15.75L11 20.5" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/>';
 const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-width="1.2"/>';
 ---
@@ -156,6 +165,9 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
 
         <nav class="tsl-dd" aria-label="Primary" data-dd>
           <span class="tsl-dd_hl" aria-hidden="true"></span>
+          {commercialPages.map(({ href, title }) => (
+            <a class="tsl-dd_item commercial_nav_link" href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{title}</a>
+          ))}
           {groups.map((g) => (
             <button
               type="button"
@@ -171,13 +183,10 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
         </nav>
 
         <div class="tsl-nav_actions">
-          <a class="tsl-nav_signin" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
-          {isCommunity ? <JoinLink label={HEADER_COPY.ctaLabel} compact /> : (
-            <a class="tsl-btn" href="/contact">
-              Find my bottleneck
-              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-            </a>
-          )}
+          <a class="tsl-btn commercial_nav_cta" href="/contact">
+            {freeReview.cta}
+            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+          </a>
           <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
             <span></span><span></span>
           </button>
@@ -206,15 +215,6 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
                     ))}
                   </div>
                 ))}
-                {g.feature && (
-                  <a class="tsl-dd_feature" href={g.feature.href}>
-                    <span>
-                      <span class="tsl-dd_tag"><span class="tsl-dd_dot"></span>{g.feature.tag}</span>
-                      <span class="tsl-dd_title">{g.feature.title}</span>
-                      <span class="tsl-dd_text">{g.feature.text}</span>
-                    </span>
-                  </a>
-                )}
               </div>
             ))}
           </div>
@@ -224,12 +224,13 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
       <div class="tsl-nav_panel" id="tslNavPanel">
         <div>
           <div class="tsl-nav_panel-inner">
-            {isCommunity ? <JoinLink label={HEADER_COPY.ctaLabel} compact /> : (
-              <a class="tsl-btn" href="/contact">
-                Find my bottleneck
-                <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-              </a>
-            )}
+            <a class="tsl-btn" href="/contact">
+              {freeReview.cta}
+              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+            </a>
+            {commercialPages.map(({ href, title }) => (
+              <a class="tsl-dd_mrow commercial_nav_link" href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{title}</a>
+            ))}
             {groups.map((g) => (
               <>
                 <button type="button" class="tsl-dd_mrow" aria-expanded="false">
@@ -260,3 +261,19 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
     </div>
   </div>
 </header>
+
+<style>
+  @container (max-width:991px) {
+    .tsl-nav_actions .commercial_nav_cta {
+      display: none;
+    }
+  }
+  .commercial_nav_link {
+    text-decoration: none;
+  }
+  .commercial_nav_link[aria-current="page"] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+</style>

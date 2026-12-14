@@ -2,8 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
-import Marquee from '../components/Marquee.astro';
-import { offers } from '../data/catalog';
+import ServiceArea from '../components/ServiceArea.astro';
+import { offers, freeReview, carePlans } from '../data/catalog';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://clockout.us/#organization',
+  name: 'Clockout',
+  url: 'https://clockout.us/',
+  logo: 'https://clockout.us/img/clockout-logo.png',
+  email: 'donovin@clockout.us',
+  telephone: '+1-608-713-1651',
+  founder: { '@type': 'Person', name: 'Donovin Sims', url: 'https://clockout.us/about' },
+};
 
 const stack = [
   {
@@ -74,18 +86,15 @@ const math = [
   },
   {
     h: 'Every month, quietly',
-    p: 'Multiply by four. That’s the leak’s monthly rent. The free look finds where it starts, before you spend a dollar on fixing it.',
+    p: 'Multiply by four. That’s the leak’s monthly rent. The Free Business Audit finds where it starts, before you spend a dollar on fixing it.',
     meta: '= the monthly leak',
   },
 ];
 
-const paths = [
-  { tag: 'Assessment', h: 'Find the bottleneck. Leave with a written roadmap.', foot: '$995 Blueprint', href: '/services/ai-assessment' },
-  { tag: 'Concierge', h: 'Improve the business with someone alongside you.', foot: '$1,000/month', href: '/services/ai-concierge' },
-  { tag: 'Websites', h: 'Help local customers choose you', foot: 'From $750', href: '/services#pricing' },
-  { tag: 'Inquiries', h: 'Keep new inquiries from going cold', foot: 'No lead left waiting', href: '/services#how' },
-  { tag: 'Scheduling', h: 'Book the job without the back-and-forth', foot: 'Less phone tag', href: '/services#how' },
-  { tag: 'Workflows', h: 'Stop copying between your tools', foot: 'Enter it once', href: '/services#how' },
+const choices = [
+  { tag: 'Improve operations', h: 'Fix the handoff. Then automate the repeat work.', foot: 'Blueprint, builds and ongoing help', href: '/pricing#business-improvement' },
+  { tag: 'Fix or build a website', h: 'Help local customers choose you.', foot: 'Website services from $695', href: '/pricing#website-services' },
+  { tag: 'Start with the audit', h: 'Find the bottleneck before you pay.', foot: 'Free · about an hour', href: '/contact' },
 ];
 
 /* The home pricing row shows the three AI paths plus a grouped website entry;
@@ -108,19 +117,19 @@ const fit = [
   },
   {
     h: 'Not sure?',
-    p: 'That’s what the free look is for. We walk your work for about an hour, you get the bottleneck list in writing, and we both find out if there’s a fit. No pitch either way.',
+    p: 'That’s what the Free Business Audit is for. We walk your work for about an hour, you get the bottleneck list in writing, and we both find out if there’s a fit. No pitch either way.',
     meta: 'Free. About an hour.',
   },
 ];
 
 const faqs = [
   {
-    q: 'What do I get from the free look?',
+    q: 'What do I get from the Free Business Audit?',
     a: 'We walk through how work moves through your business, from the first inquiry to the finished job. You get a written bottleneck list and what I’d fix first. It’s yours even if you don’t hire me.',
   },
   {
     q: 'Am I committing to a paid project?',
-    a: 'No. The free look is free. If there’s a bigger problem worth investigating or fixing, you get the scope and price before deciding on the next step.',
+    a: 'No. There’s no charge for the Free Business Audit. If there’s a bigger problem worth investigating or fixing, you get the scope and price before deciding on the next step.',
   },
   {
     q: 'Do I need to know anything about AI?',
@@ -145,64 +154,41 @@ const faqs = [
 ];
 ---
 
-<Base>
+<Base
+  title="Clockout — Fix the bottleneck. Automate the rest."
+  description="Clockout helps local business owners in the Stateline region fix missed calls, slow follow-ups and repetitive work. Request a Free Business Audit."
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />
   <section class="hero">
     <div class="wrap">
       <div class="hero_in">
         <div class="hero_copy">
-          <p class="tsl-mono" style="color:var(--muted)">Clockout · Roscoe, Illinois</p>
-          <h1 class="h1">Turn more missed calls into booked jobs. <span class="dim">Start with what happens after the call.</span></h1>
+          <p class="tsl-mono" style="color:var(--muted)">Clockout · Based in Roscoe, Illinois</p>
+          <h1 class="h1">Stop losing work to missed calls, slow follow-ups and busywork.</h1>
           <p class="lead">
-            I help owner-led businesses across Winnebago County fix the handoffs that lose them
-            work — the missed call, the quiet quote, the job only one person knows about — then automate the
-            repeat work.
+            I help local business owners fix the processes that cost them time and customers,
+            using practical AI and automation where it makes sense.
           </p>
           <div class="btn_row">
-            <Btn href="/contact" arrow>Find my bottleneck</Btn>
-            <Btn href="/how-it-works" variant="secondary">See the process</Btn>
+            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+            <Btn href="/services" variant="secondary">Explore services</Btn>
           </div>
-          <p class="note hero_note">Free 1-hour look · Written list is yours to keep · No sales pressure</p>
+          <p class="note hero_note">About an hour. Written findings. No obligation to hire me.</p>
         </div>
       </div>
-      <Marquee />
-    </div>
-  </section>
-
-  <section class="sec" id="stack">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>01 · The stack</span></div>
-      <div class="sec_head">
-        <div class="sec_body">
-          <h2 class="h2">Fix the process first. <span class="dim">Then put it to work.</span></h2>
-        </div>
-      </div>
-
-      <div class="tsl-stack" data-stack>
-        <div class="tsl-stack_list">
-          {
-            stack.map((item, i) => (
-              <div class="tsl-stack_item" data-stack-item>
-                <span class="tsl-stack_num">{item.n}</span>
-                <h3 class="tsl-stack_h">{item.h}</h3>
-                <p class="tsl-stack_p">{item.p}</p>
-              </div>
-            ))
-          }
-        </div>
-      </div>
+      <ServiceArea />
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>02 · Where it leaks</span></div>
+      <div class="sec_tab"><span>Where it leaks</span></div>
       <div class="sec_head">
         <div class="sec_body">
           <h2 class="h2">Busy shouldn’t mean <span class="dim">losing the next job.</span></h2>
           <p class="lead">
             You’re doing the work customers pay for. But calls, quotes, and job details still need
-            attention. Here’s where good work slips through the cracks — and below, we’ll do the math on
-            what it costs you.
+            attention. Here are the kinds of problems I can help fix.
           </p>
         </div>
       </div>
@@ -219,14 +205,202 @@ const faqs = [
         }
       </div>
       <p style="margin:1.5rem 0 0">
-        <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Two or more sound familiar? → Find my bottleneck</a>
+        <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">{freeReview.cta} →</a>
       </p>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>The stack</span></div>
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">Fix the process first. <span class="dim">Then put it to work.</span></h2>
+        </div>
+      </div>
+
+      <div class="tsl-stack" data-stack>
+        <div class="tsl-stack_list">
+          {
+            stack.map((item) => (
+              <div class="tsl-stack_item" data-stack-item>
+                <span class="tsl-stack_num">{item.n}</span>
+                <h3 class="tsl-stack_h">{item.h}</h3>
+                <p class="tsl-stack_p">{item.p}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sample-audit">
+    <div class="wrap sec_in">
+      <div class="split">
+        <div>
+          <h2 class="h2">Illustrative Free Business Audit</h2>
+          <p class="body">A fictional example for a two-person repair business. This shows the format of the written findings you keep.</p>
+        </div>
+        <div class="card">
+          <h3 class="h3">Quotes go out without a follow-up date</h3>
+          <dl>
+            <dt><strong>What we found</strong></dt>
+            <dd>The owner sends quotes from a shared inbox. Nobody owns the next action, and the inbox can’t show what’s overdue.</dd>
+            <dt><strong>What to fix first</strong></dt>
+            <dd>Log each quote with one owner and one follow-up date. If the owner is out, send the task to the office inbox for manual follow-up.</dd>
+            <dt><strong>How to check it</strong></dt>
+            <dd>For a week, count how many open quotes have a follow-up date and how many pass that date without a reply.</dd>
+          </dl>
+          <a href="/contact">{freeReview.cta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>Ways to work together</span></div>
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">Pick the path. <span class="dim">Every price is published first.</span></h2>
+          <p class="lead">
+            Improve how the business runs, fix or build a website, or start with the free audit. Each path
+            leads to a written scope before any paid work starts.
+          </p>
+        </div>
+      </div>
+      <div class="cards c3">
+        {
+          choices.map((b, i) => (
+            <a class="card" href={b.href} style="text-decoration:none">
+              <p class="card_num">{`0${i + 1} · ${b.tag}`}</p>
+              <h3 class="h3">{b.h}</h3>
+              <p class="card_num" style="display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem">
+                <span>{b.foot}</span>
+                <span aria-hidden="true">↗</span>
+              </p>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   <section class="sec" style="background:var(--wash)">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>03 · The math</span></div>
+      <div class="sec_tab"><span>Pricing</span></div>
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">Find the problem for free. <span class="dim">Approve the fix before you pay.</span></h2>
+          <p class="lead">
+            If you want help choosing, start with the Free Business Audit. Each paid offer has a published price and a written scope.
+          </p>
+        </div>
+      </div>
+      <div class="plans is-four">
+        {
+          homePlans.map((offer) => (
+            <div class="plan">
+              <div class="plan_head">
+                <span class="tsl-mono plan_name is-blue">{offer.name}</span>
+                <span class="tsl-mono plan_badge">{offer.badge}</span>
+              </div>
+              <div>
+                <div class="plan_price">{offer.price}</div>
+                <div class="plan_unit">{offer.priceNote}</div>
+              </div>
+              <p class="body">{offer.headline}</p>
+              <ul>
+                {offer.summary.map((item) => <li>{item}</li>)}
+              </ul>
+              <a class="tsl-mono tsl-tap" href={`/pricing#${offer.id}`} style="color:var(--blue);text-decoration:none">
+                See what’s included →
+              </a>
+            </div>
+          ))
+        }
+        <div class="plan">
+          <div class="plan_head">
+            <span class="tsl-mono plan_name is-blue">Websites</span>
+            <span class="tsl-mono plan_badge">New websites from {websitesFrom.price}</span>
+          </div>
+          <div>
+            <div class="plan_price">New websites from {websitesFrom.price}</div>
+            <div class="plan_unit">one time</div>
+          </div>
+          <p class="body">{websitesFrom.headline}</p>
+          <ul>
+            <li>Four website offers, one published price each</li>
+            <li>No assessment or care plan required</li>
+            <li>Scope and contact path reviewed before launch</li>
+          </ul>
+          <a class="tsl-mono tsl-tap" href="/pricing#website-services" style="color:var(--blue);text-decoration:none">
+            See what’s included →
+          </a>
+        </div>
+      </div>
+      <p class="tsl-mono" style="margin:1.25rem 0 0;color:var(--faint)">
+        Optional care plans from {carePlans[0].price}/month · <a href="/pricing#care" style="color:var(--blue);text-decoration:underline;text-underline-offset:.16em">See the full catalog →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in" style="border-top:1px solid var(--line)">
+      <figure class="quote">
+        <blockquote>
+          “I started Clockout because the businesses around here do not lose work on quality. They lose it
+          in the gaps — the missed call, the late quote, the job only one person knows about. Those gaps are
+          fixable.”
+        </blockquote>
+        <figcaption>
+          <span class="avatar"><img src="/img/founder-photo.jpg" alt="Donovin Sims" width="40" height="40" loading="lazy" /></span>
+          <span>
+            <strong style="color:var(--ink);font-weight:500">Donovin Sims</strong><br />
+            Founder, Clockout · Roscoe, Illinois
+          </span>
+        </figcaption>
+      </figure>
+      <dl class="facts" style="margin-top:3.5rem;border-inline:0">
+        <div><dt>Builder</dt><dd>One builder, from first call to handoff</dd></div>
+        <div><dt>Local</dt><dd>Based in Roscoe, serving the Stateline</dd></div>
+        <div><dt>Process</dt><dd>Audit. Optimize. Automate.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>Fit</span></div>
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">Who this is for. <span class="dim">And who it isn’t.</span></h2>
+          <p class="lead">Clockout is one person, on purpose. That makes fit matter more, not less — for both of us.</p>
+        </div>
+      </div>
+      <div class="cards c3">
+        {
+          fit.map((item, i) => (
+            <div class="card">
+              <p class="card_num">{item.meta}</p>
+              <h3 class="h3">{item.h}</h3>
+              <p class="body">{item.p}</p>
+              {i === 2 && (
+                <p style="margin:0">
+                  <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Get the Free Business Audit →</a>
+                </p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--wash)">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>The math</span></div>
       <div class="sec_head">
         <div class="sec_body">
           <h2 class="h2">What a week of leaks <span class="dim">actually costs.</span></h2>
@@ -264,193 +438,15 @@ const faqs = [
   </section>
 
   <section class="sec">
-    <div class="wrap sec_in is-tight">
-      <p class="tsl-mono" style="margin:0 0 1rem;color:var(--faint)">The point</p>
-      <p
-        style="margin:0;max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em"
-      >
-        You don’t need another app to manage. You need fewer jobs slipping away, fewer details to chase,
-        and less work waiting when you get home. <span class="dim">Fix the process. Then let the right parts run without you.</span>
-      </p>
-    </div>
-  </section>
-
-  <section class="sec night">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>04 · What changes</span></div>
-      <div class="sec_head">
-        <div class="sec_body">
-          <h2 class="h2">Know what improved. <span class="dim">Not just what got installed.</span></h2>
-        </div>
-      </div>
-
-      <div class="metrics">
-        <div>
-          <span class="metric_n">1</span>
-          <span class="metric_l">Start with one bottleneck, not ten</span>
-        </div>
-        <div>
-          <span class="metric_n">3</span>
-          <span class="metric_l">Audit. Simplify. Then automate.</span>
-        </div>
-        <div>
-          <span class="metric_n metric_mark" aria-hidden="true">✓</span>
-          <span class="metric_l">Documentation and training included</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>05 · Ways to work together</span></div>
-      <div class="sec_head">
-        <div class="sec_body">
-          <h2 class="h2">Where work gets stuck. <span class="dim">Pick the path that fixes it.</span></h2>
-          <p class="lead">
-            Assessment, implementation, an ongoing working partnership, or a website. Every path has a
-            published price, and the free audit tells us which one fits.
-          </p>
-        </div>
-      </div>
-      <div class="cards c3">
-        {
-          paths.map((b, i) => (
-            <a class="card" href={b.href} style="text-decoration:none">
-              <p class="card_num">{`0${i + 1} · ${b.tag}`}</p>
-              <h3 class="h3">{b.h}</h3>
-              <p class="card_num" style="display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem">
-                <span>{b.foot}</span>
-                <span aria-hidden="true">↗</span>
-              </p>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in" style="border-top:1px solid var(--line)">
-      <figure class="quote">
-        <blockquote>
-          “I started Clockout because the businesses around here do not lose work on quality. They lose it
-          in the gaps — the missed call, the late quote, the job only one person knows about. Those gaps are
-          fixable.”
-        </blockquote>
-        <figcaption>
-          <span class="avatar"><img src="/img/founder-photo.jpg" alt="Donovin Sims" width="40" height="40" loading="lazy" /></span>
-          <span>
-            <strong style="color:var(--ink);font-weight:500">Donovin Sims</strong><br />
-            Founder, Clockout · Roscoe, Illinois
-          </span>
-        </figcaption>
-      </figure>
-      <div class="facts" style="margin-top:3.5rem;border-inline:0">
-        <div><dt>Builder</dt><dd>One builder, from first call to handoff</dd></div>
-        <div><dt>Local</dt><dd>Roscoe and Winnebago County</dd></div>
-        <div><dt>Process</dt><dd>Audit. Optimize. Automate.</dd></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>06 · Fit</span></div>
-      <div class="sec_head">
-        <div class="sec_body">
-          <h2 class="h2">Who this is for. <span class="dim">And who it isn’t.</span></h2>
-          <p class="lead">Clockout is one person, on purpose. That makes fit matter more, not less — for both of us.</p>
-        </div>
-      </div>
-      <div class="cards c3">
-        {
-          fit.map((item, i) => (
-            <div class="card">
-              <p class="card_num">{item.meta}</p>
-              <h3 class="h3">{item.h}</h3>
-              <p class="body">{item.p}</p>
-              {i === 2 && (
-                <p style="margin:0">
-                  <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Get the free look →</a>
-                </p>
-              )}
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" style="background:var(--wash)">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>07 · Pricing</span></div>
-      <div class="sec_head">
-        <div class="sec_body">
-          <h2 class="h2">Find the problem for free. <span class="dim">Approve the fix before you pay.</span></h2>
-          <p class="lead">
-            The free audit comes first. Then a published price for the path that fits — no quote theatre,
-            no surprise invoice. Every offer lists what is included and what is not.
-          </p>
-        </div>
-      </div>
-      <div class="plans is-four">
-        {
-          homePlans.map((offer) => (
-            <div class="plan">
-              <div class="plan_head">
-                <span class="tsl-mono plan_name is-blue">{offer.name}</span>
-                <span class="tsl-mono plan_badge">{offer.badge}</span>
-              </div>
-              <div>
-                <div class="plan_price">{offer.price}</div>
-                <div class="plan_unit">{offer.priceNote}</div>
-              </div>
-              <p class="body">{offer.headline}</p>
-              <ul>
-                {offer.summary.map((item) => <li>{item}</li>)}
-              </ul>
-              <a class="tsl-mono tsl-tap" href={`/pricing#${offer.id}`} style="color:var(--blue);text-decoration:none">
-                See what’s included →
-              </a>
-            </div>
-          ))
-        }
-        <div class="plan">
-          <div class="plan_head">
-            <span class="tsl-mono plan_name is-blue">Websites</span>
-            <span class="tsl-mono plan_badge">From $750</span>
-          </div>
-          <div>
-            <div class="plan_price">From $750</div>
-            <div class="plan_unit">one time</div>
-          </div>
-          <p class="body">{websitesFrom.headline}</p>
-          <ul>
-            <li>Four website offers, one published price each</li>
-            <li>No assessment or care plan required</li>
-            <li>Scope and contact path reviewed before launch</li>
-          </ul>
-          <a class="tsl-mono tsl-tap" href="/pricing#web-founding" style="color:var(--blue);text-decoration:none">
-            See what’s included →
-          </a>
-        </div>
-      </div>
-      <p class="tsl-mono" style="margin:1.25rem 0 0;color:var(--faint)">
-        Optional care plans from $99/month · <a href="/pricing#care" style="color:var(--blue);text-decoration:none">See the full catalog →</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>08 · FAQ</span></div>
+      <div class="sec_tab"><span>FAQ</span></div>
       <div class="split" style="padding-top:2rem">
         <div>
           <h2 class="h2">Before you hand over <span class="dim">your time or money.</span></h2>
           <p class="body" style="margin-top:1.25rem">Straight answers to the questions that come up on the first call.</p>
           <p class="body" style="margin-top:1rem">
-            Prefer to talk first? <a href="tel:+16087131651" style="color:var(--blue)">Call or text (608) 713-1651</a>.
+            Prefer to talk first? <a href="tel:+16087131651" style="color:var(--blue)">Call (608) 713-1651</a> or
+            <a href="sms:+16087131651" style="color:var(--blue)">send a text</a>.
           </p>
         </div>
         <Faq items={faqs} top open={0} />
@@ -463,12 +459,11 @@ const faqs = [
       <div class="cta">
         <h2 class="h2">Win the work. <span class="dim">Take your evenings back.</span></h2>
         <p class="lead" style="max-width:38rem">
-          Tell me where work gets stuck. I’ll take a free look and give you a written list of what I’d fix
-          first. Keep it. Hire me only if the next step makes sense.
+          Tell me where work gets stuck. We’ll review one workflow together, and you’ll get a written list of what I’d fix first. Keep it. Hire me only if the next step makes sense.
         </p>
         <div class="btn_row" style="justify-content:center">
-          <Btn href="/contact" arrow>Find my bottleneck</Btn>
-          <Btn href="/how-it-works" variant="secondary">See the process</Btn>
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+          <Btn href="/services" variant="secondary">Explore services</Btn>
         </div>
       </div>
     </div>

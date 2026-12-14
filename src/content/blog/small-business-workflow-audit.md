@@ -36,6 +36,14 @@ Now lay the three jobs side by side and list each handoff in order. A **handoff*
 
 Use a simple table. One row per stage, with the trigger, the owner, the record, and a plain definition of done.
 
+| Stage | Trigger | Owner | Record | Done means |
+| --- | --- | --- | --- | --- |
+| Request | A customer asks for work | Whoever receives it | Shared inbox | The request is logged with its time |
+| Logged | The request is in the queue | Office lead | Job system | An owner and next action are set |
+| Scheduled | The details are complete | Scheduler | Calendar | The date is confirmed with the customer |
+| Completed | The crew finishes | Crew lead | Job record | The work and its evidence are recorded |
+| Invoiced | Completion is verified | Office or finance | Invoice | The invoice is sent and a follow-up date exists |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Read the table by looking at the spaces between rows. A stage can be marked complete while the next stage has not started. The time between one owner finishing and the next owner first touching the job is the wait, and that wait is what the customer experiences.
@@ -43,6 +51,14 @@ Read the table by looking at the spaces between rows. A stage can be marked comp
 Compare the wait across your three jobs. The smooth job will usually show short, even waits. The late job will usually show one wait much longer than the rest. Start there. That single long wait is a better lead than a general feeling that the office is busy.
 
 Consider a routine pattern as a test of the method. A request arrives after hours, gets logged the next morning, gets booked that afternoon, gets completed two days later, and gets invoiced the following week. No single step looks wrong in isolation. The audit makes the two long waits visible: the overnight logging wait and the wait between finished work and invoice. Only the first affects the customer. The second affects cash and follow-up, so you would rank them differently.
+
+| Stage | When it happened | Wait before the next stage | Who feels it |
+| --- | --- | --- | --- |
+| Request arrives after hours | Day 1, 6 p.m. | Overnight | Customer |
+| Logged | Day 2 morning | A few hours | Customer |
+| Booked | Day 2 afternoon | Two days | Customer |
+| Completed | Day 4 | Until the invoice is prepared | Cash flow |
+| Invoiced | Following week | Payment terms | Cash flow |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
@@ -144,8 +160,8 @@ The audit follows jobs through records, not people through a shift. It compares 
 
 **The next move:** Pick the one route that frustrates you most, pull three jobs from last month, and write down the time each handoff happened, using only the records you already have. The longest gap you find is your starting point, and it costs nothing to find it today.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-workflow-audit).
 
 Trace one real process with me, from first request to finished work. Keep the bottlenecks and the fix-first order in writing.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-workflow-audit) · No obligation · Approve any paid work first

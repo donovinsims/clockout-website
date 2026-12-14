@@ -1,5 +1,5 @@
 ---
-title: "AI Estimate Automation for Service Businesses: From Job Notes to a Reviewable Quote"
+title: "AI Estimate Automation: From Job Notes to a Quote"
 description: "Turn field notes into a quote someone can check. Use this field list and approval path to keep pricing decisions with your team."
 date: "November 12, 2026"
 category: "Practical AI"
@@ -84,6 +84,14 @@ An estimate is a chain of small commitments. The notes commit to what was seen. 
 
 Use this table to assign each part of estimate workflow automation to a named person or a record.
 
+| Stage | Named owner | Record that proves it | Done when |
+| --- | --- | --- | --- |
+| Job notes | Technician | Job record | Facts and unknowns are captured |
+| Price book | Owner or estimator | Current price-book version | Every line traces to a version |
+| Draft estimate | Estimator or assistant | Draft with its version | The five review checks pass |
+| Approval | Named approver | Approval note on the draft | Approved or returned with a reason |
+| Send and follow-up | Office lead | Sent estimate and follow-up date | The customer receives it and a next date exists |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 If any row has no named owner or no record where the result is kept, that row is where quotes will stall after automation just as they stall now.
@@ -142,7 +150,7 @@ Cause: two price book versions are in use, an item name does not match, or someo
 
 ### Failure mode 3: Drafts pile up waiting for approval
 
-Cause: drafts waited on approval. Fix: measure both waits separately for two weeks, from complete notes to draft, and from draft to approved quote. If the second wait is longer, add a backup approver, set a daily approval window, or set a limit for standard work the estimator can approve alone. If approved quotes then miss their calendar slot, see the [service business scheduling workflow guide](/blog/service-business-scheduling-workflow).
+Cause: one approver is the bottleneck, or approval only happens in one short window. Fix: measure both waits separately for two weeks, from complete notes to draft, and from draft to approved quote. If the second wait is longer, add a backup approver, set a daily approval window, or set a limit for standard work the estimator can approve alone. If approved quotes then miss their calendar slot, see the [service business scheduling workflow guide](/blog/service-business-scheduling-workflow).
 
 ## Security and Human Control Boundary
 
@@ -180,8 +188,8 @@ That is a price book or scope problem, not a drafting problem. Have both estimat
 
 **The next move:** Take five estimates you sent recently and see whether a colleague could rebuild each number from the notes on file, the price book version named on it, and the approval record alone. Write down every fact you cannot find. That missing-fact list is your first field list fix, and it costs nothing but an hour at the desk.
 
-If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Turn one pile of job notes into a reviewable draft quote. Keep pricing in your price book and approval with a person.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-estimate-automation-service-business) · No obligation · Approve any paid work first

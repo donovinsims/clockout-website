@@ -1,0 +1,5857 @@
+{
+  "source": "f91618b20e5e1374ca58c5d5b905fdc964a1630b",
+  "environment": "Mac Chrome; local provider and Vercel analytics asset fixtures",
+  "firstFoldVisuallyReviewed": [
+    "home-1440",
+    "home-390",
+    "pricing-1440",
+    "pricing-390",
+    "contact-1440",
+    "contact-390",
+    "community-1440",
+    "community-390"
+  ],
+  "total": 150,
+  "results": [
+    {
+      "route": "/",
+      "viewport": "320",
+      "title": "Clockout — Fix the bottleneck. Automate the rest.",
+      "h1": [
+        "Stop losing work to missed calls, slow follow-ups and busywork."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 15641,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/",
+      "viewport": "390",
+      "title": "Clockout — Fix the bottleneck. Automate the rest.",
+      "h1": [
+        "Stop losing work to missed calls, slow follow-ups and busywork."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 14252,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/home-390.jpg"
+    },
+    {
+      "route": "/",
+      "viewport": "768",
+      "title": "Clockout — Fix the bottleneck. Automate the rest.",
+      "h1": [
+        "Stop losing work to missed calls, slow follow-ups and busywork."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10321,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/",
+      "viewport": "1024",
+      "title": "Clockout — Fix the bottleneck. Automate the rest.",
+      "h1": [
+        "Stop losing work to missed calls, slow follow-ups and busywork."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 8937,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/",
+      "viewport": "1440",
+      "title": "Clockout — Fix the bottleneck. Automate the rest.",
+      "h1": [
+        "Stop losing work to missed calls, slow follow-ups and busywork."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 9630,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/home-1440.jpg"
+    },
+    {
+      "route": "/404",
+      "viewport": "320",
+      "title": "Page not found — Clockout",
+      "h1": [
+        "This page couldn’t be found. Try one of these links."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 2748,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/404",
+      "viewport": "390",
+      "title": "Page not found — Clockout",
+      "h1": [
+        "This page couldn’t be found. Try one of these links."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2655,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/404",
+      "viewport": "768",
+      "title": "Page not found — Clockout",
+      "h1": [
+        "This page couldn’t be found. Try one of these links."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1980,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/404",
+      "viewport": "1024",
+      "title": "Page not found — Clockout",
+      "h1": [
+        "This page couldn’t be found. Try one of these links."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 1236,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/404",
+      "viewport": "1440",
+      "title": "Page not found — Clockout",
+      "h1": [
+        "This page couldn’t be found. Try one of these links."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 1277,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": null,
+      "robots": "noindex, nofollow",
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/about",
+      "viewport": "320",
+      "title": "About Donovin Sims — Clockout",
+      "h1": [
+        "You work directly with the person who maps and builds it."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 9793,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/about",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/about",
+      "viewport": "390",
+      "title": "About Donovin Sims — Clockout",
+      "h1": [
+        "You work directly with the person who maps and builds it."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 8823,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/about",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/about-390.jpg"
+    },
+    {
+      "route": "/about",
+      "viewport": "768",
+      "title": "About Donovin Sims — Clockout",
+      "h1": [
+        "You work directly with the person who maps and builds it."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 6690,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/about",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/about",
+      "viewport": "1024",
+      "title": "About Donovin Sims — Clockout",
+      "h1": [
+        "You work directly with the person who maps and builds it."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 5590,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/about",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/about",
+      "viewport": "1440",
+      "title": "About Donovin Sims — Clockout",
+      "h1": [
+        "You work directly with the person who maps and builds it."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 6058,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/about",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/about-1440.jpg"
+    },
+    {
+      "route": "/blog",
+      "viewport": "320",
+      "title": "Practical fixes for less busywork — Clockout",
+      "h1": [
+        "Practical fixes for work that follows you home."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 6333,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog",
+      "viewport": "390",
+      "title": "Practical fixes for less busywork — Clockout",
+      "h1": [
+        "Practical fixes for work that follows you home."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 6233,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog",
+      "viewport": "768",
+      "title": "Practical fixes for less busywork — Clockout",
+      "h1": [
+        "Practical fixes for work that follows you home."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 5103,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog",
+      "viewport": "1024",
+      "title": "Practical fixes for less busywork — Clockout",
+      "h1": [
+        "Practical fixes for work that follows you home."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 3365,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog",
+      "viewport": "1440",
+      "title": "Practical fixes for less busywork — Clockout",
+      "h1": [
+        "Practical fixes for work that follows you home."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 3266,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-agents-for-small-business",
+      "viewport": "320",
+      "title": "AI Agents for Small Business: Start Safely — Clockout",
+      "h1": [
+        "AI Agents for Small Business: Start Safely"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18140,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-agents-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-agents-for-small-business",
+      "viewport": "390",
+      "title": "AI Agents for Small Business: Start Safely — Clockout",
+      "h1": [
+        "AI Agents for Small Business: Start Safely"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 15754,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-agents-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-agents-for-small-business",
+      "viewport": "768",
+      "title": "AI Agents for Small Business: Start Safely — Clockout",
+      "h1": [
+        "AI Agents for Small Business: Start Safely"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 11042,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-agents-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-agents-for-small-business",
+      "viewport": "1024",
+      "title": "AI Agents for Small Business: Start Safely — Clockout",
+      "h1": [
+        "AI Agents for Small Business: Start Safely"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10409,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-agents-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-agents-for-small-business",
+      "viewport": "1440",
+      "title": "AI Agents for Small Business: Start Safely — Clockout",
+      "h1": [
+        "AI Agents for Small Business: Start Safely"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10608,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-agents-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-for-small-business",
+      "viewport": "320",
+      "title": "AI Automation for Small Business: What to Automate — Clockout",
+      "h1": [
+        "AI Automation for Small Business: What to Automate"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 17801,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-for-small-business",
+      "viewport": "390",
+      "title": "AI Automation for Small Business: What to Automate — Clockout",
+      "h1": [
+        "AI Automation for Small Business: What to Automate"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 15393,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-for-small-business",
+      "viewport": "768",
+      "title": "AI Automation for Small Business: What to Automate — Clockout",
+      "h1": [
+        "AI Automation for Small Business: What to Automate"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10505,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-for-small-business",
+      "viewport": "1024",
+      "title": "AI Automation for Small Business: What to Automate — Clockout",
+      "h1": [
+        "AI Automation for Small Business: What to Automate"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 9910,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-for-small-business",
+      "viewport": "1440",
+      "title": "AI Automation for Small Business: What to Automate — Clockout",
+      "h1": [
+        "AI Automation for Small Business: What to Automate"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10186,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-for-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-roi-small-business",
+      "viewport": "320",
+      "title": "AI Automation ROI: Run the Math Before You Sign — Clockout",
+      "h1": [
+        "AI Automation ROI: Run the Math Before You Sign"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18481,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-roi-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-roi-small-business",
+      "viewport": "390",
+      "title": "AI Automation ROI: Run the Math Before You Sign — Clockout",
+      "h1": [
+        "AI Automation ROI: Run the Math Before You Sign"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 15961,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-roi-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-roi-small-business",
+      "viewport": "768",
+      "title": "AI Automation ROI: Run the Math Before You Sign — Clockout",
+      "h1": [
+        "AI Automation ROI: Run the Math Before You Sign"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10615,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-roi-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-roi-small-business",
+      "viewport": "1024",
+      "title": "AI Automation ROI: Run the Math Before You Sign — Clockout",
+      "h1": [
+        "AI Automation ROI: Run the Math Before You Sign"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10022,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-roi-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-automation-roi-small-business",
+      "viewport": "1440",
+      "title": "AI Automation ROI: Run the Math Before You Sign — Clockout",
+      "h1": [
+        "AI Automation ROI: Run the Math Before You Sign"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10289,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-automation-roi-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-chatbot-small-business",
+      "viewport": "320",
+      "title": "AI Chatbot for Small Business: One Job, One Owner — Clockout",
+      "h1": [
+        "AI Chatbot for Small Business: One Job, One Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 20669,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-chatbot-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-chatbot-small-business",
+      "viewport": "390",
+      "title": "AI Chatbot for Small Business: One Job, One Owner — Clockout",
+      "h1": [
+        "AI Chatbot for Small Business: One Job, One Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 18084,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-chatbot-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-chatbot-small-business",
+      "viewport": "768",
+      "title": "AI Chatbot for Small Business: One Job, One Owner — Clockout",
+      "h1": [
+        "AI Chatbot for Small Business: One Job, One Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 12581,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-chatbot-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-chatbot-small-business",
+      "viewport": "1024",
+      "title": "AI Chatbot for Small Business: One Job, One Owner — Clockout",
+      "h1": [
+        "AI Chatbot for Small Business: One Job, One Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 11987,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-chatbot-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-chatbot-small-business",
+      "viewport": "1440",
+      "title": "AI Chatbot for Small Business: One Job, One Owner — Clockout",
+      "h1": [
+        "AI Chatbot for Small Business: One Job, One Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 12186,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-chatbot-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-crm-automation-small-business",
+      "viewport": "320",
+      "title": "AI CRM Automation: Fix the Record Before Follow-Up — Clockout",
+      "h1": [
+        "AI CRM Automation: Fix the Record Before Follow-Up"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 19487,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-crm-automation-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-crm-automation-small-business",
+      "viewport": "390",
+      "title": "AI CRM Automation: Fix the Record Before Follow-Up — Clockout",
+      "h1": [
+        "AI CRM Automation: Fix the Record Before Follow-Up"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 17111,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-crm-automation-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-crm-automation-small-business",
+      "viewport": "768",
+      "title": "AI CRM Automation: Fix the Record Before Follow-Up — Clockout",
+      "h1": [
+        "AI CRM Automation: Fix the Record Before Follow-Up"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 11987,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-crm-automation-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-crm-automation-small-business",
+      "viewport": "1024",
+      "title": "AI CRM Automation: Fix the Record Before Follow-Up — Clockout",
+      "h1": [
+        "AI CRM Automation: Fix the Record Before Follow-Up"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 11391,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-crm-automation-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-crm-automation-small-business",
+      "viewport": "1440",
+      "title": "AI CRM Automation: Fix the Record Before Follow-Up — Clockout",
+      "h1": [
+        "AI CRM Automation: Fix the Record Before Follow-Up"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 11620,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-crm-automation-small-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-estimate-automation-service-business",
+      "viewport": "320",
+      "title": "AI Estimate Automation: From Job Notes to a Quote — Clockout",
+      "h1": [
+        "AI Estimate Automation: From Job Notes to a Quote"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 20316,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-estimate-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-estimate-automation-service-business",
+      "viewport": "390",
+      "title": "AI Estimate Automation: From Job Notes to a Quote — Clockout",
+      "h1": [
+        "AI Estimate Automation: From Job Notes to a Quote"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 17897,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-estimate-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-estimate-automation-service-business",
+      "viewport": "768",
+      "title": "AI Estimate Automation: From Job Notes to a Quote — Clockout",
+      "h1": [
+        "AI Estimate Automation: From Job Notes to a Quote"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 12263,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-estimate-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-estimate-automation-service-business",
+      "viewport": "1024",
+      "title": "AI Estimate Automation: From Job Notes to a Quote — Clockout",
+      "h1": [
+        "AI Estimate Automation: From Job Notes to a Quote"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 11669,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-estimate-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-estimate-automation-service-business",
+      "viewport": "1440",
+      "title": "AI Estimate Automation: From Job Notes to a Quote — Clockout",
+      "h1": [
+        "AI Estimate Automation: From Job Notes to a Quote"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 11867,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-estimate-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-for-property-management",
+      "viewport": "320",
+      "title": "AI for Property Management: Keep the Decisions — Clockout",
+      "h1": [
+        "AI for Property Management: Keep the Decisions"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 19076,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-for-property-management",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-for-property-management",
+      "viewport": "390",
+      "title": "AI for Property Management: Keep the Decisions — Clockout",
+      "h1": [
+        "AI for Property Management: Keep the Decisions"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 16495,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-for-property-management",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-for-property-management",
+      "viewport": "768",
+      "title": "AI for Property Management: Keep the Decisions — Clockout",
+      "h1": [
+        "AI for Property Management: Keep the Decisions"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 11107,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-for-property-management",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-for-property-management",
+      "viewport": "1024",
+      "title": "AI for Property Management: Keep the Decisions — Clockout",
+      "h1": [
+        "AI for Property Management: Keep the Decisions"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10473,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-for-property-management",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-for-property-management",
+      "viewport": "1440",
+      "title": "AI for Property Management: Keep the Decisions — Clockout",
+      "h1": [
+        "AI for Property Management: Keep the Decisions"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10749,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-for-property-management",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge",
+      "viewport": "320",
+      "title": "Use AI for the Repeat Work. Keep the Decisions Yours. — Clockout",
+      "h1": [
+        "Use AI for the Repeat Work. Keep the Decisions Yours."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 5267,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-with-a-person-in-charge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge",
+      "viewport": "390",
+      "title": "Use AI for the Repeat Work. Keep the Decisions Yours. — Clockout",
+      "h1": [
+        "Use AI for the Repeat Work. Keep the Decisions Yours."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 4787,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-with-a-person-in-charge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge",
+      "viewport": "768",
+      "title": "Use AI for the Repeat Work. Keep the Decisions Yours. — Clockout",
+      "h1": [
+        "Use AI for the Repeat Work. Keep the Decisions Yours."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 3515,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-with-a-person-in-charge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge",
+      "viewport": "1024",
+      "title": "Use AI for the Repeat Work. Keep the Decisions Yours. — Clockout",
+      "h1": [
+        "Use AI for the Repeat Work. Keep the Decisions Yours."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 2915,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-with-a-person-in-charge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/ai-with-a-person-in-charge",
+      "viewport": "1440",
+      "title": "Use AI for the Repeat Work. Keep the Decisions Yours. — Clockout",
+      "h1": [
+        "Use AI for the Repeat Work. Keep the Decisions Yours."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 3004,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/ai-with-a-person-in-charge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/google-business-profile-service-area-business",
+      "viewport": "320",
+      "title": "Google Business Profile for Service-Area Businesses — Clockout",
+      "h1": [
+        "Google Business Profile for Service-Area Businesses"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18487,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/google-business-profile-service-area-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/google-business-profile-service-area-business",
+      "viewport": "390",
+      "title": "Google Business Profile for Service-Area Businesses — Clockout",
+      "h1": [
+        "Google Business Profile for Service-Area Businesses"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 16033,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/google-business-profile-service-area-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/google-business-profile-service-area-business",
+      "viewport": "768",
+      "title": "Google Business Profile for Service-Area Businesses — Clockout",
+      "h1": [
+        "Google Business Profile for Service-Area Businesses"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10850,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/google-business-profile-service-area-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/google-business-profile-service-area-business",
+      "viewport": "1024",
+      "title": "Google Business Profile for Service-Area Businesses — Clockout",
+      "h1": [
+        "Google Business Profile for Service-Area Businesses"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10255,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/google-business-profile-service-area-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/google-business-profile-service-area-business",
+      "viewport": "1440",
+      "title": "Google Business Profile for Service-Area Businesses — Clockout",
+      "h1": [
+        "Google Business Profile for Service-Area Businesses"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10454,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/google-business-profile-service-area-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/lead-follow-up-automation-service-business",
+      "viewport": "320",
+      "title": "Lead Follow-Up Automation: Give Every Inquiry an Owner — Clockout",
+      "h1": [
+        "Lead Follow-Up Automation: Give Every Inquiry an Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18305,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/lead-follow-up-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/lead-follow-up-automation-service-business",
+      "viewport": "390",
+      "title": "Lead Follow-Up Automation: Give Every Inquiry an Owner — Clockout",
+      "h1": [
+        "Lead Follow-Up Automation: Give Every Inquiry an Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 15879,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/lead-follow-up-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/lead-follow-up-automation-service-business",
+      "viewport": "768",
+      "title": "Lead Follow-Up Automation: Give Every Inquiry an Owner — Clockout",
+      "h1": [
+        "Lead Follow-Up Automation: Give Every Inquiry an Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10958,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/lead-follow-up-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/lead-follow-up-automation-service-business",
+      "viewport": "1024",
+      "title": "Lead Follow-Up Automation: Give Every Inquiry an Owner — Clockout",
+      "h1": [
+        "Lead Follow-Up Automation: Give Every Inquiry an Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10327,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/lead-follow-up-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/lead-follow-up-automation-service-business",
+      "viewport": "1440",
+      "title": "Lead Follow-Up Automation: Give Every Inquiry an Owner — Clockout",
+      "h1": [
+        "Lead Follow-Up Automation: Give Every Inquiry an Owner"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10517,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/lead-follow-up-automation-service-business",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/local-service-business-website-conversion",
+      "viewport": "320",
+      "title": "Local Service Website: From Visit to Booked Work — Clockout",
+      "h1": [
+        "Local Service Website: From Visit to Booked Work"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 19767,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/local-service-business-website-conversion",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/local-service-business-website-conversion",
+      "viewport": "390",
+      "title": "Local Service Website: From Visit to Booked Work — Clockout",
+      "h1": [
+        "Local Service Website: From Visit to Booked Work"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 16989,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/local-service-business-website-conversion",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/local-service-business-website-conversion",
+      "viewport": "768",
+      "title": "Local Service Website: From Visit to Booked Work — Clockout",
+      "h1": [
+        "Local Service Website: From Visit to Booked Work"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 11609,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/local-service-business-website-conversion",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/local-service-business-website-conversion",
+      "viewport": "1024",
+      "title": "Local Service Website: From Visit to Booked Work — Clockout",
+      "h1": [
+        "Local Service Website: From Visit to Booked Work"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 11034,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/local-service-business-website-conversion",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/local-service-business-website-conversion",
+      "viewport": "1440",
+      "title": "Local Service Website: From Visit to Booked Work — Clockout",
+      "h1": [
+        "Local Service Website: From Visit to Booked Work"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 11290,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/local-service-business-website-conversion",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem",
+      "viewport": "320",
+      "title": "Too Busy to Answer? Fix What Happens After the Missed Call — Clockout",
+      "h1": [
+        "Too Busy to Answer? Fix What Happens After the Missed Call"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 5587,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/missed-calls-are-a-process-problem",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem",
+      "viewport": "390",
+      "title": "Too Busy to Answer? Fix What Happens After the Missed Call — Clockout",
+      "h1": [
+        "Too Busy to Answer? Fix What Happens After the Missed Call"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 5105,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/missed-calls-are-a-process-problem",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem",
+      "viewport": "768",
+      "title": "Too Busy to Answer? Fix What Happens After the Missed Call — Clockout",
+      "h1": [
+        "Too Busy to Answer? Fix What Happens After the Missed Call"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 3663,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/missed-calls-are-a-process-problem",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem",
+      "viewport": "1024",
+      "title": "Too Busy to Answer? Fix What Happens After the Missed Call — Clockout",
+      "h1": [
+        "Too Busy to Answer? Fix What Happens After the Missed Call"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 3026,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/missed-calls-are-a-process-problem",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/missed-calls-are-a-process-problem",
+      "viewport": "1440",
+      "title": "Too Busy to Answer? Fix What Happens After the Missed Call — Clockout",
+      "h1": [
+        "Too Busy to Answer? Fix What Happens After the Missed Call"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 3106,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/missed-calls-are-a-process-problem",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-maintenance-workflow",
+      "viewport": "320",
+      "title": "Property Maintenance Workflow: Report to Verified Repair — Clockout",
+      "h1": [
+        "Property Maintenance Workflow: Report to Verified Repair"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18607,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-maintenance-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-maintenance-workflow",
+      "viewport": "390",
+      "title": "Property Maintenance Workflow: Report to Verified Repair — Clockout",
+      "h1": [
+        "Property Maintenance Workflow: Report to Verified Repair"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 15980,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-maintenance-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-maintenance-workflow",
+      "viewport": "768",
+      "title": "Property Maintenance Workflow: Report to Verified Repair — Clockout",
+      "h1": [
+        "Property Maintenance Workflow: Report to Verified Repair"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10859,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-maintenance-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-maintenance-workflow",
+      "viewport": "1024",
+      "title": "Property Maintenance Workflow: Report to Verified Repair — Clockout",
+      "h1": [
+        "Property Maintenance Workflow: Report to Verified Repair"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10229,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-maintenance-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-maintenance-workflow",
+      "viewport": "1440",
+      "title": "Property Maintenance Workflow: Report to Verified Repair — Clockout",
+      "h1": [
+        "Property Maintenance Workflow: Report to Verified Repair"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10437,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-maintenance-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-vendor-management-workflow",
+      "viewport": "320",
+      "title": "Vendor Management: Keep Every Job on One Record — Clockout",
+      "h1": [
+        "Vendor Management: Keep Every Job on One Record"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18774,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-vendor-management-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-vendor-management-workflow",
+      "viewport": "390",
+      "title": "Vendor Management: Keep Every Job on One Record — Clockout",
+      "h1": [
+        "Vendor Management: Keep Every Job on One Record"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 16177,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-vendor-management-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-vendor-management-workflow",
+      "viewport": "768",
+      "title": "Vendor Management: Keep Every Job on One Record — Clockout",
+      "h1": [
+        "Vendor Management: Keep Every Job on One Record"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10846,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-vendor-management-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-vendor-management-workflow",
+      "viewport": "1024",
+      "title": "Vendor Management: Keep Every Job on One Record — Clockout",
+      "h1": [
+        "Vendor Management: Keep Every Job on One Record"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10251,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-vendor-management-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/property-management-vendor-management-workflow",
+      "viewport": "1440",
+      "title": "Vendor Management: Keep Every Job on One Record — Clockout",
+      "h1": [
+        "Vendor Management: Keep Every Job on One Record"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10441,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/property-management-vendor-management-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/service-business-scheduling-workflow",
+      "viewport": "320",
+      "title": "Service Business Scheduling Workflow: Gate Jobs First — Clockout",
+      "h1": [
+        "Service Business Scheduling Workflow: Gate Jobs First"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 19296,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/service-business-scheduling-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/service-business-scheduling-workflow",
+      "viewport": "390",
+      "title": "Service Business Scheduling Workflow: Gate Jobs First — Clockout",
+      "h1": [
+        "Service Business Scheduling Workflow: Gate Jobs First"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 16763,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/service-business-scheduling-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/service-business-scheduling-workflow",
+      "viewport": "768",
+      "title": "Service Business Scheduling Workflow: Gate Jobs First — Clockout",
+      "h1": [
+        "Service Business Scheduling Workflow: Gate Jobs First"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 11635,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/service-business-scheduling-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/service-business-scheduling-workflow",
+      "viewport": "1024",
+      "title": "Service Business Scheduling Workflow: Gate Jobs First — Clockout",
+      "h1": [
+        "Service Business Scheduling Workflow: Gate Jobs First"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 11041,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/service-business-scheduling-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/service-business-scheduling-workflow",
+      "viewport": "1440",
+      "title": "Service Business Scheduling Workflow: Gate Jobs First — Clockout",
+      "h1": [
+        "Service Business Scheduling Workflow: Gate Jobs First"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 11239,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/service-business-scheduling-workflow",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-sop-template",
+      "viewport": "320",
+      "title": "Small Business SOP Template for One Repeatable Task — Clockout",
+      "h1": [
+        "Small Business SOP Template for One Repeatable Task"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18169,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-sop-template",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-sop-template",
+      "viewport": "390",
+      "title": "Small Business SOP Template for One Repeatable Task — Clockout",
+      "h1": [
+        "Small Business SOP Template for One Repeatable Task"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 15559,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-sop-template",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-sop-template",
+      "viewport": "768",
+      "title": "Small Business SOP Template for One Repeatable Task — Clockout",
+      "h1": [
+        "Small Business SOP Template for One Repeatable Task"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 10694,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-sop-template",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-sop-template",
+      "viewport": "1024",
+      "title": "Small Business SOP Template for One Repeatable Task — Clockout",
+      "h1": [
+        "Small Business SOP Template for One Repeatable Task"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10063,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-sop-template",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-sop-template",
+      "viewport": "1440",
+      "title": "Small Business SOP Template for One Repeatable Task — Clockout",
+      "h1": [
+        "Small Business SOP Template for One Repeatable Task"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10224,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-sop-template",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-workflow-audit",
+      "viewport": "320",
+      "title": "Small Business Workflow Audit: Find Where Work Stops Moving — Clockout",
+      "h1": [
+        "Small Business Workflow Audit: Find Where Work Stops Moving"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 18618,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-workflow-audit",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-workflow-audit",
+      "viewport": "390",
+      "title": "Small Business Workflow Audit: Find Where Work Stops Moving — Clockout",
+      "h1": [
+        "Small Business Workflow Audit: Find Where Work Stops Moving"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 16208,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-workflow-audit",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-workflow-audit",
+      "viewport": "768",
+      "title": "Small Business Workflow Audit: Find Where Work Stops Moving — Clockout",
+      "h1": [
+        "Small Business Workflow Audit: Find Where Work Stops Moving"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 11241,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-workflow-audit",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-workflow-audit",
+      "viewport": "1024",
+      "title": "Small Business Workflow Audit: Find Where Work Stops Moving — Clockout",
+      "h1": [
+        "Small Business Workflow Audit: Find Where Work Stops Moving"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 10610,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-workflow-audit",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/small-business-workflow-audit",
+      "viewport": "1440",
+      "title": "Small Business Workflow Audit: Find Where Work Stops Moving — Clockout",
+      "h1": [
+        "Small Business Workflow Audit: Find Where Work Stops Moving"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 10791,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/small-business-workflow-audit",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/the-free-look",
+      "viewport": "320",
+      "title": "Find the Work You’re Losing Before You Buy Another Tool — Clockout",
+      "h1": [
+        "Find the Work You’re Losing Before You Buy Another Tool"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 5357,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/the-free-look",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/the-free-look",
+      "viewport": "390",
+      "title": "Find the Work You’re Losing Before You Buy Another Tool — Clockout",
+      "h1": [
+        "Find the Work You’re Losing Before You Buy Another Tool"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 4941,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/the-free-look",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/the-free-look",
+      "viewport": "768",
+      "title": "Find the Work You’re Losing Before You Buy Another Tool — Clockout",
+      "h1": [
+        "Find the Work You’re Losing Before You Buy Another Tool"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 3640,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/the-free-look",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/the-free-look",
+      "viewport": "1024",
+      "title": "Find the Work You’re Losing Before You Buy Another Tool — Clockout",
+      "h1": [
+        "Find the Work You’re Losing Before You Buy Another Tool"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 3004,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/the-free-look",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/blog/the-free-look",
+      "viewport": "1440",
+      "title": "Find the Work You’re Losing Before You Buy Another Tool — Clockout",
+      "h1": [
+        "Find the Work You’re Losing Before You Buy Another Tool"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 3093,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/blog/the-free-look",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/community",
+      "viewport": "320",
+      "title": "Free AI Community for Rockford & Stateline Business Owners | Clockout",
+      "h1": [
+        "Put AI to work in your business."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 5702,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/community",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/community",
+      "viewport": "390",
+      "title": "Free AI Community for Rockford & Stateline Business Owners | Clockout",
+      "h1": [
+        "Put AI to work in your business."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 5139,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/community",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/community-390.jpg"
+    },
+    {
+      "route": "/community",
+      "viewport": "768",
+      "title": "Free AI Community for Rockford & Stateline Business Owners | Clockout",
+      "h1": [
+        "Put AI to work in your business."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 3731,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/community",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/community",
+      "viewport": "1024",
+      "title": "Free AI Community for Rockford & Stateline Business Owners | Clockout",
+      "h1": [
+        "Put AI to work in your business."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 3483,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/community",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/community",
+      "viewport": "1440",
+      "title": "Free AI Community for Rockford & Stateline Business Owners | Clockout",
+      "h1": [
+        "Put AI to work in your business."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 3741,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/community",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/community-1440.jpg"
+    },
+    {
+      "route": "/contact",
+      "viewport": "320",
+      "title": "Free Business Audit — Clockout",
+      "h1": [
+        "Free Business Audit"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 4176,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/contact",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/contact",
+      "viewport": "390",
+      "title": "Free Business Audit — Clockout",
+      "h1": [
+        "Free Business Audit"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 3871,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/contact",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/contact-390.jpg"
+    },
+    {
+      "route": "/contact",
+      "viewport": "768",
+      "title": "Free Business Audit — Clockout",
+      "h1": [
+        "Free Business Audit"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 2970,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/contact",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/contact",
+      "viewport": "1024",
+      "title": "Free Business Audit — Clockout",
+      "h1": [
+        "Free Business Audit"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 2018,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/contact",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/contact",
+      "viewport": "1440",
+      "title": "Free Business Audit — Clockout",
+      "h1": [
+        "Free Business Audit"
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 2076,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [],
+      "canonical": "https://clockout.us/contact",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/contact-1440.jpg"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "320",
+      "title": "How Working With Clockout Works",
+      "h1": [
+        "Start with a Free Business Audit. Get the first fix in writing."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 7935,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/how-it-works",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "390",
+      "title": "How Working With Clockout Works",
+      "h1": [
+        "Start with a Free Business Audit. Get the first fix in writing."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 7416,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/how-it-works",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/how-it-works-390.jpg"
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "768",
+      "title": "How Working With Clockout Works",
+      "h1": [
+        "Start with a Free Business Audit. Get the first fix in writing."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 5689,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/how-it-works",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "1024",
+      "title": "How Working With Clockout Works",
+      "h1": [
+        "Start with a Free Business Audit. Get the first fix in writing."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 4135,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/how-it-works",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/how-it-works",
+      "viewport": "1440",
+      "title": "How Working With Clockout Works",
+      "h1": [
+        "Start with a Free Business Audit. Get the first fix in writing."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 4523,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/how-it-works",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/how-it-works-1440.jpg"
+    },
+    {
+      "route": "/pricing",
+      "viewport": "320",
+      "title": "Clockout Pricing — Published Prices",
+      "h1": [
+        "See what each option costs."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 25950,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/pricing",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/pricing",
+      "viewport": "390",
+      "title": "Clockout Pricing — Published Prices",
+      "h1": [
+        "See what each option costs."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 24362,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/pricing",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/pricing-390.jpg"
+    },
+    {
+      "route": "/pricing",
+      "viewport": "768",
+      "title": "Clockout Pricing — Published Prices",
+      "h1": [
+        "See what each option costs."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 18914,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/pricing",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/pricing",
+      "viewport": "1024",
+      "title": "Clockout Pricing — Published Prices",
+      "h1": [
+        "See what each option costs."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 14290,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/pricing",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/pricing",
+      "viewport": "1440",
+      "title": "Clockout Pricing — Published Prices",
+      "h1": [
+        "See what each option costs."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 14484,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/pricing",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/pricing-1440.jpg"
+    },
+    {
+      "route": "/privacy",
+      "viewport": "320",
+      "title": "How Clockout handles your information — Clockout",
+      "h1": [
+        "Privacy, plainly."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 5162,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/privacy",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/privacy",
+      "viewport": "390",
+      "title": "How Clockout handles your information — Clockout",
+      "h1": [
+        "Privacy, plainly."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 4668,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/privacy",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/privacy",
+      "viewport": "768",
+      "title": "How Clockout handles your information — Clockout",
+      "h1": [
+        "Privacy, plainly."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 3287,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/privacy",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/privacy",
+      "viewport": "1024",
+      "title": "How Clockout handles your information — Clockout",
+      "h1": [
+        "Privacy, plainly."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 2600,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/privacy",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/privacy",
+      "viewport": "1440",
+      "title": "How Clockout handles your information — Clockout",
+      "h1": [
+        "Privacy, plainly."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 2704,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/privacy",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services",
+      "viewport": "320",
+      "title": "Business Process & Automation Services",
+      "h1": [
+        "Less chasing. Start with the step that slows you down."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 13815,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services",
+      "viewport": "390",
+      "title": "Business Process & Automation Services",
+      "h1": [
+        "Less chasing. Start with the step that slows you down."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 12611,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/services-390.jpg"
+    },
+    {
+      "route": "/services",
+      "viewport": "768",
+      "title": "Business Process & Automation Services",
+      "h1": [
+        "Less chasing. Start with the step that slows you down."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 8815,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services",
+      "viewport": "1024",
+      "title": "Business Process & Automation Services",
+      "h1": [
+        "Less chasing. Start with the step that slows you down."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 7657,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services",
+      "viewport": "1440",
+      "title": "Business Process & Automation Services",
+      "h1": [
+        "Less chasing. Start with the step that slows you down."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 7959,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": "screenshots/services-1440.jpg"
+    },
+    {
+      "route": "/services/ai-assessment",
+      "viewport": "320",
+      "title": "Business & AI Blueprint — Clockout",
+      "h1": [
+        "Know what to automate first. Get the plan in writing before you build."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 8704,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-assessment",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-assessment",
+      "viewport": "390",
+      "title": "Business & AI Blueprint — Clockout",
+      "h1": [
+        "Know what to automate first. Get the plan in writing before you build."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 8083,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-assessment",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-assessment",
+      "viewport": "768",
+      "title": "Business & AI Blueprint — Clockout",
+      "h1": [
+        "Know what to automate first. Get the plan in writing before you build."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 5739,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-assessment",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-assessment",
+      "viewport": "1024",
+      "title": "Business & AI Blueprint — Clockout",
+      "h1": [
+        "Know what to automate first. Get the plan in writing before you build."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 4822,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-assessment",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-assessment",
+      "viewport": "1440",
+      "title": "Business & AI Blueprint — Clockout",
+      "h1": [
+        "Know what to automate first. Get the plan in writing before you build."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 5290,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-assessment",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-concierge",
+      "viewport": "320",
+      "title": "AI Concierge — Clockout",
+      "h1": [
+        "Put AI to work in your business. Work through one priority together."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 8387,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-concierge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-concierge",
+      "viewport": "390",
+      "title": "AI Concierge — Clockout",
+      "h1": [
+        "Put AI to work in your business. Work through one priority together."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 7659,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-concierge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-concierge",
+      "viewport": "768",
+      "title": "AI Concierge — Clockout",
+      "h1": [
+        "Put AI to work in your business. Work through one priority together."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 5398,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-concierge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-concierge",
+      "viewport": "1024",
+      "title": "AI Concierge — Clockout",
+      "h1": [
+        "Put AI to work in your business. Work through one priority together."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 4629,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-concierge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    },
+    {
+      "route": "/services/ai-concierge",
+      "viewport": "1440",
+      "title": "AI Concierge — Clockout",
+      "h1": [
+        "Put AI to work in your business. Work through one priority together."
+      ],
+      "h1Count": 1,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 5046,
+      "overflow": [],
+      "brokenImages": [],
+      "emptyLinks": [],
+      "unnamedControls": [
+        "input.",
+        "input."
+      ],
+      "duplicateIds": [],
+      "headingSkips": [],
+      "smallTargets": [
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        },
+        {
+          "tag": "input",
+          "name": "",
+          "w": 153,
+          "h": 21
+        }
+      ],
+      "canonical": "https://clockout.us/services/ai-concierge",
+      "robots": null,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "screenshot": ""
+    }
+  ]
+}

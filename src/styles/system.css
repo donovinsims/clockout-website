@@ -125,19 +125,6 @@ a.card:active{transform:scale(.99)}
 @container (max-width:479px){.tsl-dd_mgrid{grid-template-columns:1fr}}
 @media (max-width:359px){.tsl-nav_actions .tsl-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.tsl-nav *,.tsl-nav *::before,.tsl-nav *::after{transition-duration:.01ms!important;animation:none!important}}
-.tsl-logos{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2.5rem;padding-block:2.25rem}
-.tsl-logos_label{color:var(--faint);max-width:10rem;font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:var(--text-xs);line-height:140%;letter-spacing:.04em;text-transform:uppercase;font-variation-settings:"wdth" 87.5;margin:0}
-.tsl-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.tsl-marquee_track{display:flex;gap:4rem;width:max-content;animation:tsl-marquee 38s linear infinite}
-.tsl-marquee_group{display:flex;gap:4rem}
-@media (hover:hover){.tsl-marquee:hover .tsl-marquee_track{animation-play-state:paused}}
-@keyframes tsl-marquee{to{transform:translateX(-50%)}}
-.tsl-wm{display:inline-flex;align-items:center;gap:.5rem;color:#47474E;white-space:nowrap;font-size:1.375rem;line-height:100%}
-.tsl-wm.serif{font-family:"Fraunces", "Iowan Old Style", "Times New Roman", serif;font-weight:420;letter-spacing:-.03em;font-variation-settings:"opsz" 72, "SOFT" 0, "WONK" 0}
-.tsl-wm.bold{font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;font-weight:700;letter-spacing:-.04em}
-.tsl-wm.mono{font-family:"Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;font-size:1rem;letter-spacing:.02em;text-transform:uppercase;font-variation-settings:"wdth" 87.5}
-.tsl-wm.caps{font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
-@media (prefers-reduced-motion:reduce){.tsl-marquee{overflow:visible;-webkit-mask-image:none;mask-image:none}.tsl-marquee_track{width:auto;animation:none}.tsl-marquee_group{width:100%;flex-wrap:wrap;gap:.5rem 1.5rem}.tsl-marquee_group[aria-hidden="true"]{display:none}}
 .tsl-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem;font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif}
 .tsl-stack_list{display:grid;max-width:46rem}
 .tsl-stack_item{min-height:26vh;display:grid;align-content:center;gap:1rem;padding-block:1rem;border-top:1px solid rgba(11,11,13,.085)}

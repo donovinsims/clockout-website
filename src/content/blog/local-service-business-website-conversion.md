@@ -1,5 +1,5 @@
 ---
-title: "Local Service Business Website: What Turns a Visit Into Booked Work"
+title: "Local Service Website: From Visit to Booked Work"
 description: "Check whether your first screen tells a customer what you do, where you work, and how to request service."
 date: "November 2, 2026"
 category: "Operations"
@@ -40,7 +40,7 @@ Where the submission goes matters more than how the form looks. A form that only
 
 The confirmation screen is part of the system. State what happens next, with a timeframe the team can meet. For the handling rules after a request arrives, the guide to [lead follow-up automation for service businesses](/blog/lead-follow-up-automation-service-business) covers routing, ownership, and response timing.
 
-## Service Business Website Design: What Earns Trust and What Wastes Money
+## Service business website design: what earns trust and what wastes money
 
 Good service business website design is mostly a matter of putting checkable facts where a nervous customer can find them. A person inviting a stranger into their home wants reasons to believe the business is real, accountable, and clear about how it charges. Specific statements do that work. General praise does not.
 
@@ -151,8 +151,8 @@ Fix the first screen so it states the service, the area, and the next step, then
 
 **The next move:** Open your site on your phone, place a test request the way a first-time customer would, and follow that request until a named person on your team has seen it. Note the first point where the path breaks, unclear wording, a blocked button, or a request sitting unread, and fix that point this week before discussing any redesign.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [compare website services](/pricing#website-services).
 
 Walk your website the way a customer does, from first screen to booked job. Keep the list of what blocks the call in writing.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Flocal-service-business-website-conversion) · No obligation · Approve any paid work first

@@ -87,6 +87,12 @@ test('origin attribution accepts allowlisted paths and same-origin fallback only
   assert.equal(attributed.get('email'), null);
 });
 
+test('the standalone Tally link comes before the embed in keyboard and reading order', () => {
+  const contact = readFileSync(new URL('../src/pages/contact.astro', import.meta.url), 'utf8');
+  assert.match(contact, /<a\b[^>]*\bdata-tally-fallback\b[^>]*>[\s\S]*?<\/a>[\s\S]*?<iframe\b/,
+    'keep the standalone link reachable before visitors encounter the embedded form');
+});
+
 test('the Whop handoff keeps only approved campaign parameters', () => {
   assert.equal(buildWhopJoinUrl(''), WHOP_COMMUNITY_URL);
   const url = new URL(buildWhopJoinUrl(

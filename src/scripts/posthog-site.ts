@@ -191,6 +191,10 @@ export function initPostHog() {
       if (!dialog.open) dialog.showModal();
       return;
     }
+    if (event.target.closest('[data-privacy-allow]')) {
+      save({ analytics: true, diagnostics: false });
+      return;
+    }
     if (event.target.closest('[data-privacy-decline]')) {
       save(noConsent);
       return;

@@ -3,66 +3,92 @@ const { diagnosticsAvailable = false } = Astro.props;
 ---
 
 <aside class="privacy-notice" data-privacy-notice data-replay-block hidden aria-label="Website analytics">
-  <p>Allow PostHog analytics? <a href="/privacy#website-analytics">Learn more</a></p>
+  <p class="privacy-eyebrow">Privacy</p>
+  <p class="privacy-copy">
+    We count visits to see which pages actually help owners. No ads, no selling data.
+    <a href="/privacy#website-analytics">Learn more</a>
+  </p>
   <div class="privacy-actions">
-    <button type="button" data-privacy-decline>Decline</button>
-    <button type="button" data-privacy-open>Choose settings</button>
+    <button type="button" class="privacy-allow" data-privacy-allow>Allow</button>
+    <button type="button" class="privacy-decline" data-privacy-decline>Decline</button>
+    <button type="button" class="privacy-settings" data-privacy-open>Settings</button>
   </div>
 </aside>
 
 <dialog class="privacy-dialog" data-privacy-dialog data-replay-block aria-labelledby="privacy-title">
   <form data-privacy-form>
+    <p class="privacy-eyebrow">Privacy</p>
     <h2 id="privacy-title">Privacy preferences</h2>
     <p>Choose what Clockout can measure on this browser. You can change your choices here anytime.</p>
-    <label><input type="checkbox" name="analytics" /> <span>PostHog analytics and error reporting</span></label>
+    <label><input type="checkbox" name="analytics" /> <span>Website analytics and error reporting (PostHog)</span></label>
     {diagnosticsAvailable && (
       <label><input type="checkbox" name="diagnostics" /> <span>Masked session replay and heatmaps on selected public pages</span></label>
     )}
     <div class="privacy-actions">
-      <button type="button" data-privacy-cancel>Cancel</button>
-      <button type="submit" class="privacy-save">Save choices</button>
+      <button type="button" class="privacy-decline" data-privacy-cancel>Cancel</button>
+      <button type="submit" class="privacy-allow">Save choices</button>
     </div>
   </form>
 </dialog>
 
 <style>
   .privacy-notice, .privacy-dialog {
-    color: var(--ink, #151515);
+    color: var(--ink, #0a0a0a);
     background: var(--paper, #fff);
-    border: 1px solid var(--hairline, #c8c8c8);
-    border-radius: .75rem;
-    box-shadow: 0 .5rem 2.5rem #12122526;
+    border: 1px solid var(--line2, #c8c8c8);
+    border-radius: 0;
+    box-shadow: none;
+    font-family: "Inter Tight", Inter, system-ui, sans-serif;
   }
   .privacy-notice {
     position: fixed;
     z-index: 30;
     inset: auto auto max(1rem, env(safe-area-inset-bottom)) 1rem;
-    max-width: calc(100% - 2rem);
-    padding: .8rem 1rem;
+    width: min(24rem, calc(100% - 2rem));
+    padding: 1rem;
   }
-  .privacy-notice p { margin: 0 0 .25rem; }
-  .privacy-notice a { text-decoration: underline; }
+  .privacy-eyebrow {
+    margin: 0 0 .5rem;
+    font-family: "Martian Mono", ui-monospace, monospace;
+    font-size: .6875rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-variation-settings: "wdth" 87.5;
+    color: var(--ink2, #555);
+  }
+  .privacy-copy { margin: 0 0 .875rem; font-size: .9375rem; line-height: 1.45; }
+  .privacy-copy a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
   .privacy-dialog { width: min(30rem, calc(100% - 2rem)); padding: 1.25rem; }
   .privacy-dialog::backdrop { background: #12122580; }
   .privacy-dialog form { display: grid; gap: .75rem; }
   .privacy-dialog p, .privacy-dialog h2 { margin: 0; }
+  .privacy-dialog h2 { font-family: Fraunces, Georgia, serif; font-weight: 400; }
   .privacy-dialog label { display: flex; align-items: start; gap: .6rem; }
   .privacy-dialog input { flex: none; margin-top: .3em; accent-color: var(--blue, #2337ff); }
-  .privacy-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .25rem .75rem; }
+  .privacy-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
   .privacy-actions button {
-    border: 0;
     min-height: 44px;
-    color: inherit;
-    background: transparent;
+    padding: .55rem 1.1rem;
+    border: 1px solid var(--ink, #0a0a0a);
+    border-radius: 0;
     font: inherit;
+    font-weight: 550;
     cursor: pointer;
+  }
+  .privacy-allow { color: #fff; background: var(--blue, #2337ff); border-color: var(--blue, #2337ff); }
+  .privacy-decline { color: var(--ink, #0a0a0a); background: var(--paper, #fff); }
+  .privacy-actions .privacy-settings {
+    border: 0;
+    padding-inline: .35rem;
+    background: transparent;
+    font-family: "Martian Mono", ui-monospace, monospace;
+    font-size: .6875rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-variation-settings: "wdth" 87.5;
+    color: var(--ink2, #555);
     text-decoration: underline;
+    text-underline-offset: .2em;
   }
-  .privacy-actions .privacy-save {
-    padding: .4rem .8rem;
-    color: white;
-    background: var(--blue, #2337ff);
-    border-radius: .35rem;
-    text-decoration: none;
-  }
+  .privacy-actions button:focus-visible { outline: 2px solid var(--blue, #2337ff); outline-offset: 2px; }
 </style>

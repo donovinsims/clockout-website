@@ -1,11 +1,19 @@
-/* The community keeps its editorial layout and flat, rounded membership links. */
+/* Community page — main-site design system (site.css + system.css).
+   No parallel tokens: width/gutter/type/color all come from the site layer.
+   Square corners, hairline grids (gap:1px over a --line background, the
+   .cards/.facts technique), Martian Mono eyebrows (.tsl-mono / .sec_tab),
+   Fraunces display headings (.h1/.h2 scale), .tsl-btn for join actions.
+   Markup may keep the community-* class names or adopt site classes
+   (.wrap, .h1, .sec_tab, .tsl-btn, .night) — both are styled to match. */
+
 .community-page {
-  --community-width: 64rem;
-  --community-radius: 1rem;
-  --community-gutter: clamp(1rem, 4vw, 2rem);
-  --community-muted: var(--text-secondary);
-  --community-card-border: var(--border-default);
+  /* .night in site.css hardcodes its tones (no tokens exist yet);
+     mirror those exact values here so the closing band matches it. */
+  --night-fg: #f3f3f1;
+  --night-muted: #b9b9c0;
+  --night-line: rgba(255, 255, 255, 0.18);
   color: var(--ink);
+  font-size: 1rem;
   line-height: 1.55;
 }
 
@@ -16,255 +24,826 @@
 }
 
 .community-page p { margin: 0; }
-.community-page :where(h1, h2, h3, h4) { color: inherit; line-height: 1.12; }
-.community-page h1 {
-  max-width: 16ch;
-  font-size: clamp(2.1875rem, 1.68rem + 2.3vw, 3.3125rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.07;
-  text-wrap: balance;
-}
-
-.community-page h2 {
-  font-size: clamp(2rem, 1.4rem + 1.9vw, 3rem);
-  text-wrap: balance;
-}
-
-.community-page h3 { font-size: 1.4rem; }
-.community-page h4 {
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
 .community-page :where(figure, blockquote, ul, ol, dl, dd) { margin: 0; }
 .community-page :where(ul[role="list"], ol[role="list"]) { padding: 0; list-style: none; }
 .community-page :where(a, button, summary):focus-visible {
   outline: 2px solid var(--action-primary);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
+
+/* ---------- type: site .h1/.h2/.h3 scale ---------- */
+
+.community-page :where(h1, h2, h3, h4) { color: inherit; }
+.community-page h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 5.15vw, 4.5rem);
+  font-weight: 360;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.community-page h2 {
+  font-size: clamp(2rem, 3.75vw, 3.5rem);
+  font-weight: 360;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.community-page h3 {
+  font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+  font-weight: 360;
+  line-height: 1.25;
+}
+.community-page h4 {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* ---------- container + section rhythm ---------- */
 
 .community-wrap {
-  width: min(calc(100% - 2 * var(--community-gutter)), var(--community-width));
+  width: 100%;
+  max-width: var(--max);
   margin-inline: auto;
+  padding-inline: var(--gutter);
 }
-
-.community-section { padding-block: clamp(3rem, 5vw, 5.25rem); }
+.community-section { padding-block: var(--section-y); }
 .community-tinted { background: var(--wash); }
+
+/* Eyebrow = .tsl-mono. Faint on paper; --ink2 on wash/tint for contrast. */
+.community-page .community-eyebrow {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--faint);
+}
+.community-tinted .community-eyebrow,
+.community-workflow .community-eyebrow,
+.community-page #inside .community-eyebrow { color: var(--ink2); }
+
+/* Section-level eyebrow gets the .sec_tab hairline rule. Card-level
+   eyebrows (inside .community-card / panels) stay plain mono labels. */
+.community-section > .community-wrap > .community-eyebrow,
+.community-hero-grid > div > .community-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 1.625rem;
+}
+.community-section > .community-wrap > .community-eyebrow::after,
+.community-hero-grid > div > .community-eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.community-closing .community-eyebrow { color: var(--night-muted); }
+.community-closing > .community-wrap > .community-eyebrow { justify-content: center; }
+.community-closing > .community-wrap > .community-eyebrow::after { display: none; }
+
 .community-page .community-intro {
   max-width: 59ch;
-  margin-block-start: .75rem;
-  color: var(--community-muted);
-  font-size: clamp(1.05rem, 1rem + .3vw, 1.125rem);
+  margin-block-start: 0.75rem;
+  color: var(--ink2);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
-
-.community-page .community-eyebrow {
-  color: var(--action-active);
-  font-weight: 650;
-  font-size: .875rem;
-}
-
 .community-page .community-meta {
-  color: var(--community-muted);
-  font-size: .875rem;
+  color: var(--ink2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
+/* Microcopy on wash keeps --ink2 (never --faint) for contrast. */
+.community-tinted .community-meta,
+.community-member-cta .community-meta,
+.community-join-strip .community-meta { color: var(--ink2); }
 
+/* Standalone text links: real 44px target, arrow inside the underline. */
 .community-inline-link,
 .community-host a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
   color: var(--action-active);
+  font-weight: 500;
   text-decoration: underline;
-  text-underline-offset: .2em;
+  text-underline-offset: 0.2em;
+}
+@media (hover: hover) {
+  .community-inline-link:hover,
+  .community-host a:hover { color: var(--action-primary); }
 }
 
-.community-inline-link span { display: inline-block; margin-inline-start: .25rem; }
-.community-grid { display: grid; gap: 1rem; margin-block-start: 1.75rem; }
+/* ---------- hairline card grids (.cards technique) ---------- */
+
+.community-grid {
+  display: grid;
+  gap: 1px;
+  margin-block-start: 1.75rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.community-grid > * {
+  min-width: 0;
+  background: var(--paper);
+  border: 0;
+  border-radius: 0;
+}
 .community-card {
   min-width: 0;
-  padding: clamp(1rem, 2.2vw, 1.5rem);
-  border: 1px solid var(--community-card-border);
-  border-radius: var(--community-radius);
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 0;
   background: var(--paper);
 }
-.community-card > h3 { margin-block: .5rem; }
-.community-card > p + p { margin-block-start: .65rem; }
+/* Grid cells get their hairlines from the 1px gap, not their own border
+   (same specificity as .community-card, so this must come after it). */
+.community-grid > .community-card { border: 0; }
+.community-card > h3 { margin-block: 0.5rem 0.65rem; }
+.community-card > p + p { margin-block-start: 0.65rem; }
+.community-card p:not(.community-eyebrow) { color: var(--ink2); }
+.community-card p strong { color: var(--ink); }
 
-.community-join {
+/* ---------- join actions: .tsl-btn preferred, square fallback ---------- */
+
+.community-join { text-decoration: none; }
+.community-join:not(.tsl-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   align-self: start;
-  gap: .5em;
-  min-height: 3.25rem;
-  padding: .6rem 1.35rem;
-  border-radius: .6rem;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.125rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
   background: var(--action-primary);
-  color: #fff;
-  font-size: 1.02rem;
-  font-weight: 600;
+  color: var(--bg-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.25;
   text-align: center;
-  text-decoration: none;
+  transition: background-color 0.2s;
 }
-.community-join:hover { background: var(--action-active); color: #fff; }
-.community-join-compact { min-height: 2.75rem; padding-inline: 1.05rem; font-size: .95rem; }
+.community-join:not(.tsl-btn):hover { background: var(--action-active); color: var(--bg-primary); }
+.community-join-compact:not(.tsl-btn) { padding-inline: 1rem; font-size: 0.9375rem; }
+.community-closing .community-join:focus-visible { outline-color: var(--night-fg); }
 
-.community-section-nav { display: none; }
-.community-section-nav .community-wrap,
-.community-section-nav ul { display: flex; align-items: center; gap: 1.45rem; }
-.community-section-nav .community-wrap { justify-content: center; min-height: 3.5rem; }
-.community-section-nav ul a { padding-block: .75rem; font-size: .9rem; }
-.community-section-nav a[aria-current="location"] { color: var(--action-active); text-decoration: underline; text-underline-offset: .25em; }
+/* Section nav is killed (audit #2) — rule kept only so retained
+   markup stays hidden at every width. */
+.community-section-nav { display: none !important; }
 
-.community-hero { padding-block-start: 1.5rem; }
+/* ---------- hero ---------- */
+
+.community-hero { padding-block-start: clamp(1.5rem, 4vw, 3.5rem); }
 .community-hero-grid { display: grid; gap: 2rem; align-items: center; }
-.community-hero h1 { margin-block-start: .75rem; }
-.community-hero .community-intro { margin-block-start: 1.3rem; }
-.community-hero-cta { margin-block-start: 1.65rem; }
-.community-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.2rem; }
-.community-hero-cta > .community-meta { margin-block-start: .6rem; }
+.community-hero h1 { margin-block-start: 1rem; }
+.community-hero .community-intro { margin-block-start: 1.25rem; }
+.community-hero-cta { margin-block-start: 1.75rem; }
+.community-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.community-hero-cta > .community-meta { margin-block-start: 0.5rem; }
 .community-host {
   display: flex;
   align-items: center;
-  gap: .7rem;
-  margin-block-start: 1.3rem;
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
   padding-block-start: 1rem;
   border-block-start: 1px solid var(--line);
-  font-size: .875rem;
+  font-size: var(--text-sm);
+  color: var(--ink2);
 }
-.community-host img { flex: none; border-radius: 50%; }
-.community-host a { margin-inline-start: .4rem; white-space: nowrap; }
+.community-host img {
+  flex: none;
+  border-radius: 0;
+  outline: 1px solid var(--line2);
+}
+.community-host a { margin-inline-start: 0.25rem; white-space: nowrap; }
 
-.community-workflow { background: var(--wash); }
-.community-workflow .community-eyebrow { font-size: .8rem; }
-.community-workflow h2 { max-width: 21ch; margin-block-start: .3rem; font-size: 1.38rem; }
-.community-workflow ol { margin-block-start: .85rem; border-block: 1px solid var(--line2); }
-.community-workflow li { padding-block: .8rem; font-size: .875rem; }
-.community-workflow li + li { border-block-start: 1px solid var(--line2); }
-.community-workflow-label { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .65rem; }
-.community-workflow-label > span { color: var(--community-muted); }
-.community-workflow .community-wave { display: flex; align-items: center; gap: 2px; margin-inline-start: auto; color: #515bce; }
-.community-wave i { width: 2px; border-radius: 2px; background: currentColor; }
-.community-workflow p:not(.community-workflow-label):not(:first-child) { margin-block-start: .4rem; }
-.community-transcript { color: var(--community-muted); font-style: italic; }
+/* Workflow demo: one paper card, hairline divisions inside —
+   no nested tinted/rounded layers. */
+.community-workflow { background: var(--paper); }
+.community-workflow h2 {
+  max-width: 24ch;
+  margin-block-start: 0.5rem;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.25;
+}
+.community-workflow ol { margin-block-start: 1rem; border-block-start: 1px solid var(--line); }
+.community-workflow li { padding-block: 0.875rem; font-size: var(--text-sm); }
+.community-workflow li + li { border-block-start: 1px solid var(--line); }
+.community-workflow-label { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.65rem; }
+.community-workflow-label > strong {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--ink);
+}
+.community-workflow-label > span { color: var(--ink2); }
+.community-workflow .community-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+  color: var(--action-primary);
+}
+.community-wave i { width: 2px; border-radius: 0; background: currentColor; }
+.community-workflow p:not(.community-workflow-label):not(:first-child) { margin-block-start: 0.45rem; }
+.community-transcript { color: var(--ink2); font-style: italic; }
 .community-workflow dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .35rem .75rem;
-  margin-block-start: .55rem;
-  padding: .65rem .8rem;
-  border-radius: .65rem;
-  background: var(--surface);
+  margin-block-start: 0.65rem;
+  border-block-start: 1px solid var(--line);
 }
-.community-workflow dt { color: var(--community-muted); font-size: .75rem; }
-.community-workflow dd { font-weight: 650; }
+.community-workflow dl > div { padding: 0.55rem 0.75rem 0.55rem 0; border-block-end: 1px solid var(--line); }
+.community-workflow dl > div:nth-child(even) { padding-inline-start: 0.75rem; border-inline-start: 1px solid var(--line); }
+.community-workflow dt {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--ink2);
+}
+.community-workflow dd { margin-block-start: 0.15rem; font-weight: 550; color: var(--ink); }
+.community-workflow .community-eyebrow { margin-block-start: 0.5rem; color: var(--action-active); }
 .community-workflow blockquote {
-  margin-block-start: .45rem;
-  padding: .75rem;
-  border: 1px solid var(--line);
-  border-radius: .7rem;
+  margin-block-start: 0.55rem;
+  padding-inline-start: 0.875rem;
+  border-inline-start: 2px solid var(--action-primary);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.community-workflow figcaption { margin-block-start: 0.75rem; }
+
+/* ---------- facts strip (differentiators, restyled as .facts) ---------- */
+
+.community-facts,
+.community-differentiators {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-block-start: 2rem;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+.community-facts > div,
+.community-differentiators > li {
+  background: var(--paper);
+  padding: 1rem 1rem 1.125rem;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  color: var(--ink2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.community-facts dt {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--ink2);
+}
+.community-facts dd {
+  font-size: var(--text-base);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.community-differentiators strong { color: var(--ink); font-weight: 550; }
+
+/* ---------- topics: whole card is the link ---------- */
+
+.community-topic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+/* Markup is li > a.community-card.community-topic-card: the li is the
+   hairline-grid cell, the link fills it. Flex on the li + flex:1 on the
+   link gives equal heights without relying on height:100% resolving
+   against a stretched grid item; border:0 keeps one hairline, not two. */
+.community-topic-grid > li { display: flex; }
+.community-topic-grid > li > .community-topic-card {
+  flex: 1 1 auto;
+  height: auto;
+  min-width: 0;
+  border: 0;
+}
+a.community-topic-card:focus-visible,
+.community-topic-card:focus-within { outline: 2px solid var(--action-primary); outline-offset: -2px; }
+.community-grid > a.community-topic-card { padding: clamp(1.25rem, 2.2vw, 1.75rem); }
+.community-topic-card h3,
+.community-topic-grid .community-card h3 { margin-block: 0.5rem 0.65rem; }
+.community-topic-card p:not(.community-eyebrow),
+.community-topic-grid .community-card p:not(.community-eyebrow) { color: var(--ink2); }
+.community-topic-card .community-inline-link,
+.community-topic-grid .community-inline-link {
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  align-self: start;
+}
+/* Stretched link only for the retained <li class="community-card"> +
+   inner <a> shape. When the card itself is the link, the inner
+   .community-inline-link is a span — no overlay needed or wanted. */
+.community-topic-grid li.community-card { position: relative; display: flex; flex-direction: column; }
+.community-topic-grid li.community-card > a.community-inline-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (hover: hover) {
+  a.community-topic-card:hover,
+  .community-topic-grid .community-card:hover { background: var(--wash); }
+  a.community-topic-card:hover .community-eyebrow,
+  .community-topic-grid .community-card:hover .community-eyebrow { color: var(--action-active); }
+}
+
+/* Join strip: hairline band after the topic grid (or anywhere). */
+.community-join-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block-start: 1.75rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--line2);
   background: var(--paper);
 }
-.community-workflow figcaption { margin-block-start: .65rem; font-size: .75rem; }
-.community-differentiators { display: grid; gap: .85rem; border-block-start: 1px solid var(--line); }
-.community-page .community-differentiators { margin-block-start: 2rem; padding-block-start: 1rem; color: var(--community-muted); font-size: .94rem; }
-.community-differentiators strong { color: var(--ink); }
+.community-tinted .community-join-strip { padding-inline: 1.25rem; border: 1px solid var(--line2); }
+.community-join-strip h3 { margin: 0; }
+.community-join-strip .community-meta { margin-block-start: 0.25rem; }
 
-.community-topic-grid .community-card { display: flex; flex-direction: column; }
-.community-topic-grid .community-card h3 { margin-block: .45rem .65rem; }
-.community-topic-grid .community-card p:not(.community-eyebrow) { color: var(--community-muted); }
-.community-topic-grid .community-inline-link { min-height: 2.75rem; display: flex; align-items: end; align-self: start; margin-block-start: auto; }
+/* ---------- assessment: bounded band, distinct selected state ---------- */
 
-.community-assessment { max-width: 54rem; }
-.community-assessment-card, .community-field-check { margin-block-start: 1.5rem; }
-.community-field-check ol { padding-inline-start: 1.35rem; }
-.community-field-check li { margin-block-start: .55rem; }
-.community-progress { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-block-end: 1.5rem; }
+/* Paper + hairlines top/bottom so it never merges with the tinted
+   topics above or membership below, whatever tint classes markup keeps. */
+.community-page #inside {
+  background: var(--paper);
+  border-block: 1px solid var(--line2);
+}
+.community-wrap.community-assessment { max-width: 56rem; }
+.community-assessment-card,
+.community-field-check { margin-block-start: 1.5rem; }
+.community-field-check ol { padding-inline-start: 1.35rem; color: var(--ink2); }
+.community-field-check li { margin-block-start: 0.55rem; }
+
+.community-progress { display: grid; gap: 0.5rem; margin-block-end: 1.5rem; }
 .community-progress ol {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .25rem;
-  padding: .25rem;
+  gap: 1px;
+  width: 100%;
+  padding: 0;
+  background: var(--line);
   border: 1px solid var(--line);
-  border-radius: .55rem;
-  background: var(--surface);
+  border-radius: 0;
   list-style: none;
 }
-.community-progress button, .community-assessment-actions button {
+.community-progress li { background: var(--paper); min-width: 0; }
+.community-progress button {
+  width: 100%;
   min-height: 2.75rem;
-  padding: .25rem .5rem;
-  border: 1px solid transparent;
-  border-radius: .35rem;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 0;
   background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: .85rem;
+  color: var(--ink2);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
-.community-progress button { width: 100%; }
-.community-progress button:disabled { color: var(--community-muted); cursor: default; }
-.community-progress button[aria-current="step"] { border-color: var(--line2); background: var(--paper); color: var(--action-active); font-weight: 650; }
+.community-progress button:disabled { color: var(--faint); cursor: default; }
+.community-progress button[aria-current="step"] {
+  background: var(--action-tint);
+  box-shadow: inset 0 -2px 0 var(--action-primary);
+  color: var(--action-active);
+  font-weight: 600;
+}
 .community-progress button[data-completed="true"]:not([aria-current]) { color: var(--action-active); }
-.community-choices { display: grid; gap: .55rem; margin-block-start: 1rem; }
+.community-progress button[data-completed="true"]:not([aria-current])::before { content: "✓ "; }
+
+.community-assessment [data-panel] { animation: community-panel-in 150ms ease-out; }
+@keyframes community-panel-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+
+.community-choices {
+  display: grid;
+  gap: 1px;
+  margin-block-start: 1rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
 .community-choice {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: .6rem;
+  gap: 0.65rem;
   min-height: 3.5rem;
-  padding: .65rem .75rem;
-  border: 1px solid var(--line2);
-  border-radius: .65rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0;
   background: var(--paper);
   color: var(--ink);
   text-align: start;
   font: inherit;
   cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s;
 }
-.community-choice:hover, .community-choice[aria-pressed="true"] { border-color: var(--action-primary); background: var(--surface); }
-.community-choice small { display: block; color: var(--community-muted); }
-.community-choice-num { color: var(--action-active); font-size: .85rem; font-weight: 650; }
-.community-assessment-actions { display: flex; justify-content: space-between; margin-block-start: 1rem; border-block-start: 1px solid var(--line); }
-.community-assessment-actions button { color: var(--action-active); text-decoration: underline; text-underline-offset: .2em; }
+@media (hover: hover) {
+  .community-choice:hover { background: var(--wash); }
+}
+/* Selected ≠ hover: tint fill, 2px blue inset edge, check mark. */
+.community-choice[aria-pressed="true"] {
+  background: var(--action-tint);
+  box-shadow: inset 0 0 0 2px var(--action-primary);
+}
+.community-choice[aria-pressed="true"]::after {
+  content: "✓";
+  margin-inline-start: auto;
+  padding-inline-start: 0.75rem;
+  color: var(--action-active);
+  font-weight: 700;
+}
+.community-choice:focus-visible { outline-offset: -2px; }
+.community-choice small { display: block; margin-block-start: 0.15rem; color: var(--ink2); font-size: var(--text-sm); }
+.community-choice-num {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--action-active);
+}
+
+.community-assessment-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+.community-assessment-actions button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink2);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .community-assessment-actions button:hover { color: var(--action-primary); }
+}
 .community-assessment-actions [data-reset] { margin-inline-start: auto; }
-.community-page .community-priority { margin-block: .5rem; color: var(--action-active); font-weight: 650; }
-.community-result-grid { display: grid; gap: 1rem; margin-block: 1rem; }
-.community-result-grid > div { padding: 1rem; border-radius: .65rem; background: var(--wash); }
-.community-result-grid p { margin-block-start: .4rem; }
-.community-page .community-result-note { margin-block: 1rem; padding: .65rem; border-inline-start: 2px solid var(--action-primary); background: var(--surface); }
-.community-assessment [data-panel="result"] a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
-.community-artifacts .community-eyebrow { display: flex; flex-wrap: wrap; gap: .25rem .55rem; }
-.community-artifacts .community-eyebrow small { color: var(--community-muted); font-weight: 500; }
-.community-artifacts blockquote { padding: 1rem; border-radius: .65rem; background: var(--surface); }
-.community-artifacts .community-meta { margin-block-start: .65rem; }
-.community-checklist { display: grid; gap: .5rem; }
-.community-checklist li { display: flex; gap: .5rem; align-items: baseline; }
-.community-checklist span { color: var(--action-active); }
-.community-artifacts dl > div + div { margin-block-start: .5rem; }
-.community-artifacts dt { font-weight: 650; }
-.community-artifacts dd { color: var(--community-muted); }
+.community-page .community-priority {
+  margin-block: 0.5rem;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--action-active);
+}
+.community-result-grid {
+  display: grid;
+  gap: 1px;
+  margin-block: 1rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.community-result-grid > div { padding: 1rem; border-radius: 0; background: var(--paper); }
+.community-result-grid h4 {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--ink2);
+}
+.community-result-grid p { margin-block-start: 0.4rem; color: var(--ink2); }
+.community-page .community-result-note {
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  border-inline-start: 2px solid var(--action-primary);
+  border-radius: 0;
+  background: var(--wash);
+  color: var(--ink2);
+}
+/* Script-built "Inside: … · Template: …" inventory line. Hairline band
+   on the card's paper (no extra tint layer), mono labels, names in sans.
+   Distinct from the wash/blue-edge result note above it. The script's
+   " · " separator span is hidden — flex gap does the separating.
+   [hidden] still wins via the page-level !important rule. */
+.community-page .community-result-inside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  margin-block: 1rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--line2);
+  border-radius: 0;
+  background: transparent;
+}
+.community-result-inside::before {
+  content: "";
+  align-self: center;
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--action-primary);
+}
+.community-result-inside > span:not([class]) { display: none; }
+.community-result-inside-lesson,
+.community-result-inside-template {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--ink2);
+}
+.community-result-inside :where(.community-result-inside-lesson, .community-result-inside-template) strong {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+/* Result CTA is a real button at the highest-intent moment. */
+.community-result-join:not(.tsl-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  margin-block-start: 1rem;
+  padding: 0.6rem 1.125rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--action-primary);
+  color: var(--bg-primary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.community-result-join:not(.tsl-btn):hover { background: var(--action-active); color: var(--bg-primary); }
+.community-assessment [data-panel="result"] a { min-height: 2.75rem; }
+.community-assessment [data-panel="result"] .community-inline-link { margin-block-start: 0.5rem; }
 
-.community-onboarding { margin-block-start: 2.3rem; }
-.community-page .community-onboarding ol { margin-block-start: 1rem; }
-.community-onboarding li { border-block-start: 1px solid var(--line2); padding-block-start: .8rem; }
-.community-onboarding li > span { color: var(--action-active); font-weight: 650; }
-.community-onboarding h4 { margin-block: .3rem; }
-.community-member-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-block-start: 2rem; background: var(--wash); }
-.community-member-cta h3 { margin-block-end: .35rem; }
-.community-member-cta .community-meta { margin-block-start: .4rem; }
+/* ---------- membership artifacts: look like artifacts ---------- */
 
-.community-founder { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1.15rem; margin-block: 1.5rem; }
-.community-founder img { width: clamp(5rem, 16vw, 10rem); height: auto; flex: none; border-radius: .65rem; }
-.community-founder > div { flex: 1 1 20rem; min-width: 0; }
-.community-founder p + p { margin-block-start: .65rem; }
-.community-founder blockquote { margin-block-start: .65rem; color: var(--action-active); font-weight: 600; }
-.community-fit { display: grid; gap: 1.1rem; margin-block: 1.5rem; }
-.community-fit ul { margin-block-start: .45rem; padding-inline-start: 1.25rem; }
-.community-fit li + li { margin-block-start: .35rem; }
-.community-house-rule { margin-block-start: 1.5rem; padding: 1rem; border-inline-start: 2px solid var(--action-primary); background: var(--paper); }
-.community-house-rule p { margin-block-start: .35rem; }
+.community-artifacts .community-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.community-artifacts .community-eyebrow small {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--line2);
+  border-radius: 0;
+  color: var(--ink2);
+  font-size: var(--text-xs);
+}
+.community-artifacts .community-meta { margin-block-start: 0.85rem; }
+
+/* Checklist: ruled lines, square boxes. */
+.artifact-checklist,
+.community-checklist { display: grid; }
+.artifact-checklist li,
+.community-checklist li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding-block: 0.55rem;
+  border-block-end: 1px solid var(--line);
+  color: var(--ink2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.artifact-checklist li:first-child,
+.community-checklist li:first-child { border-block-start: 1px solid var(--line); }
+.artifact-checklist li > span:first-child,
+.community-checklist span {
+  flex: none;
+  color: var(--action-active);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+}
+
+/* Prompt: mono block on wash, square, blue edge. */
+.artifact-prompt,
+.community-artifacts blockquote {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--action-primary);
+  border-radius: 0;
+  background: var(--wash);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Decision: table-like rows (dl, table, or list markup). */
+.artifact-decision { display: grid; }
+.artifact-decision > div,
+.artifact-decision li {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+.artifact-decision > div:first-child,
+.artifact-decision li:first-child { border-block-start: 1px solid var(--line); }
+.artifact-decision dt,
+.artifact-decision th {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--ink2);
+  text-align: start;
+}
+.artifact-decision dd,
+.artifact-decision td { color: var(--ink); }
+.artifact-decision table { width: 100%; border-collapse: collapse; }
+.artifact-decision :where(th, td) { padding: 0.6rem 0.75rem 0.6rem 0; border-block-end: 1px solid var(--line); }
+.community-artifacts dl > div + div { margin-block-start: 0.5rem; }
+.community-artifacts dt { font-weight: 550; }
+.community-artifacts dd { color: var(--ink2); }
+
+/* Onboarding = site .steps, not boxed cells. */
+.community-onboarding { margin-block-start: 2.5rem; }
+.community-onboarding .community-grid {
+  gap: 1.5rem;
+  background: transparent;
+  border: 0;
+}
+.community-onboarding .community-grid > li {
+  background: transparent;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line2);
+}
+.community-onboarding li > span {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--action-primary);
+}
+.community-onboarding h4 { margin-block: 0.4rem 0.3rem; font-size: var(--text-md); font-weight: 500; }
+.community-onboarding li p { color: var(--ink2); font-size: var(--text-sm); }
+
+.community-member-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-block-start: 2rem;
+  background: var(--wash);
+}
+.community-member-cta h3 { margin-block-end: 0.35rem; }
+.community-member-cta .community-meta { margin-block-start: 0.4rem; }
+
+/* ---------- founder / fit / towns ---------- */
+
+/* Float, not a collapsed grid row: text wraps the photo, no void. */
+.community-founder { display: block; margin-block: 1.75rem; }
+.community-founder::after { content: ""; display: table; clear: both; }
+.community-founder img {
+  float: inline-start;
+  width: clamp(5.5rem, 18vw, 10rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0.25rem 1.25rem 1rem 0;
+  border-radius: 0;
+  outline: 1px solid var(--line2);
+}
+.community-founder h3 { margin-block-start: 0; }
+.community-founder p + p { margin-block-start: 0.65rem; }
+.community-founder blockquote {
+  margin-block-start: 0.85rem;
+  padding-inline-start: 0.875rem;
+  border-inline-start: 2px solid var(--action-primary);
+  font-family: var(--serif);
+  font-size: var(--text-md);
+  font-weight: 380;
+  color: var(--ink);
+}
+
+.community-fit {
+  display: grid;
+  gap: 1px;
+  margin-block: 1.75rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.community-fit > div { background: var(--paper); padding: clamp(1.25rem, 2.2vw, 1.75rem); min-width: 0; }
+.community-fit ul { margin-block-start: 0.75rem; padding: 0; list-style: none; }
+.community-fit li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  color: var(--ink2);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+.community-fit li + li { margin-block-start: 0.5rem; }
+/* Differentiated markers: blue square = fit, muted × = not fit.
+   Works via .fit-yes/.fit-no on the list, panel, or item, with a
+   first/second-panel fallback for retained markup. */
+.community-fit li::before,
+.fit-yes li::before,
+li.fit-yes::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.45em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--action-primary);
+}
+.community-fit > div:last-child li::before,
+.fit-no li::before,
+li.fit-no::before {
+  content: "×";
+  top: -0.05em;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+li.fit-yes, li.fit-no { position: relative; padding-inline-start: 1.5rem; }
+
+.community-towns {
+  margin-block: 1.75rem;
+  padding-block: 0.875rem;
+  border-block: 1px solid var(--line2);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+  color: var(--ink2);
+}
+
+.community-house-rule {
+  margin-block-start: 1.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--action-primary);
+  border-radius: 0;
+  background: var(--paper);
+}
+.community-house-rule p { margin-block-start: 0.35rem; color: var(--ink2); }
+
+/* ---------- FAQ ---------- */
 
 .community-faq { display: grid; gap: 1.5rem; }
 .community-faq-items { border-block-start: 1px solid var(--line2); }
@@ -275,38 +854,93 @@
   justify-content: space-between;
   gap: 1rem;
   min-height: 3.5rem;
-  padding-block: .65rem;
-  font-weight: 650;
+  padding-block: 0.75rem;
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   cursor: pointer;
   list-style: none;
 }
 .community-faq summary::-webkit-details-marker { display: none; }
-.community-faq-item summary span::after { content: '+'; color: var(--action-active); }
-.community-faq-item[open] > summary span::after { content: '−'; }
-.community-faq-item p { padding: 0 1rem 1rem 0; color: var(--community-muted); }
+/* Square +/− box, same as .tsl-faq_icon. */
+.community-faq-item summary > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--line2);
+  border-radius: 0;
+}
+.community-faq-item summary > span::after { content: "+"; color: var(--ink); line-height: 1; }
+.community-faq-item[open] > summary > span::after { content: "−"; color: var(--action-primary); }
+@media (hover: hover) {
+  .community-faq-item summary:hover > span { border-color: var(--action-primary); }
+  .community-faq-item summary:hover > span::after { color: var(--action-primary); }
+}
+.community-faq-item p {
+  max-width: var(--measure);
+  padding: 0 2.5rem 1.25rem 0;
+  color: var(--ink2);
+}
+/* Show-more: square secondary-button style, mono label. */
 .community-faq-more > summary {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   margin-block: 1rem;
-  padding: .35rem .85rem;
-  border: 1px solid var(--line2);
-  border-radius: .55rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
   background: var(--paper);
-  color: var(--action-active);
-  font-weight: 650;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
   cursor: pointer;
   list-style: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+@media (hover: hover) {
+  .community-faq-more > summary:hover { background: var(--wash); color: var(--action-active); }
 }
 .community-faq-more:not([open]) > summary span:last-child,
 .community-faq-more[open] > summary span:first-child { display: none; }
 
-.community-closing { background: var(--ink); color: #fff; text-align: center; }
-.community-closing :is(.community-intro, .community-meta) { color: #d9d9df; }
+/* ---------- closing (.night band) ---------- */
+
+.community-closing {
+  background: var(--ink);
+  color: var(--night-fg);
+  text-align: center;
+}
+.community-closing h2 { color: var(--night-fg); }
+.community-closing :is(.community-intro, .community-meta) { color: var(--night-muted); }
 .community-closing .community-intro { margin-inline: auto; }
-.community-closing .community-join { margin-block: 1.35rem .55rem; }
-.community-closing .community-join:focus-visible { outline-color: #fff; }
-.community-signoff { margin-block-start: 1.6rem; color: #d9d9df; font-size: .875rem; }
+.community-closing .community-join { margin-block: 1.5rem 0.5rem; }
+.community-motto {
+  margin-block-start: 2.25rem;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 360;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--night-fg);
+  text-wrap: balance;
+}
+.community-signoff { margin-block-start: 1.25rem; color: var(--night-muted); }
+.community-signoff p:not(.community-motto) {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 87.5;
+}
+.community-signoff .community-motto { margin-block: 0 0.75rem; }
+
+/* ---------- sticky mobile bar: one line, hairline, no shadow ---------- */
 
 .community-sticky {
   position: fixed;
@@ -315,37 +949,84 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .5rem;
-  padding: .55rem var(--community-gutter) max(.55rem, env(safe-area-inset-bottom));
+  gap: 0.75rem;
+  padding: 0.5rem var(--gutter) max(0.5rem, env(safe-area-inset-bottom));
   border-block-start: 1px solid var(--line2);
+  border-radius: 0;
   background: var(--paper);
-  box-shadow: 0 -.3rem 1.5rem #0b0b0d14;
-  font-size: .9rem;
+  box-shadow: none;
+  font-size: var(--text-sm);
 }
-.community-sticky small { display: block; color: var(--community-muted); font-size: .75rem; }
+.community-sticky > div { min-width: 0; }
+.community-sticky strong,
+.community-sticky small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.community-sticky strong { font-size: var(--text-sm); font-weight: 600; line-height: 1.3; }
+.community-sticky small { color: var(--ink2); font-size: var(--text-xs); line-height: 1.35; }
 .community-sticky a { flex: none; white-space: nowrap; }
+.community-sticky .community-join { margin: 0; }
 body:has([data-privacy-notice]:not([hidden])) .community-sticky { display: none; }
 
+/* Nav join button (retained community-join or tsl-btn) sits square. */
 .tsl-nav_panel-inner .community-join { justify-self: start; margin-block-end: 1rem; }
 .tsl-nav.is-open .tsl-nav_actions .community-join { display: none; }
 
+/* ---------- breakpoints ---------- */
+
+/* Mobile: type one step down, hero CTA full width. */
+@media (max-width: 37.99rem) {
+  .community-page { font-size: 0.9375rem; }
+  .community-page .community-intro { font-size: 1rem; }
+  .community-page h3 { font-size: 1.1875rem; }
+  .community-page h4 { font-size: 0.9375rem; }
+  .community-section { padding-block: clamp(2.5rem, 9vw, 3.5rem); }
+  .community-actions { display: grid; justify-items: start; gap: 0.25rem; }
+  .community-hero-cta .community-join:not(.tsl-btn) { width: 100%; }
+  .community-hero-cta .community-join.tsl-btn { width: calc(100% - 6px); }
+  .community-join-strip .community-join:not(.tsl-btn) { width: 100%; }
+  .community-join-strip .community-join.tsl-btn { width: calc(100% - 6px); }
+  .community-workflow dl { grid-template-columns: minmax(0, 1fr); }
+  .community-workflow dl > div:nth-child(even) { padding-inline-start: 0; border-inline-start: 0; }
+  .community-faq-item p { padding-inline-end: 0; }
+}
+
 @media (min-width: 38rem) {
-  .community-hero { padding-block-start: 2.75rem; }
-  .community-topic-grid, .community-fit, .community-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .community-topic-grid,
+  .community-fit,
+  .community-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 48rem) {
-  .community-differentiators, .community-onboarding .community-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .community-facts,
+  .community-differentiators { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .community-onboarding .community-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .community-sticky { display: none; }
 }
 
 @media (min-width: 58rem) {
-  .community-hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.25rem); }
-  .community-topic-grid, .community-artifacts, .community-result-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .community-faq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 2rem; }
+  .community-hero-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
+  }
+  .community-topic-grid,
+  .community-artifacts,
+  .community-result-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .community-faq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 3rem; }
+  .community-faq > div:first-child {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+    align-self: start;
+  }
 }
 
-@media (min-width: 64rem) {
-  .community-section-nav { display: block; border-block-end: 1px solid var(--line); }
-  .community-hero { padding-block-start: 3.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  .community-assessment [data-panel] { animation: none; }
+  .community-page :where(.community-choice, .community-progress button,
+    .community-join, .community-result-join, .community-faq-more > summary) {
+    transition-duration: 0.01ms;
+  }
 }

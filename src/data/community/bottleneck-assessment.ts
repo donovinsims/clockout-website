@@ -20,8 +20,35 @@ export type AssessmentMaturityId =
 
 export type AssessmentStage = 1 | 2 | 3 | 'result';
 
+/**
+ * Stable, URL/attribute-friendly slug for each assessment bottleneck.
+ * Markup contract: topic cards use `data-bottleneck={slug}` (the hyphenated
+ * slug below) or the exact assessment id (e.g. `missed_calls`); both resolve
+ * through `resolveBottleneckId`. Do not rename these without keeping the old
+ * value in `BOTTLENECK_ALIASES` — shared links may carry them.
+ */
+export type AssessmentBottleneckSlug =
+  | 'missed-calls'
+  | 'quiet-estimates'
+  | 'evening-paperwork'
+  | 'repeat-questions'
+  | 'team-handoffs'
+  | 'tool-overload';
+
+export const BOTTLENECK_SLUG_BY_PROBLEM_ID: Readonly<
+  Record<AssessmentProblemId, AssessmentBottleneckSlug>
+> = {
+  missed_calls: 'missed-calls',
+  quiet_estimates: 'quiet-estimates',
+  evening_paperwork: 'evening-paperwork',
+  repeat_questions: 'repeat-questions',
+  team_handoffs: 'team-handoffs',
+  tool_overload: 'tool-overload',
+} as const;
+
 export interface AssessmentProblemOption {
   id: AssessmentProblemId;
+  slug: AssessmentBottleneckSlug;
   topicIndex: OperationalTopicId;
   shortLabel: string;
   description: string;
@@ -49,13 +76,17 @@ export interface AssessmentRecommendation {
   aiAssist: string;
   firstStepToday: string;
   privacyNote?: string;
+  /** Exact lesson name inside the community library for this bottleneck. */
+  insideLesson: string;
+  /** Exact template name inside the community library for this bottleneck. */
+  insideTemplate: string;
   communityNextStep: string;
   ctaLabel: string;
   ctaHref: string;
 }
 
 export const ASSESSMENT_RESULT_CTA = {
-  label: 'See what is inside',
+  label: 'Join free — get this workflow',
   href: '#membership',
 } as const;
 
@@ -280,36 +311,42 @@ export const TOPIC_TO_PROBLEM_MAP: Readonly<
 export const ASSESSMENT_PROBLEMS: readonly AssessmentProblemOption[] = [
   {
     id: 'missed_calls',
+    slug: 'missed-calls',
     topicIndex: '01',
     shortLabel: 'Missed calls while busy',
     description: 'Voicemail leads & slow callbacks',
   },
   {
     id: 'quiet_estimates',
+    slug: 'quiet-estimates',
     topicIndex: '02',
     shortLabel: 'Sent quotes going quiet',
     description: 'Open estimates without follow-up',
   },
   {
     id: 'evening_paperwork',
+    slug: 'evening-paperwork',
     topicIndex: '03',
     shortLabel: 'Notes and emails after dinner',
     description: 'Late-night typing & recaps',
   },
   {
     id: 'repeat_questions',
+    slug: 'repeat-questions',
     topicIndex: '04',
     shortLabel: 'Re-typing repeat customer answers',
     description: 'Pricing, prep & scheduling replies',
   },
   {
     id: 'team_handoffs',
+    slug: 'team-handoffs',
     topicIndex: '05',
     shortLabel: 'Dropped team or office handoffs',
     description: 'Steps stuck in your head',
   },
   {
     id: 'tool_overload',
+    slug: 'tool-overload',
     topicIndex: '06',
     shortLabel: 'Sorting pitched AI software',
     description: 'What to skip vs. test first',
@@ -362,6 +399,8 @@ export const ASSESSMENT_MATURITIES: readonly AssessmentChoiceOption<AssessmentMa
 
 interface ProblemPlaybook {
   label: string;
+  insideLesson: string;
+  insideTemplate: string;
   processByMaturity: Record<AssessmentMaturityId, string>;
   aiByMaturity: Record<AssessmentMaturityId, string>;
   firstStepByMaturity: Record<AssessmentMaturityId, string>;
@@ -373,6 +412,8 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
   {
     missed_calls: {
       label: 'Missed calls while busy with customers',
+      insideLesson: 'Missed calls',
+      insideTemplate: 'Intake form',
       processByMaturity: {
         ad_hoc:
           'Write down the three facts you need from every caller: name, town or service area, and what needs attention. Set that intake habit before buying phone software.',
@@ -404,6 +445,8 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
     },
     quiet_estimates: {
       label: 'Sent quotes and proposals going quiet',
+      insideLesson: 'Quiet estimates',
+      insideTemplate: 'Open-quote tracker',
       processByMaturity: {
         ad_hoc:
           'Start one simple open-quotes list with three columns: customer, date sent, and next check-in date. AI cannot rescue quotes you cannot track in one place.',
@@ -435,6 +478,8 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
     },
     evening_paperwork: {
       label: 'Catching up on notes and emails after dinner',
+      insideLesson: '9 PM paperwork',
+      insideTemplate: 'Prompt pack',
       processByMaturity: {
         ad_hoc:
           'Replace late-night memory recall with a short voice note recorded right after finishing an appointment or stop: what you found, what you did, and next steps.',
@@ -466,6 +511,8 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
     },
     repeat_questions: {
       label: 'Re-typing repeat customer answers',
+      insideLesson: 'Repeat answers',
+      insideTemplate: 'Answer sheet',
       processByMaturity: {
         ad_hoc:
           'Write down the five questions customers ask every week (service area, typical pricing ranges, lead times, prep steps, and what is included).',
@@ -497,6 +544,8 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
     },
     team_handoffs: {
       label: 'Details dropping between field, shop, and office',
+      insideLesson: 'Handoffs',
+      insideTemplate: 'Five-line checklist',
       processByMaturity: {
         ad_hoc:
           'Skip new software first. Pick the single handoff that breaks most often (quote-to-schedule, intake-to-team, or work-done-to-invoice) and write five required items on one page.',
@@ -528,6 +577,8 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
     },
     tool_overload: {
       label: 'Sorting through pitched AI software',
+      insideLesson: 'Pitched software',
+      insideTemplate: 'Tool scorecard',
       processByMaturity: {
         ad_hoc:
           'Pause new software demos until you pick one concrete weekly bottleneck and write down how that task works by hand today.',
@@ -557,13 +608,92 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
     },
   } as const;
 
+/**
+ * Tolerant alias map for topic-card slugs / shared-link values, keyed by the
+ * normalized form (lowercase, underscores and spaces become hyphens).
+ * Canonical slugs and exact assessment ids are included so markup may use
+ * either. `review-requests` and `scheduling` have no dedicated assessment
+ * problem yet (they are library lessons, not step-1 choices), so they fall
+ * back to the nearest follow-up / intake flow rather than dead-ending the
+ * pre-select; give them their own problem before marketing them as topics.
+ */
+export const BOTTLENECK_ALIASES: Readonly<Record<string, AssessmentProblemId>> = {
+  'missed-calls': 'missed_calls',
+  'missed-call': 'missed_calls',
+  'quiet-estimates': 'quiet_estimates',
+  'quiet-estimate': 'quiet_estimates',
+  'open-quotes': 'quiet_estimates',
+  'open-quote': 'quiet_estimates',
+  'quiet-quotes': 'quiet_estimates',
+  estimates: 'quiet_estimates',
+  quotes: 'quiet_estimates',
+  'evening-paperwork': 'evening_paperwork',
+  '9pm-paperwork': 'evening_paperwork',
+  '9-pm-paperwork': 'evening_paperwork',
+  paperwork: 'evening_paperwork',
+  'after-hours-paperwork': 'evening_paperwork',
+  'evening-admin': 'evening_paperwork',
+  'repeat-questions': 'repeat_questions',
+  'repeat-question': 'repeat_questions',
+  'repeat-answers': 'repeat_questions',
+  'repeat-answer': 'repeat_questions',
+  'customer-answers': 'repeat_questions',
+  'team-handoffs': 'team_handoffs',
+  'team-handoff': 'team_handoffs',
+  handoffs: 'team_handoffs',
+  handoff: 'team_handoffs',
+  'tool-overload': 'tool_overload',
+  'pitched-software': 'tool_overload',
+  'pitched-ai-software': 'tool_overload',
+  'tool-filter': 'tool_overload',
+  'software-pitches': 'tool_overload',
+  'ai-software': 'tool_overload',
+  'review-requests': 'quiet_estimates',
+  'review-request': 'quiet_estimates',
+  reviews: 'quiet_estimates',
+  scheduling: 'missed_calls',
+  schedule: 'missed_calls',
+  booking: 'missed_calls',
+  appointments: 'missed_calls',
+} as const;
+
+export function normalizeBottleneckSlug(value: string): string {
+  let decoded = value.trim();
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    // Keep the raw value; normalization below still applies.
+  }
+  return decoded
+    .toLowerCase()
+    .replace(/^#+/, '')
+    .replace(/^(?:bottleneck|topic|problem|inside|assessment)[-_=]/, '')
+    .replace(/[\s_]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/**
+ * Resolves any topic reference — topic index ('01'..'06'), exact assessment
+ * id ('missed_calls'), canonical slug ('missed-calls'), or a known alias —
+ * to an assessment problem id. Returns null for anything unrecognized so
+ * callers can leave default anchor behaviour untouched.
+ */
+export function resolveBottleneckId(
+  value: string | null | undefined
+): AssessmentProblemId | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (trimmed in TOPIC_TO_PROBLEM_MAP) {
+    return TOPIC_TO_PROBLEM_MAP[trimmed as OperationalTopicId];
+  }
+  return BOTTLENECK_ALIASES[normalizeBottleneckSlug(trimmed)] ?? null;
+}
+
 export function resolveTopicToProblemId(
   topicIndex: string
 ): AssessmentProblemId | null {
-  if (topicIndex in TOPIC_TO_PROBLEM_MAP) {
-    return TOPIC_TO_PROBLEM_MAP[topicIndex as OperationalTopicId];
-  }
-  return null;
+  return resolveBottleneckId(topicIndex);
 }
 
 function buildPriorityGuidance(
@@ -634,6 +764,8 @@ export function buildAssessmentRecommendation(
     aiAssist: playbook.aiByMaturity[input.maturityId],
     firstStepToday: playbook.firstStepByMaturity[input.maturityId],
     ...(playbook.privacyNote ? { privacyNote: playbook.privacyNote } : {}),
+    insideLesson: playbook.insideLesson,
+    insideTemplate: playbook.insideTemplate,
     communityNextStep: playbook.communityPrompt,
     ctaLabel: ASSESSMENT_RESULT_CTA.label,
     ctaHref: ASSESSMENT_RESULT_CTA.href,

@@ -6,9 +6,11 @@ Start with [current state](docs/current-state.md), the [workspace handoff](docs/
 
 ```bash
 npm ci
-npm run build
+npm test
+npm run check
+VERCEL_ENV=production npm run build
 npm run preview
 node scripts/site-status.mjs --url http://127.0.0.1:4400/ --expect astro
 ```
 
-A build, browser check and Vercel release each establish different evidence. See [current state](docs/current-state.md) for the tracked gate failure and the checks that were completed. A branch push can trigger a preview. Main can trigger a production build.
+A build, browser check and Vercel release each establish different evidence. Use Node 24.24.0 to match [CI](.github/workflows/site-checks.yml). See [current state](docs/current-state.md) and the [operations runbook](docs/operations.md) for verified results and remaining checks. A branch push can trigger a preview. Main can trigger a production build.

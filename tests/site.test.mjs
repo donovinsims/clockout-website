@@ -49,6 +49,12 @@ test('the free audit and care plans stay on the published terms', () => {
   assert.deepEqual(carePlans.map((plan) => plan.price).sort(), ['$99', 'From $249']);
 });
 
+test('the homepage website card presents its starting price once', () => {
+  const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  assert.equal(home.split('New websites from {websitesFrom.price}').length - 1, 1);
+  assert.match(home, /find\(\(offer\) => offer\.id === 'web-founding'\)/);
+});
+
 test('only approved offer ids pass the inquiry allowlist', () => {
   assert.equal(selectedService(new URLSearchParams('service=blueprint')), 'blueprint');
   assert.equal(selectedService(new URLSearchParams('service=web-founding')), 'web-founding');

@@ -27,8 +27,17 @@ Verified means: the client confirmed the wording, the number came from the clien
 
 - No placeholder cards, no "coming soon" slot, no anonymised "results" without a client behind them, no stock logos or review badges.
 - Do not turn FAQ copy (the risk-reversal lines that already exist) into a testimonial.
-- Do not emit a `generate_lead` event to paper over the missing proof: the Tally iframe exposes no completion signal, so a click or a load is not a lead.
+- Do not emit a `generate_lead` event for a click or load. With analytics consent, the site records `enquiry_submitted` only after a validated Tally submission message from the expected origin, iframe window and form ID, with duplicates rejected. That is not proof of notification delivery, qualification, or a client outcome.
 
 ## If no client will go on record
 
 The honest alternative is a single, clearly-labelled statement of what you can prove yourself — for example the number of free looks completed and what happened next, if you actually track it. That is not social proof and must not be styled as a testimonial.
+
+
+## Lightweight workflow for the next delivered project
+
+1. At kickoff, agree one meaningful metric and capture a dated baseline from the client's system. Keep raw records private.
+2. After delivery, measure the same thing over a comparable period. Record scope, dates, sample size, supporting evidence, and caveats. Use a sanitized screenshot only if authorized.
+3. Ask for a factual response: “Before [change], what was happening? What changed afterward? What can you measure, and over what period?”
+4. Send the exact draft and any assets for approval: “May Clockout publish this exact wording, business name/approved attribution, figures, and attached image on clockout.us? Please correct anything inaccurate and confirm what we can use.”
+5. Record the written response beside the evidence. Don't publish before approval; if they decline, keep it private. No client outreach is authorized by this template.

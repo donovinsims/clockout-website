@@ -12,7 +12,7 @@ const steps = [
     unit: 'to start',
     text: 'A look at how your business actually runs, and where it leaks.',
     items: ['We walk your workflow together', 'You get the bottleneck list', 'Plain-English summary', 'No obligation to hire me'],
-    cta: null,
+    cta: { href: '/contact', label: freeReview.cta },
     featured: false,
   },
   {
@@ -21,7 +21,7 @@ const steps = [
     price: 'From $695',
     unit: 'published',
     text: 'The Free Business Audit points to one of the published offers, each with a price and a written scope.',
-    items: ['Assessment: $995 Blueprint', 'Implementation: from $2,995', 'Concierge: $1,000 a month', 'Websites: from $750', 'Scope and acceptance agreed in writing'],
+    items: ['Assessment: $995 Blueprint', 'Implementation: from $2,995', 'Concierge: $1,000 a month', 'New websites: from $750; website fixes from $695', 'Scope and acceptance agreed in writing'],
     cta: { href: '/pricing', label: 'See the prices' },
     featured: true,
   },
@@ -47,7 +47,7 @@ const costs = [
 const faqs = [
   {
     q: 'What does a website cost?',
-    a: 'A founding website is $750 for up to five pages, limited to the first three eligible projects. A five-page website is $995, and a business website is $1,495 for up to ten pages. A sprint to fix an existing site is $695. These are one-time prices with half due to start.',
+    a: 'A founding website is $750 for up to five pages, limited to the first three eligible projects. A five-page website is $995, and a business website is $1,495 for up to ten pages. A sprint to fix an existing site is $695. These are one-time prices; most are split half to start and half at handoff, while the founding website is $500 to start and $250 after acceptance.',
   },
   {
     q: 'How do you price automation?',
@@ -73,7 +73,7 @@ const faqs = [
 ---
 
 <Base
-  title="How it works — Clockout"
+  title="How Working With Clockout Works"
   description="Walk through one real job. You get a written bottleneck list. Every offer then has a published price and a scope you approve first."
   path="/how-it-works"
 >
@@ -171,7 +171,7 @@ const faqs = [
             quoted and approved before it starts.
           </p>
           <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Request a Free Business Audit →</a>
+            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">{freeReview.cta} →</a>
           </p>
         </div>
         <Faq items={faqs} top />

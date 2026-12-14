@@ -4,6 +4,7 @@ import Faq from '../components/Faq.astro';
 import { getCollection } from 'astro:content';
 import { offers, freeReview } from '../data/catalog';
 import { TALLY_FORM_ID, TALLY_ORIGIN } from '../data/inquiry';
+import { SERVICE_AREA_TOWNS } from '../data/serviceArea';
 
 const originPages = [
   '/', '/about', '/blog', '/contact', '/how-it-works', '/pricing', '/services',
@@ -41,7 +42,7 @@ const details = [
   },
   {
     h: 'Clockout · Roscoe, Illinois',
-    p: 'Based in Roscoe. Working across the Stateline region, including Rockford, Rockton, Loves Park, Machesney Park, and South Beloit. On-site visits are by appointment.',
+    p: `Based in Roscoe. Working across Winnebago County and the Stateline region, including ${SERVICE_AREA_TOWNS.filter((town) => town !== 'Roscoe').join(', ')}. On-site visits are by appointment.`,
   },
   {
     h: 'Taking new projects',
@@ -52,7 +53,7 @@ const details = [
 
 <Base
   title={`${freeReview.name} — Clockout`}
-  description="Tell me about the missed call, late quote, or task you’re still doing after dinner. I reply personally, usually the same business day, and we’ll arrange a Free Business Audit."
+  description="Tell me about the missed call, late quote, or task you’re still doing after dinner. I reply personally, usually the same business day."
   path="/contact"
 >
   <section class="contact_entry">
@@ -117,9 +118,26 @@ const details = [
   import { tallyInquiryParams } from '../data/inquiry';
 
   const inquiry = document.querySelector<HTMLElement>('[data-tally-inquiry]');
-  if (inquiry?.dataset.tallyInquiry) {
-    const { originPages, offerLabels } = JSON.parse(inquiry.dataset.tallyInquiry);
-    const params = tallyInquiryParams(new URLSearchParams(location.search), originPages);
+  if (inquiry) {
+    let originPages: string[] = ['/contact'];
+    let offerLabels: Record<string, string> = {};
+    try {
+      const parsed = JSON.parse(inquiry.dataset.tallyInquiry ?? '{}');
+      if (Array.isArray(parsed?.originPages)) originPages = parsed.originPages;
+      if (parsed?.offerLabels && typeof parsed.offerLabels === 'object') offerLabels = parsed.offerLabels;
+    } catch {
+      // Keep the default attribution and render the plain contact form.
+    }
+    let referrerPath: string | undefined;
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.origin === location.origin) {
+        referrerPath = referrer.pathname.replace(/\/+$/, '') || '/';
+      }
+    } catch {
+      // No same-origin referrer; the audit defaults to /contact below.
+    }
+    const params = tallyInquiryParams(new URLSearchParams(location.search), originPages, referrerPath);
     const tally = inquiry.querySelector<HTMLElement>('[data-tally]');
     const frame = tally?.querySelector<HTMLIFrameElement>('iframe');
     const fallback = inquiry.querySelector<HTMLAnchorElement>('[data-tally-fallback]');

@@ -23,11 +23,18 @@ export function offerInquiryHref(service: string, originPage: string): string {
   return '/contact?' + params;
 }
 
-export function tallyInquiryParams(search: URLSearchParams, allowedPages: string[]): URLSearchParams {
-  const origin = search.get('originPage');
-  const params = new URLSearchParams({
-    originPage: origin && allowedPages.includes(origin) ? origin : '/contact',
-  });
+export function tallyInquiryParams(
+  search: URLSearchParams,
+  allowedPages: string[],
+  referrerPath?: string,
+): URLSearchParams {
+  const requested = search.get('originPage');
+  const origin = requested && allowedPages.includes(requested)
+    ? requested
+    : referrerPath && allowedPages.includes(referrerPath)
+      ? referrerPath
+      : '/contact';
+  const params = new URLSearchParams({ originPage: origin });
   const service = selectedService(search);
   if (service) params.set('service', service);
   return params;

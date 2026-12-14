@@ -1,5 +1,5 @@
 ---
-title: "Google Business Profile Optimization for Service-Area Businesses: A Step-by-Step Setup for Owners Without a Storefront"
+title: "Google Business Profile for Service-Area Businesses"
 description: "Set up your profile to show the towns you serve, hide your home address, and send calls to a line someone answers."
 date: "November 4, 2026"
 category: "Operations"
@@ -69,6 +69,13 @@ Saving a setting is not proof. Run these checks from the customer side, in order
 First, view the profile in a private browser window or while signed out. Confirm the home address does not appear, the service area looks right, and a stranger could tell within seconds that you travel to customers. Second, call the listed number from a phone that is not yours, during posted hours, and note how long it takes to reach a person. Third, open the website link on a phone and confirm the number is visible and the page matches the service you searched for. Fourth, submit a test inquiry through any linked form, labelled clearly as a test, and check that it arrives in the inbox or job system someone actually monitors. Then close that test record, so it never sits in the pipeline mistaken for a real lead.
 
 Put the repeat checks on a simple routine.
+
+| Check | How to run it | Pass looks like | Repeat |
+| --- | --- | --- | --- |
+| Signed-out profile | Open it in a private window | The address is hidden and the service area is right | Monthly |
+| Phone | Call from a phone that is not yours | A person answers within the posted hours | Monthly |
+| Website link | Open it on a phone | The number is visible and the page matches the service | Monthly |
+| Test inquiry | Submit one inquiry labelled as a test | It arrives in the inbox or system someone monitors | Quarterly or after a form change |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
@@ -142,4 +149,4 @@ If you’d like help with the next step, [see whether a Website Fix Sprint fits]
 
 Check your profile the way a customer finds it: category, service area, and the call path. Keep the fixes in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fgoogle-business-profile-service-area-business) · No obligation · Approve any paid work first

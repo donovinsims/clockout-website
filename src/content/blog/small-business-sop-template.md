@@ -154,8 +154,8 @@ Watch whether the task gets finished correctly the first time, without rework or
 
 **The next move:** Pick one task that caused confusion this week, pull three recent records for it, and fill in the template above for the version of the work people actually do. Leave any field you cannot answer blank. Each blank points at a decision the business has not made yet, and that list is your starting point.
 
-If you'd rather have someone inspect it with you, Clockout offers a bounded Free Business Audit at your business before proposing deeper work at [clockout.us](/).
+If you'd rather have someone inspect it with you, Clockout offers a bounded Free Business Audit at your business before proposing deeper work. [Request the Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-sop-template).
 
 Pick the one process that lives in somebody’s head and get it onto one page. Keep the tested version in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-sop-template) · No obligation · Approve any paid work first

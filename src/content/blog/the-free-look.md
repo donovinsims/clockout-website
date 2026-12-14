@@ -30,4 +30,4 @@ You can stop there. If the next step needs a paid project, you’ll see the scop
 
 Follow one real job with me. Keep the bottlenecks and fix-first recommendation in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fthe-free-look) · No obligation · Approve any paid work first

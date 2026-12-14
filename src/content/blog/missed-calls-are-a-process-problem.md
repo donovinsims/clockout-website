@@ -32,4 +32,4 @@ You don’t need a software project to find the first gap. Test one contact rout
 
 Find who sees each inquiry and who owns the reply. Keep a written list of the gaps to fix first.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fmissed-calls-are-a-process-problem) · No obligation · Approve any paid work first

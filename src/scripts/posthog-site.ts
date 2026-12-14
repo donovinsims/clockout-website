@@ -200,6 +200,7 @@ export function initPostHog() {
       return;
     }
     if (!current.analytics || !client) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     if (routePath(canonical.pathname) === '/community') {
       const join = event.target.closest<HTMLAnchorElement>('a[data-community-join]');
       const placement = join?.dataset.communityJoin;
@@ -257,7 +258,7 @@ export function initPostHog() {
     });
   }
   document.addEventListener('clockout:newsletter-requested', () => {
-    if (current.analytics) client?.capture(eventNames.newsletter, { area: routePath(page.pathname) === '/blog' ? 'blog' : 'footer' });
+    if (current.analytics) client?.capture(eventNames.newsletter, { area: routePath(page.pathname) === '/blog' ? 'blog' : 'footer' }, { transport: 'sendBeacon' });
   });
   document.addEventListener('clockout:newsletter-unavailable', () => reportError('newsletter_unavailable'));
   window.addEventListener('error', (event) => {

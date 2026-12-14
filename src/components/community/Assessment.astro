@@ -45,7 +45,7 @@ const stages = [
   },
 ];
 ---
-<section id="inside" class="community-page community-section community-assessment-section" data-assessment-root aria-labelledby="assessment-heading">
+<section id="assessment-inside" class="community-page community-section community-assessment-section" data-assessment-root aria-labelledby="assessment-heading">
   <div class="community-wrap community-assessment">
     <h2 id="assessment-heading">{copy.heading}</h2>
     <p class="community-intro">{copy.intro}</p>
@@ -92,7 +92,7 @@ const stages = [
         <p class="community-result-note" data-result="privacyNote" hidden></p>
         <h4>{copy.communityHeading}</h4>
         <p data-result="communityNextStep"></p>
-        <JoinLink label={ASSESSMENT_RESULT_CTA.label} class="community-result-join" />
+        <JoinLink label={ASSESSMENT_RESULT_CTA.label} class="community-result-join" placement="assessment" />
       </div>
 
       <div class="community-assessment-actions" data-assessment-actions hidden>

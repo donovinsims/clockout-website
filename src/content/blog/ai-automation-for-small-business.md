@@ -1,5 +1,5 @@
 ---
-title: "AI Automation for Small Business: Decide What to Automate and Keep Manual"
+title: "AI Automation for Small Business: What to Automate"
 description: "Sort the work into three piles: steps software can run, steps it can help with, and decisions your team needs to make."
 date: "November 17, 2026"
 category: "Practical AI"
@@ -33,6 +33,13 @@ Automate comes last, and only for steps that stayed stable after the fix. If a s
 ## Decision table: automate, assist, or keep manual
 
 Use this table as a first sort, not a final ruling. Read each row by asking who carries the consequence if the output is wrong.
+
+| Step in the workflow | Best first move | Review rule | Who owns the outcome |
+| --- | --- | --- | --- |
+| Repeat, rule-based step with fixed inputs | Automate | Spot-check the log each week | The owner of the next step |
+| Sorting or summarizing messy text | AI assist | Read every output before it is used | The person who acts on the summary |
+| Drafting a reply, quote, or internal note | AI assist | Approve before it reaches a customer | The person whose name is on it |
+| Judgment, exception, or a promise about money, safety, or timing | Keep manual | Decide each case | The owner or named approver |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
@@ -96,19 +103,7 @@ Use your own counts instead of those assumed figures: time ten real examples and
 
 ## When automation wins, and when manual work wins
 
-### When automation wins
-
-Automation wins on steps that are frequent, rule-bound, and easy to audit. Copying approved details from a form into a record, sending a confirmation when a visit is booked, and flagging an estimate past its follow-up date all fit. Nobody's judgment improves those steps, and doing them by hand mainly creates chances for delay and typos.
-
-Automation also wins when the business needs a reliable memory. People get busy and take days off. A rule that flags an unassigned request at day's end does not forget.
-
-### When manual work wins
-
-Manual work wins wherever the decision carries weight. Pricing a job with odd site conditions, deciding whether a call is an emergency, handling a complaint, and approving a scope change need a person who knows the customer, the crew, and the risk.
-
-Manual work also wins when volume is low. If a task takes ten minutes twice a month, write down how to do it and keep doing it by hand. A clear procedure beats a fragile automation that breaks twice a year.
-
-Between those cases sits the largest group: steps where AI assists and a person decides. That middle ground is where most local service businesses should start.
+Automation fits frequent, rule-bound steps with an easy check. Manual work fits judgment, exceptions, and promises about money, safety, or timing. Most local businesses should start in the middle: AI drafts, a person decides. The [AI automation ROI guide](/blog/ai-automation-roi-small-business) works through that boundary and the payback math in more detail.
 
 ## Common traps that make automation cost more than it saves
 
@@ -168,4 +163,4 @@ If you’d like help with the next step, [see what you get in the Business & AI 
 
 Find the one repeat task worth automating first, and the ones that stay manual. Keep the decision and its reasons in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-for-small-business) · No obligation · Approve any paid work first

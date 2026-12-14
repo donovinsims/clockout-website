@@ -30,4 +30,4 @@ That’s the role I want AI to play in a small business: useful help with a defi
 
 Find the repeat task worth handing over, with clear access and approval rules. Keep your written starting point.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-with-a-person-in-charge) · No obligation · Approve any paid work first

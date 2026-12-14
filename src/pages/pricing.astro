@@ -2,11 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
-import { aiOffers, websiteOffers, offers, carePlans, freeReview } from '../data/catalog';
+import { aiOffers, websiteOffers, carePlans, freeReview } from '../data/catalog';
 import { offerInquiryHref } from '../data/inquiry';
 
-const blueprint = offers.find((offer) => offer.id === 'blueprint')!;
-const concierge = offers.find((offer) => offer.id === 'concierge')!;
 
 const offerGroups = [
   { id: 'business-improvement', label: 'AI and business improvement', offers: aiOffers },
@@ -54,8 +52,8 @@ const faqs = [
 ---
 
 <Base
-  title="Pricing — Clockout"
-  description="Published prices for the free business audit, the $995 Business & AI Blueprint, done-for-you builds from $2,995, the $1,000/month AI Concierge, and websites from $750."
+  title="Clockout Pricing — Published Prices"
+  description="Published prices for the free audit, the $995 Blueprint, builds from $2,995, the $1,000/month AI Concierge, website fixes from $695, and new websites from $750."
   path="/pricing"
 >
   <section class="hero">
@@ -69,10 +67,10 @@ const faqs = [
             you get a written scope, a payment schedule, and acceptance checks before anything starts.
           </p>
           <div class="btn_row">
-            <Btn href="#business-improvement" arrow>AI and business improvement</Btn>
-            <Btn href="#website-services" arrow>Website services</Btn>
+            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+            <Btn href="#business-improvement" variant="secondary">AI and business improvement</Btn>
+            <Btn href="#website-services" variant="secondary">Website services</Btn>
           </div>
-          <p class="body pricing_audit">Want help choosing? <a href="/contact">{freeReview.cta}</a>.</p>
           <p class="note">Founding pricing is limited to the first three eligible paid website projects.</p>
         </div>
       </div>
@@ -82,7 +80,8 @@ const faqs = [
         <div><dt>Blueprint</dt><dd>$995</dd></div>
         <div><dt>System build</dt><dd>From $2,995</dd></div>
         <div><dt>AI Concierge</dt><dd>$1,000 / month</dd></div>
-        <div><dt>Websites</dt><dd>From $750</dd></div>
+        <div><dt>New websites</dt><dd>From $750</dd></div>
+        <div><dt>Website fixes</dt><dd>From $695</dd></div>
       </dl>
     </div>
   </section>
@@ -266,8 +265,7 @@ const faqs = [
         <div class="sec_body">
           <h2 class="h2">Keep it running. <span class="dim">Only if you want the help.</span></h2>
           <p class="lead">
-            Care plans are month to month, available after a completed project, and never required to keep
-            the work you paid for.
+            Care plans are month to month, available after a completed project, and never required to keep the work you paid for.
           </p>
         </div>
       </div>
@@ -292,6 +290,9 @@ const faqs = [
       </div>
       <p class="tsl-mono" style="margin:1.25rem 0 0;color:var(--faint)">
         Month to month · No one-time project requires a care plan
+      </p>
+      <p style="margin:1rem 0 0">
+        <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask whether a care plan fits →</a>
       </p>
     </div>
   </section>

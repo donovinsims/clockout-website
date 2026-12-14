@@ -10,7 +10,10 @@ interface Props {
   description?: string;
   path?: string;
   noindex?: boolean;
+  canonical?: boolean;
   ogType?: string;
+  publishedTime?: string;
+  author?: string;
   social?: { title: string; description: string; image: string; imageAlt: string };
 }
 
@@ -19,7 +22,10 @@ const {
   description = 'Clockout helps local business owners in the Stateline region fix handoffs and automate repeat work. Request a Free Business Audit.',
   path,
   noindex = false,
+  canonical: includeCanonical = true,
   ogType = 'website',
+  publishedTime,
+  author,
   social,
 } = Astro.props;
 
@@ -41,7 +47,7 @@ const release = import.meta.env.VERCEL_GIT_COMMIT_SHA;
     <meta name="clockout-build" content="astro" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {includeCanonical && <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title="Clockout notes" href="/rss.xml" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#ffffff" />
@@ -49,7 +55,9 @@ const release = import.meta.env.VERCEL_GIT_COMMIT_SHA;
     <meta property="og:site_name" content="Clockout" />
     <meta property="og:title" content={social?.title ?? title} />
     <meta property="og:description" content={social?.description ?? description} />
-    <meta property="og:url" content={canonical} />
+    {includeCanonical && <meta property="og:url" content={canonical} />}
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && author && <meta property="article:author" content={author} />}
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:alt" content={socialImageAlt} />
     <meta property="og:image:width" content="1200" />

@@ -1,9 +1,9 @@
 import type { CaptureResult } from 'posthog-js';
 
-import { selectedService, TALLY_FORM_ID, TALLY_ORIGIN } from '../data/inquiry';
+import { selectedService, TALLY_FORM_ID, TALLY_ORIGIN } from '../data/inquiry.ts';
 const sources = new Set(['google', 'google-business-profile', 'bing', 'newsletter', 'sequenzy', 'linkedin', 'facebook', 'instagram', 'chatgpt', 'perplexity', 'claude', 'qr']);
 const mediums = new Set(['organic', 'local', 'email', 'social', 'referral', 'cpc', 'paid-social', 'qr']);
-const campaignIds = new Set((import.meta.env.PUBLIC_POSTHOG_CAMPAIGNS ?? '').split(',').map((id: string) => id.trim().toLowerCase()).filter(Boolean));
+const campaignIds = new Set((import.meta.env?.PUBLIC_POSTHOG_CAMPAIGNS ?? '').split(',').map((id: string) => id.trim().toLowerCase()).filter(Boolean));
 const referrers = new Set(['google.com', 'bing.com', 'duckduckgo.com', 'linkedin.com', 'facebook.com', 'instagram.com', 'chatgpt.com', 'perplexity.ai', 'claude.ai']);
 
 export const eventNames = {

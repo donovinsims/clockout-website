@@ -23,6 +23,7 @@ const related = [
 
 const toc = headings.filter((h) => h.depth === 2);
 const canonical = `https://clockout.us/blog/${slug}`;
+const published = new Date(date).toISOString().slice(0, 10);
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -30,9 +31,27 @@ const structuredData = {
   description,
   url: canonical,
   mainEntityOfPage: canonical,
-  datePublished: new Date(date).toISOString().slice(0, 10),
+  image: {
+    '@type': 'ImageObject',
+    url: 'https://clockout.us/img/og-clockout.png',
+    width: 1200,
+    height: 630,
+  },
+  datePublished: published,
+  dateModified: published,
   author: { '@type': 'Person', name: 'Donovin Sims', url: 'https://clockout.us/about' },
-  publisher: { '@id': 'https://clockout.us/#organization' },
+  publisher: {
+    '@type': 'Organization',
+    '@id': 'https://clockout.us/#organization',
+    name: 'Clockout',
+    url: 'https://clockout.us/',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://clockout.us/img/clockout-logo.png',
+      width: 600,
+      height: 60,
+    },
+  },
 };
 const share = [
   { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}` },
@@ -41,8 +60,8 @@ const share = [
 const iso = new Date(date).toISOString().slice(0, 10);
 ---
 
-<Base title={`${title} — Clockout`} description={description} path={`/blog/${slug}`} ogType="article">
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+<Base title={`${title} — Clockout`} description={description} path={`/blog/${slug}`} ogType="article" publishedTime={published} author="Donovin Sims">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <article>
     <div class="wrap">
       <div class="article_layout">

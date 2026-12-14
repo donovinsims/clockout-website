@@ -1,5 +1,5 @@
 ---
-title: "Property Management Vendor Management: Keep Every Job on One Record"
+title: "Vendor Management: Keep Every Job on One Record"
 description: "Put vendor eligibility, approvals, scope, and invoices on one job record so your team can see what is ready to pay."
 date: "November 7, 2026"
 category: "Operations"
@@ -41,6 +41,16 @@ Keep sensitive material out of the general vendor directory. The Federal Trade C
 ## Step 3: Map the handoffs on one record
 
 Property management vendor coordination works when each stage has a trigger, a named owner, and a clear finish line. The table below shows the full chain on a single work order, with the work-order ID on every message, change request, completion note, and invoice.
+
+| Stage | Trigger | Owner | Finish line |
+| --- | --- | --- | --- |
+| Reported | A resident or staff member reports a problem | Coordinator | A work-order ID exists |
+| Assigned | Scope, access, and contact are set | Coordinator | The vendor receives the assignment |
+| Accepted | The vendor commits to scope and timing | Vendor | Price and timing are accepted on the record |
+| Scheduled | Access is confirmed | Coordinator | The date is on the work order |
+| Complete reported | The vendor sends completion evidence | Vendor | The note and evidence are on the record |
+| Verified | A person checks the evidence | Manager or qualified checker | The status moves to verified |
+| Invoice matched | The invoice arrives | Office or finance | The four invoice checks pass and payment is approved |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
@@ -122,4 +132,4 @@ If you’d like help with the next step, [request a Free Business Audit](/contac
 
 Put one vendor job on a single record, from authorization to invoice. Keep approvals and payments matched in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-vendor-management-workflow) · No obligation · Approve any paid work first

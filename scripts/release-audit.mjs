@@ -136,23 +136,42 @@ const CHECK_SCRIPT = `(() => {
 
 async function runRender(browser, routes) {
   const results = [];
-  for (const route of routes) {
-    for (const vp of WIDTHS) {
+  const jobs = routes.flatMap(route => WIDTHS.map(vp => ({route, vp})));
+  const concurrency = Math.min(8, Math.max(1, Number(arg('concurrency', '1')) || 1));
+  async function worker() {
+    for (;;) {
+      const job = jobs.shift();
+      if (!job) return;
+      const { route, vp } = job;
       const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1, isMobile: vp.width < 600 });
       const page = await context.newPage();
+      if (arg('local-fixtures', '') === 'true') {
+        await context.route(/tally\.so|posthog\.com|\/_vercel\/insights\//, route => route.fulfill({status:200, body:''}));
+      }
       const consoleErrors = [];
       const failedRequests = [];
-      page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
+      page.on('console', (m) => {
+        if (m.type() === 'error' && !m.text().startsWith('Failed to load resource:')) consoleErrors.push(m.text().slice(0, 200));
+      });
+      page.on('response', r => {
+        if (r.status() >= 400 && !(route === '/404' && r.request().isNavigationRequest() && r.status() === 404)) {
+          failedRequests.push(`${r.status()} ${r.url().replace(BASE, '')}`.slice(0, 200));
+        }
+      });
       page.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 200)));
       page.on('requestfailed', (r) => failedRequests.push(`${r.url().replace(BASE, '')} ${r.failure()?.errorText ?? ''}`.slice(0, 200)));
       let checks;
       try {
-        const res = await page.goto(BASE + (route === '/' ? '/' : route + '/'), { waitUntil: 'load', timeout: 30000 });
-        if (res && res.status() >= 400 && route !== '/404') failedRequests.push(`document ${res.status()}`);
+        const res = await page.goto(BASE + (route === '/404' ? '/clockout-release-intentional-missing-route' : route), { waitUntil: 'domcontentloaded', timeout: 20000 });
+        if (route === '/404' && res?.status() !== 404) failedRequests.push(`expected document 404, got ${res?.status()}`);
         await page.waitForTimeout(300);
-        // Scroll to the end so lazy images load before the broken-image check.
-        await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-        await page.waitForTimeout(400);
+        // Force lazy images to fetch for this asset audit without changing production markup.
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          const images = [...document.images];
+          for (const image of images) image.loading = 'eager';
+          await Promise.race([Promise.allSettled(images.map(image => image.decode())), new Promise(resolve => setTimeout(resolve, 3000))]);
+        });
         checks = await page.evaluate(CHECK_SCRIPT);
       } catch (err) {
         checks = { error: String(err).slice(0, 300) };
@@ -167,7 +186,8 @@ async function runRender(browser, routes) {
       await context.close();
     }
   }
-  return results;
+  await Promise.all(Array.from({length:concurrency}, worker));
+  return results.sort((a,b) => a.route.localeCompare(b.route) || Number(a.viewport) - Number(b.viewport));
 }
 
 const PERF_INIT = () => {
@@ -209,11 +229,10 @@ async function runPerf(browser, routes) {
   return runs;
 }
 
-const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const browser = await chromium.launch({ ...(process.env.CLOCKOUT_CHROME_CHANNEL ? { channel: process.env.CLOCKOUT_CHROME_CHANNEL } : {}), args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 try {
   const routes = await htmlRoutes();
   await fs.mkdir(OUT, { recursive: true });
-  const report = { base: BASE, generatedAt: new Date().toISOString(), routes };
 
   if (MODE === 'render' || MODE === 'all') {
     const render = await runRender(browser, routes);
@@ -224,6 +243,7 @@ try {
     const widths = [...new Set(render.map((r) => r.viewport))];
     const overflowFree = render.filter((r) => (r.overflow?.length ?? 0) === 0).length;
     console.log(`  widths: ${widths.join(', ')}; overflow-free checks: ${overflowFree}/${render.length}; screenshots: ${render.filter((r) => r.screenshot).length}`);
+    if (critical.length) process.exitCode = 1;
   }
 
   if (MODE === 'perf' || MODE === 'all') {

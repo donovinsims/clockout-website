@@ -171,4 +171,4 @@ If you’d like help with the next step, [see what’s included in a Done-for-Yo
 
 Map one week of scheduling from request to confirmed visit. Keep the readiness checks and the plan owner in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fservice-business-scheduling-workflow) · No obligation · Approve any paid work first

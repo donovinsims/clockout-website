@@ -223,7 +223,7 @@ export const offers: Offer[] = [
     assurance:
       'You review the agreed site and its contact path before the final payment. In-scope defects are corrected for thirty days after launch. If a material deliverable cannot be completed, the signed agreement sets out correction, termination, and refund rights.',
     exclusions: ['Ecommerce, booking systems, or CRM integrations', 'More than five pages', 'Unlimited revisions', 'Full SEO campaigns or ranking guarantees', 'Ongoing maintenance'],
-    cta: { label: freeAuditCta },
+    cta: { label: 'Ask about the Founding Website Launch' },
   },
   {
     id: offerIds.fivePageWebsite,
@@ -314,7 +314,7 @@ export const offers: Offer[] = [
       'Unlimited pages or revisions',
     ],
     addons: 'Additional standard page $150. Additional researched service or location page from $225. Custom features or new integrations are quoted separately.',
-    cta: { label: freeAuditCta },
+    cta: { label: 'Ask about the Business Website' },
   },
   {
     id: offerIds.websiteFixSprint,

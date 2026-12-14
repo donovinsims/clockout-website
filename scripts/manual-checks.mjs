@@ -42,12 +42,11 @@ const attempt = async (name, fn) => {
   }
 };
 
-const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+const browser = await chromium.launch({ ...(process.env.CLOCKOUT_CHROME_CHANNEL ? { channel: process.env.CLOCKOUT_CHROME_CHANNEL } : {}), args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  let analyticsRequests = 0;
-  page.on('request', (r) => { if (/posthog/.test(r.url())) analyticsRequests += 1; });
+  await context.route(/posthog\.com|tally\.so|\/_vercel\/insights\//, route => route.fulfill({ status: 204, body: '' }));
 
   await attempt('header', async () => {
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
@@ -149,49 +148,11 @@ try {
     const rss = await (await page.request.get(`${BASE}/rss.xml`)).text();
     record('RSS lists the 18 articles', (rss.match(/<item>/g) || []).length === 18, `${(rss.match(/<item>/g) || []).length} items`);
     await page.goto(`${BASE}/community/`, { waitUntil: 'domcontentloaded' });
-    const robots = await page.locator('meta[name="robots"]').getAttribute('content').catch(() => null);
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? null);
     record('community is indexable in the production build', !/noindex/i.test(String(robots)), `robots=${robots ?? 'none'}`);
   });
 
-  // Consent only runs where the site allows analytics: clockout.us or an
-  // explicit local test build served on localhost.
-  const host = new URL(BASE).hostname;
-  if (host === 'clockout.us' || host === 'localhost' || host === '127.0.0.1') {
-    await attempt('consent', async () => {
-      await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
-      await page.evaluate(() => localStorage.clear());
-      await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(1500);
-      const start = analyticsRequests;
-      record('banner appears before any choice', await page.locator('[data-privacy-decline]').first().isVisible());
-      record('no analytics request before consent', analyticsRequests === start, `${analyticsRequests - start} new`);
-      await page.locator('[data-privacy-decline]').first().click();
-      await page.waitForTimeout(1200);
-      record('decline sends no request', analyticsRequests === start, `${analyticsRequests - start} new`);
-      await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(1200);
-      record('decline persists after reload', analyticsRequests === start, `${analyticsRequests - start} new`);
-      await page.locator('footer [data-privacy-open]').first().click();
-      await page.waitForTimeout(400);
-      await page.locator('[data-privacy-allow]').first().click();
-      await page.waitForTimeout(2200);
-      record('allow starts the analytics client', analyticsRequests > start, `${analyticsRequests - start} new`);
-      await page.locator('footer [data-privacy-open]').first().click();
-      await page.waitForTimeout(400);
-      await page.locator('[data-privacy-decline]').first().click();
-      await page.waitForTimeout(900);
-      const before = analyticsRequests;
-      await page.reload({ waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(1800);
-      record('withdrawal stops analytics after reload', analyticsRequests === before, `before=${before} after=${analyticsRequests}`);
-    });
-  } else {
-    notes.push({
-      name: 'analytics consent',
-      reason: `Skipped: ${host} is neither clockout.us nor localhost, and src/scripts/posthog-site.ts only starts on those hosts. Run the site on http://localhost:4400, or check the production domain after deployment.`,
-    });
-    console.log('skip  analytics consent — host is not clockout.us or localhost');
-  }
+  notes.push({ name: 'analytics consent', reason: 'Run scripts/consent-release-check.mjs separately with isolated, intercepted SDK fixtures.' });
 
   await fs.mkdir(path.dirname(OUT), { recursive: true });
   const failed = results.filter((r) => !r.ok);

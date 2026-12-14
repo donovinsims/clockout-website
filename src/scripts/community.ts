@@ -37,7 +37,12 @@ function initStickyJoin(page: HTMLElement) {
     const heroBottom = hero.getBoundingClientRect().bottom;
     const faqTop = faq.getBoundingClientRect().top;
     const benefitsBounds = benefits.getBoundingClientRect();
-    const visible = mobile.matches && computeStickyCtaVisibility({
+    const openPreview = [...page.querySelectorAll<HTMLDetailsElement>('.community-resource details[open]')]
+      .some((details) => {
+        const bounds = details.getBoundingClientRect();
+        return bounds.top < viewportHeight && bounds.bottom > viewportHeight - 96;
+      });
+    const visible = mobile.matches && !openPreview && computeStickyCtaVisibility({
       heroBottom,
       finalTop: faqTop,
       viewportHeight,

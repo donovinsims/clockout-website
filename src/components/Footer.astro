@@ -4,7 +4,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const { privacyPreferences = false } = Astro.props;
-const isCurrent = (href) => {
+const isCurrent = (href: string) => {
   if (href.includes('#')) return false;
   return (href.replace(/\/+$/, '') || '/') === path;
 };

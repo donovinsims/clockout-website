@@ -1,5 +1,5 @@
 ---
-title: "AI Agents for Small Business: Build Your First One Safely"
+title: "AI Agents for Small Business: Start Safely"
 description: "Start with one repeatable task. Give the agent a clear limit and decide who checks its work before it reaches a customer."
 date: "November 19, 2026"
 category: "Practical AI"
@@ -96,6 +96,13 @@ Keep a simple record for each run: input, expected result, actual result, review
 
 Shadow running shows you things a demo cannot: whether the agent reads the notes your technicians actually write, how often it flags work that was fine, and whether it fails openly when a connection drops. Run a small batch first, review every item, and widen it only when the log supports it. The handoff looks like this:
 
+| Shadow stage | The agent does | A person does | What the log proves |
+| --- | --- | --- | --- |
+| Draft only | Prepares the action beside the live process | Compares the draft with the correct action | How often the draft was right without edits |
+| Exception pass | Flags missing facts or blocked actions | Reviews each flag and records the reason | Whether the flag was useful or noise |
+| Failure drill | Stops when a connection or form changes | Confirms the manual fallback still works | How quickly the office recovered |
+| Live release decision | Starts in draft mode | Approves the listed actions one at a time | The signed test set and the named owner |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Move to live mode only when the test set passes, the hard fail lines have never been crossed in shadow running, and review time is low enough that a person will keep doing it. Live mode still starts with drafts a person approves. Sending or updating on its own is a separate decision, with its own test run.
@@ -158,4 +165,4 @@ If you’d like help with the next step, [see what’s included in a Done-for-Yo
 
 Design your first agent on one job card, with least access and written tests. Keep the shadow-mode results in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-agents-for-small-business) · No obligation · Approve any paid work first

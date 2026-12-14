@@ -11,6 +11,7 @@ const organization = {
   '@id': 'https://clockout.us/#organization',
   name: 'Clockout',
   url: 'https://clockout.us/',
+  logo: 'https://clockout.us/img/clockout-logo.png',
   email: 'donovin@clockout.us',
   telephone: '+1-608-713-1651',
   founder: { '@type': 'Person', name: 'Donovin Sims', url: 'https://clockout.us/about' },
@@ -90,13 +91,10 @@ const math = [
   },
 ];
 
-const paths = [
-  { tag: 'Assessment', h: 'Find the bottleneck. Leave with a written roadmap.', foot: '$995 Blueprint', href: '/services/ai-assessment' },
-  { tag: 'Concierge', h: 'Improve the business with someone alongside you.', foot: '$1,000/month', href: '/services/ai-concierge' },
-  { tag: 'Websites', h: 'Help local customers choose you', foot: 'From $750', href: '/services#pricing' },
-  { tag: 'Inquiries', h: 'Keep new inquiries from going cold', foot: 'No lead left waiting', href: '/services#how' },
-  { tag: 'Scheduling', h: 'Book the job without the back-and-forth', foot: 'Less phone tag', href: '/services#how' },
-  { tag: 'Workflows', h: 'Stop copying between your tools', foot: 'Enter it once', href: '/services#how' },
+const choices = [
+  { tag: 'Improve operations', h: 'Fix the handoff. Then automate the repeat work.', foot: 'Blueprint, builds and ongoing help', href: '/pricing#business-improvement' },
+  { tag: 'Fix or build a website', h: 'Help local customers choose you.', foot: 'Website services from $695', href: '/pricing#website-services' },
+  { tag: 'Start with the audit', h: 'Find the bottleneck before you pay.', foot: 'Free · about an hour', href: '/contact' },
 ];
 
 /* The home pricing row shows the three AI paths plus a grouped website entry;
@@ -157,10 +155,10 @@ const faqs = [
 ---
 
 <Base
-  title="Business Process Improvement & Automation for Stateline Businesses | Clockout"
+  title="Clockout — Fix the bottleneck. Automate the rest."
   description="Clockout helps local business owners in the Stateline region fix missed calls, slow follow-ups and repetitive work. Request a Free Business Audit."
 >
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(organization)} />
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />
   <section class="hero">
     <div class="wrap">
       <div class="hero_in">
@@ -224,7 +222,7 @@ const faqs = [
       <div class="tsl-stack" data-stack>
         <div class="tsl-stack_list">
           {
-            stack.map((item, i) => (
+            stack.map((item) => (
               <div class="tsl-stack_item" data-stack-item>
                 <span class="tsl-stack_num">{item.n}</span>
                 <h3 class="tsl-stack_h">{item.h}</h3>
@@ -265,16 +263,16 @@ const faqs = [
       <div class="sec_tab"><span>Ways to work together</span></div>
       <div class="sec_head">
         <div class="sec_body">
-          <h2 class="h2">Where work gets stuck. <span class="dim">Pick the path that fixes it.</span></h2>
+          <h2 class="h2">Pick the path. <span class="dim">Every price is published first.</span></h2>
           <p class="lead">
-            Assessment, implementation, an ongoing working partnership, or a website. Every path has a
-            published price. If you want help choosing, start with the Free Business Audit.
+            Improve how the business runs, fix or build a website, or start with the free audit. Each path
+            leads to a written scope before any paid work starts.
           </p>
         </div>
       </div>
       <div class="cards c3">
         {
-          paths.map((b, i) => (
+          choices.map((b, i) => (
             <a class="card" href={b.href} style="text-decoration:none">
               <p class="card_num">{`0${i + 1} · ${b.tag}`}</p>
               <h3 class="h3">{b.h}</h3>
@@ -325,10 +323,10 @@ const faqs = [
         <div class="plan">
           <div class="plan_head">
             <span class="tsl-mono plan_name is-blue">Websites</span>
-            <span class="tsl-mono plan_badge">From {websitesFrom.price}</span>
+            <span class="tsl-mono plan_badge">New websites from {websitesFrom.price}</span>
           </div>
           <div>
-            <div class="plan_price">From {websitesFrom.price}</div>
+            <div class="plan_price">New websites from {websitesFrom.price}</div>
             <div class="plan_unit">one time</div>
           </div>
           <p class="body">{websitesFrom.headline}</p>

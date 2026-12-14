@@ -192,7 +192,6 @@ details[open] > summary .community-disclosure-icon::before { content: '−'; }
   background: var(--paper);
 }
 body:has([data-privacy-notice]:not([hidden]), [data-privacy-dialog][open]) .community-sticky { display: none; }
-.community-page:has(.community-resource details[open]) .community-sticky { display: none; }
 
 @media (max-width: 47.99rem) {
   .community-header nav { display: none; }

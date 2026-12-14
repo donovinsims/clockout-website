@@ -1,5 +1,5 @@
 ---
-title: "Property Management Maintenance Workflow: From Tenant Report to Verified Repair"
+title: "Property Maintenance Workflow: Report to Verified Repair"
 description: "Give each repair a next step, an owner, and a due date from the tenant’s first report through the final check."
 date: "November 9, 2026"
 category: "Operations"
@@ -141,4 +141,4 @@ If you’d like help with the next step, [request a Free Business Audit](/contac
 
 Follow one maintenance request from tenant report to verified repair. Keep the stages, owners, and gaps in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-maintenance-workflow) · No obligation · Approve any paid work first

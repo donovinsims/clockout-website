@@ -432,7 +432,7 @@ function tableScroll() {
       );
     };
     box.addEventListener('scroll', sync, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(box);
+    if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(box);
     else window.addEventListener('resize', sync, { passive: true });
     sync();
   }

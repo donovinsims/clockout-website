@@ -15,7 +15,7 @@ export const ASSESSMENT_COPY = {
   communityHeading: 'Want the template for it?',
   noscriptHeading: 'The three-step check',
   noscriptSteps: [
-    'Pick one bottleneck from the six above.',
+    'Start with the bottleneck that costs you the most time.',
     'Note when it happens and the facts you need every time.',
     'AI drafts; you review.',
   ] as const,
@@ -32,7 +32,7 @@ export const SEO_COPY = {
 export const BENEFITS = [
   {
     title: 'Ready-to-use resources',
-    description: 'Access prompts, templates and checklists for customer communication, quote follow-ups, paperwork and other everyday business tasks.',
+    description: 'Free community for Rockford and Stateline business owners: practical AI prompts, templates and workflows for everyday business tasks.',
   },
   {
     title: 'Help with your own workflows',

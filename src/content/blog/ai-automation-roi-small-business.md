@@ -1,5 +1,5 @@
 ---
-title: "AI Automation ROI for Small Business: Run the Math Before You Sign"
+title: "AI Automation ROI: Run the Math Before You Sign"
 description: "Before you sign, use your own hourly cost and job volume to calculate how much time the automation needs to save to pay for itself."
 date: "November 18, 2026"
 category: "Practical AI"
@@ -16,7 +16,7 @@ That framing changes what you measure. You are pricing a handoff: the minutes a 
 
 Three outcomes get confused in sales conversations, and they need separate names. **Cost removed** means spending actually leaves the business, such as hours that no longer need to be scheduled. **Capacity freed** means the same people have more room for work that was previously delayed or dropped. **Outcome improved** means customers get a faster or more accurate response. All three have value, but only the first one shows up as lower spending. A quote that prices freed capacity as if it were removed cost asks you to pay cash for a benefit that arrives as breathing room.
 
-Clockout works in the Rockford and Stateline area with local service businesses, to the framework Audit, Optimize, then Automate. That order matters for ROI, because automating a task before you understand it locks in whatever confusion the manual process already contains.
+Clockout is based in Roscoe, Illinois, and works with local service businesses across the Stateline region using the framework Audit, Optimize, then Automate. That order matters for ROI, because automating a task before you understand it locks in whatever confusion the manual process already contains.
 
 ## Audit the task before you price the tool
 
@@ -134,4 +134,4 @@ If you’d like help with the next step, [see what you get in the Business & AI 
 
 Run the payback math on the automation you are about to sign for, with your own numbers. Keep the full cost in writing.
 
-Free Business Audit · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-roi-small-business) · No obligation · Approve any paid work first

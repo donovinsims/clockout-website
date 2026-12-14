@@ -1,8 +1,8 @@
 // Guard the published commercial catalog against drift.
 //
 // The site ships static HTML, so this checks the built output rather than the
-// source: every dollar figure anywhere in dist/ must be one the approved v7
-// catalog can justify, every offer block on /pricing must repeat that offer's
+// source: commercial dollar figures must match the approved v7 catalog,
+// every offer block on /pricing must repeat that offer's
 // own name, price, payment, timeline and availability, and no retired v3.0
 // wording may survive. Run it against dist/ after `npm run build`.
 import { readdir, readFile } from 'node:fs/promises';
@@ -86,7 +86,11 @@ checks.push({ name: 'no retired v3.0 prices or names on any page', count: pages.
 
 // 2. Every dollar figure on a selling page must be justified by the catalog.
 for (const [file, text] of commercialPages) {
-  for (const m of text.matchAll(money)) {
+  // The labeled community demo describes a fictional customer job.
+  const priceCopy = file.endsWith('/community/index.html') || file.endsWith('/community.html')
+    ? decode(rawPages.get(file).replace(/<figure\b[^>]*\bdata-community-example(?=[\s>])[^>]*>[\s\S]*?<\/figure>/, ''))
+    : text;
+  for (const m of priceCopy.matchAll(money)) {
     if (!allow.has(m[0])) failures.push(`${file}: unexplained price ${m[0]}`);
   }
 }

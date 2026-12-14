@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import Assessment from '../components/community/Assessment.astro';
+import FaqItem from '../components/community/FaqItem.astro';
+import JoinLink from '../components/community/JoinLink.astro';
+import { WHOP_COMMUNITY_URL } from '../data/community/config';
+import {
+  AUDIENCE_COPY as audience,
+  FAQ_COPY as faq,
+  FINAL_CTA_COPY as closing,
+  FOUNDER_COPY as founder,
+  HEADER_COPY as sectionNav,
+  HERO_COPY as hero,
+  MEMBERSHIP_COPY as membership,
+  SEO_COPY as seo,
+  STICKY_MOBILE_COPY as sticky,
+  TOPICS_COPY as topics,
+} from '../data/community/landing-copy';
+import { COMMUNITY_INDEXABLE, COMMUNITY_PATH } from '../data/community/release';
+import '../styles/community.css';
+
+const { rawStage, processStage, outputStage, ...workflow } = hero.workflowDemo;
+const { checklistArtifact: checklist, promptArtifact: prompt, decisionArtifact: decision } = membership;
+const site = Astro.site!;
+const canonical = new URL(COMMUNITY_PATH, site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#webpage`,
+  url: canonical,
+  name: seo.pageTitle,
+  description: seo.metaDescription,
+  inLanguage: 'en-US',
+  publisher: { '@type': 'Organization', name: 'Clockout', url: site.href },
+  significantLink: WHOP_COMMUNITY_URL,
+  about: { '@type': 'Thing', name: 'AI for Stateline Business Owners' },
+  audience: {
+    '@type': 'BusinessAudience',
+    audienceType: 'Independent business owners in Rockford, Roscoe, Beloit, and the Stateline region',
+  },
+};
+const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
+---
+<Base
+  title={seo.pageTitle}
+  description={seo.metaDescription}
+  path={COMMUNITY_PATH}
+  noindex={!COMMUNITY_INDEXABLE}
+  social={{
+    title: seo.ogTitle,
+    description: seo.ogDescription,
+    image: '/img/community/social-preview.png',
+    imageAlt: 'AI for Rockford and Stateline Business Owners · Clockout',
+  }}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} is:inline />
+  </Fragment>
+
+  <div class="community-page" data-community>
+    <nav class="community-section-nav" aria-label="Community page sections">
+      <div class="community-wrap">
+        <ul role="list">
+          {sectionNav.navLinks.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </div>
+    </nav>
+
+    <section class="community-section community-hero" aria-labelledby="community-heading">
+      <div class="community-wrap">
+        <div class="community-hero-grid">
+          <div>
+            <p class="community-eyebrow">{hero.eyebrow}</p>
+            <h1 id="community-heading">{hero.headline}</h1>
+            <p class="community-intro">{hero.subheadline}</p>
+            <div class="community-hero-cta" id="hero-cta-sentinel">
+              <div class="community-actions">
+                <JoinLink label={hero.primaryCtaLabel} />
+                <a class="community-inline-link" href="#inside">{hero.secondaryAnchorLabel} <span aria-hidden="true">↓</span></a>
+              </div>
+              <p class="community-meta">{hero.frictionReducer}</p>
+            </div>
+            <div class="community-host">
+              <img src="/img/community/donovin-96.webp" width="38" height="38" alt="" decoding="async" />
+              <p>{hero.founderSignal.line} <a href={hero.founderSignal.href}>{hero.founderSignal.linkLabel}</a></p>
+            </div>
+          </div>
+
+          <figure class="community-card community-workflow" data-community-example aria-labelledby="community-workflow-heading">
+            <p class="community-eyebrow">{workflow.badge}</p>
+            <h2 id="community-workflow-heading">{workflow.title}</h2>
+            <ol role="list">
+              <li>
+                <div class="community-workflow-label">
+                  <strong>{rawStage.step}</strong><span>{rawStage.meta}</span>
+                  <span class="community-wave" aria-hidden="true">
+                    {waveform.map((height) => <i style={`height:${height}px`}></i>)}
+                  </span>
+                </div>
+                <p class="community-transcript">{rawStage.transcript}</p>
+              </li>
+              <li>
+                <div class="community-workflow-label"><strong>{processStage.step}</strong><span>{processStage.meta}</span></div>
+                <dl>
+                  {processStage.fields.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+                </dl>
+              </li>
+              <li>
+                <div class="community-workflow-label"><strong>{outputStage.step}</strong><span>{outputStage.meta}</span></div>
+                <p class="community-eyebrow"><span aria-hidden="true">✓</span> {outputStage.statusLabel}</p>
+                <blockquote>{outputStage.draft}</blockquote>
+              </li>
+            </ol>
+            <figcaption class="community-meta">{workflow.reviewNote}</figcaption>
+          </figure>
+        </div>
+
+        <ul class="community-differentiators" role="list">
+          {hero.differentiators.map(({ lead, detail }) => <li><strong>{lead}</strong> {detail}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="topics" class="community-section community-tinted" aria-labelledby="community-topics-heading">
+      <div class="community-wrap">
+        <h2 id="community-topics-heading">{topics.heading}</h2>
+        <p class="community-intro">{topics.intro}</p>
+        <ul class="community-grid community-topic-grid" role="list">
+          {topics.items.map((topic) => (
+            <li class="community-card">
+              <p class="community-eyebrow">{topic.index} · {topic.category}</p>
+              <h3>{topic.title}</h3>
+              <p>{topic.description}</p>
+              <a class="community-inline-link" href="#inside" data-topic={topic.index}
+                aria-label={`${topic.actionLabel}: ${topic.title}`}>{topic.actionLabel} <span aria-hidden="true">→</span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <Assessment />
+
+    <section id="membership" class="community-section" aria-labelledby="community-membership-heading">
+      <div class="community-wrap">
+        <h2 id="community-membership-heading">{membership.heading}</h2>
+        <p class="community-intro">{membership.intro}</p>
+        <p class="community-meta">{membership.foundingNote}</p>
+
+        <div class="community-grid community-artifacts">
+          <article class="community-card">
+            <p class="community-eyebrow">{checklist.typeLabel} <small>{checklist.badge}</small></p>
+            <h3>{checklist.title}</h3>
+            <ul class="community-checklist" role="list">
+              {checklist.items.map(({ checked, text }) => <li><span aria-hidden="true">{checked ? '✓' : '□'}</span> {text}</li>)}
+            </ul>
+            <p class="community-meta">{checklist.memberNote}</p>
+          </article>
+          <article class="community-card">
+            <p class="community-eyebrow">{prompt.typeLabel} <small>{prompt.badge}</small></p>
+            <h3>{prompt.title}</h3>
+            <blockquote>{prompt.promptText}</blockquote>
+            <p class="community-meta">{prompt.privacyHint}</p>
+          </article>
+          <article class="community-card">
+            <p class="community-eyebrow">{decision.typeLabel} <small>{decision.badge}</small></p>
+            <h3>{decision.title}</h3>
+            <dl>{decision.criteria.map(({ label, detail }) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}</dl>
+          </article>
+        </div>
+
+        <div class="community-onboarding">
+          <h3>{membership.onboardingHeading}</h3>
+          <p class="community-meta">{membership.onboardingDestinationNote}</p>
+          <ol class="community-grid" role="list">
+            {membership.steps.map(({ stepNumber, title, description }) => (
+              <li><span aria-hidden="true">{stepNumber}</span><h4>{title}</h4><p>{description}</p></li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="community-card community-member-cta" data-sticky-cta-avoid>
+          <div>
+            <h3>{membership.ctaCardHeading}</h3>
+            <p>{membership.ctaCardBody}</p>
+          </div>
+          <div>
+            <JoinLink label={membership.ctaLabel} />
+            <p class="community-meta">{membership.ctaSubnote}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="who-its-for" class="community-section community-tinted" aria-labelledby="community-audience-heading">
+      <div class="community-wrap">
+        <h2 id="community-audience-heading">{audience.heading}</h2>
+        <p class="community-intro">{audience.intro}</p>
+        <article class="community-card community-founder">
+          <img src="/img/community/donovin-320.webp" width="160" height="160"
+            alt="Donovin Sims, Clockout founder and community host" loading="lazy" decoding="async" />
+          <div>
+            <h3>{founder.greeting}</h3>
+            <p class="community-meta">{founder.roleLine}</p>
+            <p>{founder.story}</p>
+            <blockquote>{founder.operatingRule}</blockquote>
+          </div>
+        </article>
+        <div class="community-fit">
+          <div><h3>{audience.fitHeading}</h3><ul>{audience.fitCriteria.map((text) => <li>{text}</li>)}</ul></div>
+          <div><h3>{audience.notFitHeading}</h3><ul>{audience.notFitCriteria.map((text) => <li>{text}</li>)}</ul></div>
+        </div>
+        <p class="community-meta">{audience.localTowns}</p>
+        <div class="community-house-rule">
+          <h3>{audience.standardsHeading}</h3>
+          <p>{audience.standardsBody}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="community-section" aria-labelledby="community-faq-heading">
+      <div class="community-wrap community-faq">
+        <div><h2 id="community-faq-heading">{faq.heading}</h2><p class="community-intro">{faq.intro}</p></div>
+        <div class="community-faq-items">
+          {faq.items.slice(0, 5).map((item) => <FaqItem item={item} />)}
+          <details class="community-faq-more" data-faq-more>
+            <summary><span>{faq.showMoreLabel}</span><span>{faq.showLessLabel}</span></summary>
+            {faq.items.slice(5).map((item) => <FaqItem item={item} />)}
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="final-cta" class="community-section community-closing" aria-labelledby="community-closing-heading">
+      <div class="community-wrap">
+        <h2 id="community-closing-heading">{closing.heading}</h2>
+        <p class="community-intro">{closing.body}</p>
+        <JoinLink label={closing.ctaLabel} />
+        <p class="community-meta">{closing.frictionReducer}</p>
+        <div class="community-signoff"><p>{closing.motto}</p><p>{closing.signoff}</p></div>
+      </div>
+    </section>
+
+    <aside class="community-sticky" aria-label="Join the community" data-community-sticky hidden>
+      <div><strong>{sticky.title}</strong><small>{sticky.subtitle}</small></div>
+      <JoinLink label={sticky.ctaLabel} compact />
+    </aside>
+  </div>
+  <script>
+    import '../scripts/community';
+  </script>
+</Base>

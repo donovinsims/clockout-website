@@ -1,9 +1,14 @@
 ---
+import JoinLink from './community/JoinLink.astro';
+import { HEADER_COPY } from '../data/community/landing-copy';
+import { COMMUNITY_PATH } from '../data/community/release';
+
 // Ported from the site's own tsl-nav markup. The dropdowns are presentational
 // data only; behaviour lives in scripts/ui.ts.
 const chev = 'M1.5 3 4 5.5 6.5 3';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isCommunity = path === COMMUNITY_PATH;
 /* Only exact pages are "current": /services#how is an in-page anchor, and a
    hash link should never claim the reader is already on that page. */
 const isCurrent = (href) => {
@@ -101,6 +106,12 @@ const groups = [
             text: 'Fixes for missed calls, quiet quotes, and admin.',
             icon: '<path d="M3.5 2h6l3 3v9h-9z"/><path d="M9.5 2v3h3M6 8.5h4M6 11h3"/>',
           },
+          {
+            href: COMMUNITY_PATH,
+            title: 'Community',
+            text: 'Free, practical AI guidance for Stateline business owners.',
+            icon: '<circle cx="6" cy="5" r="2"/><path d="M2 13v-1a4 4 0 0 1 8 0v1M11 4a2 2 0 0 1 0 4m1 2a3 3 0 0 1 2 3"/>',
+          },
         ],
       },
       {
@@ -161,10 +172,12 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
 
         <div class="tsl-nav_actions">
           <a class="tsl-nav_signin" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>
-          <a class="tsl-btn" href="/contact">
-            Find my bottleneck
-            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-          </a>
+          {isCommunity ? <JoinLink label={HEADER_COPY.ctaLabel} compact /> : (
+            <a class="tsl-btn" href="/contact">
+              Find my bottleneck
+              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+            </a>
+          )}
           <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
             <span></span><span></span>
           </button>
@@ -211,10 +224,12 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
       <div class="tsl-nav_panel" id="tslNavPanel">
         <div>
           <div class="tsl-nav_panel-inner">
-            <a class="tsl-btn" href="/contact">
-              Find my bottleneck
-              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-            </a>
+            {isCommunity ? <JoinLink label={HEADER_COPY.ctaLabel} compact /> : (
+              <a class="tsl-btn" href="/contact">
+                Find my bottleneck
+                <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+              </a>
+            )}
             {groups.map((g) => (
               <>
                 <button type="button" class="tsl-dd_mrow" aria-expanded="false">

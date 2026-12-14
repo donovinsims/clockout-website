@@ -86,7 +86,7 @@ page() {
   fi
 }
 
-for route in / /about /services /services/ai-assessment /services/ai-concierge /pricing /how-it-works /contact /blog /privacy; do
+for route in / /about /services /services/ai-assessment /services/ai-concierge /pricing /how-it-works /contact /blog /privacy /community; do
   page "$route"
 done
 
@@ -139,7 +139,7 @@ selflinks=$(BASE="$base" node - <<'NODE'
 (async () => {
   const base = process.env.BASE;
   const origin = new URL(base).origin;
-  const routes = ['/', '/about', '/services', '/services/ai-assessment', '/services/ai-concierge', '/pricing', '/how-it-works', '/contact', '/blog', '/privacy'];
+  const routes = ['/', '/about', '/services', '/services/ai-assessment', '/services/ai-concierge', '/pricing', '/how-it-works', '/contact', '/blog', '/privacy', '/community'];
   const bad = [];
   for (const route of routes) {
     const html = await (await fetch(base + route)).text();
@@ -147,7 +147,7 @@ selflinks=$(BASE="$base" node - <<'NODE'
     const end = html.indexOf('</footer>');
     if (start < 0 || end < 0) { bad.push(`${route} has no footer`); continue; }
     const footer = html.slice(start, end);
-    for (const m of footer.matchAll(/href="([^"]*)"/g)) {
+    for (const m of footer.matchAll(/href=\x22([^\x22]*)\x22/g)) {
       const href = m[1];
       if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
       const link = new URL(href, base + route);
@@ -162,13 +162,36 @@ selflinks=$(BASE="$base" node - <<'NODE'
 NODE
 )
 if [ $? -eq 0 ]; then
-  pass "footer has no link to the current page on 10 routes"
+  pass "footer has no link to the current page on 11 routes"
 else
   fail "footer links to the current page: $selflinks"
 fi
 
+# The community's canonical, Whop link and indexing state must agree with the build.
+curl -fsS --max-time 10 "$base/community" -o "$tmp/community"
+curl -fsS --max-time 10 "$base/sitemap.xml" -o "$tmp/sitemap"
+if grep -q 'rel="canonical" href="https://clockout.us/community"' "$tmp/community" &&
+  grep -q 'href="https://whop.com/clockout-59ae/clockout-local-business-owners-10"' "$tmp/community" &&
+  grep -q 'href="/community"' "$tmp/home"; then
+  pass "community canonical, signup destination and site navigation"
+else
+  fail "community canonical, signup destination or navigation is missing"
+fi
+if [ "${VERCEL_ENV:-}" = "production" ]; then
+  if ! grep -q 'name="robots" content="noindex' "$tmp/community" &&
+    grep -q '<loc>https://clockout.us/community</loc>' "$tmp/sitemap"; then
+    pass "production community route is indexable and listed in the sitemap"
+  else
+    fail "production community indexing or sitemap"
+  fi
+elif grep -q 'name="robots" content="noindex' "$tmp/community" &&
+  ! grep -q '<loc>https://clockout.us/community</loc>' "$tmp/sitemap"; then
+  pass "community preview is noindex and omitted from the sitemap"
+else
+  fail "community preview indexing or sitemap"
+fi
+
 # The sitemap must date every note and the blog index.
-curl -sS --max-time 10 -o "$tmp/sitemap" "$base/sitemap.xml" 2>/dev/null
 posts=$(ls src/content/blog/*.md 2>/dev/null | wc -l | tr -d ' ')
 posts=${posts:-0}
 lastmods=$(grep -o '<lastmod>' "$tmp/sitemap" | wc -l | tr -d ' ')

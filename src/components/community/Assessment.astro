@@ -1,0 +1,106 @@
+---
+import {
+  ASSESSMENT_FREQUENCIES,
+  ASSESSMENT_MATURITIES,
+  ASSESSMENT_PROBLEMS,
+  ASSESSMENT_RESULT_CTA,
+  buildAssessmentStepperItems,
+  INITIAL_ASSESSMENT_FLOW_STATE,
+} from '../../data/community/bottleneck-assessment';
+import { ASSESSMENT_COPY as copy } from '../../data/community/landing-copy';
+
+const stages = [
+  {
+    number: 1,
+    heading: copy.step1Legend,
+    options: ASSESSMENT_PROBLEMS.map((item) => ({
+      id: item.id,
+      label: item.shortLabel,
+      description: item.description,
+      number: item.topicIndex,
+    })),
+  },
+  {
+    number: 2,
+    heading: copy.step2Legend,
+    options: ASSESSMENT_FREQUENCIES.map((item) => ({
+      id: item.id,
+      label: item.label,
+      description: item.helper,
+      number: '',
+    })),
+  },
+  {
+    number: 3,
+    heading: copy.step3Legend,
+    options: ASSESSMENT_MATURITIES.map((item) => ({
+      id: item.id,
+      label: item.label,
+      description: item.helper,
+      number: '',
+    })),
+  },
+];
+---
+<section id="inside" class="community-section community-tinted" aria-labelledby="assessment-heading">
+  <div class="community-wrap community-assessment">
+    <h2 id="assessment-heading">{copy.heading}</h2>
+    <p class="community-intro">{copy.intro}</p>
+
+    <div class="community-card community-assessment-card" data-community-assessment hidden data-replay-block>
+      <div class="community-progress">
+        <ol aria-label="Assessment progress">
+          {buildAssessmentStepperItems(INITIAL_ASSESSMENT_FLOW_STATE).map((item) => (
+            <li>
+              <button type="button" data-step={item.stage} disabled={!item.isUnlocked}
+                aria-label={item.ariaLabel} aria-current={item.isActive ? 'step' : undefined}>
+                {item.stepNumber}. {item.label}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p class="community-meta">{copy.meta}</p>
+      </div>
+
+      {stages.map((stage) => (
+        <div data-panel={stage.number} hidden={stage.number !== 1}>
+          <h3 tabindex="-1" data-stage-heading>{stage.heading}</h3>
+          <div class="community-choices">
+            {stage.options.map((option) => (
+              <button class="community-choice" type="button" data-option={option.id} data-stage={stage.number} aria-pressed="false">
+                {option.number && <span class="community-choice-num" aria-hidden="true">{option.number}.</span>}
+                <span><strong>{option.label}</strong><small>{option.description}</small></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div data-panel="result" hidden>
+        <p class="community-eyebrow">{copy.resultEyebrow}</p>
+        <h3 tabindex="-1" data-stage-heading data-result="problemLabel"></h3>
+        <p class="community-priority" data-result="priorityLevel"></p>
+        <p data-result="prioritySummary"></p>
+        <div class="community-result-grid">
+          <div><h4>{copy.processHeading}</h4><p data-result="processFix"></p></div>
+          <div><h4>{copy.aiHeading}</h4><p data-result="aiAssist"></p></div>
+          <div><h4>{copy.todayHeading}</h4><p data-result="firstStepToday"></p></div>
+        </div>
+        <p class="community-result-note" data-result="privacyNote" hidden></p>
+        <h4>{copy.communityHeading}</h4>
+        <p data-result="communityNextStep"></p>
+        <a class="community-inline-link" href={ASSESSMENT_RESULT_CTA.href}>{ASSESSMENT_RESULT_CTA.label} <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="community-assessment-actions" data-assessment-actions hidden>
+        <button type="button" data-back>← {copy.backLabel}</button>
+        <button type="button" data-reset>{copy.resetLabel}</button>
+      </div>
+    </div>
+
+    <div class="community-card community-field-check" data-community-field-check>
+      <h3>{copy.noscriptHeading}</h3>
+      <ol>{copy.noscriptSteps.map((step) => <li>{step}</li>)}</ol>
+    </div>
+  </div>
+</section>

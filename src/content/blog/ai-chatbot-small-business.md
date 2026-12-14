@@ -196,8 +196,8 @@ Probably not yet. If submissions reach a named person quickly and nothing sits u
 
 **The next move:** Pull last month's calls, forms, and emails, group the questions by topic, and count the repeats. Then send one test request through your own website in the evening and check next morning whether it reached a named person with a timestamp and an ID. If it did not, fix that handoff before you pay for any chatbot.
 
-If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Give a chatbot one narrow job, approved answers, and a named handoff. Keep the checks that prove it is working in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

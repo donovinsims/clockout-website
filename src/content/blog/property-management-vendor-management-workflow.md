@@ -118,8 +118,8 @@ Require the work-order ID on every vendor message and invoice, and split reporte
 
 **The next move:** take one paid invoice from last month and rebuild its chain from records alone: eligibility, authorized scope, acceptance, any change approval, verification, and the invoice match. Note each step taken on trust. That list is your first fix list.
 
-If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-vendor-management-workflow).
 
 Put one vendor job on a single record, from authorization to invoice. Keep approvals and payments matched in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

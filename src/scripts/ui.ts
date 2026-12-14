@@ -161,7 +161,7 @@ function nav() {
     toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
 
-  for (const row of $$<HTMLButtonElement>('.tsl-dd_mrow', root)) {
+  for (const row of $$<HTMLButtonElement>('button.tsl-dd_mrow', root)) {
     row.addEventListener('click', () => {
       const list = row.nextElementSibling as HTMLElement | null;
       const wasOpen = row.getAttribute('aria-expanded') === 'true';

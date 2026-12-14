@@ -1,4 +1,5 @@
 ---
+import { freeReview } from '../data/catalog';
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 
@@ -44,7 +45,7 @@ const experience = [
   {
     label: 'Clockout',
     h: 'Founder, Clockout',
-    p: 'Now I bring that approach to owner-led businesses across Winnebago County. Find the bottleneck. Simplify the process. Automate the repeat work.',
+    p: 'Now I bring that approach to owner-led businesses across the Stateline region. Find the bottleneck. Simplify the process. Automate the repeat work.',
   },
 ];
 
@@ -75,7 +76,7 @@ const marks = [
           </p>
           <div class="btn_row">
             <Btn href="/services" variant="secondary" arrow>See the services</Btn>
-            <Btn href="/contact">Find my bottleneck</Btn>
+            <Btn href="/contact">{freeReview.cta}</Btn>
           </div>
         </div>
       </div>
@@ -128,7 +129,7 @@ const marks = [
     <div class="wrap sec_in">
       <div class="metrics">
         <div><span class="metric_n">1</span><span class="metric_l">Person doing the work</span></div>
-        <div><span class="metric_n" style="color:var(--blue)">815</span><span class="metric_l">Area code · Roscoe, Illinois</span></div>
+        <div><span class="metric_n">815</span><span class="metric_l">Area code · Roscoe, Illinois</span></div>
         <div><span class="metric_n">3</span><span class="metric_l">Steps in every job</span><span class="metric_s">Audit · Optimize · Automate</span></div>
       </div>
     </div>
@@ -191,7 +192,7 @@ const marks = [
             }
           </div>
           <p style="margin:1.5rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Start with a free look →</a>
+            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Request a Free Business Audit →</a>
           </p>
         </div>
       </div>
@@ -239,10 +240,10 @@ const marks = [
         <h2 class="h2">Get one less thing <span class="dim">off your plate.</span></h2>
         <p class="lead" style="max-width:38rem">
           Show me the part of your day you keep chasing. You’ll get a written list of what I’d fix first. No
-          charge for the free look. No obligation after it.
+          charge for the Free Business Audit. No obligation after it.
         </p>
         <div class="btn_row" style="justify-content:center">
-          <Btn href="/contact" arrow>Find my bottleneck</Btn>
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
           <Btn href="/services" variant="secondary">See the services</Btn>
         </div>
       </div>

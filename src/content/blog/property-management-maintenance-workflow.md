@@ -137,8 +137,8 @@ If one person handles a handful of units and every repair personally, a shared l
 
 **The next move:** Open your current maintenance queue today and add two fields to every open ticket: the next action owner and the next review date or event. Any ticket you cannot fill in for either field is stalled right now, whatever its status says, and that short list is your real work queue for tomorrow morning.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).* For a maintenance operation, that look means tracing a few real tickets with you, naming the stage where they wait, and agreeing on the smallest fix worth testing first.
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-maintenance-workflow). For a maintenance operation, that look means tracing a few real tickets with you, naming the stage where they wait, and agreeing on the smallest fix worth testing first.
 
 Follow one maintenance request from tenant report to verified repair. Keep the stages, owners, and gaps in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

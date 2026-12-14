@@ -177,8 +177,8 @@ Limit what the tool can read to the fields its task needs, know what data leaves
 
 **The next move:** Open ten active records in your CRM today and check whether each one shows, on its own, the last real contact, the next action, the owner, and the due date. Mark every record where you had to search email to answer. That count tells you whether a record fix comes before any tool.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Start with one clean customer record and one clear next step. Keep the handoff rules in writing before you automate more.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

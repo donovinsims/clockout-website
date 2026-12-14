@@ -1,4 +1,5 @@
 ---
+import { freeReview } from '../data/catalog';
 import ExampleWorkflow from '../components/ExampleWorkflow.astro';
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
@@ -105,7 +106,7 @@ const faqs = [
   },
   {
     q: 'Do you work with businesses near me?',
-    a: 'Clockout is based in Roscoe, Illinois, serving owner-led businesses across Winnebago County. We meet on-site or on a call, depending on the work.',
+    a: 'Clockout is based in Roscoe, Illinois, serving owner-led businesses across the Stateline region. We meet on-site or on a call, depending on the work.',
   },
 ];
 ---
@@ -126,7 +127,7 @@ const faqs = [
             handoff that’s costing you, simplify it, and build the right fix using your existing tools where they make sense.
           </p>
           <div class="btn_row">
-            <Btn href="/contact" arrow>Find my bottleneck</Btn>
+            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
             <Btn href="/how-it-works" variant="secondary">See the process</Btn>
           </div>
         </div>
@@ -250,37 +251,27 @@ const faqs = [
         <div class="sec_body">
           <h2 class="h2">Pick the problem. <span class="dim">See the price.</span></h2>
           <p class="lead">
-            Every offer has a published price and a written scope you approve first. The free look tells us
+            Every offer has a published price and a written scope you approve first. The Free Business Audit tells us
             which one fits — or whether none of them do.
           </p>
         </div>
       </div>
 
       <div class="routes">
-        <a class="route" href="/pricing#blueprint">
-          <span class="route_q">Need a plan before you spend?</span>
-          <span class="route_a">Business &amp; AI Blueprint $995 · written roadmap, tool and cost analysis</span>
-          <span class="route_go">See the Blueprint →</span>
+        <a class="route" href="/pricing#business-improvement">
+          <span class="route_q">Improve how the business runs</span>
+          <span class="route_a">Get a written plan, have a workflow built, or get ongoing help.</span>
+          <span class="route_go">See AI and business improvement options →</span>
         </a>
-        <a class="route" href="/pricing#system-build">
-          <span class="route_q">Know what to fix?</span>
-          <span class="route_a">Done-for-You System Build from $2,995 · bounded workflow, tested and handed over</span>
-          <span class="route_go">See the build →</span>
+        <a class="route" href="/pricing#website-services">
+          <span class="route_q">Fix or build a website</span>
+          <span class="route_a">Choose a focused fix or compare website packages.</span>
+          <span class="route_go">See website services →</span>
         </a>
-        <a class="route" href="/pricing#concierge">
-          <span class="route_q">Want to work on it together?</span>
-          <span class="route_a">AI Concierge $1,000/month · one active priority, two sessions a month</span>
-          <span class="route_go">See the Concierge →</span>
-        </a>
-        <a class="route" href="/pricing#web-founding">
-          <span class="route_q">Need a better website?</span>
-          <span class="route_a">Founding Website $750 · Five-Page $995 · Business Website $1,495</span>
-          <span class="route_go">See the website offers →</span>
-        </a>
-        <a class="route" href="/pricing#opt-sprint">
-          <span class="route_q">Already have a website?</span>
-          <span class="route_a">Website Fix Sprint $695 · up to three agreed fixes, no rebuild</span>
-          <span class="route_go">See the sprint →</span>
+        <a class="route" href="/contact">
+          <span class="route_q">Find out what to fix first</span>
+          <span class="route_a">About an hour, written findings and no obligation.</span>
+          <span class="route_go">{freeReview.cta} →</span>
         </a>
       </div>
     </div>
@@ -355,7 +346,7 @@ const faqs = [
           <Faq items={faqs} top />
           <p class="body" style="margin-top:1.5rem">
             Something else?{' '}
-            <a class="tsl-tap" href="/contact#form" style="color:var(--blue)">Ask it on the free look →</a>
+            <a class="tsl-tap" href="/contact#form" style="color:var(--blue)">Ask about the Free Business Audit →</a>
           </p>
         </div>
       </div>
@@ -371,7 +362,7 @@ const faqs = [
           obligation to take the next step.
         </p>
         <div class="btn_row" style="justify-content:center">
-          <Btn href="/contact" arrow>Find my bottleneck</Btn>
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
           <Btn href="/about" variant="secondary">Meet the founder</Btn>
         </div>
       </div>

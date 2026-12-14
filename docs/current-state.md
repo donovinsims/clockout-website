@@ -1,6 +1,6 @@
 # Website current state
 
-Verified November 25, 2026. See [architecture](architecture.md) for technical ownership and the [workspace handoff](workspace-handoff.md) for checkout history and local dependencies.
+The release table below records the November 25, 2026 verification. See [architecture](architecture.md) for technical ownership and the [workspace handoff](workspace-handoff.md) for checkout history and local dependencies.
 
 | Layer | Status and evidence |
 | --- | --- |
@@ -10,6 +10,12 @@ Verified November 25, 2026. See [architecture](architecture.md) for technical ow
 | Build and routes | **VERIFIED** Astro 5.18.2 build and catalog check. The build reports 29 pages. [Production sitemap](https://clockout.us/sitemap.xml) has 28 URLs and 19 last-modified entries. [RSS](https://clockout.us/rss.xml) has 18 items. Home, pricing, Blueprint, Concierge and contact responded successfully. Representative legacy URLs redirected, and a missing route returned 404. |
 | Contact and measurement | **VERIFIED** the Concierge CTA reaches contact and passes its service slug into the rendered Tally iframe at 390 px and 1440 px browser widths. Submission delivery and persisted attribution are **UNVERIFIED**. No GA4 script was observed on the sampled live pages. [Measurement and consent](cro/measurement.md) govern activation. Newsletter provider delivery was not checked. |
 | QA | **FAIL** tracked shell gate on the macOS Bash parser. Build, catalog and targeted smoke checks passed separately. Full browser parity remains **UNVERIFIED**. |
+
+## Commercial worktree review
+
+The December 14, 2026 commercial worktree is based on Astro commit `3de5558`. It groups services and prices by buyer need, uses Free Business Audit on commercial pages, and passes the selected service and source page to the embedded and standalone Tally URLs. The catalog remains the source of public prices and commitments. The home page audit sample is fictional and labeled as an example.
+
+One authorized Five-Page Website test verified the selected service and source page in the Tally receipt and the owner notification. PostHog recorded the corresponding consented submission in the local test environment. See the [commercial review](review/commercial-site/verification.md) for browser evidence and remaining checks, and [measurement and consent](cro/measurement.md) for the analytics contract.
 
 ## Community migration
 

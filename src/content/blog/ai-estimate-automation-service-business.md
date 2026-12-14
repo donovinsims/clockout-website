@@ -180,8 +180,8 @@ That is a price book or scope problem, not a drafting problem. Have both estimat
 
 **The next move:** Take five estimates you sent recently and see whether a colleague could rebuild each number from the notes on file, the price book version named on it, and the approval record alone. Write down every fact you cannot find. That missing-fact list is your first field list fix, and it costs nothing but an hour at the desk.
 
-If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Turn one pile of job notes into a reviewable draft quote. Keep pricing in your price book and approval with a person.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

@@ -1,8 +1,6 @@
 import type { CaptureResult } from 'posthog-js';
 
-export const TALLY_ORIGIN = 'https://tally.so';
-const TALLY_FORM_ID = 'e5QDAO';
-const offers = new Set(['blueprint', 'concierge', 'system-build']);
+import { selectedService, TALLY_FORM_ID, TALLY_ORIGIN } from '../data/inquiry';
 const sources = new Set(['google', 'google-business-profile', 'bing', 'newsletter', 'sequenzy', 'linkedin', 'facebook', 'instagram', 'chatgpt', 'perplexity', 'claude', 'qr']);
 const mediums = new Set(['organic', 'local', 'email', 'social', 'referral', 'cpc', 'paid-social', 'qr']);
 const campaignIds = new Set((import.meta.env.PUBLIC_POSTHOG_CAMPAIGNS ?? '').split(',').map((id: string) => id.trim().toLowerCase()).filter(Boolean));
@@ -24,8 +22,7 @@ export function routePath(path: string): string {
 }
 
 export function offerFrom(url: URL): string {
-  const service = url.searchParams.get('service');
-  return service && offers.has(service) ? service : 'free-look';
+  return selectedService(url.searchParams) ?? 'free-look';
 }
 
 export function contactClick(anchor: HTMLAnchorElement, page: URL): { name: SiteEvent; offer?: string } | null {

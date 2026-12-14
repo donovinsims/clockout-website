@@ -130,8 +130,8 @@ The recurring staff time for checking outputs and watching for errors, the one-t
 
 **The next move:** Pull last month's records for the one task a vendor wants to automate. Count how many times it happened, time how long a handful of real examples took from arrival to finished reply, and write both figures on paper. That page is the baseline every quote has to beat, and it costs you nothing but attention.
 
-If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/). Bring the quote and your baseline page, and the math can be checked line by line before you sign.
+If you’d like help with the next step, [see what you get in the Business & AI Blueprint](/services/ai-assessment). Bring the quote and your baseline page, and the math can be checked line by line before you sign.
 
 Run the payback math on the automation you are about to sign for, with your own numbers. Keep the full cost in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

@@ -4,6 +4,8 @@
 // catalog v7 (2026-11-24), which supersedes v3.0; change them only with a new
 // founder decision.
 
+import { offerIds } from './inquiry.ts';
+
 export interface Offer {
   id: string;
   /** Which pricing group the offer belongs to. */
@@ -27,12 +29,14 @@ export interface Offer {
   exclusions: string[];
   addons?: string;
   note?: string;
-  cta: { href: string; label: string };
+  cta: { label: string };
 }
+
+const freeAuditCta = 'Request a Free Business Audit';
 
 export const offers: Offer[] = [
   {
-    id: 'blueprint',
+    id: offerIds.blueprint,
     group: 'ai',
     tag: 'Assessment',
     name: 'Business & AI Blueprint',
@@ -69,10 +73,10 @@ export const offers: Offer[] = [
       'Guaranteed revenue or productivity results',
     ],
     note: 'The free audit is a first look. The Blueprint is the deeper written assessment and prioritized plan.',
-    cta: { href: '/contact?service=blueprint', label: 'Ask about the Blueprint' },
+    cta: { label: 'Ask about the Blueprint' },
   },
   {
-    id: 'system-build',
+    id: offerIds.systemBuild,
     group: 'ai',
     tag: 'Implementation',
     name: 'Done-for-You System Build',
@@ -129,10 +133,10 @@ export const offers: Offer[] = [
       'Ongoing support beyond a care plan',
     ],
     note: 'A Blueprint is not required to start. For a clearly scoped workflow, the build can be quoted directly.',
-    cta: { href: '/contact?service=system-build', label: 'Ask about a build' },
+    cta: { label: 'Ask about a build' },
   },
   {
-    id: 'concierge',
+    id: offerIds.concierge,
     group: 'ai',
     tag: 'Done with you',
     name: 'AI Concierge',
@@ -168,10 +172,10 @@ export const offers: Offer[] = [
       'Guaranteed revenue or productivity results',
     ],
     note: 'This is not an AI receptionist and not a maintenance subscription. It is a working partnership on one priority at a time.',
-    cta: { href: '/contact?service=concierge', label: 'Start with the Concierge' },
+    cta: { label: 'Start with the Concierge' },
   },
   {
-    id: 'web-founding',
+    id: offerIds.foundingWebsite,
     group: 'website',
     tag: 'Website launch',
     name: 'Founding Website Launch',
@@ -219,10 +223,10 @@ export const offers: Offer[] = [
     assurance:
       'You review the agreed site and its contact path before the final payment. In-scope defects are corrected for thirty days after launch. If a material deliverable cannot be completed, the signed agreement sets out correction, termination, and refund rights.',
     exclusions: ['Ecommerce, booking systems, or CRM integrations', 'More than five pages', 'Unlimited revisions', 'Full SEO campaigns or ranking guarantees', 'Ongoing maintenance'],
-    cta: { href: '/contact', label: 'Start with a free audit' },
+    cta: { label: freeAuditCta },
   },
   {
-    id: 'web-five',
+    id: offerIds.fivePageWebsite,
     group: 'website',
     tag: 'Website launch',
     name: 'Five-Page Website',
@@ -252,10 +256,10 @@ export const offers: Offer[] = [
     assurance:
       'You review the agreed pages and contact path before the final payment. In-scope defects are corrected for thirty days after launch.',
     exclusions: ['More than five pages', 'Ecommerce, booking systems, or CRM integrations', 'Unlimited revisions', 'Full SEO campaigns or ranking guarantees'],
-    cta: { href: '/contact', label: 'Ask about a five-page site' },
+    cta: { label: 'Ask about a five-page site' },
   },
   {
-    id: 'web-standard',
+    id: offerIds.businessWebsite,
     group: 'website',
     tag: 'Website launch',
     name: 'Business Website',
@@ -310,10 +314,10 @@ export const offers: Offer[] = [
       'Unlimited pages or revisions',
     ],
     addons: 'Additional standard page $150. Additional researched service or location page from $225. Custom features or new integrations are quoted separately.',
-    cta: { href: '/contact', label: 'Start with a free audit' },
+    cta: { label: freeAuditCta },
   },
   {
-    id: 'opt-sprint',
+    id: offerIds.websiteFixSprint,
     group: 'website',
     tag: 'Existing website',
     name: 'Website Fix Sprint',
@@ -362,7 +366,7 @@ export const offers: Offer[] = [
       'Guaranteed traffic, rankings, or leads',
     ],
     note: 'A working website is usually a sprint, not a rebuild. I only quote a new site when a sprint cannot solve the actual problem.',
-    cta: { href: '/contact', label: 'Ask for a website check' },
+    cta: { label: 'Ask for a website check' },
   },
 ];
 
@@ -407,7 +411,7 @@ export const carePlans: CarePlan[] = [
 
 export const freeReview = {
   name: 'Free Business Audit',
-  cta: 'Get a free audit',
+  cta: freeAuditCta,
   duration: 'About an hour',
   promise: 'A written list of what is slowing the business down and what to fix first. You keep it either way.',
 };

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
 import Faq from '../../components/Faq.astro';
 import { freeReview, offers } from '../../data/catalog';
+import { offerInquiryHref } from '../../data/inquiry';
 
 const blueprint = offers.find((offer) => offer.id === 'blueprint')!;
 
@@ -64,8 +65,8 @@ const faqs = [
     a: 'No. For a clearly scoped workflow, the Done-for-You System Build can be quoted directly. The Blueprint is for deciding what to fix first when that is not yet clear.',
   },
   {
-    q: 'How is this different from the free audit?',
-    a: 'The free audit is about an hour and gives you written bottleneck findings and a recommendation. The Blueprint is the deeper written assessment: a prioritized roadmap, tool and cost analysis, and a 30-minute walkthrough.',
+    q: 'How is this different from the Free Business Audit?',
+    a: 'The Free Business Audit is about an hour and gives you written bottleneck findings and a recommendation. The Blueprint is the deeper written assessment: a prioritized roadmap, tool and cost analysis, and a 30-minute walkthrough.',
   },
   {
     q: 'Do I have to buy implementation afterwards?',
@@ -105,8 +106,8 @@ const steps = [
             prioritized plan with the tools, costs, and risks spelled out. You keep the document either way.
           </p>
           <div class="btn_row">
-            <Btn href={blueprint.cta.href} arrow>{blueprint.cta.label}</Btn>
-            <Btn href="/contact" variant="secondary">Start with the free audit</Btn>
+            <Btn href={offerInquiryHref(blueprint.id, '/services/ai-assessment')} arrow>{blueprint.cta.label}</Btn>
+            <Btn href="/contact" variant="secondary">{freeReview.cta}</Btn>
           </div>
           <p class="note">$995 one time · Written deliverable · 30-minute walkthrough · Implementation sold separately</p>
         </div>
@@ -149,13 +150,13 @@ const steps = [
 
   <section class="sec" style="background:var(--wash)">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>02 · Free audit vs Blueprint</span></div>
+      <div class="sec_tab"><span>02 · Free Business Audit vs Blueprint</span></div>
       <div class="sec_head">
         <div class="sec_aside"><p class="tsl-mono" style="margin:0">Two different jobs</p></div>
         <div class="sec_body">
           <h2 class="h2">One finds the leak. <span class="dim">One writes the plan.</span></h2>
           <p class="lead">
-            The free audit is still free and still about an hour. The Blueprint is the paid, deeper
+            The Free Business Audit takes about an hour. The Blueprint is the paid, deeper
             assessment for when the next step needs more than a starting point.
           </p>
         </div>
@@ -222,13 +223,13 @@ const steps = [
   <section class="sec">
     <div class="wrap sec_in">
       <div class="cta">
-        <h2 class="h2">Start with the free audit. <span class="dim">Or go straight to the Blueprint.</span></h2>
+        <h2 class="h2">Start with the Free Business Audit. <span class="dim">Or go straight to the Blueprint.</span></h2>
         <p class="lead">
-          The free audit gives you written bottleneck findings and a recommendation. The Blueprint gives
+          The Free Business Audit gives you written bottleneck findings and a recommendation. The Blueprint gives
           you the detailed roadmap, the tool and cost analysis, and the walkthrough.
         </p>
         <div class="btn_row" style="justify-content:center">
-          <Btn href={blueprint.cta.href} arrow>Ask about the Blueprint</Btn>
+          <Btn href={offerInquiryHref(blueprint.id, '/services/ai-assessment')} arrow>Ask about the Blueprint</Btn>
           <Btn href="/pricing" variant="secondary">See every price</Btn>
         </div>
       </div>

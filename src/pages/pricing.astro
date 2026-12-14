@@ -2,15 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
-import { offers, carePlans, freeReview } from '../data/catalog';
+import { aiOffers, websiteOffers, offers, carePlans, freeReview } from '../data/catalog';
+import { offerInquiryHref } from '../data/inquiry';
 
 const blueprint = offers.find((offer) => offer.id === 'blueprint')!;
 const concierge = offers.find((offer) => offer.id === 'concierge')!;
 
+const offerGroups = [
+  { id: 'business-improvement', label: 'AI and business improvement', offers: aiOffers },
+  { id: 'website-services', label: 'Website services', offers: websiteOffers },
+];
+
 const faqs = [
   {
-    q: 'What is the difference between the free audit and the $995 Blueprint?',
-    a: 'The free audit takes about an hour and gives you written bottleneck findings and a recommendation. The Blueprint is the paid, detailed assessment: a prioritized roadmap, tool, cost, and risk analysis, a written deliverable, and a 30-minute walkthrough. Implementation is sold separately.',
+    q: 'What is the difference between the Free Business Audit and the $995 Blueprint?',
+    a: 'The Free Business Audit takes about an hour and gives you written bottleneck findings and a recommendation. The Blueprint is the paid, detailed assessment: a prioritized roadmap, tool, cost, and risk analysis, a written deliverable, and a 30-minute walkthrough. Implementation is sold separately.',
   },
   {
     q: 'Is the AI Concierge an AI receptionist?',
@@ -57,22 +63,22 @@ const faqs = [
       <div class="hero_in">
         <div class="hero_copy">
           <p class="tsl-mono" style="color:var(--muted)">Pricing</p>
-          <h1 class="h1">See what each option costs. <span class="dim">Approve the scope before work starts.</span></h1>
+          <h1 class="h1">See what each option costs.</h1>
           <p class="lead">
-            Every way to work together, each with a price you can see now. Start with the free audit, then
-            choose the path that fits. If we work together, you get a written scope, a payment schedule,
-            and acceptance checks before anything starts.
+            Compare published prices for AI, business improvement and website work. If we work together,
+            you get a written scope, a payment schedule, and acceptance checks before anything starts.
           </p>
           <div class="btn_row">
-            <Btn href="/contact" arrow>Get a free look</Btn>
-            <Btn href="#offers" variant="secondary">See the offers</Btn>
+            <Btn href="#business-improvement" arrow>AI and business improvement</Btn>
+            <Btn href="#website-services" arrow>Website services</Btn>
           </div>
+          <p class="body pricing_audit">Want help choosing? <a href="/contact">{freeReview.cta}</a>.</p>
           <p class="note">Founding pricing is limited to the first three eligible paid website projects.</p>
         </div>
       </div>
 
       <dl class="facts" style="margin-top:1rem">
-        <div><dt>First step</dt><dd>Free audit · about an hour</dd></div>
+        <div><dt>First step</dt><dd>Free Business Audit · about an hour</dd></div>
         <div><dt>Blueprint</dt><dd>$995</dd></div>
         <div><dt>System build</dt><dd>From $2,995</dd></div>
         <div><dt>AI Concierge</dt><dd>$1,000 / month</dd></div>
@@ -83,11 +89,11 @@ const faqs = [
 
   <section class="sec" id="review">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>01 · Free review</span></div>
+      <div class="sec_tab"><span>01 · Free Business Audit</span></div>
       <div class="review">
         <div class="review_copy">
           <p class="tsl-mono" style="margin:0;color:var(--blue)">{freeReview.name}</p>
-          <h2 class="h2">Get a free look. <span class="dim">Keep the findings either way.</span></h2>
+          <h2 class="h2">Get a Free Business Audit. <span class="dim">Keep the findings either way.</span></h2>
           <p class="lead">{freeReview.promise}</p>
           <p class="body">
             The review looks at one meaningful operational or online problem. You get up to three verified
@@ -166,20 +172,22 @@ const faqs = [
           <h2 class="h2">One price. <span class="dim">A written scope and a result you can check.</span></h2>
           <p class="lead">
             Each offer lists what you get, what you provide, what it costs, and what is not included. The
-            free look tells us which one fits — or whether none of them do.
+            Free Business Audit tells us which one fits — or whether none of them do.
           </p>
         </div>
       </div>
 
-      <div class="offers">
-        {
-          offers.map((offer, i) => (
+      {offerGroups.map((group) => (
+        <section id={group.id} aria-label={group.label}>
+          <h3 class="h3" style="margin:2rem 0 1rem">{group.label}</h3>
+          <div class="offers">
+            {group.offers.map((offer) => (
             <article class="offer" id={offer.id}>
               <header class="offer_head">
                 <div class="offer_top">
                   <div>
-                    <p class="tsl-mono offer_tag">{`0${i + 1} · ${offer.tag}`}</p>
-                    <h2 class="offer_name">{offer.name}</h2>
+                    <p class="tsl-mono offer_tag">{offer.tag}</p>
+                    <h4 class="offer_name">{offer.name}</h4>
                   </div>
                   <div class="offer_pricing">
                     <div class="offer_price">{offer.price}</div>
@@ -239,13 +247,14 @@ const faqs = [
               {offer.note && <p class="offer_foot">{offer.note}</p>}
 
               <div class="offer_cta">
-                <Btn href={offer.cta.href} arrow>{offer.cta.label}</Btn>
+                <Btn href={offerInquiryHref(offer.id, '/pricing')} arrow>{offer.cta.label}</Btn>
                 <p class="tsl-mono offer_note">Scope and price confirmed in writing first</p>
               </div>
             </article>
-          ))
-        }
-      </div>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 
@@ -297,7 +306,7 @@ const faqs = [
             Straight answers, including the ones that are easier to avoid.
           </p>
           <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask yours on the free look →</a>
+            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask yours on the Free Business Audit →</a>
           </p>
         </div>
         <Faq items={faqs} top />
@@ -310,11 +319,10 @@ const faqs = [
       <div class="cta">
         <h2 class="h2">Know what to fix first. <span class="dim">Then choose the price.</span></h2>
         <p class="lead">
-          Tell me where work gets stuck. I’ll take a free look and give you a written list of what I’d fix
-          first. Keep it. Hire me only if one of these offers makes sense.
+          Tell me where work gets stuck. We’ll review one workflow together, and you’ll get a written list of what I’d fix first. Keep it. Hire me only if one of these offers makes sense.
         </p>
         <div class="btn_row" style="justify-content:center">
-          <Btn href="/contact" arrow>Find my bottleneck</Btn>
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
           <Btn href="/how-it-works" variant="secondary">See the process</Btn>
         </div>
       </div>
@@ -323,6 +331,8 @@ const faqs = [
 </Base>
 
 <style>
+  .pricing_audit { margin-top: 1.25rem; }
+  .pricing_audit a { color: var(--blue); text-decoration: underline; text-underline-offset: .16em; }
   .review {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);

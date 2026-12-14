@@ -154,8 +154,8 @@ A chatbot tool is mainly a conversation surface, bought and configured. AI agent
 
 **The next move:** Take the one recurring paperwork job that annoys your office most, and write its job card on a single page today: trigger, input, output, must-not-do list, named owner, and fallback. If you cannot finish the card, you have found the real starting point.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Design your first agent on one job card, with least access and written tests. Keep the shadow-mode results in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

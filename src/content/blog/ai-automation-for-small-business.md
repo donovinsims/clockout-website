@@ -164,8 +164,8 @@ Keep a person in charge of safety decisions, pricing and scope commitments, refu
 
 **The next move:** Take one step you are thinking of automating and time it on ten real examples from this week, including how long checking the output takes. Write down who owns the step and what a wrong output would cost. That page will tell you whether to automate it, let AI assist it, or keep it manual.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see what you get in the Business & AI Blueprint](/services/ai-assessment).
 
 Find the one repeat task worth automating first, and the ones that stay manual. Keep the decision and its reasons in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

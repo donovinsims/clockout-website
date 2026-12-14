@@ -138,8 +138,8 @@ No. Google's review guidance prohibits offering incentives for reviews. Ask cust
 
 **The next move:** Open your profile in a private browser window, confirm your home address does not appear, then call the listed number from another phone during posted hours. Fix whichever check fails before you touch anything else.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see whether a Website Fix Sprint fits](/pricing#opt-sprint).
 
 Check your profile the way a customer finds it: category, service area, and the call path. Keep the fixes in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

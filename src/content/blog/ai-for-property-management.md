@@ -151,8 +151,8 @@ Ask what the tool may read and change, where data is stored, how long it is kept
 
 **The next move:** Take last week's maintenance requests and, for each one, note how many times its details were retyped, who owned the next step, and whether its status is backed by evidence in the record. That one-page count shows which single queue, if any, is worth a draft-only test, and which problem is an ownership gap no tool will fix.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fai-for-property-management).
 
 Sort your property-management work into what AI can draft and what a person must decide. Keep the boundaries in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

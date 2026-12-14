@@ -23,6 +23,17 @@ const related = [
 
 const toc = headings.filter((h) => h.depth === 2);
 const canonical = `https://clockout.us/blog/${slug}`;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: canonical,
+  mainEntityOfPage: canonical,
+  datePublished: new Date(date).toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: 'Donovin Sims', url: 'https://clockout.us/about' },
+  publisher: { '@id': 'https://clockout.us/#organization' },
+};
 const share = [
   { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}` },
   { label: 'Email', href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(canonical)}` },
@@ -31,6 +42,7 @@ const iso = new Date(date).toISOString().slice(0, 10);
 ---
 
 <Base title={`${title} — Clockout`} description={description} path={`/blog/${slug}`} ogType="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   <article>
     <div class="wrap">
       <div class="article_layout">

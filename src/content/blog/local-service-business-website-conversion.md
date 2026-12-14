@@ -151,8 +151,8 @@ Fix the first screen so it states the service, the area, and the next step, then
 
 **The next move:** Open your site on your phone, place a test request the way a first-time customer would, and follow that request until a named person on your team has seen it. Note the first point where the path breaks, unclear wording, a blocked button, or a request sitting unread, and fix that point this week before discussing any redesign.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [compare website services](/pricing#website-services).
 
 Walk your website the way a customer does, from first screen to booked job. Keep the list of what blocks the call in writing.
 
-Free look · No obligation · Approve any paid work first
+Free Business Audit · No obligation · Approve any paid work first

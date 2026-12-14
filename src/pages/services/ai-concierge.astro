@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
 import Faq from '../../components/Faq.astro';
 import { offers } from '../../data/catalog';
+import { offerInquiryHref } from '../../data/inquiry';
 
 const concierge = offers.find((offer) => offer.id === 'concierge')!;
 
@@ -84,7 +85,7 @@ const faqs = [
 
 <Base
   title="AI Concierge — Clockout"
-  description="AI Concierge is a standalone $1,000/month done-with-you service: two 45-minute working sessions a month, one active priority, a shared workspace, and up to 60 minutes of async support. No assessment required."
+  description="AI Concierge is a $1,000/month working partnership with two 45-minute sessions, one active priority, and up to 60 minutes of async support."
   path="/services/ai-concierge"
 >
   <section class="hero">
@@ -99,7 +100,7 @@ const faqs = [
             keep. No assessment required to start.
           </p>
           <div class="btn_row">
-            <Btn href={concierge.cta.href} arrow>{concierge.cta.label}</Btn>
+            <Btn href={offerInquiryHref(concierge.id, '/services/ai-concierge')} arrow>{concierge.cta.label}</Btn>
             <Btn href="/pricing" variant="secondary">See every price</Btn>
           </div>
           <p class="note">$1,000 per month · Month to month · Standalone · No assessment prerequisite</p>
@@ -211,7 +212,7 @@ const faqs = [
           I will say so and point you at what fits.
         </p>
         <div class="btn_row" style="justify-content:center">
-          <Btn href={concierge.cta.href} arrow>Start with the Concierge</Btn>
+          <Btn href={offerInquiryHref(concierge.id, '/services/ai-concierge')} arrow>Start with the Concierge</Btn>
           <Btn href="/services" variant="secondary">See all services</Btn>
         </div>
       </div>

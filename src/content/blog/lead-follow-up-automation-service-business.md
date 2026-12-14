@@ -1,5 +1,5 @@
 ---
-title: "Lead Follow-Up Automation for Service Businesses: A Setup That Gives Every Inquiry an Owner"
+title: "Lead Follow-Up Automation: Give Every Inquiry an Owner"
 description: "Give every inquiry an owner and a response deadline so your team knows which customer needs a call next."
 date: "November 3, 2026"
 category: "Operations"
@@ -54,6 +54,15 @@ Publish the same window where the customer will see it: on the form confirmation
 
 A status should answer two questions at a glance: where does this lead stand, and what is the next action? Pair each status with a named owner and a condition that moves the lead out of it. The table below shows a working set you can copy and adjust.
 
+| Status | What it means | Next action | Moves out when |
+| --- | --- | --- | --- |
+| New | Request arrived and no one owns it yet | Assign an owner and record the time | An owner is named |
+| Owner assigned | One person owns the next step | Contact the lead through the approved channel | Contact is attempted |
+| Contact attempted | A reply went out and you are waiting | Follow up at the stated window | The customer replies, books, or declines |
+| Quoted | An estimate is with the customer | Follow up on the agreed date | The job is booked, declined, or closed |
+| Booked | Work is on the calendar | Hand the confirmed time to scheduling | The job record is created |
+| Closed | There is no active next step | Record the reason | A new request opens a new record |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Every stage ends on an event, not on someone remembering to clean up a list. When a lead books, hand the confirmed time into your calendar process, covered as its own handoff in the guide to a [service business scheduling workflow](/blog/service-business-scheduling-workflow).
@@ -106,9 +115,9 @@ This is a general caution only: it is not legal advice, and it states no rule fo
 
 Set human control boundaries in writing. Any staff member should be able to pause follow-up, correct contact details, and take over a conversation without technical help. Urgent reports, such as a gas smell, active flooding, or sparking, should route to a person at once, never to an automated queue. Limit full contact details to staff who need them, and review access when people change roles.
 
-## Check home service lead follow up by channel after launch
+## Check each channel after launch
 
-Once live, review weekly for the first month using counts from your own records. Count inquiries per channel, inquiries still unassigned at day's end, time from receipt to first staff action, and quotes sent without a follow-up date. Look at home service lead follow up one channel at a time, because a healthy average can hide one channel, often voicemail or the website form, where leads still wait.
+Once live, review weekly for the first month using counts from your own records. Count inquiries per channel, inquiries still unassigned at day's end, time from receipt to first staff action, and quotes sent without a follow-up date. Look at one channel at a time, because a healthy average can hide one channel, often voicemail or the website form, where leads still wait.
 
 Use the review to adjust staffing and windows, not to pressure staff into faster promises. If one channel keeps missing the window, the fix is usually a different owner for that channel or a different check time. If the unassigned count reaches zero and stays there, intake and ownership are working.
 
@@ -138,8 +147,8 @@ Stop when the customer books, declines, replies and a person takes over, asks yo
 
 **The next move:** Open last week's inquiries and, for ten of them, write down the owner, the time of the first staff action, and how the request ended. Any inquiry where you cannot fill in all three is a gap in intake, ownership, or closing, and you can fix it this week with a rule change rather than a purchase.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Find who sees each new inquiry and how fast the reply goes out. Keep a written list of the gaps to fix first.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Flead-follow-up-automation-service-business) · No obligation · Approve any paid work first

@@ -1,6 +1,6 @@
 # Website current state
 
-Verified November 25, 2026. See [architecture](architecture.md) for technical ownership and the [workspace handoff](workspace-handoff.md) for checkout history and local dependencies.
+The release table below records the November 25, 2026 verification. See [architecture](architecture.md) for technical ownership and the [workspace handoff](workspace-handoff.md) for checkout history and local dependencies.
 
 | Layer | Status and evidence |
 | --- | --- |
@@ -11,6 +11,20 @@ Verified November 25, 2026. See [architecture](architecture.md) for technical ow
 | Contact and measurement | **VERIFIED** the Concierge CTA reaches contact and passes its service slug into the rendered Tally iframe at 390 px and 1440 px browser widths. Submission delivery and persisted attribution are **UNVERIFIED**. No GA4 script was observed on the sampled live pages. [Measurement and consent](cro/measurement.md) govern activation. Newsletter provider delivery was not checked. |
 | QA | **FAIL** tracked shell gate on the macOS Bash parser. Build, catalog and targeted smoke checks passed separately. Full browser parity remains **UNVERIFIED**. |
 
+## Commercial worktree review
+
+The December 14, 2026 commercial worktree is based on Astro commit `3de5558`. It groups services and prices by buyer need, uses Free Business Audit on commercial pages, and passes the selected service and source page to the embedded and standalone Tally URLs. The catalog remains the source of public prices and commitments. The home page audit sample is fictional and labeled as an example.
+
+One authorized Five-Page Website test verified the selected service and source page in the Tally receipt and the owner notification. PostHog recorded the corresponding consented submission in the local test environment. See the [commercial review](review/commercial-site/verification.md) for browser evidence and remaining checks, and [measurement and consent](cro/measurement.md) for the analytics contract.
+
+## Integrated release candidate
+
+On December 14, 2026, branch `release/clockout-final-recovery` integrated PR #29 (`34b12e1`) and PR #28 (`63932b3`) over `origin/main` (`3de5558`) with an ancestry-preserving merge. Conflicts in `Nav.astro` and `vercel.json` were resolved around the shared commercial navigation and Community's own header and footer slots. Deployment stays disabled for both source branches and the recovery branch.
+
+The preview and production-equivalent builds each passed all 23 checks in `.ai/cezar/verify-site.sh`, and `scripts/check-catalog.mjs` passed for 7 offers, 2 care plans and 30 built pages (29 content routes plus the 404 page). Preview builds mark `/community` noindex and omit it from the sitemap; production builds include it. Local browser checks at 1440 and 390 CSS px found no horizontal overflow and confirmed the shared dropdown, mobile menu and Community page render. Merge to main, production deployment and closure of PR #28 or PR #29 remain pending owner authorization.
+
+The subsequent Mac reconciliation recovered unpublished implementation and the 12-test suite from the original recovery checkout. The measured source is `f91618b`; the [final acceptance report](release/acceptance-2026-12-14.md) records local network-level PostHog verification, updated browser evidence and the distinction between this candidate and historical measurements. Live Tally delivery was not rerun; Whop signup and membership attribution were not performed. Use [draft PR #30](https://github.com/donovinsims/clockout-website/pull/30) for the current release head. Merge and deployment remain owner-controlled.
+
 ## Community migration
 
 The local Astro implementation ports the [community source at `99aa130`](https://github.com/donovinsims/clockout-community-landing/tree/99aa13069bdcbf7249d5614403b3dfd2857ef7ec) to `/community`. The shared header and footer use the main site’s branding. The page retains its editorial styling, browser-only assessment, free Whop destination, and five allowed campaign parameters.
@@ -18,6 +32,14 @@ The local Astro implementation ports the [community source at `99aa130`](https:/
 The community repository’s [skill manifest](https://github.com/donovinsims/clockout-community-landing/blob/99aa13069bdcbf7249d5614403b3dfd2857ef7ec/.agents/skill-manifest.md) guided visual refinement, copy and signup review, accessibility, and SEO. The local verification gate passes 23 checks in both preview and production build modes. Browser checks covered desktop and mobile navigation, keyboard focus through the assessment, native FAQ disclosure, the JavaScript-disabled fallback, the sticky CTA, and handoff to the free Whop listing.
 
 Preview builds emit `noindex` and omit the community route from the sitemap. The Vercel production build includes the canonical route in the sitemap. After deploying, verify the new live page and Whop entry and update any public links still using the old address. In the old AI Studio app, check for unsynced changes, disconnect its GitHub sync, and unpublish it. Keep the original GitHub history as the archive. Verify the old address signed out.
+
+### Community page redesign
+
+The redesign puts the free offer first and follows it with membership benefits, three resource previews, the founder, five FAQs and a closing invitation. The route uses its own header and footer with a privacy preference link. The assessment component, styles and logic remain available for reuse. The redesign does not publish an assessment route.
+
+On December 14, 2026, the [Whop listing](https://whop.com/clockout-59ae/clockout-local-business-owners-10/) showed **Clockout Local Business Owners** and a Free checkout that required an email and verified phone number. The owner dashboard confirmed **Free access** and showed Start Here, Introductions, Workflows & Resources, General Discussion, Wins & Lessons and Ask Clockout assigned to the product. The resource previews use the published estimate follow-up templates, one-page answer sheet and AI tool evaluation scorecard. The Start Here space contains onboarding and house rules. Check that future resource claims match published posts assigned to the free product. Verify a completed first-time signup separately before relying on new-member activation or cross-platform attribution.
+
+Join links go directly to the listing and preserve the five approved UTM keys. See [measurement](cro/measurement.md#events) for consented pageviews, outbound clicks and disclosure opens.
 
 ## Open follow-up: shell verification gate
 

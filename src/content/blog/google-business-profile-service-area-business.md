@@ -1,5 +1,5 @@
 ---
-title: "Google Business Profile Optimization for Service-Area Businesses: A Step-by-Step Setup for Owners Without a Storefront"
+title: "Google Business Profile for Service-Area Businesses"
 description: "Set up your profile to show the towns you serve, hide your home address, and send calls to a line someone answers."
 date: "November 4, 2026"
 category: "Operations"
@@ -70,6 +70,13 @@ First, view the profile in a private browser window or while signed out. Confirm
 
 Put the repeat checks on a simple routine.
 
+| Check | How to run it | Pass looks like | Repeat |
+| --- | --- | --- | --- |
+| Signed-out profile | Open it in a private window | The address is hidden and the service area is right | Monthly |
+| Phone | Call from a phone that is not yours | A person answers within the posted hours | Monthly |
+| Website link | Open it on a phone | The number is visible and the page matches the service | Monthly |
+| Test inquiry | Submit one inquiry labelled as a test | It arrives in the inbox or system someone monitors | Quarterly or after a form change |
+
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 If a check fails, fix that setting before doing any other profile work. A failed phone or address check outweighs every later improvement on this list.
@@ -138,8 +145,8 @@ No. Google's review guidance prohibits offering incentives for reviews. Ask cust
 
 **The next move:** Open your profile in a private browser window, confirm your home address does not appear, then call the listed number from another phone during posted hours. Fix whichever check fails before you touch anything else.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see whether a Website Fix Sprint fits](/pricing#opt-sprint).
 
 Check your profile the way a customer finds it: category, service area, and the call path. Keep the fixes in writing.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fgoogle-business-profile-service-area-business) · No obligation · Approve any paid work first

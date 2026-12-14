@@ -1,12 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
+import { getCollection } from 'astro:content';
+import { offers, freeReview } from '../data/catalog';
+import { TALLY_FORM_ID, TALLY_ORIGIN } from '../data/inquiry';
+import { SERVICE_AREA_TOWNS } from '../data/serviceArea';
+
+const originPages = [
+  '/', '/about', '/blog', '/contact', '/how-it-works', '/pricing', '/services',
+  '/services/ai-assessment', '/services/ai-concierge',
+  ...(await getCollection('blog')).map((post) => '/blog/' + post.id.replace(/\.md$/, '')),
+];
+const offerLabels = Object.fromEntries(offers.map(({ id, name }) => [id, name]));
+const tallyEmbed = TALLY_ORIGIN + '/embed/' + TALLY_FORM_ID +
+  '?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&originPage=%2Fcontact';
+const tallyFallback = TALLY_ORIGIN + '/r/' + TALLY_FORM_ID + '?originPage=%2Fcontact';
 
 const faqs = [
   {
-    q: 'Is the free look really free?',
-    a: 'Yes. You get a written bottleneck list and my recommendation for what to fix first. There’s no obligation to buy anything.',
+    q: 'What does the Free Business Audit cost?',
+    a: 'There’s no charge. You get a written bottleneck list and my recommendation for what to fix first, with no obligation to buy anything.',
   },
   {
     q: 'What should I prepare?',
@@ -29,7 +42,7 @@ const details = [
   },
   {
     h: 'Clockout · Roscoe, Illinois',
-    p: 'Based in Roscoe. Working across Winnebago County — Rockford, Rockton, Loves Park, Machesney Park, and South Beloit. On-site visits are by appointment.',
+    p: `Based in Roscoe. Working across Winnebago County and the Stateline region, including ${SERVICE_AREA_TOWNS.filter((town) => town !== 'Roscoe').join(', ')}. On-site visits are by appointment.`,
   },
   {
     h: 'Taking new projects',
@@ -39,107 +52,55 @@ const details = [
 ---
 
 <Base
-  title="Find your bottleneck for free — Clockout"
-  description="Tell me about the missed call, late quote, or task you’re still doing after dinner. I reply personally, usually the same business day, and we’ll arrange a free look."
+  title={`${freeReview.name} — Clockout`}
+  description="Tell me about the missed call, late quote, or task you’re still doing after dinner. I reply personally, usually the same business day."
   path="/contact"
 >
-  <section class="hero">
+  <section class="contact_entry">
     <div class="wrap">
-      <div class="hero_in">
-        <div class="hero_copy">
-          <p class="tsl-mono" style="color:var(--muted)">Free look</p>
-          <h1 class="h1">Tell me where work gets stuck. <span class="dim">Get a written list of what to fix first.</span></h1>
-          <p class="lead">
-            You don’t need a project brief. Tell me about the missed call, late quote, or task you’re still
-            doing after dinner. I’ll reply personally, usually the same business day, and we’ll arrange a
-            free look.
-          </p>
-          <div class="btn_row">
-            <Btn href="#form" arrow>Request a free look</Btn>
-            <Btn href="tel:+16087131651" variant="secondary">Call or text (608) 713-1651</Btn>
-          </div>
-        </div>
-        <ol class="hero_steps" aria-label="How it starts">
-          <li><span class="tsl-mono">01</span><span>Tell me what’s stuck</span></li>
-          <li><span class="tsl-mono">02</span><span>We walk one real job</span></li>
-          <li><span class="tsl-mono">03</span><span>You keep the written list</span></li>
-        </ol>
+      <div class="contact_intro">
+        <h1 class="h1" id="inquiry-title">{freeReview.name}</h1>
+        <p class="lead" id="inquiry-intro">
+          Tell me where work gets stuck. In about an hour we’ll look at one real example,
+          and you’ll get written findings and what I’d fix first.
+        </p>
       </div>
 
-      <dl class="facts" style="margin-bottom:0">
-        <div><dt>Reply</dt><dd>Personally, usually same day</dd></div>
-        <div><dt>Free look</dt><dd>About an hour</dd></div>
-        <div><dt>Keep</dt><dd>The written list is yours</dd></div>
-        <div><dt>Located</dt><dd>Roscoe, Illinois</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec" id="form">
-    <div class="wrap sec_in">
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Start here</p></div>
-        <div class="sec_body">
-          <h2 class="h2">Tell me about <span class="dim">one job that got stuck.</span></h2>
-        </div>
-      </div>
-
-      <div class="contact_layout">
-        <div class="contact_info">
-          <div class="details_panel">
-            <div class="details_head">
-              <p class="tsl-mono" style="margin:0">The details</p>
-              <span class="details_live"><span class="tsl-live_dot" aria-hidden="true"></span>Usually same day</span>
-            </div>
-            {details.map((item, i) => (
-              <div class="contact_item">
-                <span class="contact_num tsl-mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <div class="contact_item_body">
-                  <h3 class="h4">{item.h}</h3>
-                  <p class="body">{item.p}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div class="contact_form">
+      <div class="contact_layout" id="form">
+        <div class="contact_form" data-tally-inquiry={JSON.stringify({ originPages, offerLabels })}>
           <div class="tally" data-tally>
             <iframe
-              src="https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-              width="100%"
-              frameborder="0"
-              marginheight="0"
-              marginwidth="0"
-              title="Clockout — Free look request"
+              data-inquiry-src={tallyEmbed}
+              title={`Clockout — ${freeReview.name} request`}
               loading="lazy"
             ></iframe>
           </div>
-          <script is:inline>
-            /* Pass a service name from the URL into the embedded form. Tally only
-               uses it when the form has a hidden field with that key. */
-            (() => {
-              const service = new URLSearchParams(location.search).get('service');
-              if (!service) return;
-              const frame = document.querySelector('.tally iframe');
-              if (frame && !frame.src.includes('service=')) {
-                frame.src = frame.src + '&service=' + encodeURIComponent(service.slice(0, 40));
-              }
-            })();
-          </script>
+          <noscript><style is:inline>.contact_form [data-tally] { display: none; }</style></noscript>
           <p class="contact_help">
-            Trouble with the form? <a href="https://tally.so/r/e5QDAO">Open it on Tally</a>,
-            <a href="tel:+16087131651">call or text (608) 713-1651</a>, or
+            <a href={tallyFallback} data-tally-fallback>Open the form on Tally</a>,
+            <a href="tel:+16087131651">call (608) 713-1651</a>,
+            <a href="sms:+16087131651">send a text</a>, or
             <a href="mailto:donovin@clockout.us">email donovin@clockout.us</a>.
           </p>
         </div>
+
+        <aside class="contact_info" aria-labelledby="contact-details">
+          <div class="details_panel">
+            <div class="details_head">
+              <h2 class="h4" id="contact-details">What to expect</h2>
+            </div>
+            {details.map((item) => (
+              <div class="contact_item">
+                <h3 class="h4">{item.h}</h3>
+                <p class="body">{item.p}</p>
+              </div>
+            ))}
+            <p class="contact_help"><a href="/#sample-audit">See an example of the written findings</a>.</p>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
-
-  <!-- Tally measures the form and keeps the iframe height in sync. The src above
-       is eager on purpose: a data-tally-src iframe waits on Tally's lazy observer. -->
-  <script is:inline async src="https://tally.so/widgets/embed.js"></script>
 
   <section class="sec contact_faq">
     <div class="wrap sec_in">
@@ -153,80 +114,78 @@ const details = [
   </section>
 </Base>
 
+<script>
+  import { tallyInquiryParams } from '../data/inquiry';
+
+  const inquiry = document.querySelector<HTMLElement>('[data-tally-inquiry]');
+  if (inquiry) {
+    let originPages: string[] = ['/contact'];
+    let offerLabels: Record<string, string> = {};
+    try {
+      const parsed = JSON.parse(inquiry.dataset.tallyInquiry ?? '{}');
+      if (Array.isArray(parsed?.originPages)) originPages = parsed.originPages;
+      if (parsed?.offerLabels && typeof parsed.offerLabels === 'object') offerLabels = parsed.offerLabels;
+    } catch {
+      // Keep the default attribution and render the plain contact form.
+    }
+    let referrerPath: string | undefined;
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.origin === location.origin) {
+        referrerPath = referrer.pathname.replace(/\/+$/, '') || '/';
+      }
+    } catch {
+      // No same-origin referrer; the audit defaults to /contact below.
+    }
+    const params = tallyInquiryParams(new URLSearchParams(location.search), originPages, referrerPath);
+    const tally = inquiry.querySelector<HTMLElement>('[data-tally]');
+    const frame = tally?.querySelector<HTMLIFrameElement>('iframe');
+    const fallback = inquiry.querySelector<HTMLAnchorElement>('[data-tally-fallback]');
+    const service = params.get('service');
+    const offerLabel = service ? offerLabels[service] : undefined;
+
+    if (offerLabel) {
+      const heading = document.getElementById('inquiry-title');
+      const intro = document.getElementById('inquiry-intro');
+      if (heading) heading.textContent = 'Ask about the ' + offerLabel;
+      if (intro) intro.textContent = 'Tell me what you need from this project. I’ll reply personally, usually the same business day.';
+    }
+
+    if (fallback) {
+      const fallbackUrl = new URL(fallback.href);
+      for (const [key, value] of params) fallbackUrl.searchParams.set(key, value);
+      fallback.href = fallbackUrl.href;
+    }
+
+    if (tally && frame?.dataset.inquirySrc) {
+      const embedUrl = new URL(frame.dataset.inquirySrc);
+      for (const [key, value] of params) embedUrl.searchParams.set(key, value);
+      if (offerLabel) frame.title = 'Clockout — ' + offerLabel + ' inquiry';
+      // Set the attributed URL before the first request or the widget initializes.
+      frame.src = embedUrl.href;
+      const resizeScript = document.createElement('script');
+      resizeScript.src = 'https://tally.so/widgets/embed.js';
+      document.head.append(resizeScript);
+    }
+  }
+</script>
+
 <style>
-  /* The shared 34.5rem measure is tuned for short hero lines. This headline is
-     two sentences, so let it use the 46rem copy column and keep each sentence
-     on its own line. */
-  @media (min-width: 992px) {
-    .hero .hero_copy h1 {
-      max-width: 46rem;
-    }
+  .contact_entry {
+    padding-block: clamp(2rem, 5vw, 4rem) var(--space-6);
   }
-  /* From 1139 to 1439 the two-tone FAQ headline shares a line between
-     sentences. Start the grey sentence on its own line; 1440 keeps its
-     existing break. */
-  @media (min-width: 1139px) and (max-width: 1439px) {
-    .split .h2 .dim {
-      display: block;
-    }
+  .contact_intro {
+    margin-bottom: clamp(1.25rem, 4vw, 2rem);
+    max-width: 44rem;
   }
-  .hero_in {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
-    gap: 3rem;
-    align-items: start;
-  }
-  .hero_steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .hero_steps li {
-    background: var(--paper);
-    padding: 1.125rem 1rem;
-    display: grid;
-    gap: 0.4rem;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-  .hero_steps .tsl-mono {
-    color: var(--blue);
-  }
-  .hero_copy {
-    padding-bottom: 2.5rem;
+  .contact_intro .lead {
+    margin: .75rem 0 0;
   }
   .contact_layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
-    grid-template-areas: 'form info';
-    gap: 3.5rem;
-    align-items: stretch;
-  }
-  @media (max-width: 991px) {
-    .hero_in {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-5);
-    }
-    .hero_copy {
-      padding-bottom: 0;
-    }
-    .hero_steps {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 599px) {
-    .hero_steps {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .contact_info {
-    grid-area: info;
-    align-self: start;
-    position: sticky;
-    top: calc(var(--nav-h) + 1.5rem);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
   }
   .details_panel {
     border: 1px solid var(--line);
@@ -234,68 +193,42 @@ const details = [
     padding: 1.5rem;
   }
   .details_head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--line);
   }
-  .details_live {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-variation-settings: 'wdth' 87.5;
-    color: var(--ink2);
+  .details_head h2,
+  .contact_item h3 {
+    margin: 0;
   }
   .contact_item {
     display: grid;
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-    gap: 1rem;
-    padding-block: 1.5rem;
+    gap: .375rem;
+    padding-block: 1rem;
     border-bottom: 1px solid var(--line);
   }
-  .contact_item:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .contact_num {
-    color: var(--blue);
-    padding-top: 0.15em;
-  }
-  .contact_item_body {
-    display: grid;
-    gap: 0.625rem;
+  .contact_item .body {
+    margin: 0;
   }
   .contact_help {
-    margin: 0.75rem 0;
+    margin: .75rem 0 0;
     max-width: none;
-    font-size: 0.875rem;
+    font-size: .875rem;
     line-height: 1.55;
     color: var(--ink2);
     text-wrap: pretty;
   }
   .contact_help a {
     color: var(--blue);
+    text-decoration: underline;
     text-underline-offset: 2px;
-    white-space: nowrap;
   }
   .contact_faq .sec_in {
     border-top: 1px solid var(--line);
   }
   .contact_form {
-    grid-area: form;
     min-width: 0;
     width: 100%;
-    /* At 758px and below, the Tally form switches to its full-width layout. */
     max-width: 47.375rem;
-    margin-inline: auto;
   }
   .tally {
     border: 1px solid var(--line);
@@ -304,26 +237,14 @@ const details = [
   .tally iframe {
     display: block;
     width: 100%;
-    /* Before Tally's script measures the form, an iframe with no height
-       attribute is only 150px. This floors the placeholder without ever
-       capping the height Tally sets to match the form. */
+    /* Reserve room while the embed loads. Let Tally resize beyond this floor. */
     min-height: 24rem;
     border: 0;
   }
   @media (max-width: 991px) {
     .contact_layout {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'form' 'info';
-      gap: 3rem;
-      width: 100%;
       max-width: 47.375rem;
-      margin-inline: auto;
-    }
-    .contact_info {
-      position: static;
-    }
-    .contact_form {
-      max-width: none;
     }
   }
 </style>

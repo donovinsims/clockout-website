@@ -1,5 +1,5 @@
 ---
-title: "AI Chatbot for Small Business: One Job, One Handoff, One Owner"
+title: "AI Chatbot for Small Business: One Job, One Owner"
 description: "Pick one question your chatbot should answer. Write down when it hands off and who takes over."
 date: "November 15, 2026"
 category: "Practical AI"
@@ -25,6 +25,13 @@ A sensible first version does FAQ answers or lead intake. Tool actions belong to
 ## Decision Matrix: Compare the Options You Actually Have
 
 Use this matrix before you talk price with anyone. It compares realistic choices for a service business website, not vendor feature lists.
+
+| Option | What it handles | Worst realistic failure | Weekly upkeep |
+| --- | --- | --- | --- |
+| Phone and form only | Every request reaches a person | After-hours requests wait until morning | Monitor the inbox |
+| Approved-answer chatbot | Settled questions about services, area, hours, and next steps | A stale or wrong answer | Review the approved answer list |
+| Lead-intake chatbot | Collects a complete request and creates a record | A missing or duplicate record | Check the queue every day |
+| Action-taking assistant | Books, changes, or sends on its own | A wrong record or promise reaches a customer | Daily oversight and a tested off switch |
 
 *This is an illustrative service-business workflow, not a description of a Clockout client.*
 
@@ -146,7 +153,7 @@ It is the wrong move when messages are few and varied, your form already reaches
 
 ## Measure Completed Requests, Not Chat Volume
 
-Chat counts measure activity, not work captured. For AI chatbot lead generation, count the requests that reached a person with enough detail to act on.
+Chat counts measure activity, not work captured. Count the requests that reached a person with enough detail to act on.
 
 Run the first version on a single entry point for two weeks and track a short list:
 
@@ -196,8 +203,8 @@ Probably not yet. If submissions reach a named person quickly and nothing sits u
 
 **The next move:** Pull last month's calls, forms, and emails, group the questions by topic, and count the repeats. Then send one test request through your own website in the evening and check next morning whether it reached a named person with a timestamp and an ID. If it did not, fix that handoff before you pay for any chatbot.
 
-If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Give a chatbot one narrow job, approved answers, and a named handoff. Keep the checks that prove it is working in writing.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-chatbot-small-business) · No obligation · Approve any paid work first

@@ -1,0 +1,130 @@
+{
+  "source": "f91618b20e5e1374ca58c5d5b905fdc964a1630b",
+  "base": "http://127.0.0.1:4464",
+  "generatedAt": "2026-12-14T20:32:48.731Z",
+  "passed": 23,
+  "total": 23,
+  "results": [
+    {
+      "name": "header shows commercial navigation",
+      "ok": true,
+      "detail": "Services | Pricing | How it works | About"
+    },
+    {
+      "name": "header keeps the Free Business Audit call to action",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Resources dropdown opens on hover with its links",
+      "ok": true,
+      "detail": "/blog,/community"
+    },
+    {
+      "name": "Escape closes the dropdown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skip link becomes visible on focus",
+      "ok": true,
+      "detail": "{\"x\":8,\"y\":8,\"width\":165.203125,\"height\":46}"
+    },
+    {
+      "name": "mobile menu opens with links",
+      "ok": true,
+      "detail": "links=7"
+    },
+    {
+      "name": "Escape closes the mobile menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home has no horizontal overflow at 390",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pricing keeps the optional care plans",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pricing keeps the one-hour free audit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pricing links to the inquiry form",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact renders the Tally embed",
+      "ok": true,
+      "detail": "https://tally.so/embed/e5QDAO?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&originPage=%2Fpr"
+    },
+    {
+      "name": "Tally embed carries the selected service",
+      "ok": true,
+      "detail": "web-five"
+    },
+    {
+      "name": "Tally embed carries the source page",
+      "ok": true,
+      "detail": "/pricing"
+    },
+    {
+      "name": "every join link targets the free Whop listing",
+      "ok": true,
+      "detail": "5 links"
+    },
+    {
+      "name": "join links add no unapproved parameters",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "community FAQ opens as a native disclosure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sticky join appears mid-page on mobile",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"h\":81}"
+    },
+    {
+      "name": "sticky join stays hidden at the hero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion stops animations",
+      "ok": true,
+      "detail": "animated=0"
+    },
+    {
+      "name": "community appears in the production sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RSS lists the 18 articles",
+      "ok": true,
+      "detail": "18 items"
+    },
+    {
+      "name": "community is indexable in the production build",
+      "ok": true,
+      "detail": "robots=none"
+    }
+  ],
+  "skipped": [
+    {
+      "name": "analytics consent",
+      "reason": "Run scripts/consent-release-check.mjs separately with isolated, intercepted SDK fixtures."
+    }
+  ]
+}

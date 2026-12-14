@@ -1,5 +1,5 @@
 ---
-title: "AI CRM Automation for a Small Service Business: Fix the Record First"
+title: "AI CRM Automation: Fix the Record Before Follow-Up"
 description: "Find out which fields your team needs to trust a CRM record before letting software draft replies or send reminders."
 date: "November 13, 2026"
 category: "Practical AI"
@@ -64,11 +64,11 @@ Run the build in this order:
 
 3. Set the tool to propose a record, not publish one. A person sees the suggested fields next to the original message and confirms or corrects them.
 
-1. Require owner and next action before a record can be saved as active. If the message does not support them, the record lands in a needs-review state instead of pretending to be complete.
+4. Require owner and next action before a record can be saved as active. If the message does not support them, the record lands in a needs-review state instead of pretending to be complete.
 
-2. Attach the source message to the record, so anyone can check a field against what the customer wrote.
+5. Attach the source message to the record, so anyone can check a field against what the customer wrote.
 
-3. Run the handoff on real inquiries for a set trial period, with the office lead reviewing every proposal.
+6. Run the handoff on real inquiries for a set trial period, with the office lead reviewing every proposal.
 
 4. Keep a correction log: the record, what the tool proposed, what the person changed, and why.
 
@@ -177,8 +177,8 @@ Limit what the tool can read to the fields its task needs, know what data leaves
 
 **The next move:** Open ten active records in your CRM today and check whether each one shows, on its own, the last real contact, the next action, the owner, and the due date. Mark every record where you had to search email to answer. That count tells you whether a record fix comes before any tool.
 
-*If you'd rather have someone inspect it with you, Clockout offers a bounded free look at your business before proposing deeper work at [clockout.us](/).*
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
 
 Start with one clean customer record and one clear next step. Keep the handoff rules in writing before you automate more.
 
-Free look · No obligation · Approve any paid work first
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-crm-automation-small-business) · No obligation · Approve any paid work first

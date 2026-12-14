@@ -1,0 +1,36 @@
+---
+import { SERVICE_AREA_TOWNS } from '../data/serviceArea';
+const towns = SERVICE_AREA_TOWNS;
+---
+
+<div class="service_area">
+  <p class="tsl-mono">Serving owner-led businesses across the Stateline region</p>
+  <ul class="service_area_towns" role="list">
+    {towns.map((town) => <li>{town}</li>)}
+  </ul>
+</div>
+
+<style>
+  .service_area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .75rem 2rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .service_area p {
+    color: var(--muted);
+    margin: 0;
+  }
+  .service_area_towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink2);
+    font-size: .875rem;
+  }
+</style>

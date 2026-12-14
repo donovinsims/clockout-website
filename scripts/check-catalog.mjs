@@ -110,7 +110,16 @@ if (!pricingFile) {
       continue;
     }
     const end = pricingHtml.indexOf('</article>', start);
-    const block = decode(pricingHtml.slice(start, end < 0 ? undefined : end));
+    const offerHtml = pricingHtml.slice(start, end < 0 ? undefined : end);
+    const block = decode(offerHtml);
+    const contactLinks = [...offerHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+      .map((match) => new URL(match[1].replace(/&(?:amp|#38|#x26);/gi, '&'), 'https://clockout.us'))
+      .filter((url) => url.origin === 'https://clockout.us' && url.pathname === '/contact');
+    if (contactLinks.length !== 1 ||
+        contactLinks[0].searchParams.get('service') !== offer.id ||
+        contactLinks[0].searchParams.get('originPage') !== '/pricing') {
+      failures.push(`/pricing #${offer.id}: contact link must carry service=${offer.id} and originPage=/pricing`);
+    }
     const required = {
       name: offer.name,
       price: offer.price,
@@ -138,7 +147,7 @@ if (!pricingFile) {
   if (!pricing.includes('Seven offers') || /four ways/i.test(pricing)) {
     failures.push('/pricing: offer-count kicker does not match seven published offers');
   }
-  checks.push({ name: 'offer names, prices, payment, timeline, availability on /pricing', count: offers.length + carePlans.length });
+  checks.push({ name: 'offer terms and inquiry links on /pricing', count: offers.length + carePlans.length });
 }
 
 // 4. The free audit must still be described as about an hour, and the
@@ -157,7 +166,7 @@ if (!conciergeFile) {
 }
 if (!blueprintFile) {
   failures.push('dist/services/ai-assessment.html is missing');
-} else if (!/free audit/i.test(pages.get(blueprintFile))) {
+} else if (!/free(?: business)? audit/i.test(pages.get(blueprintFile))) {
   failures.push('/services/ai-assessment: does not distinguish itself from the free audit');
 }
 checks.push({ name: 'free-audit duration and AI offer prerequisites', count: 3 });

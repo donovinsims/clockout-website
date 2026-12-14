@@ -179,7 +179,7 @@ export function initPostHog() {
     } catch {
       // Continue to respect the choice on this page when browser storage is unavailable.
     }
-    if (dialog.open) dialog.close();
+    if (dialog?.open) dialog.close();
     applyConsent();
   }
 
@@ -199,8 +199,26 @@ export function initPostHog() {
       save(noConsent);
       return;
     }
+    if (!current.analytics || !client) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (routePath(canonical.pathname) === '/community') {
+      const join = event.target.closest<HTMLAnchorElement>('a[data-community-join]');
+      const placement = join?.dataset.communityJoin;
+      if (placement) {
+        client.capture(eventNames.communityJoin, { placement }, { transport: 'sendBeacon' });
+        return;
+      }
+      const summary = event.target.closest<HTMLElement>('summary[data-community-resource], summary[data-community-faq]');
+      if (summary?.parentElement instanceof HTMLDetailsElement && !summary.parentElement.open) {
+        const resource = summary.dataset.communityResource;
+        const faq = summary.dataset.communityFaq;
+        if (resource) client.capture(eventNames.communityResource, { area: resource });
+        if (faq) client.capture(eventNames.communityFaq, { area: faq });
+        return;
+      }
+    }
     const anchor = event.target.closest('a[href]');
-    if (!current.analytics || !client || !(anchor instanceof HTMLAnchorElement)) return;
+    if (!(anchor instanceof HTMLAnchorElement)) return;
     const clicked = contactClick(anchor, page);
     if (clicked) {
       const placement = anchor.closest('footer') ? 'footer' : anchor.closest('nav, header') ? 'navigation' : 'main';
@@ -240,7 +258,7 @@ export function initPostHog() {
     });
   }
   document.addEventListener('clockout:newsletter-requested', () => {
-    if (current.analytics) client?.capture(eventNames.newsletter, { area: routePath(page.pathname) === '/blog' ? 'blog' : 'footer' });
+    if (current.analytics) client?.capture(eventNames.newsletter, { area: routePath(page.pathname) === '/blog' ? 'blog' : 'footer' }, { transport: 'sendBeacon' });
   });
   document.addEventListener('clockout:newsletter-unavailable', () => reportError('newsletter_unavailable'));
   window.addEventListener('error', (event) => {

@@ -16,7 +16,7 @@ function nav() {
   const dd = $<HTMLElement>('[data-dd]', root);
   const drop = $<HTMLElement>('[data-dd-drop]', root);
   const panel = $<HTMLElement>('#tslNavPanel', root);
-  const buttons = $$<HTMLButtonElement>('.tsl-dd_item', root);
+  const buttons = $$<HTMLButtonElement>('button.tsl-dd_item[data-item]', root);
   const panels = $$<HTMLElement>('.tsl-dd_panel', root);
   const hl = $<HTMLElement>('.tsl-dd_hl', root);
   let open: string | null = null;
@@ -161,7 +161,7 @@ function nav() {
     toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
 
-  for (const row of $$<HTMLButtonElement>('.tsl-dd_mrow', root)) {
+  for (const row of $$<HTMLButtonElement>('button.tsl-dd_mrow', root)) {
     row.addEventListener('click', () => {
       const list = row.nextElementSibling as HTMLElement | null;
       const wasOpen = row.getAttribute('aria-expanded') === 'true';
@@ -432,7 +432,7 @@ function tableScroll() {
       );
     };
     box.addEventListener('scroll', sync, { passive: true });
-    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(box);
+    if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(box);
     else window.addEventListener('resize', sync, { passive: true });
     sync();
   }

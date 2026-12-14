@@ -9,7 +9,6 @@ import {
   FAQ_COPY as faq,
   FINAL_CTA_COPY as closing,
   FOUNDER_COPY as founder,
-  HEADER_COPY as sectionNav,
   HERO_COPY as hero,
   MEMBERSHIP_COPY as membership,
   SEO_COPY as seo,
@@ -58,14 +57,6 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
   </Fragment>
 
   <div class="community-page" data-community>
-    <nav class="community-section-nav" aria-label="Community page sections">
-      <div class="community-wrap">
-        <ul role="list">
-          {sectionNav.navLinks.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
-        </ul>
-      </div>
-    </nav>
-
     <section class="community-section community-hero" aria-labelledby="community-heading">
       <div class="community-wrap">
         <div class="community-hero-grid">
@@ -115,9 +106,11 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
           </figure>
         </div>
 
-        <ul class="community-differentiators" role="list">
-          {hero.differentiators.map(({ lead, detail }) => <li><strong>{lead}</strong> {detail}</li>)}
-        </ul>
+        <dl class="community-facts">
+          {hero.differentiators.map(({ lead, detail }) => (
+            <div><dt>{lead}</dt><dd>{detail}</dd></div>
+          ))}
+        </dl>
       </div>
     </section>
 
@@ -127,15 +120,22 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
         <p class="community-intro">{topics.intro}</p>
         <ul class="community-grid community-topic-grid" role="list">
           {topics.items.map((topic) => (
-            <li class="community-card">
-              <p class="community-eyebrow">{topic.index} · {topic.category}</p>
-              <h3>{topic.title}</h3>
-              <p>{topic.description}</p>
-              <a class="community-inline-link" href="#inside" data-topic={topic.index}
-                aria-label={`${topic.actionLabel}: ${topic.title}`}>{topic.actionLabel} <span aria-hidden="true">→</span></a>
+            <li>
+              <a class="community-card community-topic-card" href="#inside" data-topic={topic.index}
+                data-bottleneck={topic.problemId}
+                aria-label={`${topic.actionLabel}: ${topic.title}`}>
+                <p class="community-eyebrow">{topic.index} · {topic.category}</p>
+                <h3>{topic.title}</h3>
+                <p>{topic.description}</p>
+                <span class="community-inline-link">{topic.actionLabel} <span aria-hidden="true">→</span></span>
+              </a>
             </li>
           ))}
         </ul>
+        <div class="community-join-strip">
+          <p>{membership.ctaSubnote}</p>
+          <JoinLink label={membership.ctaLabel} />
+        </div>
       </div>
     </section>
 
@@ -148,7 +148,7 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
         <p class="community-meta">{membership.foundingNote}</p>
 
         <div class="community-grid community-artifacts">
-          <article class="community-card">
+          <article class="community-card artifact-checklist">
             <p class="community-eyebrow">{checklist.typeLabel} <small>{checklist.badge}</small></p>
             <h3>{checklist.title}</h3>
             <ul class="community-checklist" role="list">
@@ -156,13 +156,13 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
             </ul>
             <p class="community-meta">{checklist.memberNote}</p>
           </article>
-          <article class="community-card">
+          <article class="community-card artifact-prompt">
             <p class="community-eyebrow">{prompt.typeLabel} <small>{prompt.badge}</small></p>
             <h3>{prompt.title}</h3>
             <blockquote>{prompt.promptText}</blockquote>
             <p class="community-meta">{prompt.privacyHint}</p>
           </article>
-          <article class="community-card">
+          <article class="community-card artifact-decision">
             <p class="community-eyebrow">{decision.typeLabel} <small>{decision.badge}</small></p>
             <h3>{decision.title}</h3>
             <dl>{decision.criteria.map(({ label, detail }) => <div><dt>{label}</dt><dd>{detail}</dd></div>)}</dl>
@@ -207,10 +207,10 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
           </div>
         </article>
         <div class="community-fit">
-          <div><h3>{audience.fitHeading}</h3><ul>{audience.fitCriteria.map((text) => <li>{text}</li>)}</ul></div>
-          <div><h3>{audience.notFitHeading}</h3><ul>{audience.notFitCriteria.map((text) => <li>{text}</li>)}</ul></div>
+          <div><h3>{audience.fitHeading}</h3><ul class="fit-yes">{audience.fitCriteria.map((text) => <li>{text}</li>)}</ul></div>
+          <div><h3>{audience.notFitHeading}</h3><ul class="fit-no">{audience.notFitCriteria.map((text) => <li>{text}</li>)}</ul></div>
         </div>
-        <p class="community-meta">{audience.localTowns}</p>
+        <p class="community-meta community-towns">{audience.localTowns}</p>
         <div class="community-house-rule">
           <h3>{audience.standardsHeading}</h3>
           <p>{audience.standardsBody}</p>
@@ -222,11 +222,7 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
       <div class="community-wrap community-faq">
         <div><h2 id="community-faq-heading">{faq.heading}</h2><p class="community-intro">{faq.intro}</p></div>
         <div class="community-faq-items">
-          {faq.items.slice(0, 5).map((item) => <FaqItem item={item} />)}
-          <details class="community-faq-more" data-faq-more>
-            <summary><span>{faq.showMoreLabel}</span><span>{faq.showLessLabel}</span></summary>
-            {faq.items.slice(5).map((item) => <FaqItem item={item} />)}
-          </details>
+          {faq.items.map((item) => <FaqItem item={item} />)}
         </div>
       </div>
     </section>
@@ -237,7 +233,7 @@ const waveform = [5, 10, 14, 8, 11, 5, 15, 8, 12, 16, 9, 13, 6, 10, 14, 8, 5];
         <p class="community-intro">{closing.body}</p>
         <JoinLink label={closing.ctaLabel} />
         <p class="community-meta">{closing.frictionReducer}</p>
-        <div class="community-signoff"><p>{closing.motto}</p><p>{closing.signoff}</p></div>
+        <div class="community-signoff"><p class="community-motto">{closing.motto}</p><p>{closing.signoff}</p></div>
       </div>
     </section>
 

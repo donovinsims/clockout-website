@@ -8,6 +8,7 @@ import {
   INITIAL_ASSESSMENT_FLOW_STATE,
 } from '../../data/community/bottleneck-assessment';
 import { ASSESSMENT_COPY as copy } from '../../data/community/landing-copy';
+import JoinLink from './JoinLink.astro';
 
 const stages = [
   {
@@ -89,7 +90,7 @@ const stages = [
         <p class="community-result-note" data-result="privacyNote" hidden></p>
         <h4>{copy.communityHeading}</h4>
         <p data-result="communityNextStep"></p>
-        <a class="community-inline-link" href={ASSESSMENT_RESULT_CTA.href}>{ASSESSMENT_RESULT_CTA.label} <span aria-hidden="true">→</span></a>
+        <JoinLink label={ASSESSMENT_RESULT_CTA.label} class="community-result-join" />
       </div>
 
       <div class="community-assessment-actions" data-assessment-actions hidden>

@@ -1,10 +1,16 @@
 // Static rebuild of clockout.us. The old export at the repo root is kept as
 // reference; Astro's source lives in src/ and builds to dist/.
 import { defineConfig } from 'astro/config';
+import vercel from '@astrojs/vercel/static';
 
 export default defineConfig({
   site: 'https://clockout.us',
   output: 'static',
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true,
+    },
+  }),
   build: { format: 'directory' },
   trailingSlash: 'never',
   // Astro defaults to 4321, which is the cezar cockpit. Pin the site so a bare

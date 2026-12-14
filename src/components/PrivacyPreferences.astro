@@ -1,0 +1,68 @@
+---
+const { diagnosticsAvailable = false } = Astro.props;
+---
+
+<aside class="privacy-notice" data-privacy-notice data-replay-block hidden aria-label="Website analytics">
+  <p>Allow PostHog analytics? <a href="/privacy#website-analytics">Learn more</a></p>
+  <div class="privacy-actions">
+    <button type="button" data-privacy-decline>Decline</button>
+    <button type="button" data-privacy-open>Choose settings</button>
+  </div>
+</aside>
+
+<dialog class="privacy-dialog" data-privacy-dialog data-replay-block aria-labelledby="privacy-title">
+  <form data-privacy-form>
+    <h2 id="privacy-title">Privacy preferences</h2>
+    <p>Choose what Clockout can measure on this browser. You can change your choices here anytime.</p>
+    <label><input type="checkbox" name="analytics" /> <span>PostHog analytics and error reporting</span></label>
+    {diagnosticsAvailable && (
+      <label><input type="checkbox" name="diagnostics" /> <span>Masked session replay and heatmaps on selected public pages</span></label>
+    )}
+    <div class="privacy-actions">
+      <button type="button" data-privacy-cancel>Cancel</button>
+      <button type="submit" class="privacy-save">Save choices</button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .privacy-notice, .privacy-dialog {
+    color: var(--ink, #151515);
+    background: var(--paper, #fff);
+    border: 1px solid var(--hairline, #c8c8c8);
+    border-radius: .75rem;
+    box-shadow: 0 .5rem 2.5rem #12122526;
+  }
+  .privacy-notice {
+    position: fixed;
+    z-index: 30;
+    inset: auto auto max(1rem, env(safe-area-inset-bottom)) 1rem;
+    max-width: calc(100% - 2rem);
+    padding: .8rem 1rem;
+  }
+  .privacy-notice p { margin: 0 0 .25rem; }
+  .privacy-notice a { text-decoration: underline; }
+  .privacy-dialog { width: min(30rem, calc(100% - 2rem)); padding: 1.25rem; }
+  .privacy-dialog::backdrop { background: #12122580; }
+  .privacy-dialog form { display: grid; gap: .75rem; }
+  .privacy-dialog p, .privacy-dialog h2 { margin: 0; }
+  .privacy-dialog label { display: flex; align-items: start; gap: .6rem; }
+  .privacy-dialog input { flex: none; margin-top: .3em; accent-color: var(--blue, #2337ff); }
+  .privacy-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .25rem .75rem; }
+  .privacy-actions button {
+    border: 0;
+    min-height: 44px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .privacy-actions .privacy-save {
+    padding: .4rem .8rem;
+    color: white;
+    background: var(--blue, #2337ff);
+    border-radius: .35rem;
+    text-decoration: none;
+  }
+</style>

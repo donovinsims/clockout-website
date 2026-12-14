@@ -1,46 +1,41 @@
-# Measurement policy
+# Clockout website measurement
 
-Funnel measurement is **off by default**. `src/scripts/analytics.ts` returns
-before injecting anything unless the build has a non-empty `PUBLIC_GA4_ID`.
-The production environment does not set that variable.
+PostHog project **719733** uses the US ingestion endpoint. The site starts collection only after the visitor enables site analytics. The project token is public client configuration. Put it in the environment and keep management credentials server-side.
+
+| Setting | Purpose |
+| --- | --- |
+| PUBLIC_POSTHOG_PROJECT_TOKEN | Project token from project 719733. Unset to disable collection in the next build. |
+| PUBLIC_POSTHOG_HOST | https://us.i.posthog.com |
+| PUBLIC_POSTHOG_DIAGNOSTICS | Set to true to offer a separate opt-in for masked replay and heatmaps. |
+| PUBLIC_POSTHOG_CAMPAIGNS | Comma-separated approved campaign values. Other campaign names and raw query strings are excluded. |
+| PUBLIC_POSTHOG_LOCAL_TEST | Set to true for an explicit localhost test. Test traffic uses the local host property and is excluded from production dashboard queries. |
+
+The SDK is gated to clockout.us and explicit localhost testing. [Privacy preferences](/privacy#website-analytics) apply on the current browser. Analytics works without replay. Optional replay and heatmaps run on the home, services, and how-it-works pages when the URL has no query or fragment. The SDK masks input fields, blocks forms and iframes, and omits console and network records. Coordinate heatmaps and scrollmaps do not require broad element autocapture. Read conversion and engagement from site events and the funnel because the built-in bounce rate also uses autocapture.
 
 ## Events
 
-| Event | When it fires | What it is not |
-| --- | --- | --- |
-| `cta_click` | A real click on an `a.tsl-btn` link. Carries the link label, href and page. | Not a form start and not a lead. |
-| `form_submit` | A verified `Tally.FormSubmitted` postMessage from the Clockout free-look form (`e5QDAO`), accepted only from `https://tally.so`. Fires at most once per page view. | Not a qualified lead. A submission is an enquiry, not a sale or a booked call. |
+| Event | Trigger |
+| --- | --- |
+| $pageview, $pageleave | Consented page visits and exits. |
+| $web_vitals | Numeric LCP, INP, CLS, and FCP when the browser reports them. |
+| contact_cta_clicked | A contact call to action or navigation link. Properties identify the offer and placement. |
+| tally_link_clicked | A link to the standalone Tally form. |
+| phone_clicked, email_clicked | Clicks to call, text, or email. |
+| enquiry_submitted | Successful Tally message from the embedded form, once per page. Origin, source window, event name, and form ID must match. |
+| newsletter_confirmation_requested | The newsletter bridge accepted a non-honeypot request for a confirmation email. |
+| $exception | A scrubbed first-party script failure or newsletter-service failure, with an error code and the release SHA when available. |
 
-There is deliberately **no `generate_lead` event**. The site has no evidence
-that a submission is a qualified lead, and the audit explicitly rejected
-papering over the missing proof with an event name.
+Use [Clockout Website Performance](https://us.posthog.com/project/719733/dashboard/2501951) for consented traffic and funnel reporting. The pinned “Clockout enquiry submitted” action is the Web Analytics goal and matches just the verified Tally event. Enquiries, qualified opportunities, and won work are distinct. Use Tally for total submissions, including standalone submissions and visitors who declined analytics.
 
-## Why the old `form_start` was removed
+## Release and verification
 
-The Tally form is a cross-origin iframe. `focusin` and `pointerdown` listeners
-on the wrapping `[data-tally]` element never see interactions inside the
-iframe, so the old `form_start` event could not fire. The replacement listens
-for Tally's official `Tally.FormSubmitted` `postMessage` and checks both the
-origin and the form id before emitting anything.
+- Build with the project settings and verify on Astro port 4400. Test desktop and mobile consent, withdrawal, rejected and duplicate Tally messages, masked replay gating, and newsletter behavior when PostHog is unavailable. Use a fixture and a non-production hostname to avoid live enquiries and exclude test events from the dashboard.
+- In the authorized production build, verify one opted-in pageview in the [project activity](https://us.posthog.com/project/719733/activity/explore) and verify the Web Analytics goal. Test the SDK with a production build that has no project token and confirm that page navigation creates no PostHog requests.
+- For private source maps, make the official hog CLI available to the production build. Set POSTHOG_UPLOAD_SOURCEMAPS=true, HOG_PROJECT_ID=719733, HOG_HOST=https://us.posthog.com, and a server-side HOG_PERSONAL_API_KEY scoped to this project for source-map uploads. The normal Astro build emits hidden maps only in upload mode, processes them against the Vercel Git commit, and removes them from the deployment directory. Verify that a known error resolves to an original source location before relying on release diagnostics.
+- To roll back collection, unset PUBLIC_POSTHOG_PROJECT_TOKEN and redeploy. To disable recordings and heatmaps while retaining consented analytics, unset PUBLIC_POSTHOG_DIAGNOSTICS and redeploy.
 
-## Consent and privacy
+## Reporting cadence
 
-There is no consent UI on the site. Do not set `PUBLIC_GA4_ID` in production
-until a privacy/consent decision has been made for the analytics provider and
-the policy is reflected in `/privacy`. Enabling measurement without that
-decision is a policy change, not a code change.
-
-When measurement is enabled, verify with the browser network panel that no
-request reaches `googletagmanager.com` or `google-analytics.com` while the
-variable is unset, and use a synthetic `MessageEvent` to test `form_submit`
-rather than submitting a real enquiry.
-
-## Verification
-
-- Build without `PUBLIC_GA4_ID`: no GA script in the HTML and no analytics
-  request on load or interaction.
-- Build with a dummy id and dispatch
-  `{ event: 'Tally.FormSubmitted', payload: { formId: 'e5QDAO' } }` from
-  `https://tally.so`: one `form_submit` entry in `dataLayer`.
-- The same message from another origin or with another form id: no entry.
-- Dispatch the same valid message twice: only one entry.
+- Compare the current and previous closed weeks in the dashboard. Reconcile consented enquiries with the change in total completed submissions from Tally’s aggregate form metrics for e5QDAO. Keep both totals visible. The existing Tally source syncs aggregate metrics, and future raw submission imports are disabled. Previously imported raw rows are outside this reporting workflow.
+- Once Search Console is authorized in PostHog, sync its daily page-level aggregate report for clockout.us. Match canonical landing paths and aligned reporting days to compare search impressions and clicks with consented sessions and enquiries. Keep search queries aggregate. Tie qualified and won outcomes to eligible consented enquiries only after Attio has verified stages and a scoped join.
+- After 28 complete production days, review the biggest measured funnel drop-off, Web Vitals sample size, and a sample of masked mobile recordings. Prepare a skippable, multiple-choice services-page survey and a flag-controlled homepage CTA test. Start the test only if the traffic and confirmed-enquiry baseline support the required sample within eight weeks.

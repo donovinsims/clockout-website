@@ -263,6 +263,9 @@ function newsletter() {
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data?.ok === true) {
+          if (!field('website') && !field('company') && !field('title')) {
+            document.dispatchEvent(new Event('clockout:newsletter-requested'));
+          }
           report('Almost done — check your inbox and click the confirmation link.');
           form.reset();
         } else if (res.status === 400) {
@@ -270,9 +273,11 @@ function newsletter() {
         } else if (res.status === 429) {
           report('Too many attempts. Wait a minute, then try again.', true);
         } else {
+          document.dispatchEvent(new Event('clockout:newsletter-unavailable'));
           report(NEWSLETTER_DOWN, true);
         }
       } catch {
+        document.dispatchEvent(new Event('clockout:newsletter-unavailable'));
         report(NEWSLETTER_DOWN, true);
       } finally {
         clearTimeout(timer);

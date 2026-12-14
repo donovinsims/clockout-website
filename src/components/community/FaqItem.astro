@@ -3,6 +3,6 @@ import type { FaqItemCopy } from '../../data/community/landing-copy';
 const { item } = Astro.props as { item: FaqItemCopy };
 ---
 <details class="community-faq-item" id={item.id}>
-  <summary>{item.question} <span aria-hidden="true"></span></summary>
+  <summary data-community-faq={item.id}>{item.question} <span aria-hidden="true" class="community-disclosure-icon"></span></summary>
   <p>{item.answer}</p>
 </details>

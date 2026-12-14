@@ -16,7 +16,7 @@ function nav() {
   const dd = $<HTMLElement>('[data-dd]', root);
   const drop = $<HTMLElement>('[data-dd-drop]', root);
   const panel = $<HTMLElement>('#tslNavPanel', root);
-  const buttons = $$<HTMLButtonElement>('.tsl-dd_item', root);
+  const buttons = $$<HTMLButtonElement>('button.tsl-dd_item[data-item]', root);
   const panels = $$<HTMLElement>('.tsl-dd_panel', root);
   const hl = $<HTMLElement>('.tsl-dd_hl', root);
   let open: string | null = null;

@@ -1,7 +1,5 @@
 ---
 import { freeReview } from '../data/catalog';
-import JoinLink from './community/JoinLink.astro';
-import { HEADER_COPY } from '../data/community/landing-copy';
 import { COMMUNITY_PATH } from '../data/community/release';
 
 // Ported from the site's own tsl-nav markup. The dropdowns are presentational
@@ -9,7 +7,6 @@ import { COMMUNITY_PATH } from '../data/community/release';
 const chev = 'M1.5 3 4 5.5 6.5 3';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const isCommunity = path === COMMUNITY_PATH;
 /* Only exact pages are "current": /services#how is an in-page anchor, and a
    hash link should never claim the reader is already on that page. */
 const isCurrent = (href) => {
@@ -149,7 +146,7 @@ const commercialPages = [
   { href: '/about', title: 'About' },
 ];
 const resources = legacyGroups[2];
-const groups = isCommunity ? legacyGroups : [
+const groups = [
   { id: resources.id, label: resources.label, columns: [resources.columns[0]], feature: null },
 ];
 
@@ -168,7 +165,7 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
 
         <nav class="tsl-dd" aria-label="Primary" data-dd>
           <span class="tsl-dd_hl" aria-hidden="true"></span>
-          {!isCommunity && commercialPages.map(({ href, title }) => (
+          {commercialPages.map(({ href, title }) => (
             <a class="tsl-dd_item commercial_nav_link" href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{title}</a>
           ))}
           {groups.map((g) => (
@@ -186,13 +183,10 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
         </nav>
 
         <div class="tsl-nav_actions">
-          {isCommunity && <a class="tsl-nav_signin" href="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>Contact</a>}
-          {isCommunity ? <JoinLink label={HEADER_COPY.ctaLabel} compact /> : (
-            <a class="tsl-btn commercial_nav_cta" href="/contact">
-              {freeReview.cta}
-              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-            </a>
-          )}
+          <a class="tsl-btn commercial_nav_cta" href="/contact">
+            {freeReview.cta}
+            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+          </a>
           <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
             <span></span><span></span>
           </button>
@@ -239,13 +233,11 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
       <div class="tsl-nav_panel" id="tslNavPanel">
         <div>
           <div class="tsl-nav_panel-inner">
-            {isCommunity ? <JoinLink label={HEADER_COPY.ctaLabel} compact /> : (
-              <a class="tsl-btn" href="/contact">
-                {freeReview.cta}
-                <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-              </a>
-            )}
-            {!isCommunity && commercialPages.map(({ href, title }) => (
+            <a class="tsl-btn" href="/contact">
+              {freeReview.cta}
+              <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+            </a>
+            {commercialPages.map(({ href, title }) => (
               <a class="tsl-dd_mrow commercial_nav_link" href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{title}</a>
             ))}
             {groups.map((g) => (

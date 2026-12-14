@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "codex/community-page-improvements": false
+    }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [

@@ -1231,22 +1231,6 @@ a.card:active {
 
 /* ---------- notes list (blog index) ---------- */
 
-/* The lead story is the only place the old mono meta row survives. */
-.featured .post_meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.75rem;
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--faint);
-  font-variation-settings: 'wdth' 87.5;
-}
-.featured .post_meta .cat {
-  color: var(--blue);
-}
-
 .notes_title { font-family: var(--sans); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 1.5rem 0 0.75rem; }
 .notes { border-bottom: 1px solid var(--line); }
 .notes_group { display: contents; }
@@ -1277,48 +1261,6 @@ a.card:active {
     overflow: hidden;
   }
 }
-
-.featured {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  text-decoration: none;
-  margin-top: 1.5rem;
-}
-.featured > div {
-  background: var(--paper);
-  padding: 2rem;
-  display: grid;
-  gap: 1rem;
-  align-content: center;
-}
-.featured .art {
-  display: grid;
-  place-items: center;
-  min-height: 16rem;
-  background-color: var(--wash);
-  background-image: repeating-linear-gradient(30deg, transparent 0 23px, rgba(11, 11, 13, 0.085) 23px 24px),
-    repeating-linear-gradient(150deg, transparent 0 23px, rgba(11, 11, 13, 0.085) 23px 24px);
-}
-.featured h2 {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.22;
-}
-@media (max-width: 809px) {
-  .featured {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .featured .art {
-    order: -1;
-    min-height: 7rem;
-  }
-  .featured > div {
-    padding: 1.25rem;
-  }
-}
-
 /* ---------- newsletter band ---------- */
 
 .news {
@@ -1419,78 +1361,6 @@ a.card:active {
   }
 }
 
-/* ---------- footer ---------- */
-
-.footer {
-  border-top: 1px solid var(--line);
-}
-.footer_grid {
-  display: grid;
-  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-  border-bottom: 1px solid var(--line);
-}
-.footer_news {
-  border-right: 1px solid var(--line);
-  padding: 1.75rem 1.5rem;
-  display: grid;
-  gap: var(--space-4);
-  align-content: start;
-}
-.footer_news form {
-  display: grid;
-  gap: 0.75rem;
-}
-.footer_news .field {
-  display: grid;
-  gap: 0.875rem;
-}
-.footer_note {
-  max-width: none;
-  text-wrap: balance;
-}
-/* The narrow footer column always takes the fine print as two clean lines. */
-.footer_news .note span {
-  display: block;
-}
-.footer_news .note .note_sep {
-  display: none;
-}
-.footer_news input[type='email'] {
-  width: 100%;
-  min-width: 0;
-  height: 2.75rem;
-  padding: 0.75rem 0.875rem;
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.2;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid #8d8d95;
-  border-radius: 0;
-}
-.footer_news input[type='email']:focus {
-  outline: 2px solid var(--blue);
-  outline-offset: 1px;
-}
-.footer_news .field .tsl-btn {
-  width: calc(100% - 8px);
-  justify-content: center;
-  padding-inline: 0.5rem;
-}
-.footer_links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.footer_cell {
-  padding: 1.75rem 1.25rem;
-  border-left: 1px solid var(--line);
-  display: grid;
-  gap: var(--space-5);
-  align-content: start;
-}
-.footer_cell:first-child {
-  border-left: 0;
-}
 .footer_label {
   font-family: var(--mono);
   font-size: var(--text-xs);
@@ -1498,87 +1368,6 @@ a.card:active {
   text-transform: uppercase;
   color: var(--faint);
   font-variation-settings: 'wdth' 87.5;
-}
-.footer_status {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-bottom: 1px solid var(--line);
-}
-.footer_status > div {
-  padding: 1.5rem 1.25rem;
-}
-.footer_status > div + div {
-  border-left: 1px solid var(--line);
-}
-.footer_grid.is-single {
-  grid-template-columns: minmax(0, 1fr);
-}
-.footer_base {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 1px;
-  background: var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.footer_base > div {
-  background: #fff;
-  padding: 0.875rem 1rem;
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--faint);
-  font-variation-settings: 'wdth' 87.5;
-  display: flex;
-  align-items: center;
-}
-.footer_base .end {
-  justify-content: flex-end;
-}
-@media (max-width: 991px) {
-  .footer_grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .footer_news {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .footer_links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .footer_cell:nth-child(3) {
-    border-left: 0;
-  }
-  .footer_cell:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-  .footer_base {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-}
-@media (max-width: 480px) {
-  .footer_links {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .footer_cell {
-    border-left: 0;
-  }
-  .footer_cell + .footer_cell {
-    border-top: 1px solid var(--line);
-  }
-  .footer_status {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .footer_status > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .footer_base {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .footer_base .end {
-    justify-content: flex-start;
-  }
 }
 
 /* ---------- shared polish ---------- */

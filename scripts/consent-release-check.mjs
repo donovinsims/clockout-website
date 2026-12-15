@@ -109,8 +109,8 @@ const opener = (page) => page.locator('footer [data-privacy-open]:visible').firs
 const noticeSettings = (page) => notice(page).locator('[data-privacy-open]');
 const dialog = (page) => page.locator('[data-privacy-dialog]');
 async function save(page) { await dialog(page).getByRole('button', { name: 'Save choices' }).click(); }
-async function analyticsOnly(f) {
-  await nav(f.page, consent);
+async function analyticsOnly(f, path = '/') {
+  await nav(f.page, consent, path);
   await f.page.locator('[data-privacy-allow]').click();
   await until(() => f.events('$pageview').length === 1, 'real SDK sends one mocked pageview');
 }
@@ -235,7 +235,7 @@ try {
   await test('consented CTA, newsletter fixture, Whop click, and validated Tally event once', async () => {
     const f = await fixture(1440);
     try {
-      await analyticsOnly(f);
+      await analyticsOnly(f, '/blog/');
       const newsletter = f.page.locator('form[data-newsletter]').first();
       await newsletter.locator('input[type=email]').fill('release-check@example.test');
       await newsletter.locator('button[type=submit]').click();

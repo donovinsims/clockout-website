@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import PrivacyPreferences from '../components/PrivacyPreferences.astro';
 import '../styles/system.css';
 import '../styles/site.css';
+import '../styles/journey.css';
 
 interface Props {
   title?: string;
@@ -75,11 +76,11 @@ const release = import.meta.env.VERCEL_GIT_COMMIT_SHA;
   <body id="top" data-analytics-release={release}>
     <a class="skip" href="#main">Skip to content</a>
     <slot name="header"><Nav /></slot>
-    <main id="main">
+    {analyticsEnabled && <PrivacyPreferences diagnosticsAvailable={diagnosticsAvailable} />}
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <slot name="footer"><Footer privacyPreferences={analyticsEnabled} /></slot>
-    {analyticsEnabled && <PrivacyPreferences diagnosticsAvailable={diagnosticsAvailable} />}
     <script>
       import '../scripts/ui.ts';
       import { initPostHog } from '../scripts/posthog-site.ts';

@@ -32,6 +32,12 @@ Continuation check on December 14, 2026: the Vercel plugin confirmed the READY p
 | Minor site defects | COMPLETE AND VERIFIED | Removed only the duplicated homepage website pricing badge; the remaining price is sourced from the existing founding offer. Mobile Contact direct 390 px CLS was 0.000 (three production Chrome lab runs); offer deep links peaked around 0.039 mobile in the #32 run. Leave the smaller copy-related shift alone until it measurably impedes conversion. |
 | Field performance | DEFERRED WITH JUSTIFICATION | PostHog activity receives `$web_vitals`; Search Console had no field data. No valid per-route sample size or percentiles established. Use the weekly procedure without new spend. Keep lab readings separate. |
 
+## Buyer journey candidate
+
+- The site candidate preserves the active Tally form, the standalone fallback and the `service` and `originPage` contract. The Tally editor draft makes team size optional, adds website and unsure choices, changes the button to “Send request” and updates the acknowledgment. The published form remains on its existing version until the draft is approved for release.
+- The existing Tally notification route still goes to the form owner. A read-only receipt check found matching Clockout form notifications in the owner’s inbox and no matching notification in the watched Clockout inbox. Tally rejected adding a second recipient with its Custom Self Email Notifications plan gate. Retain the current owner route pending an approved form-specific mailbox forwarding configuration. The follow-up check requires one separately authorized marked request, including delivery to the watched inbox and a test exclusion in reporting. See [Tally notification behavior](https://tally.so/help/self-email-notifications).
+- [Buyer journey measurement](cro/measurement.md#buyer-journey-baseline-and-decision-checks) records the baseline window, qualification rules and usability gate.
+
 ## Maintenance candidate verification
 
 - On the Mac with checksum-verified Node 24.24.0: `npm ci`, `npm test` (**14/14**), `npm run check` (**54 files, zero errors/warnings/hints**), `VERCEL_ENV=production bash .ai/cezar/verify-site.sh`, `node scripts/check-catalog.mjs dist`, and the preview site gate passed. Both gates **23/23**; the final production-equivalent output retained 30 HTML pages, seven offers, two care plans, and 18 RSS entries.

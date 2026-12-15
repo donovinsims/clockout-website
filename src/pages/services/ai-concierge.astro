@@ -1,221 +1,51 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
-import Faq from '../../components/Faq.astro';
 import { offers } from '../../data/catalog';
 import { offerInquiryHref } from '../../data/inquiry';
 
-const concierge = offers.find((offer) => offer.id === 'concierge')!;
-
-const included = [
-  {
-    n: '01',
-    h: 'Two 45-minute working sessions',
-    p: 'Each month, two sessions where we work on the active priority together — not a status meeting, and not a slide deck.',
-  },
-  {
-    n: '02',
-    h: 'One active priority',
-    p: 'One thing moves at a time. When it is done or parked, we pick the next one. That is what keeps the work finishable.',
-  },
-  {
-    n: '03',
-    h: 'A shared workspace',
-    p: 'Notes, decisions, and progress live in one place you can open without me. You keep the record when the month ends.',
-  },
-  {
-    n: '04',
-    h: 'Async support, up to 60 minutes',
-    p: 'Between sessions, up to 60 minutes a month of questions by message — a check before you send, or a second look at a step.',
-  },
-];
-
-const notList = [
-  {
-    tag: 'Not this',
-    h: 'Not an AI receptionist',
-    p: 'This is not a phone-answering or message-taking service, and it does not come with one. If a receptionist is the right fix, we can scope it separately.',
-  },
-  {
-    tag: 'Not this',
-    h: 'Not a maintenance subscription',
-    p: 'It is not a retainer for keeping existing systems alive. It is working time on one priority, with you, in the business.',
-  },
-  {
-    tag: 'Not this',
-    h: 'Not a prerequisite',
-    p: 'You do not need to buy an assessment or a build first. The Concierge stands on its own, month to month.',
-  },
-];
-
-const months = [
-  { n: '01', h: 'Kickoff', p: 'We agree on the first priority and what “done” looks like for it.' },
-  { n: '02', h: 'Work the priority', p: 'Two working sessions a month, with the decisions and the next step written down in the shared workspace.' },
-  { n: '03', h: 'Questions between sessions', p: 'Up to 60 minutes of asynchronous support each month, so small blockers do not wait for the next call.' },
-  { n: '04', h: 'Review and choose', p: 'At the end of the month you decide whether to continue and what the next priority is.' },
-];
-
-const faqs = [
-  {
-    q: 'Do I need an assessment or a build first?',
-    a: 'No. The Concierge is a standalone service. You can start with it without buying a Blueprint or a Done-for-You System Build.',
-  },
-  {
-    q: 'Is this an AI receptionist?',
-    a: 'No. It is not a phone-answering, message-taking, or maintenance service. It is working time with me on one priority at a time, with you doing the work in your own accounts.',
-  },
-  {
-    q: 'What counts as one priority?',
-    a: 'One bounded outcome — for example, a cleaner inquiry handoff or a documented process for one recurring task. If it turns into several projects, we split it rather than pretend it is one.',
-  },
-  {
-    q: 'What happens in a working session?',
-    a: 'We work on the active priority: map the current step, decide the change, and leave with the next action written down. You keep the notes and the accounts.',
-  },
-  {
-    q: 'Can I pause or stop?',
-    a: 'Yes. It is month to month. You can stop at the end of any month, and you keep the shared workspace, the notes, and the work.',
-  },
-  {
-    q: 'Is the $1,000 monthly price fixed?',
-    a: 'Yes, for the scope listed: two 45-minute sessions, one active priority, the shared workspace, and up to 60 minutes of asynchronous support each month.',
-  },
-];
+const offer = offers.find(({ id }) => id === 'concierge')!;
+const inquiry = offerInquiryHref(offer.id, '/services/ai-concierge');
 ---
 
-<Base
-  title="AI Concierge — Clockout"
-  description="AI Concierge is a $1,000/month working partnership with two 45-minute sessions, one active priority, and up to 60 minutes of async support."
-  path="/services/ai-concierge"
->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero_in">
-        <div class="hero_copy" style="padding-bottom:3rem">
-          <p class="tsl-mono" style="color:var(--muted)">AI Concierge · Done with you</p>
-          <h1 class="h1">Put AI to work in your business. <span class="dim">Work through one priority together.</span></h1>
-          <p class="lead">
-            A monthly working partnership for owners who want to improve how the business runs, with
-            someone alongside them. Two sessions a month, one active priority, and a shared workspace you
-            keep. No assessment required to start.
-          </p>
-          <div class="btn_row">
-            <Btn href={offerInquiryHref(concierge.id, '/services/ai-concierge')} arrow>{concierge.cta.label}</Btn>
-            <Btn href="/pricing" variant="secondary">See every price</Btn>
-          </div>
-          <p class="note">$1,000 per month · Month to month · Standalone · No assessment prerequisite</p>
-        </div>
+<Base title="AI Concierge — Clockout" description="Work with Donovin on one business priority at a time. Two 45-minute sessions each month, a shared workspace, and up to 60 minutes of asynchronous guidance." path="/services/ai-concierge">
+  <div class="journey">
+    <section class="journey-hero">
+      <div class="wrap">
+        <h1>{offer.name}</h1>
+        <p class="lead">Work through one business priority together each month.</p>
+        <p><strong>{offer.price} {offer.priceNote.toLowerCase()}</strong> · Two 45-minute working sessions · Up to 60 minutes of support between sessions</p>
+        <p>For an owner who wants to stay involved in improving the way work gets done. Month to month. No assessment required.</p>
+        <div class="btn_row journey-actions"><Btn href={inquiry} arrow>{offer.cta.label}</Btn><a href="/pricing#concierge">See the price and full scope</a></div>
       </div>
+    </section>
 
-      <dl class="facts" style="margin-top:1rem">
-        <div><dt>Price</dt><dd>$1,000 / month</dd></div>
-        <div><dt>Sessions</dt><dd>Two 45-minute sessions</dd></div>
-        <div><dt>Support</dt><dd>Up to 60 minutes async</dd></div>
-        <div><dt>Focus</dt><dd>One active priority</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>01 · What you get</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Every month</p></div>
-        <div class="sec_body">
-          <h2 class="h2">Working time, <span class="dim">not another dashboard.</span></h2>
-          <p class="lead">
-            The Concierge is deliberately small: one priority, two sessions, and a way to ask questions
-            between them. That is what makes a month finishable.
-          </p>
-        </div>
-      </div>
-
-      <div class="cards c2">
-        {included.map((item) => (
-          <div class="card">
-            <p class="card_num">{item.n}</p>
-            <h3 class="h3">{item.h}</h3>
-            <p class="body">{item.p}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" style="background:var(--wash)">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>02 · What it is not</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Clear lines</p></div>
-        <div class="sec_body">
-          <h2 class="h2">A working partnership. <span class="dim">Not a subscription to software.</span></h2>
-        </div>
-      </div>
-
-      <div class="cards c3">
-        {notList.map((item) => (
-          <div class="card">
-            <p class="card_num">{item.tag}</p>
-            <h3 class="h3">{item.h}</h3>
-            <p class="body">{item.p}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>03 · How a month works</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The rhythm</p></div>
-        <div class="sec_body">
-          <h2 class="h2">One priority. <span class="dim">A record you keep.</span></h2>
-        </div>
-      </div>
-      <div class="steps">
-        {months.map((step) => (
-          <div class="step">
-            <span class="step_n">{step.n}</span>
-            <h3>{step.h}</h3>
-            <p>{step.p}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>04 · Questions</span></div>
-      <div class="split" style="padding-top:2rem">
+    <section class="journey-section journey-wash">
+      <div class="wrap journey-pair">
         <div>
-          <h2 class="h2">Before you <span class="dim">start a month.</span></h2>
-          <p class="body" style="margin-top:1.25rem">
-            Scope, price, and what happens at the end of a month.
-          </p>
-          <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask about the Concierge →</a>
-          </p>
+          <h2>What a month looks like.</h2>
+          <p>We decide what done looks like for one priority, work on it in two sessions, and keep decisions and next steps in a shared workspace you own access to.</p>
         </div>
-        <Faq items={faqs} top />
+        <div class="journey-sample">
+          <p class="tsl-mono">Illustrative month · missed estimates</p>
+          <ol class="journey-list">
+            <li>In session one, pick an owner and agree on the follow-up sequence.</li>
+            <li>Between sessions, use message time to review a draft or check a blocker.</li>
+            <li>In session two, review a week of real quotes and decide what to adjust.</li>
+          </ol>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="cta">
-        <h2 class="h2">Start with one priority. <span class="dim">Keep the work either way.</span></h2>
-        <p class="lead">
-          Tell me what keeps pulling you back into the business. If the Concierge is the wrong tool for it,
-          I will say so and point you at what fits.
-        </p>
-        <div class="btn_row" style="justify-content:center">
-          <Btn href={offerInquiryHref(concierge.id, '/services/ai-concierge')} arrow>Start with the Concierge</Btn>
-          <Btn href="/services" variant="secondary">See all services</Btn>
-        </div>
+    <section class="journey-section">
+      <div class="wrap">
+        <h2>Is this the right kind of help?</h2>
+        <p>Concierge is working time with Donovin. Your team owns the decisions, the workspace and the work. Choose a <a href="/pricing#system-build">System Build</a> for done-for-you implementation, or <a href="/pricing#care">Optional Care</a> for support after eligible projects.</p>
+        <details class="journey-details"><summary>What counts as one priority?</summary><p>One outcome we can agree to work on together, such as getting a reliable follow-up process in place. We move on when it’s done or deliberately parked.</p></details>
+        <details class="journey-details"><summary>What if I need phone answering?</summary><p>A receptionist implementation has its own scope. Tell me how calls are handled so we can see what makes sense.</p></details>
+        <details class="journey-details"><summary>How do I pause or stop?</summary><p>The service is month to month. You keep access to the work and decisions you made together.</p></details>
+        <div class="btn_row journey-actions"><Btn href={inquiry} arrow>{offer.cta.label}</Btn></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>

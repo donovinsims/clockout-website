@@ -23,7 +23,7 @@ const classes = ['tsl-btn', variant === 'secondary' ? 'is-secondary' : '', full 
   {
     arrow && (
       <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true">
-        <path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-width="1.2" />
+        <path d={external ? "M1 10 10 1M3.5 1H10v6.5" : "M1 5.5h8M6 2.5l3 3-3 3"} stroke="currentColor" stroke-width="1.2" />
       </svg>
     )
   }

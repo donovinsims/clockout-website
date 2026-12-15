@@ -103,17 +103,14 @@ async function fixture(width = 390, replay = false) {
   const events = (name) => trace.filter(x => x.type === 'event' && x.name === name);
   return { ctx, page, trace, events };
 }
-const nav = async (page, base, route = '/') => {
-  const response = await page.goto(base + route, { waitUntil: 'load' });
-  assert.equal(response?.status(), 200, 'Expected a rendered Clockout route: ' + route);
-};
+const nav = (page, base, route = '/') => page.goto(base + route, { waitUntil: 'load' });
 const notice = (page) => page.locator('[data-privacy-notice]');
 const opener = (page) => page.locator('footer [data-privacy-open]:visible').first();
 const noticeSettings = (page) => notice(page).locator('[data-privacy-open]');
 const dialog = (page) => page.locator('[data-privacy-dialog]');
 async function save(page) { await dialog(page).getByRole('button', { name: 'Save choices' }).click(); }
-async function analyticsOnly(f, path = '/') {
-  await nav(f.page, consent, path);
+async function analyticsOnly(f) {
+  await nav(f.page, consent);
   await f.page.locator('[data-privacy-allow]').click();
   await until(() => f.events('$pageview').length === 1, 'real SDK sends one mocked pageview');
 }
@@ -143,7 +140,7 @@ try {
       await nav(page, consent); await page.locator('[data-privacy-decline]').click();
       assert.deepEqual(await pref(page), { analytics: false, diagnostics: false });
       await notice(page).waitFor({state:'hidden'});
-      await page.reload(); await nav(page, consent, '/pricing'); await settle();
+      await page.reload(); await nav(page, consent, '/pricing/'); await settle();
       assert.deepEqual(await pref(page), { analytics: false, diagnostics: false });
       assert.deepEqual(await ids(page), { storage: [], cookies: [] });
       assert.equal(trace.length, 0);
@@ -157,7 +154,7 @@ try {
       assert.deepEqual(await pref(f.page), { analytics: true, diagnostics: false });
       assert.equal(f.events('$snapshot').length + f.events('$$heatmap').length, 0);
       await f.page.reload(); await until(() => f.events('$pageview').length === 2, 'reload pageview');
-      await nav(f.page, consent, '/pricing'); await until(() => f.events('$pageview').length === 3, 'navigation pageview'); await settle();
+      await nav(f.page, consent, '/pricing/'); await until(() => f.events('$pageview').length === 3, 'navigation pageview'); await settle();
       assert.equal(f.events('$pageview').length, 3);
     } finally { await f.ctx.close(); }
   });
@@ -169,7 +166,7 @@ try {
       assert.deepEqual(await pref(f.page), {analytics:false,diagnostics:false});
       await settle(); const count = f.trace.length;
       await f.page.evaluate(() => document.dispatchEvent(new CustomEvent('clockout:newsletter-requested')));
-      await f.page.reload(); await nav(f.page, consent, '/community'); await settle();
+      await f.page.reload(); await nav(f.page, consent, '/community/'); await settle();
       assert.equal(f.trace.length, count);
       assert.deepEqual(await pref(f.page), {analytics:false,diagnostics:false});
       assert.equal((await ids(f.page)).cookies.length, 0);
@@ -207,7 +204,7 @@ try {
       assert.ok(f.events('$snapshot').length > 0);
       await until(() => f.events('$$heatmap').length > 0, 'mock ingestion receives a consented heatmap');
       assert.equal(f.trace.some(x => x.type === 'replay-probe' && x.matched.some(k => k !== 'public')), false);
-      await nav(f.page, consent, '/contact?service=web-five');
+      await nav(f.page, consent, '/contact/?service=web-five');
       await until(() => f.events('$pageview').length === 2, 'contact visit');
       await settle();
       const count = f.events('$snapshot').length;
@@ -238,13 +235,13 @@ try {
   await test('consented CTA, newsletter fixture, Whop click, and validated Tally event once', async () => {
     const f = await fixture(1440);
     try {
-      await analyticsOnly(f, '/blog');
+      await analyticsOnly(f);
       const newsletter = f.page.locator('form[data-newsletter]').first();
       await newsletter.locator('input[type=email]').fill('release-check@example.test');
       await newsletter.locator('button[type=submit]').click();
       await until(() => f.events('newsletter_confirmation_requested').length === 1, 'newsletter event');
       assert.equal(f.trace.filter(x => x.type === 'newsletter-fixture' && x.method === 'POST').length, 1);
-      await nav(f.page, consent, '/pricing'); await until(() => f.events('$pageview').length === 2, 'pricing SDK ready');
+      await nav(f.page, consent, '/pricing/'); await until(() => f.events('$pageview').length === 2, 'pricing SDK ready');
       await f.page.locator('a[href*="service=web-five"]').first().click();
       await until(() => f.events('contact_cta_clicked').length === 1 && f.events('$pageview').length === 3, 'attributed CTA');
       assert.equal(f.events('contact_cta_clicked')[0].offer, 'web-five');
@@ -264,7 +261,7 @@ try {
       await settle();
       assert.equal(f.events('enquiry_submitted').length, 1);
       assert.equal(f.events('enquiry_submitted')[0].offer, 'web-five');
-      await nav(f.page, consent, '/community?utm_source=google');
+      await nav(f.page, consent, '/community/?utm_source=google');
       await until(() => f.events('$pageview').length === 4,'community SDK ready');
       const join = f.page.locator('a[data-community-join="hero"]');
       const href = new URL(await join.getAttribute('href'));

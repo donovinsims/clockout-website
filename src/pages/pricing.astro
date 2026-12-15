@@ -1,144 +1,254 @@
 ---
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
-import { offers, carePlans, freeReview } from '../data/catalog';
+import Faq from '../components/Faq.astro';
+import { aiOffers, websiteOffers, carePlans, freeReview } from '../data/catalog';
 import { offerInquiryHref } from '../data/inquiry';
 
-const lanes = [
+const groups = [
   {
-    id: 'website-services', title: 'Websites',
-    intro: 'Keep the site you have if a few fixes can make it easier to call or request a quote. Compare new sites if you need more than that.',
-    ids: ['opt-sprint', 'web-founding', 'web-five', 'web-standard'],
+    id: 'business-improvement',
+    label: 'AI and business improvement',
+    intro: 'Fix how work moves through the business first. Websites are below.',
+    offers: aiOffers,
+    gridClass: 'plans',
   },
   {
-    id: 'business-improvement', title: 'Workflow & AI Fixes',
-    intro: 'Choose the Blueprint if you need to decide what to fix. If you already know which part of the job needs work, ask about a build.',
-    ids: ['blueprint', 'system-build'],
-  },
-  {
-    id: 'ongoing-partner', title: 'Ongoing Partner',
-    intro: 'Use Concierge to work on one priority with me. Choose care if you need support for an existing Clockout project.',
-    ids: ['concierge'],
+    id: 'website-services',
+    label: 'Website services',
+    intro: 'Fix the site you have, or build the one customers actually use. No assessment or care plan required.',
+    offers: websiteOffers,
+    gridClass: 'plans is-four',
   },
 ];
 
-const descriptions: Record<string, { fit: string; scope: string; terms: string }> = {
-  'opt-sprint': {
-    fit: 'Fix up to three agreed problems on an existing site or eligible Google Business Profile.',
-    scope: 'I prioritize the problems, get your approval, make the fixes, and verify them. You get before-and-after evidence and a short next-fix list.',
-    terms: 'Provide access and help verify. Includes 30 days of correction for defects I introduce. No rebuild, migration, complex integrations, SEO campaign, or guaranteed traffic, rankings, or leads. One sprint configuration per purchase.',
+const faqs = [
+  {
+    q: 'What is the difference between the Free Business Audit and the $995 Blueprint?',
+    a: 'The Free Business Audit takes about an hour and gives you written bottleneck findings and a recommendation. The Blueprint is the paid, detailed assessment: a prioritized roadmap, tool, cost, and risk analysis, a written deliverable, and a 30-minute walkthrough. Implementation is sold separately.',
   },
-  'web-founding': {
-    fit: 'A first website for an eligible owner-led business.',
-    scope: 'Up to five responsive pages, copy from verified information, a contact path, basic SEO, domain setup, and one consolidated revision. Includes an authorized inquiry test, search checklist, owner handoff, and reply templates.',
-    terms: 'Provide business details, any logo or photos, account access, feedback, and sign-off. Includes 30 days of in-scope defect correction. No ecommerce, booking, CRM integration, SEO campaign, ranking guarantee, or ongoing maintenance. The agreement sets correction, termination, and refund rights.',
+  {
+    q: 'Is the AI Concierge an AI receptionist?',
+    a: 'No. It is a done-with-you working partnership: two 45-minute sessions a month, one active priority, a shared workspace, and up to 60 minutes of asynchronous support. It is not a phone-answering service or a maintenance subscription, and it does not require an assessment first.',
   },
-  'web-five': {
-    fit: 'Five pages covering your services, proof, and how to reach you.',
-    scope: 'Includes a page plan, verified copy, one inquiry path, basic SEO, sitemap, domain setup, browser and mobile checks, and one consolidated revision.',
-    terms: 'Provide business details, any logo or photos, access, feedback, and sign-off. Review the site and contact path before final payment. Includes 30 days of in-scope defect correction. No ecommerce, booking, CRM integration, full SEO campaigns, or ranking guarantees.',
+  {
+    q: 'Why is the $695 sprint almost the same price as the $750 website?',
+    a: 'They solve different problems. The founding website is an introductory package for a business that needs a simple site. The sprint fixes specific problems in a site you already have, without replacing it. If a sprint can solve your problem, I’ll say so.',
   },
-  'web-standard': {
-    fit: 'A fuller site for more services or more than one kind of customer.',
-    scope: 'Adds dedicated service pages, up to two supported location pages, better linking and FAQs, authorized analytics and Search Console setup, two revisions, a post-launch check, and a short roadmap.',
-    terms: 'Provide business details, access, feedback, and sign-off. Includes 30 days of in-scope defect correction. No near-identical location pages, ecommerce, custom booking, complex integrations, full SEO campaigns, or ranking guarantees. The agreement sets correction, termination, and refund rights.',
+  {
+    q: 'Why should I trust a newer business?',
+    a: 'You can see the actual work, the process, and the scope before you pay. For a website, you review the agreed pages and the contact path before the final payment. I won’t show a demonstration as if it were a paid client result.',
   },
-  'blueprint': {
-    fit: 'A written plan before you spend money on tools or a build.',
-    scope: 'I review how work moves and give you a prioritized roadmap with tool, cost, and risk analysis. You keep the plan.',
-    terms: 'Provide one working session, access to the people doing the work, and any existing notes. No setup, ongoing support, or guaranteed outcomes.',
+  {
+    q: 'Do you own my website?',
+    a: 'Your domain, content, and data stay yours, and the work is built in accounts you control where practical. The signed agreement sets out ownership of custom work, licensed assets, and the reusable systems I build with.',
   },
-  'system-build': {
-    fit: 'One clearly scoped workflow, built, tested, and handed over.',
-    scope: 'Up to two supported integrations, with human approvals, exception handling, a manual fallback, documentation, training, and 30 days of in-scope defect correction.',
-    terms: 'Provide access, staff input, and approval of actions and tests before activation. No unbounded agents, sensitive-data automation without compliance review, guaranteed outcomes, or ongoing support outside a care plan.',
+  {
+    q: 'Do I need a monthly subscription?',
+    a: 'No. Care plans start at $99 a month, but no one-time project requires one. Hosting, domain, and any third-party tools are separate unless we agree otherwise in writing.',
   },
-  'concierge': {
-    fit: 'Work with me month to month on one active priority.',
-    scope: 'Two 45-minute sessions, up to 60 minutes of asynchronous support each month, and a shared workspace you keep access to.',
-    terms: 'Bring the people involved and decide what to try next. No done-for-you implementation, unlimited sessions, same-day response, or guaranteed outcomes.',
-  },
-};
+];
 ---
 
-<Base title="Clockout Pricing — Published Prices" description="Compare published prices for websites, workflow and AI fixes, and ongoing help. See payment terms and ask about a specific Clockout offer." path="/pricing">
-  <div class="journey">
-    <section class="journey-compact pricing-hero">
-      <div class="wrap">
-        <h1>Clockout pricing.</h1>
-        <p class="lead">Compare what it costs to fix a website, improve a workflow, or get ongoing help. If you’re not sure which fits, start with a free look.</p>
-        <ul class="journey-anchors">
-          {lanes.map((lane) => <li><a href={`#${lane.id}`}>{lane.title}</a></li>)}
+<Base
+  title="Clockout Pricing — Published Prices"
+  description="Published prices for the free audit, the $995 Blueprint, builds from $2,995, the $1,000/month AI Concierge, website fixes from $695, and new websites from $750."
+  path="/pricing"
+>
+  <section class="hero pricing_hero">
+    <div class="wrap">
+      <div class="hero_copy">
+        <p class="tsl-mono" style="color:var(--muted)">Pricing</p>
+        <h1 class="h1">See what each option costs.</h1>
+        <p class="lead">
+          Every price is published. Start free, then pay only for the fix you approve — each card links to
+          its full scope before you commit to anything.
+        </p>
+        <div class="btn_row">
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+        </div>
+        <p class="note">
+          Compare: <a href="#business-improvement">AI and business improvement</a> ·
+          <a href="#website-services">Website services</a> · <a href="#care">Care plans</a>
+        </p>
+        <p class="note">Founding pricing is limited to the first three eligible paid website projects.</p>
+      </div>
+
+      <article class="plan is-featured pricing_free" id="review">
+        <div class="plan_head">
+          <span class="tsl-mono plan_name">{freeReview.name}</span>
+          <span class="tsl-mono plan_badge">Start here</span>
+        </div>
+        <div>
+          <div class="plan_price">$0</div>
+          <div class="plan_unit">About an hour · No obligation</div>
+        </div>
+        <p class="body">{freeReview.promise}</p>
+        <ul>
+          <li>One real job, walked through together</li>
+          <li>Written bottleneck list you keep</li>
+          <li>One prioritized recommendation</li>
+          <li>Personal reply, usually the same business day</li>
         </ul>
-      </div>
-    </section>
-
-    <div id="offers">
-      {lanes.map((lane, i) => (
-        <section class:list={['journey-compact', i % 2 === 0 && 'journey-wash']} id={lane.id} aria-labelledby={`${lane.id}-heading`}>
-          <div class="wrap">
-            <h2 id={`${lane.id}-heading`}>{lane.title}</h2>
-            <p id={lane.id === 'business-improvement' ? 'assessment-concierge' : undefined}>{lane.intro}</p>
-            <div class="journey-choice-grid pricing-grid">
-              {lane.ids.map((id) => {
-                const offer = offers.find((item) => item.id === id)!;
-                const copy = descriptions[id];
-                return (
-                  <article class="journey-choice pricing-row" id={id}>
-                    <h3>{offer.name}</h3>
-                    <p class="pricing-amount">{offer.price} <span>{offer.priceNote}</span></p>
-                    <p>{copy.fit}</p>
-                    <p class="journey-note">{offer.availability}</p>
-                    <p class="journey-note"><strong>Payment:</strong> {offer.payment}</p>
-                    <a class="journey-link" data-inquiry-cta href={offerInquiryHref(id, '/pricing')}>{offer.cta.label}</a>
-                    <details class="journey-details">
-                      <summary>Scope and terms <span class="sr-only">for {offer.name}</span></summary>
-                      <p>{copy.scope}</p>
-                      <p><strong>Timing:</strong> {offer.timeline}.</p>
-                      <p>{copy.terms}</p>
-                      {offer.addons && <p>{offer.addons}</p>}
-                    </details>
-                  </article>
-                );
-              })}
-              {lane.id === 'ongoing-partner' && (
-                <div class="journey-choice" id="care">
-                  <h3>Optional care after a project</h3>
-                  <p>Month to month. You keep the work whether or not you add care.</p>
-                  {carePlans.map((plan) => (
-                    <article class="care-plan" id={plan.id}>
-                      <h4>{plan.name} · {plan.price} {plan.unit}</h4>
-                      <details class="journey-details">
-                        <summary>What {plan.name} covers</summary>
-                        <ul class="journey-list">{plan.includes.map((item) => <li>{item}</li>)}</ul>
-                      </details>
-                    </article>
-                  ))}
-                  <a class="journey-link" data-inquiry-cta href="/contact">Ask about care</a>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      ))}
+        <div class="pricing_actions">
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+          <a class="pricing_scope" href="/pricing-scope#free-audit">See full scope →</a>
+        </div>
+      </article>
     </div>
+  </section>
 
-    <section class="journey-section" id="review">
-      <div class="wrap">
-        <h2>Not sure which one you need?</h2>
-        <p>A {freeReview.name} takes {freeReview.duration.toLowerCase()}. Bring one recent example and keep the written recommendation for what to fix first.</p>
-        <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
+  {groups.map((group) => (
+    <section class="sec" id={group.id}>
+      <div class="wrap sec_in">
+        <div class="sec_head">
+          <div class="sec_body">
+            <h2 class="h2">{group.label}</h2>
+            <p class="lead">{group.intro}</p>
+          </div>
+        </div>
+        <div class={group.gridClass}>
+          {group.offers.map((offer) => (
+            <article class="plan" id={offer.id}>
+              <div class="plan_head">
+                <span class="tsl-mono plan_name is-blue">{offer.name}</span>
+                <span class="tsl-mono plan_badge">{offer.badge}</span>
+              </div>
+              <div>
+                <div class="plan_price">{offer.price}</div>
+                <div class="plan_unit">{offer.priceNote}</div>
+              </div>
+              <p class="body">{offer.headline}</p>
+              <ul>
+                {offer.summary.map((item) => <li>{item}</li>)}
+              </ul>
+              <div class="pricing_actions">
+                <Btn href={offerInquiryHref(offer.id, '/pricing')} variant="secondary" arrow>{offer.cta.label}</Btn>
+                <a class="pricing_scope" href={`/pricing-scope#${offer.id}`}>See full scope →</a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
-  </div>
+  ))}
+
+  <section class="sec" id="care">
+    <div class="wrap sec_in">
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">Care plans. <span class="dim">Optional, month to month.</span></h2>
+          <p class="lead">
+            Available after a completed project, and never required to keep the work you paid for.
+          </p>
+        </div>
+      </div>
+      <div class="plans is-two">
+        {carePlans.map((plan) => (
+          <article class="plan" id={plan.id}>
+            <div class="plan_head">
+              <span class="tsl-mono plan_name is-blue">{plan.name}</span>
+              <span class="tsl-mono plan_badge">Optional</span>
+            </div>
+            <div>
+              <div class="plan_price">{plan.price}</div>
+              <div class="plan_unit">{plan.unit}</div>
+            </div>
+            <p class="body">{plan.text}</p>
+            <ul>
+              {plan.includes.slice(0, 4).map((item) => <li>{item}</li>)}
+            </ul>
+            <div class="pricing_actions">
+              <Btn href="/contact" variant="secondary" arrow>Ask whether a care plan fits</Btn>
+              <a class="pricing_scope" href={`/pricing-scope#${plan.id}`}>See full scope →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="split faq_split">
+        <div>
+          <h2 class="h2">The questions <span class="dim">behind the prices.</span></h2>
+          <p class="body" style="margin-top:1.25rem">
+            Straight answers, including the ones that are easier to avoid. Full inclusions, exclusions,
+            and payment terms for every offer are on the <a href="/pricing-scope" style="color:var(--blue)">full scope &amp; terms</a> page.
+          </p>
+        </div>
+        <Faq items={faqs} top />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="h2">Know what to fix first. <span class="dim">Then choose the price.</span></h2>
+        <p class="lead">
+          Tell me where work gets stuck. We’ll review one workflow together, and you’ll get a written list
+          of what I’d fix first. Keep it. Hire me only if one of these offers makes sense.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+          <Btn href="/how-it-works" variant="secondary">See the process</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .pricing-hero .journey-anchors { margin-top: var(--space-3); }
-  .pricing-amount { font-family: Fraunces, Georgia, serif; font-size: clamp(1.625rem, 3vw, 2.5rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
-  .pricing-amount span { font: 1rem "Inter Tight", system-ui, sans-serif; color: var(--ink2); }
-  .pricing-row, .care-plan { scroll-margin-block-start: var(--space-4); }
-  .pricing-grid { align-items: start; }
-  .care-plan h4 { margin: var(--space-4) 0 0; }
-  .care-plan details { margin-top: var(--space-2); }
+  /* Pricing is comparison-first: compact hero, free audit card up top,
+     then short offer cards. Detail lives on /pricing-scope. */
+  .pricing_hero .hero_copy {
+    padding-bottom: 2.5rem;
+  }
+  .pricing_hero .note a {
+    color: var(--blue);
+  }
+  .pricing_free {
+    border: 1px solid var(--line);
+    margin-bottom: var(--space-6);
+  }
+  .plans.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pricing_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: auto;
+  }
+  .pricing_scope {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+    padding-block: 0.75rem;
+  }
+  .plan.is-featured .pricing_scope {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .faq_split > div:first-child {
+    position: sticky;
+    top: 6rem;
+  }
+  @media (max-width: 991px) {
+    .faq_split > div:first-child {
+      position: static;
+    }
+  }
+  @media (max-width: 900px) {
+    .plans.is-two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

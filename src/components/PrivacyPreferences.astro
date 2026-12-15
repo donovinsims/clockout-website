@@ -1,8 +1,5 @@
 ---
-import { consentStorageKey } from '../scripts/analytics';
-
 const { diagnosticsAvailable = false } = Astro.props;
-const localTest = import.meta.env.PUBLIC_POSTHOG_LOCAL_TEST === 'true';
 ---
 
 <aside class="privacy-notice" data-privacy-notice data-replay-block hidden aria-label="Website analytics">
@@ -17,20 +14,6 @@ const localTest = import.meta.env.PUBLIC_POSTHOG_LOCAL_TEST === 'true';
     <button type="button" class="privacy-settings" data-privacy-open>Settings</button>
   </div>
 </aside>
-<script is:inline define:vars={{ localTest, consentStorageKey }}>
-  const consentNotice = document.currentScript.previousElementSibling;
-  const eligible = location.hostname === 'clockout.us' ||
-    (localTest && ['localhost', '127.0.0.1'].includes(location.hostname));
-  if (eligible) {
-    let storedChoice = false;
-    try {
-      storedChoice = typeof JSON.parse(localStorage.getItem(consentStorageKey))?.analytics === 'boolean';
-    } catch {
-      // Storage may be unavailable. Show the notice without enabling analytics.
-    }
-    consentNotice.hidden = storedChoice;
-  }
-</script>
 
 <dialog class="privacy-dialog" data-privacy-dialog data-replay-block aria-labelledby="privacy-title">
   <form data-privacy-form>
@@ -58,20 +41,11 @@ const localTest = import.meta.env.PUBLIC_POSTHOG_LOCAL_TEST === 'true';
     font-family: "Inter Tight", Inter, system-ui, sans-serif;
   }
   .privacy-notice {
-    padding: .75rem clamp(1rem, 3vw, 2rem);
-    border-width: 0 0 1px;
-    background: var(--wash, #f5f5f3);
-  }
-  .privacy-notice .privacy-copy { margin-bottom: .25rem; }
-  @media (min-width: 62rem) {
-    .privacy-notice:not([hidden]) {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: .75rem;
-    }
-    .privacy-notice .privacy-eyebrow,
-    .privacy-notice .privacy-copy { margin: 0; }
+    position: fixed;
+    z-index: 30;
+    inset: auto auto max(1rem, env(safe-area-inset-bottom)) 1rem;
+    width: min(24rem, calc(100% - 2rem));
+    padding: 1rem;
   }
   .privacy-eyebrow {
     margin: 0 0 .5rem;

@@ -6,9 +6,7 @@ category: "Practical AI"
 readTime: 13
 ---
 
-A vendor gives you a monthly price. What’s harder to know is how many hours the tool would actually give back.
-
-Count what you do now, including the time it takes to check the work. Then compare the value of the time you could recover with the full cost of the tool. Use the worked example below with your own numbers.
+A vendor quote lands in your inbox with a monthly price and a confident promise, and you have no honest way to tell whether the work it replaces is worth more than the bill. AI automation ROI for small business is simply the comparison between the value of the time a tool gives back, after all its costs, and what you pay to get that time back. If the time value does not clear the full cost with room to spare, the quote is not a business case, whatever the demo showed. This guide gives owners of local service businesses a decision matrix and a worked model to copy with their own numbers before signing anything.
 
 ## What AI automation ROI for small business actually measures
 
@@ -38,7 +36,7 @@ Use this matrix before you look at prices. It sorts a candidate task by the cond
 | Repeat request, but ownership or the definition of done is unclear | Medium volume | Two people fix the same record, or nobody does | Fix the handoff first |
 | Judgment, pricing, or anything a customer would feel | Any volume | A plausible wrong answer looks fine on a quick read | Keep it manual |
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Read the matrix from the risk column, not the cost column. Consistent inputs and an output that is easy to check make a reasonable candidate even at modest volume. A plausible but wrong answer that looks fine on a quick read makes a poor candidate at almost any volume, because the checking burden follows the tool home. When the middle row fits, clarify who owns each handoff and what a correct result looks like, then rerun the numbers. A general guide to [AI automation for small business](/blog/ai-automation-for-small-business) can help sort your tasks into rows before you request quotes.
 
@@ -68,7 +66,7 @@ The model below is the only arithmetic in this article, and every figure in it i
 
 **Hypothetical diagnostic math.** Suppose a service business receives 200 requests in a month that each take 6 minutes to handle by hand today. Suppose an automation drafts the routine part of each reply and a person checks the draft, so the total human time per request falls to 2 minutes. The time given back is 200 requests multiplied by (6 − 2) minutes saved, divided by 60, which equals 13⅓ hours in the month. Valued at a loaded rate of $30 per hour, that time is worth $400 per month. Subtract a recurring cost of $100 per month and the net time-value benefit is $300 per month. Against a one-time implementation cost of $900, the simple **automation payback period** is $900 divided by $300, which is 3 months.
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 The $400 figure is **time value, not automatic cash savings**. Nobody receives a payment for those hours. The value only becomes cash if the freed time removes scheduled hours, prevents a hire that was genuinely planned, or gets filled with paid work that would otherwise have been turned away. If the hours dissolve into a slightly less frantic afternoon, the benefit is real but it is capacity, not money.
 
@@ -132,4 +130,8 @@ The recurring staff time for checking outputs and watching for errors, the one-t
 
 **The next move:** Pull last month's records for the one task a vendor wants to automate. Count how many times it happened, time how long a handful of real examples took from arrival to finished reply, and write both figures on paper. That page is the baseline every quote has to beat, and it costs you nothing but attention.
 
-Bring the quote and whatever you know about how often the job comes up. We’ll note what’s worth measuring before you buy. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-roi-small-business).
+If you’d like help with the next step, [see what you get in the Business & AI Blueprint](/services/ai-assessment). Bring the quote and your baseline page, and the math can be checked line by line before you sign.
+
+Run the payback math on the automation you are about to sign for, with your own numbers. Keep the full cost in writing.
+
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-roi-small-business) · No obligation · Approve any paid work first

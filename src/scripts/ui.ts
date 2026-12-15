@@ -13,31 +13,199 @@ function nav() {
   const root = $<HTMLElement>('[data-nav]');
   if (!root) return;
 
+  const dd = $<HTMLElement>('[data-dd]', root);
+  const drop = $<HTMLElement>('[data-dd-drop]', root);
   const panel = $<HTMLElement>('#tslNavPanel', root);
-  const toggle = $<HTMLButtonElement>('.tsl-nav_toggle', root);
-  if (!panel || !toggle) return;
+  const buttons = $$<HTMLButtonElement>('button.tsl-dd_item[data-item]', root);
+  const panels = $$<HTMLElement>('.tsl-dd_panel', root);
+  const hl = $<HTMLElement>('.tsl-dd_hl', root);
+  let open: string | null = null;
+  let closeTimer = 0;
+  let suppressFocusOpen = false;
 
+  /* The mobile panel is collapsed by CSS and inert. `inert` is missing in
+     Safari <17, so aria-hidden plus the stylesheet's visibility switch are
+     what keep the collapsed links out of the tab order there. */
   function setPanelOpen(isOpen: boolean) {
-    root!.classList.toggle('is-open', isOpen);
+    if (!panel) return;
     inertWhen(panel, !isOpen);
-    panel?.setAttribute('aria-hidden', String(!isOpen));
-    toggle?.setAttribute('aria-expanded', String(isOpen));
-    toggle?.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    if (isOpen) panel.removeAttribute('aria-hidden');
+    else panel.setAttribute('aria-hidden', 'true');
   }
 
-  toggle.addEventListener('click', () => setPanelOpen(!root.classList.contains('is-open')));
-  root.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !root.classList.contains('is-open')) return;
-    setPanelOpen(false);
-    toggle.focus();
-  });
-  // Reset the mobile state when the desktop navigation becomes visible.
-  const desktopNav = $<HTMLElement>('.tsl-dd', root);
-  if (desktopNav) {
-    new ResizeObserver(() => {
-      if (desktopNav.getClientRects().length) setPanelOpen(false);
-    }).observe(root);
+  for (const p of panels) inertWhen(p, true);
+  for (const list of $$('.tsl-dd_mlist', root)) inertWhen(list, true);
+  setPanelOpen(false);
+
+  function highlight(btn: HTMLButtonElement | null) {
+    if (!hl || !btn) return;
+    hl.style.transform = `translateX(${btn.offsetLeft}px)`;
+    hl.style.width = `${btn.offsetWidth}px`;
+    hl.classList.add('is-glide', 'is-on');
   }
+
+  function showPanel(id: string) {
+    const panel = panels.find((p) => p.dataset.panel === id);
+    const btn = buttons.find((b) => b.dataset.item === id);
+    if (!panel || !btn || !drop) return;
+    const wasOpen = open !== null && open !== id;
+    open = id;
+    for (const p of panels) {
+      const on = p === panel;
+      p.classList.toggle('is-on', on);
+      p.setAttribute('aria-hidden', String(!on));
+      inertWhen(p, !on);
+    }
+    for (const b of buttons) b.setAttribute('aria-expanded', String(b === btn));
+    const skin = $<HTMLElement>('.tsl-dd_skin', drop);
+    const width = panel.offsetWidth;
+    const height = panel.offsetHeight;
+    if (skin) {
+      skin.style.width = `${width}px`;
+      skin.style.height = `${height}px`;
+    }
+    drop.style.width = `${width}px`;
+    drop.style.height = `${height}px`;
+    // The dropdown and trigger have different offset parents. Measure in
+    // the dropdown's row, leaving room for its decorative 8px side and border.
+    const row = drop.offsetParent as HTMLElement | null;
+    const triggerX = row
+      ? btn.getBoundingClientRect().left - row.getBoundingClientRect().left - row.clientLeft - 8
+      : 0;
+    const maxX = row ? Math.max(0, row.clientWidth - width - 10) : 0;
+    const x = Math.min(Math.max(0, triggerX), maxX);
+    drop.classList.toggle('is-glide', wasOpen);
+    drop.style.transform = `translateX(${x}px)`;
+    drop.classList.add('is-open');
+    highlight(btn);
+  }
+
+  function hide() {
+    open = null;
+    drop?.classList.remove('is-open');
+    for (const p of panels) {
+      p.classList.remove('is-on');
+      p.setAttribute('aria-hidden', 'true');
+      inertWhen(p, true);
+    }
+    for (const b of buttons) b.setAttribute('aria-expanded', 'false');
+    hl?.classList.remove('is-on');
+  }
+
+  function scheduleHide() {
+    clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(hide, 180);
+  }
+  function cancelHide() {
+    clearTimeout(closeTimer);
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener('pointerenter', () => {
+      cancelHide();
+      if (btn.dataset.item) showPanel(btn.dataset.item);
+    });
+    btn.addEventListener('focus', () => {
+      if (suppressFocusOpen) return;
+      if (btn.dataset.item) showPanel(btn.dataset.item);
+    });
+    btn.addEventListener('click', (e) => {
+      const id = btn.dataset.item!;
+      // Focus already opens the panel, so a keyboard activation of the
+      // trigger would otherwise toggle it straight back shut.
+      const keyboard = (e as MouseEvent).detail === 0;
+      if (open === id) {
+        if (!keyboard) hide();
+      } else {
+        showPanel(id);
+      }
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      showPanel(btn.dataset.item!);
+      panels
+        .find((p) => p.dataset.panel === btn.dataset.item)
+        ?.querySelector<HTMLElement>('a, button')
+        ?.focus();
+    });
+  }
+
+  // Close when focus leaves the trigger and its panel altogether, so a
+  // keyboard user is never left with an orphaned open menu.
+  drop?.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && (drop?.contains(next) || dd?.contains(next))) return;
+    hide();
+  });
+
+  if (dd && drop?.parentElement) {
+    // Run after layout so container-query changes and late font metrics
+    // are reflected before positioning an already-open dropdown again.
+    const layoutObserver = new ResizeObserver(() => {
+      if (!open) return;
+      if (!dd.offsetParent) {
+        cancelHide();
+        hide();
+        return;
+      }
+      showPanel(open);
+    });
+    layoutObserver.observe(drop.parentElement);
+    layoutObserver.observe(dd);
+  }
+  dd?.addEventListener('pointerleave', scheduleHide);
+  drop?.addEventListener('pointerenter', cancelHide);
+  drop?.addEventListener('pointerleave', scheduleHide);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (open) {
+      const active = buttons.find((b) => b.dataset.item === open) ?? buttons[0];
+      hide();
+      // Returning focus to a trigger must not reopen the panel it just closed.
+      suppressFocusOpen = true;
+      active?.focus();
+      requestAnimationFrame(() => {
+        suppressFocusOpen = false;
+      });
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!open) return;
+    const t = e.target as Node;
+    if (!root.contains(t)) hide();
+  });
+
+  /* mobile */
+  const toggle = $<HTMLButtonElement>('.tsl-nav_toggle', root);
+  toggle?.addEventListener('click', () => {
+    const isOpen = root.classList.toggle('is-open');
+    setPanelOpen(isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
+
+  for (const row of $$<HTMLButtonElement>('button.tsl-dd_mrow', root)) {
+    row.addEventListener('click', () => {
+      const list = row.nextElementSibling as HTMLElement | null;
+      const wasOpen = row.getAttribute('aria-expanded') === 'true';
+      row.setAttribute('aria-expanded', String(!wasOpen));
+      list?.classList.toggle('is-open', !wasOpen);
+      list?.setAttribute('aria-hidden', String(wasOpen));
+      inertWhen(list, wasOpen);
+    });
+  }
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && root.classList.contains('is-open')) {
+      root.classList.remove('is-open');
+      setPanelOpen(false);
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.setAttribute('aria-label', 'Open menu');
+      toggle?.focus();
+    }
+  });
 }
 
 /* ---------------- FAQ ---------------- */
@@ -176,6 +344,40 @@ function toc() {
   for (const t of targets) io.observe(t.el);
 }
 
+/* ---------------- stack highlight ---------------- */
+
+function stack() {
+  const list = $<HTMLElement>('[data-stack]');
+  if (!list) return;
+  const items = $$<HTMLElement>('[data-stack-item]', list);
+  if (!items.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    for (const item of items) item.classList.add('is-active');
+    return;
+  }
+
+  const setActive = (n: number) => {
+    for (const [i, item] of items.entries()) item.classList.toggle('is-active', i === n);
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      // Between steps no item intersects the reading band; keep the last one
+      // active instead of clearing every number.
+      if (!visible.length) return;
+      const item = visible[visible.length - 1].target as HTMLElement;
+      setActive(items.indexOf(item));
+    },
+    { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+  );
+  for (const item of items) io.observe(item);
+  // The first step is the resting state until the reader scrolls one into
+  // view; without it, the list has no active step at the top.
+  setActive(0);
+}
+
 /* ---------------- copy to clipboard ---------------- */
 
 function copyBlocks() {
@@ -200,6 +402,28 @@ function copyBlocks() {
       }, 1600);
     });
   }
+}
+
+/* ---------------- footer clock ---------------- */
+
+function clock() {
+  const el = $<HTMLElement>('[data-clock]');
+  if (!el) return;
+  const tick = () => {
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Chicago',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      el.textContent = '';
+    }
+  };
+  tick();
+  setInterval(tick, 1000);
 }
 
 /* ---------------- article tables ---------------- */
@@ -244,7 +468,9 @@ function boot() {
   faq();
   newsletter();
   toc();
+  stack();
   tableScroll();
+  clock();
   mountCalc();
   copyBlocks();
 }

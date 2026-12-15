@@ -22,33 +22,6 @@ const related = [
 ].slice(0, 3);
 
 const toc = headings.filter((h) => h.depth === 2);
-const relatedAction: Record<string, { text: string; href: string }[]> = {
-  'ai-automation-for-small-business': [{ text: 'Jump to the automation decision table', href: '#decision-table-automate-assist-or-keep-manual' }],
-  'ai-chatbot-small-business': [{ text: 'Compare a scoped build and working sessions', href: '/pricing#business-improvement' }],
-  'ai-crm-automation-small-business': [{ text: 'Read the lead follow-up guide', href: '/blog/lead-follow-up-automation-service-business' }],
-  'ai-estimate-automation-service-business': [{ text: 'Give the next estimate follow-up an owner', href: '/blog/lead-follow-up-automation-service-business' }],
-  'ai-for-property-management': [
-    { text: 'Map maintenance requests', href: '/blog/property-management-maintenance-workflow' },
-    { text: 'Put vendor work on one record', href: '/blog/property-management-vendor-management-workflow' },
-  ],
-  'property-management-maintenance-workflow': [
-    { text: 'Jump to the handoff map', href: '#step-2-map-the-handoffs-in-a-property-management-maintenance-workflow' },
-    { text: 'Read the vendor assignment guide', href: '/blog/property-management-vendor-management-workflow' },
-  ],
-  'property-management-vendor-management-workflow': [{ text: 'See how this fits the maintenance workflow', href: '/blog/property-management-maintenance-workflow' }],
-  'service-business-scheduling-workflow': [{ text: 'See help with scheduling and job handoffs', href: '/services#operations' }],
-  'google-business-profile-service-area-business': [{ text: 'Check your website’s contact path next', href: '/blog/local-service-business-website-conversion' }],
-  'lead-follow-up-automation-service-business': [{ text: 'See help with inquiries and quotes', href: '/services#operations' }],
-  'local-service-business-website-conversion': [
-    { text: 'Jump to the fix-or-rebuild table', href: '#fix-or-rebuild-the-decision-table' },
-    { text: 'Compare website options and prices', href: '/pricing#website-services' },
-  ],
-  'small-business-sop-template': [{ text: 'Jump to the copyable SOP template', href: '#the-copy-paste-small-business-sop-template' }],
-  'small-business-workflow-audit': [{ text: 'See what Donovin includes in the Free Business Audit', href: '/#sample-audit' }],
-  'the-free-look': [{ text: 'See a Free Business Audit sample', href: '/#sample-audit' }],
-  'missed-calls-are-a-process-problem': [{ text: 'Set up a reliable follow-up process', href: '/blog/lead-follow-up-automation-service-business' }],
-};
-const articleActions = relatedAction[slug] ?? [];
 const canonical = `https://clockout.us/blog/${slug}`;
 const published = new Date(date).toISOString().slice(0, 10);
 const structuredData = {
@@ -130,30 +103,9 @@ const iso = new Date(date).toISOString().slice(0, 10);
             <p class="lead" style="max-width:var(--measure)">{description}</p>
           </header>
 
-          {articleActions.some(({ href }) => href.startsWith('#')) && (
-            <ul class="article-action-list">
-              {articleActions.filter(({ href }) => href.startsWith('#')).map(({ href, text }) => <li><a class="tsl-tap" href={href}>{text}</a></li>)}
-            </ul>
-          )}
-
-          {toc.length >= 3 && (
-            <details class="article-mobile-contents">
-              <summary>On this page</summary>
-              <ul>
-                {toc.map(({ slug: heading, text }) => <li><a class="tsl-tap" href={`#${heading}`}>{text}</a></li>)}
-              </ul>
-            </details>
-          )}
-
           <div class="prose">
             <Content />
           </div>
-
-          {articleActions.some(({ href }) => !href.startsWith('#')) && (
-            <ul class="article-action-list">
-              {articleActions.filter(({ href }) => !href.startsWith('#')).map(({ href, text }) => <li><a class="tsl-tap" href={href}>{text}</a></li>)}
-            </ul>
-          )}
 
           <div class="author" style="margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start">
             <span class="avatar" style="width:4rem;height:4rem">
@@ -202,15 +154,6 @@ const iso = new Date(date).toISOString().slice(0, 10);
 </Base>
 
 <style>
-  .article-action-list { margin: 0 0 1rem; padding: 0; list-style: none; }
-  .prose + .article-action-list { margin-top: 1.5rem; }
-  .article-mobile-contents { display: none; margin-block: 0 1.5rem; border-block: 1px solid var(--line2); }
-  .article-mobile-contents summary { cursor: pointer; min-height: 44px; padding-block: .65rem; }
-  .article-mobile-contents ul { margin: 0 0 .75rem; padding-left: 1.25rem; }
-  @media (max-width: 1099px) {
-    .article-mobile-contents { display: block; }
-  }
-
   .article_head .tsl-mono {
     font-size: 0.75rem;
   }

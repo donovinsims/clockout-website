@@ -6,9 +6,7 @@ category: "Practical AI"
 readTime: 13
 ---
 
-A customer asks whether you serve their town after the office closes. That’s a fair question for a chatbot. Quoting an unusual job or promising a time is a different matter.
-
-Pick one job, approve the answers, and give every request a person to go to. This guide shows what to check before you pay for the bot or let it speak for your business.
+Questions arrive after the office closes, and nobody sees them until the next workday, by which point the caller has often contacted another company. An AI chatbot for small business is a website tool that replies to visitor questions from approved business information and, when set up for intake, records a service request for staff to handle. It helps only when it covers a gap you can point to, such as repeat questions at night or requests in an inbox nobody checks. This guide shows local service business owners how to pick one job, keep three kinds of work separate, hand every request to a named person, and judge the result by completed requests.
 
 ## How to Choose an AI Chatbot for Small Business Without Buying Too Much Tool
 
@@ -35,7 +33,7 @@ Use this matrix before you talk price with anyone. It compares realistic choices
 | Lead-intake chatbot | Collects a complete request and creates a record | A missing or duplicate record | Check the queue every day |
 | Action-taking assistant | Books, changes, or sends on its own | A wrong record or promise reaches a customer | Daily oversight and a tested off switch |
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Read the upkeep column twice. The purchase takes one afternoon; the upkeep runs every week after that.
 
@@ -97,7 +95,7 @@ Choose the destination for each captured request before go-live: your CRM, a tic
 
 The confirmation a customer sees should come from the system that stored the request, not from the chat window. When the save fails, show the visitor a phone number and say plainly that the request did not go through, rather than claiming it did. If requests already go missing after they reach your office, fix that path first with the process in the guide to [lead follow-up automation for service businesses](/blog/lead-follow-up-automation-service-business).
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 A transcript saved in a system nobody opens is still a lost lead. The record itself has to be usable, the subject of the guide to [AI CRM automation for small business records and follow-up](/blog/ai-crm-automation-small-business).
 
@@ -145,7 +143,7 @@ Common traps to avoid:
 
 Judge any option against the time your office spends now on repeat questions and retyping requests. A simple worksheet helps: repeat questions per week times minutes per answer, plus incomplete requests per week times minutes spent chasing details. Fill it in with your counts from step one. The result shows the work a bot must absorb to be worth its upkeep.
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 ## When a Chatbot Helps and When It Does Not
 
@@ -205,4 +203,8 @@ Probably not yet. If submissions reach a named person quickly and nothing sits u
 
 **The next move:** Pull last month's calls, forms, and emails, group the questions by topic, and count the repeats. Then send one test request through your own website in the evening and check next morning whether it reached a named person with a timestamp and an ID. If it did not, fix that handoff before you pay for any chatbot.
 
-Bring one question customers keep asking. We’ll look at whether it needs a better page, a clearer handoff, or a chatbot. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-chatbot-small-business).
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
+
+Give a chatbot one narrow job, approved answers, and a named handoff. Keep the checks that prove it is working in writing.
+
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-chatbot-small-business) · No obligation · Approve any paid work first

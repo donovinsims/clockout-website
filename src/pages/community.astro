@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { freeReview } from '../data/catalog';
 import FaqItem from '../components/community/FaqItem.astro';
 import JoinLink from '../components/community/JoinLink.astro';
 import { WHOP_COMMUNITY_URL } from '../data/community/config';
@@ -59,8 +58,10 @@ const structuredData = {
     <section class="community-hero community-section" aria-labelledby="community-heading">
       <div class="community-wrap community-hero-grid">
         <div class="community-hero-copy">
-          <h1 id="community-heading">Practical AI for the work Stateline owners do every week.</h1>
-          <p class="community-lead">Follow up on a quiet estimate, answer a question you get every day, or try an AI tool on one real task. Start with a template and ask for help if you get stuck.</p>
+          <p class="community-eyebrow">Free community for Stateline business owners</p>
+          <h1 id="community-heading">Put AI to work in your business.</h1>
+          <p class="community-lead">Spend less time on repetitive work and more time running your business.</p>
+          <p>Join a free community of local business owners learning how to use AI for everyday tasks, with practical templates, step-by-step guides and a place to ask questions.</p>
           <div id="hero-cta-sentinel" class="community-action">
             <JoinLink label={JOIN_LABEL} placement="hero" />
             <p class="community-microcopy">Free membership on Whop. No technical experience needed.</p>
@@ -87,7 +88,8 @@ const structuredData = {
 
     <section id="membership" class="community-section" aria-labelledby="community-membership-heading">
       <div class="community-wrap">
-        <h2 id="community-membership-heading">Try a workflow. Compare notes with local owners.</h2>
+        <h2 id="community-membership-heading">Everything you need to get started.</h2>
+        <p class="community-intro">Practical resources, straightforward guidance and people who understand what it's like to run a local business.</p>
         <ul class="community-benefits" role="list">
           {BENEFITS.map(({ title, description }) => (
             <li>
@@ -104,8 +106,8 @@ const structuredData = {
 
     <section id="inside" class="community-section community-resources" aria-labelledby="community-resources-heading">
       <div class="community-wrap">
-        <h2 id="community-resources-heading">See what you can try this week.</h2>
-        <p class="community-intro">Preview a resource before you join.</p>
+        <h2 id="community-resources-heading">Useful from your first visit.</h2>
+        <p class="community-intro">Start with a task you already do every week.</p>
         <div class="community-resource-grid">
           {RESOURCES.map(({ id, title, name, description, excerpt }) => (
             <article class="community-resource">
@@ -156,8 +158,8 @@ const structuredData = {
 
     <section id="final-cta" class="community-section community-closing" aria-labelledby="community-closing-heading">
       <div class="community-wrap">
-        <h2 id="community-closing-heading">Pick one task to bring with you.</h2>
-        <p class="community-intro">Take a template, try it in a real week, and tell us what worked if you feel like sharing. It’s fine to join just to read.</p>
+        <h2 id="community-closing-heading">Start with one thing you'd like to do better.</h2>
+        <p class="community-intro">Bring a business problem, explore the resources or simply see what's possible. You don't need to figure everything out on your own.</p>
         <div class="community-action">
           <JoinLink label={JOIN_LABEL} placement="final" />
           <p class="community-microcopy">Free membership. Learn at your own pace.</p>
@@ -178,7 +180,7 @@ const structuredData = {
         clockout
       </a>
       <nav aria-label="Footer">
-        <a href="/contact" data-inquiry-cta>Prefer one-on-one help? {freeReview.cta}</a>
+        <a href="/contact">Contact</a>
         <a href="tel:+16087131651">(608) 713-1651</a>
         <a href="/privacy">Privacy</a>
         <a href="/privacy#website-analytics" data-privacy-open>Privacy preferences</a>

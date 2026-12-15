@@ -6,9 +6,7 @@ category: "Operations"
 readTime: 12
 ---
 
-An invoice arrives. The approval is in email, the scope is in a text thread, and nobody can show who checked the work.
-
-Put eligibility, scope, approval, completion, and the bill on one job record. This guide shows what to check before paying. It’s an operating guide, not legal, insurance, or accounting advice.
+Vendor work stalls and invoices get questioned because the approval, the scope, and the bill end up in three different places. Property management vendor management fixes that by running each job on one connected record: eligibility first, then authorization, vendor acceptance, change approval, completion verification, and invoice matching. When any link in that chain is missing, payment becomes an argument about memory instead of a check against a record. This guide shows property managers who coordinate plumbers, electricians, cleaners, and other trades how to build that chain, where it usually breaks, and what to fix before buying new software. It is an operating guide, not legal, insurance, or accounting guidance.
 
 ## What property management vendor management actually means
 
@@ -54,7 +52,7 @@ Property management vendor coordination works when each stage has a trigger, a n
 | Verified | A person checks the evidence | Manager or qualified checker | The status moves to verified |
 | Invoice matched | The invoice arrives | Office or finance | The four invoice checks pass and payment is approved |
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Eligibility proves standing permission to be considered, not permission to spend on a specific job. Acceptance proves the vendor committed to that scope and timing, not that the resident confirmed the appointment. A completion report proves the vendor says the work is done, not that anyone checked it. If one proof is missing, the job is not closed.
 
@@ -130,4 +128,8 @@ Require the work-order ID on every vendor message and invoice, and split reporte
 
 **The next move:** take one paid invoice from last month and rebuild its chain from records alone: eligibility, authorized scope, acceptance, any change approval, verification, and the invoice match. Note each step taken on trust. That list is your first fix list.
 
-Bring an invoice your team had to reconstruct from memory. We’ll figure out what belongs on the job record next time. [Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-vendor-management-workflow).
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-vendor-management-workflow).
+
+Put one vendor job on a single record, from authorization to invoice. Keep approvals and payments matched in writing.
+
+[Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-vendor-management-workflow) · No obligation · Approve any paid work first

@@ -1,69 +1,329 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
+import Faq from '../../components/Faq.astro';
 import { freeReview, offers } from '../../data/catalog';
 import { offerInquiryHref } from '../../data/inquiry';
 
-const offer = offers.find(({ id }) => id === 'blueprint')!;
-const inquiry = offerInquiryHref(offer.id, '/services/ai-assessment');
+const blueprint = offers.find((offer) => offer.id === 'blueprint')!;
+
+const covers = [
+  {
+    n: '01',
+    h: 'Where the work actually stops',
+    p: 'One walk through a real job: the inquiry, the quote, the booking, the record, the invoice. The handoff that costs the most usually shows up more than once.',
+  },
+  {
+    n: '02',
+    h: 'What to fix first',
+    p: 'A prioritized roadmap, not a list of tools. Each step says why it comes now, what it depends on, and what can wait.',
+  },
+  {
+    n: '03',
+    h: 'Tool, cost, and risk',
+    p: 'What a step needs, what it will cost to run, and where it could fail. Access, approvals, and recovery are part of the analysis.',
+  },
+  {
+    n: '04',
+    h: 'A written deliverable',
+    p: 'The assessment and roadmap are yours to keep, with a 30-minute walkthrough so the next step is clear. Implementation is sold separately.',
+  },
+];
+
+const comparison = [
+  {
+    tag: 'Free',
+    name: freeReview.name,
+    price: '$0',
+    unit: 'About an hour',
+    points: [
+      'Written bottleneck findings',
+      'A recommendation on what to fix first',
+      'One meaningful operational or online problem',
+      'The written list is yours to keep',
+    ],
+    note: 'No obligation, and no paid project required.',
+  },
+  {
+    tag: 'Paid',
+    name: blueprint.name,
+    price: '$995',
+    unit: 'One time',
+    points: [
+      'A detailed assessment of how the business runs',
+      'A prioritized implementation roadmap',
+      'Tool, cost, and risk analysis for each step',
+      'A written deliverable and a 30-minute walkthrough',
+    ],
+    note: 'Standalone. Implementation is sold separately.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is the Blueprint required before a build?',
+    a: 'No. For a clearly scoped workflow, the Done-for-You System Build can be quoted directly. The Blueprint is for deciding what to fix first when that is not yet clear.',
+  },
+  {
+    q: 'How is this different from the Free Business Audit?',
+    a: 'The Free Business Audit is about an hour and gives you written bottleneck findings and a recommendation. The Blueprint is the deeper written assessment: a prioritized roadmap, tool and cost analysis, and a 30-minute walkthrough.',
+  },
+  {
+    q: 'Do I have to buy implementation afterwards?',
+    a: 'No. The Blueprint is a standalone deliverable. You can take the roadmap and implement it yourself, with another provider, or with me.',
+  },
+  {
+    q: 'What do you need from me?',
+    a: 'A working session with the people who run the work, access to the systems involved, and any process notes you already keep. I do not need access to customer data to produce the roadmap.',
+  },
+  {
+    q: 'Is the price fixed?',
+    a: 'Yes. The Blueprint is $995 one time. If the scope of the assessment needs to change, that is agreed before any work starts.',
+  },
+];
+
+const steps = [
+  { n: '01', h: 'One working session', p: 'We walk a real job from first inquiry to final payment, with the people who do the work.' },
+  { n: '02', h: 'Written assessment', p: 'I map the current process, the bottlenecks, and the fixes worth prioritizing, with tool, cost, and risk notes.' },
+  { n: '03', h: '30-minute walkthrough', p: 'You get the deliverable and a walkthrough of the roadmap, so the first step is clear.' },
+  { n: '04', h: 'You decide', p: 'Implement it yourself, bring it to another provider, or ask me to build it. Nothing further is required.' },
+];
 ---
 
-<Base title="Business & AI Blueprint — Clockout" description="A standalone written assessment and prioritized roadmap with tool, cost and risk analysis. See what the Clockout Blueprint includes." path="/services/ai-assessment">
-  <div class="journey">
-    <section class="journey-hero">
-      <div class="wrap journey-pair offer-opening">
-        <div>
-        <h1>{offer.name}</h1>
-        <p class="lead">Know what’s worth fixing before you pay to build it.</p>
-        </div>
-        <div class="offer-summary">
-          <p><strong>{offer.price} {offer.priceNote.toLowerCase()}</strong> · Written roadmap and a 30-minute walkthrough</p>
-        <p>Take the plan to your team, use it yourself, or ask me to help build it. Implementation is separate.</p>
-        <div class="btn_row journey-actions"><Btn href={inquiry} arrow>{offer.cta.label}</Btn><a href="/pricing#blueprint">See the price and full scope</a></div>
+<Base
+  title="Business & AI Blueprint — Clockout"
+  description="A $995 written assessment of how your business runs, the bottlenecks worth fixing first, and a prioritized roadmap with cost and risk analysis."
+  path="/services/ai-assessment"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero_in">
+        <div class="hero_copy" style="padding-bottom:3rem">
+          <p class="tsl-mono" style="color:var(--muted)">AI Assessment · Business &amp; AI Blueprint</p>
+          <h1 class="h1">Know what to automate first. <span class="dim">Get the plan in writing before you build.</span></h1>
+          <p class="lead">
+            A detailed assessment of how the business runs today, the bottlenecks worth fixing first, and a
+            prioritized plan with the tools, costs, and risks spelled out. You keep the document either way.
+          </p>
+          <div class="btn_row">
+            <Btn href={offerInquiryHref(blueprint.id, '/services/ai-assessment')} arrow>{blueprint.cta.label}</Btn>
+            <Btn href="/contact" variant="secondary">{freeReview.cta}</Btn>
+          </div>
+          <p class="note">$995 one time · Written deliverable · 30-minute walkthrough · Implementation sold separately</p>
         </div>
       </div>
-    </section>
 
-    <section class="journey-section journey-wash">
-      <div class="wrap journey-pair">
-        <div>
-          <h2>What’s in the written plan?</h2>
-          <p>I walk through the work with the people who do it. The plan shows what to tackle first, what it depends on, and what the tools might cost.</p>
-        </div>
-        <div class="journey-sample">
-          <p class="tsl-mono">Sample roadmap excerpt</p>
-          <h3>Priority 1 · Give open estimates an owner.</h3>
-          <dl>
-            <dt>Before the change</dt><dd>Decide who covers the office inbox when the owner is on a job.</dd>
-            <dt>Cost and dependency</dt><dd>Use the existing estimate log first. Price any new tool only if the current log cannot support a due date and backup owner.</dd>
-            <dt>Rollout check</dt><dd>Review one week of open estimates before adding automated reminders.</dd>
-          </dl>
-        </div>
-      </div>
-    </section>
+      <dl class="facts" style="margin-top:1rem">
+        <div><dt>Price</dt><dd>$995 one time</dd></div>
+        <div><dt>You get</dt><dd>A written assessment and roadmap</dd></div>
+        <div><dt>Walkthrough</dt><dd>30 minutes</dd></div>
+        <div><dt>Next step</dt><dd>Optional</dd></div>
+      </dl>
+    </div>
+  </section>
 
-    <section class="journey-section">
-      <div class="wrap">
-        <h2>Is the free look enough?</h2>
-        <div class="journey-rows">
-          <div class="journey-row"><h3>{freeReview.name}</h3><p>About an hour on one problem, with written findings and a first recommendation. <a class="journey-link" href="/contact" data-inquiry-cta>Request the free audit</a></p></div>
-          <div class="journey-row"><h3>{offer.name}</h3><p>A prioritized implementation plan with tool, cost and risk analysis you can use yourself or take to another provider. Implementation is sold separately.</p></div>
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>01 · What the Blueprint covers</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The document</p></div>
+        <div class="sec_body">
+          <h2 class="h2">What to fix. <span class="dim">In what order. And why.</span></h2>
+          <p class="lead">
+            The deliverable is a written assessment, not a sales deck. It names the bottlenecks, ranks the
+            fixes, and shows what each step depends on.
+          </p>
         </div>
-        <details class="journey-details">
-          <summary>What do you need from me?</summary>
-          <p>A working session with the people who do the work, access to the relevant process, and any notes you already have.</p>
-        </details>
-        <details class="journey-details">
-          <summary>Can I go directly to a build?</summary>
-          <p>Yes. A clearly scoped workflow can be quoted directly. <a class="journey-link" href="/pricing#system-build">See the System Build</a></p>
-        </details>
-        <div class="btn_row journey-actions"><Btn href={inquiry} arrow>{offer.cta.label}</Btn></div>
       </div>
-    </section>
-  </div>
+
+      <div class="cards c2">
+        {covers.map((item) => (
+          <div class="card">
+            <p class="card_num">{item.n}</p>
+            <h3 class="h3">{item.h}</h3>
+            <p class="body">{item.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--wash)">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>02 · Free Business Audit vs Blueprint</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Two different jobs</p></div>
+        <div class="sec_body">
+          <h2 class="h2">One finds the leak. <span class="dim">One writes the plan.</span></h2>
+          <p class="lead">
+            The Free Business Audit takes about an hour. The Blueprint is the paid, deeper
+            assessment for when the next step needs more than a starting point.
+          </p>
+        </div>
+      </div>
+
+      <div class="compare">
+        {comparison.map((item) => (
+          <div class:list={['compare_card', item.tag === 'Paid' && 'is-paid']}>
+            <div class="compare_head">
+              <span class="tsl-mono compare_tag">{item.tag}</span>
+              <div class="compare_price">{item.price}</div>
+              <div class="compare_unit">{item.unit}</div>
+            </div>
+            <h3 class="h3">{item.name}</h3>
+            <ul>
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+            <p class="body compare_note">{item.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>03 · How it runs</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The sequence</p></div>
+        <div class="sec_body">
+          <h2 class="h2">One session, <span class="dim">then the written plan.</span></h2>
+        </div>
+      </div>
+      <div class="steps">
+        {steps.map((step) => (
+          <div class="step">
+            <span class="step_n">{step.n}</span>
+            <h3>{step.h}</h3>
+            <p>{step.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>04 · Questions</span></div>
+      <div class="split" style="padding-top:2rem">
+        <div>
+          <h2 class="h2">Before you <span class="dim">buy the plan.</span></h2>
+          <p class="body" style="margin-top:1.25rem">
+            Straight answers about scope, price, and what happens after the walkthrough.
+          </p>
+          <p style="margin:1rem 0 0">
+            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask about the Blueprint →</a>
+          </p>
+        </div>
+        <Faq items={faqs} top />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="cta">
+        <h2 class="h2">Start with the Free Business Audit. <span class="dim">Or go straight to the Blueprint.</span></h2>
+        <p class="lead">
+          The Free Business Audit gives you written bottleneck findings and a recommendation. The Blueprint gives
+          you the detailed roadmap, the tool and cost analysis, and the walkthrough.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <Btn href={offerInquiryHref(blueprint.id, '/services/ai-assessment')} arrow>Ask about the Blueprint</Btn>
+          <Btn href="/pricing" variant="secondary">See every price</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .offer-opening { align-items: center; }
-  .offer-summary { border-top: 1px solid var(--line2); }
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .compare_card {
+    background: var(--paper);
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .compare_card.is-paid {
+    background: var(--ink);
+    color: #f3f3f1;
+  }
+  .compare_card.is-paid .h3,
+  .compare_card.is-paid .compare_price {
+    color: #f3f3f1;
+  }
+  .compare_card.is-paid .compare_note,
+  .compare_card.is-paid li {
+    color: #b9b9c0;
+  }
+  .compare_head {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .compare_tag {
+    color: var(--blue);
+  }
+  .compare_card.is-paid .compare_tag {
+    color: #8fa0ff;
+  }
+  .compare_price {
+    font-family: var(--serif);
+    font-weight: 360;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .compare_unit {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .compare_card.is-paid .compare_unit {
+    color: #b9b9c0;
+  }
+  .compare_card h3 {
+    margin: 0;
+  }
+  .compare_card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .compare_card li {
+    position: relative;
+    padding-left: 1.125rem;
+    font-size: var(--text-base);
+    line-height: 1.45;
+    color: var(--ink2);
+  }
+  .compare_card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    background: var(--blue);
+  }
+  .compare_note {
+    margin: 0;
+  }
+  @media (max-width: 767px) {
+    .compare {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

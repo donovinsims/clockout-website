@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import CategoryGlyph from '../../components/CategoryGlyph.astro';
 
 // Dates are the editorial order: every note owns a distinct day, so the feed
 // never falls back to filename order inside a tie. The id tiebreak below is
@@ -13,11 +14,12 @@ const posts = (await getCollection('blog'))
     return db - da || a.id.localeCompare(b.id);
   });
 
+const [featured, ...rest] = posts;
 const slugOf = (entry: { id: string }) => entry.id.replace(/\.md$/, '');
 
 // Build groups of CONSECUTIVE posts by month/year
-const groups: { label: string; posts: typeof posts }[] = [];
-for (const post of posts) {
+const groups: { label: string; posts: typeof rest }[] = [];
+for (const post of rest) {
   const label = new Date(post.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   const last = groups[groups.length - 1];
   if (last && last.label === label) {
@@ -30,20 +32,10 @@ for (const post of posts) {
 const latest = new Date(posts[0].date);
 const updated = latest.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
-const startingPoints = [
-  { title: 'Get inquiries to the right person', links: [
-    { slug: 'lead-follow-up-automation-service-business', text: 'Give every inquiry an owner' },
-    { slug: 'local-service-business-website-conversion', text: 'Decide whether to fix or rebuild your website' },
-  ] },
-  { title: 'Make everyday work easier', links: [
-    { slug: 'small-business-workflow-audit', text: 'Find where a job stops moving' },
-    { slug: 'small-business-sop-template', text: 'Copy a one-page SOP template' },
-  ] },
-  { title: 'Try AI without handing it the decisions', links: [
-    { slug: 'ai-automation-for-small-business', text: 'Decide what to automate' },
-    { slug: 'ai-agents-for-small-business', text: 'Start with one supervised task' },
-  ] },
-];
+// The glyph says what the note is about: calls, inquiries, scheduling, or flow.
+type GlyphKind = 'phone' | 'inbox' | 'calendar' | 'flow';
+const catKind = (category: string): GlyphKind =>
+  category === 'Practical AI' ? 'flow' : category === 'Operations' ? 'inbox' : category === 'Process' ? 'calendar' : 'phone';
 ---
 
 <Base
@@ -55,10 +47,11 @@ const startingPoints = [
     <div class="wrap">
       <div class="hero_in">
       <div class="hero_copy" style="max-width:44rem;padding-block:0 var(--space-6)">
-        <p class="tsl-mono" style="color:var(--muted)">Guides</p>
-        <h1 class="h1">Practical fixes for work that follows you home.</h1>
+        <p class="tsl-mono" style="color:var(--muted)">The blog</p>
+        <h1 class="h1">Practical fixes for work that <span class="dim">follows you home.</span></h1>
         <p class="lead">
-          Find the next step for a quiet quote, a messy handoff, or a task you’re thinking of automating. I write these guides in Roscoe for owners who want something they can try this week.
+          Practical notes on missed inquiries, messy handoffs, and AI that stays in its lane. Written by
+          Donovin Sims in Roscoe for owners who need a useful next step, not another trend.
         </p>
         <p class="tsl-mono" style="color:var(--muted);margin:0">{posts.length} notes · Updated {updated} · Roscoe, Illinois</p>
       </div>
@@ -67,19 +60,26 @@ const startingPoints = [
   </section>
 
   <div class="wrap">
-    <section class="guide-starts" aria-labelledby="guide-starts-heading">
-      <h2 class="h3" id="guide-starts-heading">Find a guide by problem.</h2>
-      <div class="guide-starts-grid">
-        {startingPoints.map(({ title, links }) => (
-          <div>
-            <h3 class="h4">{title}</h3>
-            <ul>
-              {links.map(({ slug, text }) => <li><a class="tsl-tap" href={`/blog/${slug}`}>{text}</a></li>)}
-            </ul>
-          </div>
-        ))}
+    <a class="featured" href={`/blog/${slugOf(featured)}`}>
+      <div>
+        <div class="post_meta">
+          <span class="cat">{featured.category}</span>
+          <span class="dot">·</span>
+          <span>{featured.readTime} min read</span>
+          <span class="dot latest">·</span>
+          <span class="latest">Latest</span>
+        </div>
+        <h2>{featured.title}</h2>
+        <p class="body">{featured.description}</p>
+        <div class="post_meta" style="justify-content:space-between">
+          <span>{featured.date}</span>
+          <span class="see_fix">Read the note →</span>
+        </div>
       </div>
-    </section>
+      <div class="art" aria-hidden="true">
+        <CategoryGlyph kind={catKind(featured.category)} size={140} />
+      </div>
+    </a>
 
     <h2 class="notes_title" id="all-notes" style="scroll-margin-top:calc(var(--nav-h) + 1.5rem)">All notes</h2>
     <div class="notes">
@@ -100,20 +100,20 @@ const startingPoints = [
     <section class="news" style="margin-block:var(--space-6) var(--space-7)">
       <div>
         <p class="tsl-mono" style="color:var(--faint);margin:0 0 0.75rem">Newsletter</p>
-        <h2 class="h2" style="font-size:clamp(1.5rem,2.4vw,2rem)">Get one workflow worth trying each month.</h2>
+        <h2 class="h2" style="font-size:clamp(1.5rem,2.4vw,2rem)">One useful note a month. <span class="dim">Less hype. Less busywork.</span></h2>
       </div>
       <form data-newsletter novalidate>
         <label class="footer_label" for="blog-nl">Email</label>
         <div class="field">
           <input id="blog-nl" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-          <button class="tsl-btn" type="submit">Email me the notes</button>
+          <button class="tsl-btn" type="submit">Send me the notes</button>
         </div>
         <div class="hp" aria-hidden="true">
           <input type="text" name="website" tabindex="-1" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" />
           <input type="text" name="company" tabindex="-1" autocomplete="off" data-1p-ignore="true" data-lpignore="true" data-form-type="other" data-bwignore="true" />
         </div>
         <p class="status" data-status role="status" aria-live="polite"></p>
-        <p class="note"><span>Confirm by email</span><span class="note_sep" aria-hidden="true"> · </span><span>Unsubscribe in one click</span></p>
+        <p class="note"><span>One useful email a month</span><span class="note_sep" aria-hidden="true"> · </span><span>Leave in one click</span></p>
       </form>
     </section>
   </div>
@@ -143,15 +143,5 @@ const startingPoints = [
     .featured .latest {
       display: none;
     }
-  }
-</style>
-
-<style>
-  .guide-starts { margin-bottom: var(--space-7); }
-  .guide-starts-grid { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
-  .guide-starts-grid > div { border-top: 1px solid var(--line2); padding-top: var(--space-3); }
-  .guide-starts-grid ul { margin: var(--space-2) 0 0; padding: 0; list-style: none; }
-  @media (min-width: 48rem) {
-    .guide-starts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

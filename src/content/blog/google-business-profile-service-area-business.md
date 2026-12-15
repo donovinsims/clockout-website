@@ -6,9 +6,7 @@ category: "Operations"
 readTime: 12
 ---
 
-A homeowner sees your listing and calls, but the number goes to a line nobody checks. Your profile can look complete and still fail at the one thing the customer came to do.
-
-Check three things in order: whether Google shows the right service area, whether your home address is hidden if customers don’t visit it, and whether the number reaches your team.
+Your home address is showing to strangers, your listing names towns your truck never reaches, and the phone number on the profile rings to a line nobody answers during the workday. Google Business Profile optimization for service-area businesses fixes that order problem first: set the profile up as a business that travels to customers, hide the address, name only the areas you actually serve, and make the contact path reach a real person. This guide walks through those settings in the order to fix them, then shows how to test each one. It is for trades and home service owners who work from home or a truck, not a storefront.
 
 ## What you will have when you finish, and what you need before you start
 
@@ -79,7 +77,7 @@ Put the repeat checks on a simple routine.
 | Website link | Open it on a phone | The number is visible and the page matches the service | Monthly |
 | Test inquiry | Submit one inquiry labelled as a test | It arrives in the inbox or system someone monitors | Quarterly or after a form change |
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 If a check fails, fix that setting before doing any other profile work. A failed phone or address check outweighs every later improvement on this list.
 
@@ -147,4 +145,8 @@ No. Google's review guidance prohibits offering incentives for reviews. Ask cust
 
 **The next move:** Open your profile in a private browser window, confirm your home address does not appear, then call the listed number from another phone during posted hours. Fix whichever check fails before you touch anything else.
 
-Bring your profile and one customer path you’re unsure about. We’ll look for a fix before recommending bigger work. [Free Business Audit](/contact?originPage=%2Fblog%2Fgoogle-business-profile-service-area-business).
+If you’d like help with the next step, [see whether a Website Fix Sprint fits](/pricing#opt-sprint).
+
+Check your profile the way a customer finds it: category, service area, and the call path. Keep the fixes in writing.
+
+[Free Business Audit](/contact?originPage=%2Fblog%2Fgoogle-business-profile-service-area-business) · No obligation · Approve any paid work first

@@ -3,72 +3,88 @@ import { freeReview } from '../data/catalog';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const { privacyPreferences = false } = Astro.props;
-const groups = [
-  { label: 'Work with Clockout', links: [
-    { href: '/services', text: 'Services' },
-    { href: '/pricing', text: 'Pricing' },
-    { href: '/how-it-works', text: 'How it works' },
-    { href: '/contact', text: freeReview.cta },
-  ] },
-  { label: 'Learn', links: [
-    { href: '/about', text: 'About Donovin' },
-    { href: '/blog', text: 'Guides and newsletter' },
-    { href: '/community', text: 'Free local community' },
-  ] },
-  { label: 'Contact and privacy', links: [
-    { href: 'tel:+16087131651', text: '(608) 713-1651' },
-    { href: 'mailto:donovin@clockout.us', text: 'Email Donovin' },
-    { href: '/privacy', text: 'Privacy' },
-  ] },
+const isCurrent = (href: string) => {
+  if (href.includes('#') || href.includes(':')) return false;
+  return (href.replace(/\/+$/, '') || '/') === path;
+};
+/* On the home page the wordmark is the current page, so it renders as text. */
+const LogoTag = isCurrent('/') ? 'span' : 'a';
+
+/* Plain navigation footer only. Each page carries its own single closing
+   CTA; the newsletter's one home is the blog band. No offer pitch, signup
+   box, or duplicate link columns down here. */
+const cells = [
+  {
+    label: 'Services',
+    links: [
+      { href: '/services', text: 'Services' },
+      { href: '/pricing', text: 'Pricing' },
+      { href: '/how-it-works', text: 'How it works' },
+      { href: '/community', text: 'Community' },
+    ],
+  },
+  {
+    label: 'Company',
+    links: [
+      { href: '/about', text: 'About' },
+      { href: '/blog', text: 'Blog' },
+      { href: '/contact', text: 'Contact' },
+      { href: '/privacy', text: 'Privacy' },
+    ],
+  },
+  {
+    label: 'Start here',
+    links: [
+      { href: '/contact', text: freeReview.name },
+      { href: '/services/ai-assessment', text: 'Business & AI Blueprint' },
+      { href: '/services/ai-concierge', text: 'AI Concierge' },
+      { href: 'tel:+16087131651', text: '(608) 713-1651' },
+    ],
+  },
 ];
 ---
 
-<footer class="compact-footer">
-  <div class="compact-footer-inner">
-    <div class="compact-footer-brand">
-      {path === '/' ? <span class="compact-footer-wordmark">clockout</span> : <a class="compact-footer-wordmark" href="/" aria-label="Clockout home">clockout</a>}
-      <p>Based in Roscoe, Illinois</p>
-      <p>© {new Date().getFullYear()} Clockout</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer_grid">
+      <div class="footer_brand">
+        <LogoTag class="tsl-logo" href={LogoTag === 'a' ? '/' : undefined} aria-label={LogoTag === 'a' ? 'Clockout home' : undefined}>
+          <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path class="lt" d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M2.8 6.25V15.75L11 20.5V11M19.2 6.25V15.75L11 20.5" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          clockout
+        </LogoTag>
+        <p class="body footer_tag">Find the bottleneck. Fix the process. Automate the rest.</p>
+        <p class="body footer_meta">
+          Based in Roscoe, Illinois<br />
+          <a href="mailto:donovin@clockout.us">donovin@clockout.us</a>
+        </p>
+      </div>
+
+      <div class="footer_links">
+        {cells.map((cell) => (
+          <div class="footer_cell">
+            <p class="footer_label">{cell.label}</p>
+            <nav class="tsl-flinks" aria-label={cell.label}>
+              {cell.links.map((l) =>
+                isCurrent(l.href)
+                  ? <span class="is-current" aria-current="page">{l.text}</span>
+                  : <a href={l.href}>{l.text}</a>
+              )}
+            </nav>
+          </div>
+        ))}
+      </div>
     </div>
-    {groups.map((group) => (
-      <nav aria-label={group.label} class="compact-footer-group">
-        <p>{group.label}</p>
-        <ul>
-          {group.links.map(({ href, text }) => (
-            href === path ? <li><span aria-current="page">{text}</span></li> : <li><a href={href}>{text}</a></li>
-          ))}
-          {group.label === 'Contact and privacy' && privacyPreferences && (
-            <li><button type="button" data-privacy-open>Privacy preferences</button></li>
-          )}
-        </ul>
-      </nav>
-    ))}
+
+    <div class="footer_base">
+      <div>© 2026 Clockout · Roscoe, IL</div>
+      <div class="end">
+        <a class="tsl-top" href="https://www.threads.com/@bydonovin" target="_blank" rel="noopener">Threads</a>
+        {privacyPreferences && <a class="tsl-top" href={isCurrent('/privacy') ? '#website-analytics' : '/privacy#website-analytics'} data-privacy-open>Privacy preferences</a>}
+        <a class="tsl-top" href="#top">Back to top ↑</a>
+      </div>
+    </div>
   </div>
 </footer>
-
-<style>
-  .compact-footer { border-top: 1px solid var(--line2); padding: var(--space-6) clamp(1rem, 4vw, 4rem); }
-  .compact-footer-inner { max-width: 75rem; margin-inline: auto; display: grid; gap: var(--space-5); }
-  .compact-footer-brand p { margin: .35rem 0 0; font-size: .9375rem; color: var(--ink2); }
-  .compact-footer-wordmark { font: 1.625rem/1.2 Fraunces, Georgia, serif; color: var(--ink); }
-  .compact-footer-group > p { margin: 0; font-weight: 650; }
-  .compact-footer-group ul { list-style: none; margin: .25rem 0 0; padding: 0; }
-  .compact-footer-group a, .compact-footer-group button, .compact-footer-group span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--ink2);
-    text-align: start;
-  }
-  .compact-footer-group button {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    cursor: pointer;
-    text-decoration: underline;
-    text-underline-offset: .15em;
-  }
-  @media (min-width: 40rem) { .compact-footer-inner { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (min-width: 62rem) { .compact-footer-inner { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-</style>

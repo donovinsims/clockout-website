@@ -1,0 +1,401 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import { offers, carePlans, freeReview } from '../data/catalog';
+import { offerInquiryHref } from '../data/inquiry';
+---
+
+<Base
+  title="Full scope & terms — Clockout Pricing"
+  description="Full scope, inclusions, exclusions, payment splits, and eligibility for every Clockout offer. Prices stay published on the pricing page."
+  path="/pricing-scope"
+>
+  <section class="hero scope_hero">
+    <div class="wrap">
+      <div class="hero_copy">
+        <p class="tsl-mono" style="color:var(--muted)">Pricing · Full scope &amp; terms</p>
+        <h1 class="h1">Full scope &amp; terms.</h1>
+        <p class="lead">
+          The detail behind each short pricing card: what you get, what you provide, what it costs, and
+          what is not included. Nothing here changes a published price — your written scope is confirmed
+          before any paid work starts.
+        </p>
+        <div class="btn_row">
+          <Btn href="/pricing" variant="secondary" arrow>Back to pricing</Btn>
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="offers">
+        <article class="offer" id="free-audit">
+          <header class="offer_head">
+            <div class="offer_top">
+              <div>
+                <p class="tsl-mono offer_tag">First step</p>
+                <h2 class="offer_name">{freeReview.name}</h2>
+              </div>
+              <div class="offer_pricing">
+                <div class="offer_price">$0</div>
+                <div class="offer_unit">{freeReview.duration}</div>
+              </div>
+            </div>
+            <p class="body offer_headline">{freeReview.promise}</p>
+          </header>
+          <div class="offer_grid">
+            <div class="offer_main">
+              <div>
+                <h3 class="offer_h">What you get</h3>
+                <ul class="offer_list">
+                  <li>One meaningful operational or online problem, reviewed together</li>
+                  <li>Up to three verified findings and a written bottleneck list</li>
+                  <li>One prioritized recommendation — yours either way</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="offer_side">
+              <dl class="offer_terms">
+                <div><dt>Cost</dt><dd>$0 · No obligation to buy</dd></div>
+                <div><dt>Time</dt><dd>{freeReview.duration}</dd></div>
+                <div><dt>Reply</dt><dd>Personally, usually the same business day</dd></div>
+              </dl>
+            </aside>
+          </div>
+          <div class="offer_cta">
+            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+          </div>
+        </article>
+
+        {offers.map((offer) => (
+          <article class="offer" id={offer.id}>
+            <header class="offer_head">
+              <div class="offer_top">
+                <div>
+                  <p class="tsl-mono offer_tag">{offer.tag}</p>
+                  <h2 class="offer_name">{offer.name}</h2>
+                </div>
+                <div class="offer_pricing">
+                  <div class="offer_price">{offer.price}</div>
+                  <div class="offer_unit">{offer.priceNote}</div>
+                </div>
+              </div>
+              <p class="body offer_headline">{offer.headline}</p>
+            </header>
+
+            <div class="offer_grid">
+              <div class="offer_main">
+                <div>
+                  <h3 class="offer_h">Who it’s for</h3>
+                  <p class="body">{offer.who}</p>
+                  <p class="body">{offer.outcome}</p>
+                </div>
+                <div>
+                  <h3 class="offer_h">What you get</h3>
+                  <ul class="offer_list">
+                    {offer.includes.map((item) => <li>{item}</li>)}
+                  </ul>
+                  {offer.addons && <p class="offer_note">{offer.addons}</p>}
+                </div>
+                {offer.bonuses.length > 0 && (
+                  <div>
+                    <h3 class="offer_h">Included at no extra cost</h3>
+                    <ul class="offer_bonuses">
+                      {offer.bonuses.map((bonus) => (
+                        <li><strong>{bonus.name}.</strong> {bonus.text}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <aside class="offer_side">
+                <dl class="offer_terms">
+                  <div><dt>Price</dt><dd>{offer.price} {offer.priceNote}</dd></div>
+                  <div><dt>Payment</dt><dd>{offer.payment}</dd></div>
+                  <div><dt>Timeline</dt><dd>{offer.timeline}</dd></div>
+                  <div><dt>Availability</dt><dd>{offer.availability}</dd></div>
+                  <div><dt>You provide</dt><dd>{offer.owner.join(' · ')}</dd></div>
+                  <div><dt>Assurance</dt><dd>{offer.assurance}</dd></div>
+                </dl>
+                <div>
+                  <h3 class="offer_h">Not included</h3>
+                  <ul class="offer_list is-muted">
+                    {offer.exclusions.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              </aside>
+            </div>
+
+            {offer.note && <p class="offer_foot">{offer.note}</p>}
+
+            <div class="offer_cta">
+              <Btn href={offerInquiryHref(offer.id, '/pricing-scope')} variant="secondary" arrow>{offer.cta.label}</Btn>
+              <a class="offer_back" href={`/pricing#${offer.id}`}>Back to the card ↑</a>
+            </div>
+          </article>
+        ))}
+
+        {carePlans.map((plan) => (
+          <article class="offer" id={plan.id}>
+            <header class="offer_head">
+              <div class="offer_top">
+                <div>
+                  <p class="tsl-mono offer_tag">Care plan · Optional</p>
+                  <h2 class="offer_name">{plan.name}</h2>
+                </div>
+                <div class="offer_pricing">
+                  <div class="offer_price">{plan.price}</div>
+                  <div class="offer_unit">{plan.unit}</div>
+                </div>
+              </div>
+              <p class="body offer_headline">{plan.text}</p>
+            </header>
+            <div class="offer_grid">
+              <div class="offer_main">
+                <div>
+                  <h3 class="offer_h">What you get</h3>
+                  <ul class="offer_list">
+                    {plan.includes.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <aside class="offer_side">
+                <dl class="offer_terms">
+                  <div><dt>Price</dt><dd>{plan.price} {plan.unit}</dd></div>
+                  <div><dt>Terms</dt><dd>Month to month, after a completed project. Never required to keep the work you paid for.</dd></div>
+                </dl>
+              </aside>
+            </div>
+            <div class="offer_cta">
+              <Btn href="/contact" variant="secondary" arrow>Ask whether a care plan fits</Btn>
+              <a class="offer_back" href={`/pricing#${plan.id}`}>Back to the card ↑</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="h2">Still not sure which fits? <span class="dim">Start free.</span></h2>
+        <p class="lead">
+          Bring one real job. You’ll get the bottleneck in writing and a recommendation — including when
+          the honest answer is none of these.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+          <Btn href="/pricing" variant="secondary">Back to pricing</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .scope_hero .hero_copy {
+    padding-bottom: 2.5rem;
+  }
+  .offers {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .offer {
+    background: var(--paper);
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    display: grid;
+    gap: 2.25rem;
+    scroll-margin-top: calc(var(--nav-h, 4rem) + 1.5rem);
+  }
+  .offer_head {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .offer_top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .offer_tag {
+    margin: 0 0 0.5rem;
+    color: var(--blue);
+  }
+  .offer_name {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 360;
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .offer_pricing {
+    text-align: right;
+  }
+  .offer_price {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .offer_unit {
+    margin-top: var(--space-2);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .offer_headline {
+    margin: 0;
+    max-width: 48rem;
+    color: var(--ink2);
+    font-size: 1.0625rem;
+  }
+  .offer_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2.25rem 3rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2.25rem;
+  }
+  .offer_main,
+  .offer_side {
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+  }
+  .offer_main .body,
+  .offer_main p {
+    margin: 0 0 1rem;
+  }
+  .offer_main p:last-child {
+    margin-bottom: 0;
+  }
+  .offer_h {
+    margin: 0 0 0.75rem;
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .offer_list,
+  .offer_bonuses {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .offer_list li {
+    position: relative;
+    padding-left: 1.125rem;
+    font-size: var(--text-base);
+    line-height: 1.45;
+    color: var(--ink2);
+  }
+  .offer_list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    background: var(--blue);
+  }
+  .offer_list.is-muted li {
+    color: var(--faint);
+  }
+  .offer_list.is-muted li::before {
+    background: var(--faint);
+  }
+  .offer_bonuses li {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-base);
+    line-height: 1.45;
+    color: var(--ink2);
+  }
+  .offer_bonuses li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .offer_bonuses strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .offer_terms {
+    margin: 0;
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .offer_terms > div {
+    display: grid;
+    gap: 0.375rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .offer_terms dt {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .offer_terms dd {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .offer_note {
+    margin: 1rem 0 0;
+    font-size: var(--text-xs);
+    line-height: 1.55;
+    color: var(--faint);
+  }
+  .offer_foot {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background: var(--wash);
+    border-left: 2px solid var(--blue);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink2);
+    max-width: 52rem;
+  }
+  .offer_cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .offer_back {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+    padding-block: 0.75rem;
+  }
+  @media (max-width: 991px) {
+    .offer_grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .offer_pricing {
+      text-align: left;
+    }
+  }
+</style>

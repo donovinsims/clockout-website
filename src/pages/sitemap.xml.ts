@@ -22,6 +22,7 @@ export const GET: APIRoute = async () => {
     { path: '/services/ai-assessment' },
     { path: '/services/ai-concierge' },
     { path: '/pricing' },
+    { path: '/pricing-scope' },
     { path: '/how-it-works' },
     { path: '/about' },
     { path: '/contact' },

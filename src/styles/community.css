@@ -44,6 +44,7 @@
 .community-header .tsl-logo,
 .community-footer .tsl-logo { flex: none; }
 .community-header .community-join { min-height: 44px; padding-inline: var(--space-4); }
+.community-join.tsl-btn { margin-inline-end: 6px; }
 .community-page .community-join { min-height: 52px; gap: var(--space-3); }
 
 .community-hero { background: var(--wash); }
@@ -194,6 +195,15 @@ body:has([data-privacy-notice]:not([hidden]), [data-privacy-dialog][open]) .comm
 
 @media (max-width: 47.99rem) {
   .community-header nav { display: none; }
+  /* Founder photo spans the same width as the headline/text column. */
+  .community-founder img { width: 100%; }
+  /* Join CTAs span the full content width on mobile. */
+  .community-action { justify-items: stretch; width: 100%; }
+  .community-action .community-join,
+  .community-closing .community-join { width: calc(100% - 6px); justify-content: center; }
+  .community-sticky { justify-items: stretch; padding-inline: clamp(1.25rem, 4.25vw, 4rem); }
+  .community-sticky .community-join { width: calc(100% - 6px); justify-content: center; }
+  .community-section { padding-block: clamp(2.5rem, 1.75rem + 3vw, 3.5rem); }
   .community-footer .community-chrome { flex-wrap: wrap; align-items: start; gap: var(--space-2); }
 }
 @media (min-width: 48rem) {

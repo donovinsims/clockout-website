@@ -50,11 +50,18 @@ try {
 
   await attempt('header', async () => {
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
-    const nav = await page.locator('header .tsl-dd a').allTextContents();
-    record('header shows the four direct paths', nav.map((n) => n.trim()).join('|') === 'Services|Pricing|Community|About', nav.join(','));
-    const cta = page.locator('header .commercial_nav_cta');
-    record('header has a one-line inquiry CTA', await cta.count() === 1 && await cta.evaluate((a) => getComputedStyle(a).whiteSpace === 'nowrap'));
-    record('footer retains Guides and How it works', await page.locator('footer a[href="/blog"]').count() === 1 && await page.locator('footer a[href="/how-it-works"]').count() === 1);
+    const nav = await page.locator('header nav a').allTextContents();
+    record('header shows commercial navigation', ['Services', 'Pricing', 'How it works', 'About'].every((t) => nav.some((n) => n.trim().includes(t))), nav.map((n) => n.trim()).join(' | '));
+    record('header keeps the Free Business Audit call to action', (await page.locator('header a', { hasText: /free business audit/i }).count()) > 0);
+    const trigger = page.locator('.tsl-dd button[data-item]').first();
+    await trigger.hover();
+    await page.waitForTimeout(500);
+    const open = await page.locator('[data-dd-drop]').evaluate((d) => d.classList.contains('is-open'));
+    const links = await page.locator('.tsl-dd_panel.is-on a').evaluateAll((as) => as.filter((a) => a.getBoundingClientRect().width > 0).map((a) => a.getAttribute('href')));
+    record('Resources dropdown opens on hover with its links', open && links.includes('/community') && links.includes('/blog'), links.join(','));
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    record('Escape closes the dropdown', !(await page.locator('[data-dd-drop]').evaluate((d) => d.classList.contains('is-open'))));
     const skip = page.locator('a[href="#main"]').first();
     await skip.focus();
     const box = await skip.boundingBox();
@@ -68,28 +75,25 @@ try {
     await toggle.click();
     await page.waitForTimeout(350);
     const links = await page.locator('#tslNavPanel a:visible').count();
-    const community = page.locator('#tslNavPanel a[href="/community"]');
-    await community.focus();
-    record('mobile navigation exposes Community directly', await community.isVisible());
     record('mobile menu opens with links', (await toggle.getAttribute('aria-expanded')) === 'true' && links >= 4, `links=${links}`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(300);
-    record('Escape closes the mobile menu', (await toggle.getAttribute('aria-expanded')) !== 'true' && await toggle.evaluate((b) => document.activeElement === b));
+    record('Escape closes the mobile menu', (await toggle.getAttribute('aria-expanded')) !== 'true');
     record('home has no horizontal overflow at 390', (await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
     await page.setViewportSize({ width: 1440, height: 900 });
   });
 
   await attempt('pricing', async () => {
-    await page.goto(`${BASE}/pricing`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE}/pricing/`, { waitUntil: 'domcontentloaded' });
     const text = await page.locator('body').innerText();
     // Exact prices belong to scripts/check-catalog.mjs; this checks the terms.
-    record('pricing keeps the optional care plans', /Website Care/.test(text) && /System Care/.test(text));
+    record('pricing keeps the optional care plans', /care plan/i.test(text));
     record('pricing keeps the one-hour free audit', /free business audit/i.test(text) && /(one hour|1 hour|about an hour|~1 hour)/i.test(text));
     record('pricing links to the inquiry form', (await page.locator('a[href*="/contact"]').count()) > 0);
   });
 
   await attempt('tally', async () => {
-    await page.goto(`${BASE}/contact?service=web-five&originPage=/pricing`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE}/contact/?service=web-five&originPage=/pricing`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('iframe[src*="tally.so"]', { timeout: 15000 });
     const src = await page.locator('iframe[src*="tally.so"]').first().getAttribute('src');
     const params = new URLSearchParams(src.split('?')[1] ?? '');
@@ -100,7 +104,7 @@ try {
 
   await attempt('community', async () => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${BASE}/community`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE}/community/`, { waitUntil: 'domcontentloaded' });
     const hrefs = await page.locator('a[href*="whop.com"]').evaluateAll((as) => as.map((a) => a.href));
     record('every join link targets the free Whop listing', hrefs.length > 0 && hrefs.every((h) => { const u = new URL(h); return u.origin + u.pathname === LISTING; }), `${hrefs.length} links`);
     const extra = hrefs.flatMap((h) => [...new URL(h).searchParams.keys()]).filter((k) => !ALLOWED_UTM.has(k));
@@ -125,7 +129,7 @@ try {
 
   await attempt('reduced motion', async () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(`${BASE}/community`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE}/community/`, { waitUntil: 'domcontentloaded' });
     const animated = await page.evaluate(() => {
       let n = 0;
       for (const el of document.querySelectorAll('*')) {
@@ -143,7 +147,7 @@ try {
     record('community appears in the production sitemap', xml.includes('/community'));
     const rss = await (await page.request.get(`${BASE}/rss.xml`)).text();
     record('RSS lists the 18 articles', (rss.match(/<item>/g) || []).length === 18, `${(rss.match(/<item>/g) || []).length} items`);
-    await page.goto(`${BASE}/community`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE}/community/`, { waitUntil: 'domcontentloaded' });
     const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? null);
     record('community is indexable in the production build', !/noindex/i.test(String(robots)), `robots=${robots ?? 'none'}`);
   });

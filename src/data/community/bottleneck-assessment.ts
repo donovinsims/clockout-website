@@ -436,7 +436,7 @@ const PROBLEM_PLAYBOOKS: Readonly<Record<AssessmentProblemId, ProblemPlaybook>> 
         inconsistent:
           'Block 15 minutes right after lunch tomorrow so midday voicemails do not wait until evening.',
         consistent_slow:
-          'Draft one reusable three-bullet intake summary prompt using made-up notes to test the format.',
+          'Draft one reusable three-bullet intake summary prompt using fictional sample notes to test the format.',
       },
       privacyNote:
         'Privacy reminder: Strip caller names, phone numbers, and street addresses before pasting notes into public AI tools, or use approved business tools with privacy controls.',

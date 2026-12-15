@@ -3,50 +3,395 @@ import { freeReview } from '../data/catalog';
 import { SERVICE_AREA_SUMMARY, SERVICE_AREA_TOWNS } from '../data/serviceArea';
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
+
+const expectations = [
+  {
+    n: '01',
+    h: 'Use what already works',
+    p: 'A familiar tool set up well beats another platform to learn. I start with what you have and add something new only when there’s a clear reason.',
+  },
+  {
+    n: '02',
+    h: 'Agree on the finish line',
+    p: 'You see the scope, price, and checks for success before paid work starts. We both know what we’re building and how we’ll test it.',
+  },
+  {
+    n: '03',
+    h: 'Keep people in control',
+    p: 'Software can draft and prepare. A person approves anything that spends money or speaks for your business.',
+  },
+  {
+    n: '04',
+    h: 'Build so you can leave',
+    p: 'Your accounts. Written instructions. Training for your team. You can keep running the setup even if you stop working with me.',
+  },
+];
+
+const experience = [
+  {
+    label: 'The start',
+    h: 'AI, from day one',
+    p: 'I started using AI the week ChatGPT launched in 2022. After hundreds of tools, agents, and workflows, one lesson kept coming back: a tool only helps when someone makes it work inside the business.',
+  },
+  {
+    label: 'Product operations',
+    h: 'Uber',
+    p: 'At Uber, product operations meant following work through a business: where it waits, where it breaks, and what happens downstream. That’s the lens I bring to your process.',
+  },
+  {
+    label: 'Digital product',
+    h: 'Walgreens',
+    p: 'Digital product work at Walgreens meant building for real customers under real constraints. The job wasn’t to ship something impressive. It was to ship something useful.',
+  },
+  {
+    label: 'Clockout',
+    h: 'Founder, Clockout',
+    p: 'Now I bring that approach to owner-led businesses across the Stateline region. Find the bottleneck. Simplify the process. Automate the repeat work.',
+  },
+];
+
+const marks = [
+  { label: 'Donovin Sims', sub: 'Founder, Clockout' },
+  { label: 'College baseball', sub: 'Northern Illinois University' },
+  { label: 'Roscoe, Illinois', sub: 'Winnebago County' },
+  { label: 'Strength Over Struggle', sub: 'Board member · Beloit, WI' },
+  { label: 'One-to-one', sub: 'You always reach the builder' },
+];
 ---
 
-<Base title="About Donovin Sims — Clockout" description="Meet Donovin Sims, the person who maps and builds Clockout’s work. Based in Roscoe, Illinois, serving owner-led businesses in the Stateline." path="/about">
-  <div class="journey">
-    <section class="journey-hero">
-      <div class="wrap journey-pair about-opening">
-        <div>
-          <p class="tsl-mono">Founder · Roscoe, Illinois</p>
-          <h1>Meet Donovin Sims.</h1>
-          <p class="lead">I run Clockout from Roscoe. You’ll walk through the problem with me, and I’ll be the one who builds the fix and shows your team how to use it.</p>
-          <p>I went to Hononegah, played baseball at Northern Illinois University, and spent summers working for the Winnebago County Highway Department. I still live and work in the Stateline.</p>
-          <p>At Uber and Walgreens, I learned to look at what happens when work passes from one person to another. A new tool won’t help if nobody knows who’s supposed to take the next step.</p>
-          <p>That’s the part of the work I wanted to do directly with owners here. On a small team, even one unclear handoff can mean the owner spends the evening chasing a quote or looking for a job detail. That’s where I like to start: one frustrating part of the week, with a way to tell if the fix made it easier.</p>
-          <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
+<Base
+  title="About Donovin Sims — Clockout"
+  description="I’m Donovin Sims, the person behind Clockout in Roscoe, Illinois. From the first conversation to training your team, you work directly with me."
+  path="/about"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero_in">
+        <div class="hero_copy" style="padding-bottom:3rem">
+          <p class="tsl-mono" style="color:var(--muted)">About</p>
+          <h1 class="h1">You work directly with <span class="dim">the person who maps and builds it.</span></h1>
+          <p class="lead">
+            I’m Donovin Sims, the person behind Clockout in Roscoe, Illinois. I help local business owners fix
+            the work that keeps pulling them back in. From the first conversation to training your team, you
+            work directly with me.
+          </p>
+          <div class="btn_row">
+            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+            <Btn href="/services" variant="secondary">See the services</Btn>
+          </div>
         </div>
-        <img class="journey-portrait" src="/img/founder-photo-800.webp" width="800" height="800" alt="Donovin Sims, founder of Clockout" />
+        <figure class="about_hero_fig">
+          <img src="/img/founder-photo.jpg" alt="Donovin Sims, founder of Clockout" width="560" height="560" />
+          <figcaption>Donovin Sims, founder — Roscoe, Illinois.</figcaption>
+        </figure>
       </div>
-    </section>
 
-    <section class="journey-section journey-wash">
-      <div class="wrap">
-        <h2>What I bring to your business.</h2>
-        <div class="journey-rows">
-          <div class="journey-row"><h3>Product operations at Uber</h3><p>I followed work across handoffs to see where it waited, what broke, and how the next person was affected. I use the same approach when we walk through one of your jobs.</p></div>
-          <div class="journey-row"><h3>Digital product at Walgreens</h3><p>I worked with real customer needs and operating constraints. At Clockout that means choosing changes your team can use, test and keep running.</p></div>
+      <dl class="facts" style="margin-top:1rem">
+        <div><dt>Based</dt><dd>Roscoe, IL</dd></div>
+        <div><dt>People</dt><dd>One person, start to finish</dd></div>
+        <div><dt>Background</dt><dd>Uber + Walgreens</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p
+        style="margin:0;padding-block:var(--section-y-tight);max-width:48rem;font-family:var(--serif);font-weight:360;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.4;letter-spacing:-.02em;border-top:1px solid var(--line)"
+      >
+        A missed call. A late quote. A job detail only you know. None of those means you’re bad at running a
+        business. <span class="dim">They mean the process needs attention. Clockout exists to fix those gaps, so good work doesn’t get lost between steps.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>Expectations</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The deal</p></div>
+        <div class="sec_body">
+          <h2 class="h2">What you can expect <span class="dim">when we work together.</span></h2>
         </div>
-        <p><a class="journey-link" href="/how-it-works">See what working together looks like</a></p>
       </div>
-    </section>
+      <div class="rows">
+        {
+          expectations.map((e) => (
+            <div class="row">
+              <span class="row_num">{e.n}</span>
+              <div class="row_main">
+                <h3 class="h3">{e.h}</h3>
+                <p class="body">{e.p}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-    <section class="journey-section">
-      <div class="wrap">
-        <h2>Based in Roscoe, working across the Stateline.</h2>
-        <p>{SERVICE_AREA_SUMMARY}</p>
-        <p>Service area: {SERVICE_AREA_TOWNS.join(', ')}.</p>
-        <p>We can meet at your shop or office by appointment, or on a call, depending on what helps us see the work.</p>
-        <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
-        <p class="journey-note journey-contact-line">Prefer to talk first? <a href="tel:+16087131651">Call (608) 713-1651</a><a href="sms:+16087131651">Text Donovin</a></p>
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>Background</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Before this</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Big-company experience.<br class="only-m" /> <span class="dim">Put to work in your business.</span></h2>
+        </div>
       </div>
-    </section>
-  </div>
+      <div class="cards c2">
+        {
+          experience.map((e) => (
+            <div class="card">
+              <p class="card_num">{e.label}</p>
+              <h3 class="h3">{e.h}</h3>
+              <p class="body">{e.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--wash)">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>Your builder</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">No account manager</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Meet your builder. <span class="dim">Not an account manager.</span></h2>
+          <p class="lead">
+            No rotating team and no mystery about who’s doing the work. Here’s the background of the person
+            you’ll actually work with.
+          </p>
+        </div>
+      </div>
+
+      <div class="builder">
+        <figure class="builder_fig">
+          <img src="/img/founder-photo.jpg" alt="Donovin Sims, founder of Clockout" width="560" height="560" loading="lazy" />
+          <figcaption>Donovin Sims, founder — Roscoe, Illinois.</figcaption>
+        </figure>
+        <div class="builder_side">
+          <div class="builder_marks">
+            {
+              marks.map((m) => (
+                <div class="builder_mark">
+                  <span class="builder_label">{m.label}</span>
+                  <span class="builder_sub">{m.sub}</span>
+                </div>
+              ))
+            }
+          </div>
+          <p style="margin:1.5rem 0 0">
+            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">{freeReview.cta} →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_tab"><span>Where</span></div>
+      <div class="sec_head">
+        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Local</p></div>
+        <div class="sec_body">
+          <h2 class="h2">Based in Roscoe. <span class="dim">Built around your workday.</span></h2>
+        </div>
+      </div>
+      <div class="cards c2">
+        <div class="card">
+          <p class="card_num">Base</p>
+          <h3 class="h3">Roscoe, Illinois</h3>
+          <p class="body">
+            {SERVICE_AREA_SUMMARY} The towns listed here are the current public service area:
+            {SERVICE_AREA_TOWNS.join(', ')}.
+          </p>
+          <p class="card_num" style="margin-top:.5rem">On-site or on a call, whatever the job needs</p>
+        </div>
+        <div class="card">
+          <p class="card_num">On the road</p>
+          <h3 class="h3">Your business</h3>
+          <p class="body">
+            The best way to understand the work is to see it. We can meet at your shop, your office, or on a
+            call, depending on the job.
+          </p>
+          <p class="body" style="margin-top:.5rem;font-family:var(--serif);font-size:1.0625rem;line-height:1.45;color:var(--ink)">
+            “Show me where it gets stuck. We’ll start there.”
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="cta">
+        <h2 class="h2">Get one less thing <span class="dim">off your plate.</span></h2>
+        <p class="lead" style="max-width:38rem">
+          Show me the part of your day you keep chasing. You’ll get a written list of what I’d fix first. No
+          charge for the Free Business Audit. No obligation after it.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+          <Btn href="/services" variant="secondary">See the services</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .about-opening { align-items: center; }
-  @media (min-width: 48rem) { .about-opening { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); } }
+  /* At 992–994 the type lets line one take the grey "the" from the phrase.
+     Give the headline the full copy column and start the grey phrase on its
+     own line; it stays two lines and the buttons stay put. */
+  @media (min-width: 992px) and (max-width: 994px) {
+    .hero .hero_copy h1 {
+      max-width: 46rem;
+    }
+    .hero .hero_copy h1 .dim {
+      display: block;
+    }
+  }
+  .about_hero_fig {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .about_hero_fig img {
+    width: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    filter: grayscale(1) contrast(1.02);
+  }
+  .about_hero_fig figcaption {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  @media (min-width: 992px) {
+    .hero_in {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .builder {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: stretch;
+  }
+  .builder_marks {
+    height: 100%;
+  }
+  .builder_mark:first-child {
+    box-shadow: 3px 3px 0 var(--action-primary);
+    position: relative;
+    z-index: 1;
+  }
+  .hero_face {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero_face img {
+    width: 3.5rem;
+    height: 3.5rem;
+    object-fit: cover;
+    border: 1px solid var(--line2);
+    filter: grayscale(1);
+  }
+  .hero_face figcaption {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-variation-settings: 'wdth' 87.5;
+  }
+  .only-m {
+    display: none;
+  }
+  @media (max-width: 600px) {
+    .only-m {
+      display: inline;
+    }
+  }
+  .metric_s {
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f3f3f1;
+    font-variation-settings: 'wdth' 87.5;
+  }
+  .builder_fig {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+  }
+  .builder_fig img {
+    width: 100%;
+    flex: 1;
+    min-height: 22rem;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    filter: grayscale(1) contrast(1.02);
+  }
+  .builder_fig figcaption {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 26rem;
+  }
+  .builder_marks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  /* Five marks in two columns: the last takes the full row, no empty cell. */
+  .builder_mark:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .builder_mark {
+    background: #fff;
+    padding: 1.25rem 1.125rem;
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+  .builder_label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .builder_sub {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  @media (max-width: 991px) {
+    .builder {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .builder_marks {
+      gap: 1px;
+    }
+    .builder_mark {
+      padding: 1rem 0.875rem;
+    }
+  }
 </style>

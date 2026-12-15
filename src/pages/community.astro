@@ -15,6 +15,12 @@ const ROOMS = [
   { name: 'Wins & Lessons', line: 'See what is actually working for businesses like yours, so you can skip the trial and error.' },
   { name: 'Announcements', line: 'New content every week, so there is always a fresh idea worth trying.' },
 ];
+const VALUE = [
+  { title: 'Meet operators like you', line: 'Stateline business owners dealing with the same follow-ups, handoffs, and busywork. Introduce yourself, ask questions, and compare notes with people running businesses like yours.' },
+  { title: 'Weekly calls, answers live', line: 'Hop on a weekly call hosted by Donovin, bring the question you are stuck on, and get an answer live instead of searching alone.' },
+  { title: 'Content that keeps growing', line: '30 posts and 3 templates ready on day one, new templates and lessons every week — and early members help shape what gets built next.' },
+  { title: 'Use it the same week', line: 'Copy-paste templates for real weekly tasks. No technical experience needed, learn at your own pace, and it costs nothing to join.' },
+];
 const STEPS = [
   { title: 'Join free on Whop', line: 'No cost, no technical experience needed.' },
   { title: 'Introduce yourself', line: 'Your business, and the one thing you want to fix first.' },
@@ -61,7 +67,7 @@ const structuredData = {
       </a>
       <nav aria-label="Community">
         <a href="#inside">What's inside</a>
-        <a href="#who-its-for">About</a>
+        <a href="#who-its-for">Why join</a>
         <a href="#faq">FAQ</a>
       </nav>
       <JoinLink label="Join free" placement="header" compact />
@@ -123,21 +129,18 @@ const structuredData = {
       </div>
     </section>
 
-    <section id="who-its-for" class="community-section" aria-labelledby="community-founder-heading">
-      <div class="community-wrap community-founder">
-        <img src="/img/community/donovin-320.webp" width="320" height="320" alt="Donovin Sims" loading="lazy" decoding="async" />
-        <div>
-          <h2 id="community-founder-heading">Local help, from someone who has done the operations work.</h2>
-          <div class="community-founder-copy">
-            <p>I'm Donovin Sims, founder of Clockout. I grew up in Roscoe and worked in product and operations at Uber and Walgreens — the same kind of follow-ups, handoffs, and repetitive work that eat your week.</p>
-            <p>I built this so Stateline owners get the useful parts of AI without the hype or the learning curve. Service crew, shop, property management, local office — if a task repeats every week, there is a template or lesson here to make it faster.</p>
-            <p>Early members get a say in what gets built next — bring the task that wastes your time, and it can become next week's template.</p>
-          </div>
-          <div class="community-rules">
-            <h3>Everything here is built to be used, not admired.</h3>
-            <p>Every template and lesson is made for a real weekly task — grab one, use it, and tell us what it saved you.</p>
-          </div>
-        </div>
+    <section id="who-its-for" class="community-section" aria-labelledby="community-value-heading">
+      <div class="community-wrap">
+        <h2 id="community-value-heading">Built for owners like you.</h2>
+        <p class="community-intro">Service crew, shop, property management, local office — if a task repeats every week, this is where you make it faster.</p>
+        <ul class="community-rooms community-value" role="list">
+          {VALUE.map(({ title, line }) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{line}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
@@ -158,7 +161,7 @@ const structuredData = {
           <JoinLink label={JOIN_LABEL} placement="final" />
           <p class="community-microcopy">Free to join. No payment card. Learn at your own pace.</p>
         </div>
-        <p class="community-microcopy">Built in Roscoe, Illinois, for Stateline owners who want their evenings back.</p>
+        <p class="community-microcopy">For Stateline owners who want their evenings back.</p>
       </div>
     </section>
 

@@ -158,23 +158,6 @@
 }
 .community-disclosure-icon::before { content: '+'; }
 details[open] > summary .community-disclosure-icon::before { content: '−'; }
-.community-founder { display: grid; gap: var(--space-6); align-items: start; }
-.community-founder img {
-  display: block;
-  width: min(100%, 20rem);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-.community-founder-copy { display: grid; gap: var(--space-4); margin-block-start: var(--space-5); max-width: 57ch; }
-.community-rules {
-  margin-block-start: var(--space-5);
-  padding-inline-start: var(--space-4);
-  border-inline-start: 2px solid var(--action-primary);
-}
-.community-rules h3 { font-family: var(--sans); font-size: var(--text-base); font-weight: 650; }
-.community-rules p { color: var(--ink2); margin-block-start: var(--space-2); }
-
 .community-faq { background: var(--wash); }
 .community-faq-grid { display: grid; gap: var(--space-5); }
 .community-faq-item { border-block-start: 1px solid var(--line2); }
@@ -204,8 +187,6 @@ body:has([data-privacy-notice]:not([hidden]), [data-privacy-dialog][open]) .comm
 
 @media (max-width: 47.99rem) {
   .community-header nav { display: none; }
-  /* Founder photo spans the same width as the headline/text column. */
-  .community-founder img { width: 100%; }
   /* Join CTAs span the full content width on mobile. */
   .community-action { justify-items: stretch; width: 100%; }
   .community-action .community-join,
@@ -217,7 +198,7 @@ body:has([data-privacy-notice]:not([hidden]), [data-privacy-dialog][open]) .comm
 }
 @media (min-width: 48rem) {
   .community-rooms, .community-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .community-founder { grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); }
+  .community-value { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .community-faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: var(--space-7); }
   .community-sticky { display: none; }
 }

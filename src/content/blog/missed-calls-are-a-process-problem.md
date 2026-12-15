@@ -6,9 +6,9 @@ category: "Operations"
 readTime: 2
 ---
 
-Picture a homeowner finding water where it shouldn’t be at 6:20 in the evening. They call two businesses. One answers. The other has better reviews, but goes to voicemail. In that moment, getting a reply may matter more than reading another review.
+It’s 6:20 p.m. and a homeowner finds water where it shouldn’t be. One business answers. The other has better reviews, but its phone goes to voicemail.
 
-You can’t answer every call yourself. The fix starts with what happens when you don’t.
+You can’t answer every call yourself. You can decide what the customer hears, who sees the message, and when the next person calls back.
 
 ## The gap is bigger than the phone
 
@@ -26,10 +26,8 @@ Finally, set up a reply you’ve approved in advance for when you can’t respon
 
 ## Start by testing your own contact form
 
-[Ask me to check the path from inquiry to reply with you.](/contact?originPage=%2Fblog%2Fmissed-calls-are-a-process-problem)
-
-You don’t need a software project to find the first gap. Test one contact route today and follow the message to its next step. If nobody owns it, start there. Want help checking the rest? Ask for a Free Business Audit on the [contact page](/contact?originPage=%2Fblog%2Fmissed-calls-are-a-process-problem) and keep the written bottleneck list.
+You don’t need a software project to find the first gap. Test one contact route today and follow the message to its next step. If nobody owns it, start there.
 
 Find who sees each inquiry and who owns the reply. Keep a written list of the gaps to fix first.
 
-[Free Business Audit](/contact?originPage=%2Fblog%2Fmissed-calls-are-a-process-problem) · No obligation · Approve any paid work first
+Bring a missed call you remember. We’ll check what happened after the phone stopped ringing. [Free Business Audit](/contact?originPage=%2Fblog%2Fmissed-calls-are-a-process-problem).

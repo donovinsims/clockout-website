@@ -141,11 +141,12 @@ if (!pricingFile) {
       failures.push(`/pricing: care plan ${plan.name} ${plan.price} missing`);
     }
   }
-  if (!pricing.includes(freeReview.name) || !pricing.includes(freeReview.duration)) {
+  if (!pricing.includes(freeReview.name) || !pricing.toLowerCase().includes(freeReview.duration.toLowerCase())) {
     failures.push(`/pricing: ${freeReview.name} or its duration missing`);
   }
-  if (!pricing.includes('Seven offers') || /four ways/i.test(pricing)) {
-    failures.push('/pricing: offer-count kicker does not match seven published offers');
+  const lanes = ['website-services', 'business-improvement', 'ongoing-partner'];
+  if (!lanes.every((id) => pricingHtml.includes('id="' + id + '"')) || /Seven offers/i.test(pricing)) {
+    failures.push('/pricing: expected the three buyer paths');
   }
   checks.push({ name: 'offer terms and inquiry links on /pricing', count: offers.length + carePlans.length });
 }
@@ -171,7 +172,7 @@ if (!blueprintFile) {
 }
 checks.push({ name: 'free-audit duration and AI offer prerequisites', count: 3 });
 
-checks.push({ name: 'offer-count copy matches the published catalog', count: 1 });
+checks.push({ name: 'pricing shows three buyer paths without changing the catalog', count: 1 });
 
 for (const check of checks) console.log(`  ok    ${check.name} (${check.count})`);
 if (failures.length) {

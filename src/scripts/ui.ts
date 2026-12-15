@@ -13,197 +13,31 @@ function nav() {
   const root = $<HTMLElement>('[data-nav]');
   if (!root) return;
 
-  const dd = $<HTMLElement>('[data-dd]', root);
-  const drop = $<HTMLElement>('[data-dd-drop]', root);
   const panel = $<HTMLElement>('#tslNavPanel', root);
-  const buttons = $$<HTMLButtonElement>('button.tsl-dd_item[data-item]', root);
-  const panels = $$<HTMLElement>('.tsl-dd_panel', root);
-  const hl = $<HTMLElement>('.tsl-dd_hl', root);
-  let open: string | null = null;
-  let closeTimer = 0;
-  let suppressFocusOpen = false;
-
-  /* The mobile panel is collapsed by CSS and inert. `inert` is missing in
-     Safari <17, so aria-hidden plus the stylesheet's visibility switch are
-     what keep the collapsed links out of the tab order there. */
-  function setPanelOpen(isOpen: boolean) {
-    if (!panel) return;
-    inertWhen(panel, !isOpen);
-    if (isOpen) panel.removeAttribute('aria-hidden');
-    else panel.setAttribute('aria-hidden', 'true');
-  }
-
-  for (const p of panels) inertWhen(p, true);
-  for (const list of $$('.tsl-dd_mlist', root)) inertWhen(list, true);
-  setPanelOpen(false);
-
-  function highlight(btn: HTMLButtonElement | null) {
-    if (!hl || !btn) return;
-    hl.style.transform = `translateX(${btn.offsetLeft}px)`;
-    hl.style.width = `${btn.offsetWidth}px`;
-    hl.classList.add('is-glide', 'is-on');
-  }
-
-  function showPanel(id: string) {
-    const panel = panels.find((p) => p.dataset.panel === id);
-    const btn = buttons.find((b) => b.dataset.item === id);
-    if (!panel || !btn || !drop) return;
-    open = id;
-    for (const p of panels) {
-      const on = p === panel;
-      p.classList.toggle('is-on', on);
-      p.setAttribute('aria-hidden', String(!on));
-      inertWhen(p, !on);
-    }
-    for (const b of buttons) b.setAttribute('aria-expanded', String(b === btn));
-    const skin = $<HTMLElement>('.tsl-dd_skin', drop);
-    const width = panel.offsetWidth;
-    const height = panel.offsetHeight;
-    if (skin) {
-      skin.style.width = `${width}px`;
-      skin.style.height = `${height}px`;
-    }
-    drop.style.width = `${width}px`;
-    drop.style.height = `${height}px`;
-    // The dropdown and trigger have different offset parents. Measure in
-    // the dropdown's row, leaving room for its decorative 8px side and border.
-    const row = drop.offsetParent as HTMLElement | null;
-    const triggerX = row
-      ? btn.getBoundingClientRect().left - row.getBoundingClientRect().left - row.clientLeft - 8
-      : 0;
-    const maxX = row ? Math.max(0, row.clientWidth - width - 10) : 0;
-    const x = Math.min(Math.max(0, triggerX), maxX);
-    drop.style.transform = `translateX(${x}px)`;
-    drop.classList.add('is-open');
-    highlight(btn);
-  }
-
-  function hide() {
-    open = null;
-    drop?.classList.remove('is-open');
-    for (const p of panels) {
-      p.classList.remove('is-on');
-      p.setAttribute('aria-hidden', 'true');
-      inertWhen(p, true);
-    }
-    for (const b of buttons) b.setAttribute('aria-expanded', 'false');
-    hl?.classList.remove('is-on');
-  }
-
-  function scheduleHide() {
-    clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(hide, 180);
-  }
-  function cancelHide() {
-    clearTimeout(closeTimer);
-  }
-
-  for (const btn of buttons) {
-    btn.addEventListener('pointerenter', () => {
-      cancelHide();
-      if (btn.dataset.item) showPanel(btn.dataset.item);
-    });
-    btn.addEventListener('focus', () => {
-      if (suppressFocusOpen) return;
-      if (btn.dataset.item) showPanel(btn.dataset.item);
-    });
-    btn.addEventListener('click', (e) => {
-      const id = btn.dataset.item!;
-      // Focus already opens the panel, so a keyboard activation of the
-      // trigger would otherwise toggle it straight back shut.
-      const keyboard = (e as MouseEvent).detail === 0;
-      if (open === id) {
-        if (!keyboard) hide();
-      } else {
-        showPanel(id);
-      }
-    });
-    btn.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowDown') return;
-      e.preventDefault();
-      showPanel(btn.dataset.item!);
-      panels
-        .find((p) => p.dataset.panel === btn.dataset.item)
-        ?.querySelector<HTMLElement>('a, button')
-        ?.focus();
-    });
-  }
-
-  // Close when focus leaves the trigger and its panel altogether, so a
-  // keyboard user is never left with an orphaned open menu.
-  drop?.addEventListener('focusout', (e) => {
-    const next = e.relatedTarget as Node | null;
-    if (next && (drop?.contains(next) || dd?.contains(next))) return;
-    hide();
-  });
-
-  if (dd && drop?.parentElement) {
-    // Run after layout so container-query changes and late font metrics
-    // are reflected before positioning an already-open dropdown again.
-    const layoutObserver = new ResizeObserver(() => {
-      if (!open) return;
-      if (!dd.offsetParent) {
-        cancelHide();
-        hide();
-        return;
-      }
-      showPanel(open);
-    });
-    layoutObserver.observe(drop.parentElement);
-    layoutObserver.observe(dd);
-  }
-  dd?.addEventListener('pointerleave', scheduleHide);
-  drop?.addEventListener('pointerenter', cancelHide);
-  drop?.addEventListener('pointerleave', scheduleHide);
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (open) {
-      const active = buttons.find((b) => b.dataset.item === open) ?? buttons[0];
-      hide();
-      // Returning focus to a trigger must not reopen the panel it just closed.
-      suppressFocusOpen = true;
-      active?.focus();
-      requestAnimationFrame(() => {
-        suppressFocusOpen = false;
-      });
-    }
-  });
-  document.addEventListener('click', (e) => {
-    if (!open) return;
-    const t = e.target as Node;
-    if (!root.contains(t)) hide();
-  });
-
-  /* mobile */
   const toggle = $<HTMLButtonElement>('.tsl-nav_toggle', root);
-  toggle?.addEventListener('click', () => {
-    const isOpen = root.classList.toggle('is-open');
-    setPanelOpen(isOpen);
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-  });
+  if (!panel || !toggle) return;
 
-  for (const row of $$<HTMLButtonElement>('button.tsl-dd_mrow', root)) {
-    row.addEventListener('click', () => {
-      const list = row.nextElementSibling as HTMLElement | null;
-      const wasOpen = row.getAttribute('aria-expanded') === 'true';
-      row.setAttribute('aria-expanded', String(!wasOpen));
-      list?.classList.toggle('is-open', !wasOpen);
-      list?.setAttribute('aria-hidden', String(wasOpen));
-      inertWhen(list, wasOpen);
-    });
+  function setPanelOpen(isOpen: boolean) {
+    root!.classList.toggle('is-open', isOpen);
+    inertWhen(panel, !isOpen);
+    panel?.setAttribute('aria-hidden', String(!isOpen));
+    toggle?.setAttribute('aria-expanded', String(isOpen));
+    toggle?.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   }
 
+  toggle.addEventListener('click', () => setPanelOpen(!root.classList.contains('is-open')));
   root.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && root.classList.contains('is-open')) {
-      root.classList.remove('is-open');
-      setPanelOpen(false);
-      toggle?.setAttribute('aria-expanded', 'false');
-      toggle?.setAttribute('aria-label', 'Open menu');
-      toggle?.focus();
-    }
+    if (e.key !== 'Escape' || !root.classList.contains('is-open')) return;
+    setPanelOpen(false);
+    toggle.focus();
   });
+  // Reset the mobile state when the desktop navigation becomes visible.
+  const desktopNav = $<HTMLElement>('.tsl-dd', root);
+  if (desktopNav) {
+    new ResizeObserver(() => {
+      if (desktopNav.getClientRects().length) setPanelOpen(false);
+    }).observe(root);
+  }
 }
 
 /* ---------------- FAQ ---------------- */

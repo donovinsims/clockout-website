@@ -6,7 +6,9 @@ category: "Operations"
 readTime: 13
 ---
 
-Jobs go wrong before a technician leaves the shop, when work that is not ready gets placed on the calendar and treated as a promise. A service business scheduling workflow is the set of checks that decides whether a job is ready to book, whether a time is only proposed or truly confirmed, and who owns the next step when the plan shifts. Get those three decisions right, and the calendar you already own becomes far more reliable. This guide walks through the readiness gate, one workable status model, the handoff table, and the change sequence. It is written for owners, dispatchers, and schedulers at field service businesses who book the work and answer for it.
+A job makes it onto tomorrow’s calendar before anyone checks the address, parts, or access. The crew finds out what’s missing after they leave.
+
+Separate jobs that are ready to book from times you’ve only proposed and visits you’ve confirmed. The checklist below shows what to verify and who owns the next change.
 
 ## What a service business scheduling workflow controls
 
@@ -37,7 +39,7 @@ A job changes hands several times between the first call and the closed work ord
 | Dispatched to changed | The customer or the crew raises a change | Dispatcher | Change note on the job | The customer accepts the new window and the crew sees it |
 | Changed to closed | Work is complete | Crew lead | Completion notes and photos | The invoice matches the approved scope |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Read the table as a chain. A job cannot skip the readiness check and land in dispatch, and a proposed slot cannot be treated as confirmed because the day is busy. If your board lets jobs jump stages, close that jump first.
 
@@ -109,7 +111,7 @@ A short sequence keeps that ownership real:
 
 Picture a small crew on a wet morning. One technician is out, one job needs a part that is not on the truck, and one customer sends a new gate code by text. With a named change owner, the gate code goes onto the job record, the parts problem moves that job to follow-up required with a new customer call, and the confirmed jobs get called with verified options. Without one, the three updates sit in three text threads, and each person assumes someone else handled it.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 None of that requires new software: a record that holds the current truth, statuses that mean one thing each, and a name attached to the change.
 
@@ -167,8 +169,4 @@ When the manual workflow runs cleanly and job volume makes the handoffs hard to 
 
 **The next move:** Print tomorrow's schedule and, for each job, check the record for the address, access notes, contact, duration, and required parts. Count the jobs that fail one check. That count is the size of your readiness problem.
 
-If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
-
-Map one week of scheduling from request to confirmed visit. Keep the readiness checks and the plan owner in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fservice-business-scheduling-workflow) · No obligation · Approve any paid work first
+Bring one visit that had to move. We’ll find the check that should have happened before you promised a date. [Free Business Audit](/contact?originPage=%2Fblog%2Fservice-business-scheduling-workflow).

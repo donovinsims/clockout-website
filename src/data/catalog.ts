@@ -32,7 +32,7 @@ export interface Offer {
   cta: { label: string };
 }
 
-const freeAuditCta = 'Request a Free Business Audit';
+const freeAuditCta = 'Request a Free 1-Hour Look';
 
 export const offers: Offer[] = [
   {

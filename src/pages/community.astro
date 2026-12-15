@@ -3,9 +3,23 @@ import Base from '../layouts/Base.astro';
 import FaqItem from '../components/community/FaqItem.astro';
 import JoinLink from '../components/community/JoinLink.astro';
 import { WHOP_COMMUNITY_URL } from '../data/community/config';
-import { BENEFITS, FAQ, JOIN_LABEL, RESOURCES, SEO_COPY } from '../data/community/landing-copy';
+import { FAQ, JOIN_LABEL, SEO_COPY } from '../data/community/landing-copy';
 import { COMMUNITY_INDEXABLE, COMMUNITY_PATH } from '../data/community/release';
 import '../styles/community.css';
+
+const ROOMS = [
+  { name: 'Start Here', line: 'Get oriented in minutes — a first-week guide that shows you exactly where to start, no wandering around.' },
+  { name: 'Introductions', line: 'Meet local owners like you. Say who you are, what your business does, and what you want out of it.' },
+  { name: 'Workflows & Resources', line: 'Copy-paste templates and step-by-step lessons you can use the same week — estimate follow-up texts, a one-page answer sheet, an AI tool scorecard, and more.' },
+  { name: 'General Discussion', line: 'Get unstuck fast — ask owners who have already done the thing you are trying to do.' },
+  { name: 'Wins & Lessons', line: 'See what is actually working for businesses like yours, so you can skip the trial and error.' },
+  { name: 'Announcements', line: 'New content every week, so there is always a fresh idea worth trying.' },
+];
+const STEPS = [
+  { title: 'Join free on Whop', line: 'No cost, no technical experience needed.' },
+  { title: 'Introduce yourself', line: 'Your business, and the one thing you want to fix first.' },
+  { title: 'Use something that week', line: 'Grab a template or workflow and put it to work right away.' },
+];
 
 const site = Astro.site!;
 const canonical = new URL(COMMUNITY_PATH, site).href;
@@ -79,46 +93,33 @@ const structuredData = {
       </div>
     </section>
 
-    <section id="membership" class="community-section" aria-labelledby="community-membership-heading">
+    <section id="inside" class="community-section community-inside" aria-labelledby="community-inside-heading">
       <div class="community-wrap">
-        <h2 id="community-membership-heading">Everything you need to get started.</h2>
-        <p class="community-intro">Practical resources, straightforward guidance and people who understand what it's like to run a local business.</p>
-        <ul class="community-benefits" role="list">
-          {BENEFITS.map(({ title, description }) => (
+        <h2 id="community-inside-heading">What you get inside the community.</h2>
+        <p class="community-intro">Six rooms, each one there to save you time or get you unstuck.</p>
+        <ul class="community-rooms" role="list">
+          {ROOMS.map(({ name, line }) => (
             <li>
-              <h3>{title}</h3>
-              <p>{description}</p>
+              <h3>{name}</h3>
+              <p>{line}</p>
             </li>
           ))}
         </ul>
-        <div class="community-action" data-sticky-cta-avoid>
-          <JoinLink label={JOIN_LABEL} placement="benefits" />
-        </div>
-      </div>
-    </section>
-
-    <section id="inside" class="community-section community-resources" aria-labelledby="community-resources-heading">
-      <div class="community-wrap">
-        <h2 id="community-resources-heading">Useful from your first visit.</h2>
-        <p class="community-intro">Start with a task you already do every week.</p>
-        <div class="community-resource-grid">
-          {RESOURCES.map(({ id, title, name, description, excerpt }) => (
-            <article class="community-resource">
-              <p class="community-resource-name">{name}</p>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <details>
-                <summary data-community-resource={id}>Preview <span class="community-sr-only">{name}</span><span aria-hidden="true" class="community-disclosure-icon"></span></summary>
-                <dl class="community-excerpt">
-                  {excerpt.map(({ term, text }) => (
-                    <div><dt>{term}</dt><dd>{text}</dd></div>
-                  ))}
-                </dl>
-              </details>
-            </article>
+        <h3 class="community-steps-heading">How it works</h3>
+        <ol class="community-steps" role="list">
+          {STEPS.map(({ title, line }, index) => (
+            <li>
+              <span class="community-step-num" aria-hidden="true">{index + 1}</span>
+              <div>
+                <p class="community-step-title">{title}</p>
+                <p>{line}</p>
+              </div>
+            </li>
           ))}
+        </ol>
+        <div class="community-action" data-sticky-cta-avoid>
+          <JoinLink label={JOIN_LABEL} placement="inside" />
         </div>
-        <p class="community-intro">Every workflow starts with your existing process. No complicated software setups required.</p>
       </div>
     </section>
 

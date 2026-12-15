@@ -15,7 +15,7 @@ const PAINS = [
 ];
 const STACK = [
   { name: 'Workflows & Resources', line: 'This is where the templates and lessons live. Right now that includes follow-up texts for open quotes, a one-page sheet for common customer answers, and a scorecard for checking whether an AI tool is worth paying for.' },
-  { name: 'Weekly calls', line: 'Donovin hosts a call every week. Bring a task you are stuck on and talk it through while you are on the call.' },
+  { name: 'Biweekly calls', line: 'Donovin hosts a call every two weeks. Bring a task you are stuck on and talk it through while you are on the call.' },
   { name: 'Introductions', line: 'New members post who they are, what their business does, and what they want help with. It is a simple way to see who else is in the area.' },
   { name: 'General Discussion', line: 'Ask a question here. Other Stateline owners can tell you how they handle the same problem in their business.' },
   { name: 'Wins & Lessons', line: 'Members post what they tried and how it went. Some of it works, some of it does not, and both are useful to read.' },
@@ -44,7 +44,7 @@ const structuredData = {
   inLanguage: 'en-US',
   publisher: { '@type': 'Organization', name: 'Clockout', url: site.href },
   significantLink: WHOP_COMMUNITY_URL,
-  about: { '@type': 'Thing', name: 'Clockout Local Business Owners' },
+  about: { '@type': 'Thing', name: 'AI for Stateline Business Owners' },
 };
 ---
 
@@ -57,7 +57,7 @@ const structuredData = {
     title: SEO_COPY.title,
     description: SEO_COPY.description,
     image: '/img/community/social-preview.png',
-    imageAlt: 'Clockout Local Business Owners by Clockout',
+    imageAlt: 'AI for Stateline Business Owners, hosted by Clockout',
   }}
 >
   <Fragment slot="head">
@@ -84,7 +84,7 @@ const structuredData = {
       <div class="community-wrap community-hero-grid">
         <div class="community-hero-copy">
           <h1 id="community-heading">A free community for Stateline business owners</h1>
-          <p class="community-lead">We share templates, lessons, and weekly calls about the repetitive work that comes with running a local business: following up on quotes, answering the same questions, keeping up with admin. You do not need to know much about AI to use any of it.</p>
+          <p class="community-lead">We share templates, lessons, and biweekly calls about the repetitive work that comes with running a local business: following up on quotes, answering the same questions, keeping up with admin. You do not need to know much about AI to use any of it.</p>
           <div id="hero-cta-sentinel" class="community-action">
             <JoinLink label={JOIN_LABEL} placement="hero" />
             <p class="community-microcopy">Free on Whop. No payment card.</p>
@@ -122,7 +122,7 @@ const structuredData = {
     <section id="inside" class="community-section community-inside" aria-labelledby="community-inside-heading">
       <div class="community-wrap">
         <h2 id="community-inside-heading">What you get when you join</h2>
-        <p class="community-intro">There are six rooms, plus a weekly call. Here is what each one is for.</p>
+        <p class="community-intro">There are six rooms, plus a biweekly call. Here is what each one is for.</p>
         <ul class="community-rooms" role="list">
           {STACK.map(({ name, line }) => (
             <li>

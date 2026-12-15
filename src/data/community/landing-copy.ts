@@ -24,9 +24,9 @@ export const ASSESSMENT_COPY = {
 export const JOIN_LABEL = 'Join free';
 
 export const SEO_COPY = {
-  title: 'Free AI Community for Rockford & Stateline Business Owners | Clockout',
+  title: 'AI for Stateline Business Owners | Free Community by Clockout',
   description:
-    "Free community for Stateline business owners. Templates, lessons, and a weekly call about following up on quotes, answering customer questions, and cutting down admin. $0 to join, no card.",
+    "Free community for Stateline business owners. Templates, lessons, and a biweekly call about following up on quotes, answering customer questions, and cutting down admin. $0 to join, no card.",
 };
 
 export const BENEFITS = [
@@ -93,12 +93,12 @@ export const FAQ: readonly FaqItemCopy[] = [
   {
     id: 'faq-nontechnical',
     question: 'Do I need to know anything about AI?',
-    answer: 'No. Most of what is in there is templates you copy and paste, with the steps written out. If you get stuck, you can ask in the discussion room or on the weekly call.',
+    answer: 'No. Most of what is in there is templates you copy and paste, with the steps written out. If you get stuck, you can ask in the discussion room or on the biweekly call.',
   },
   {
     id: 'faq-time',
     question: 'How much time does this take?',
-    answer: 'That is up to you. You could read one post, try one template, and not come back for a month. The weekly call is there if you want it. Nobody is checking attendance.',
+    answer: 'That is up to you. You could read one post, try one template, and not come back for a month. The biweekly call is there if you want it. Nobody is checking attendance.',
   },
   {
     id: 'faq-why-free',

@@ -21,12 +21,12 @@ export const ASSESSMENT_COPY = {
   ] as const,
 } as const;
 
-export const JOIN_LABEL = 'Join the free community';
+export const JOIN_LABEL = 'Get free access';
 
 export const SEO_COPY = {
   title: 'Free AI Community for Rockford & Stateline Business Owners | Clockout',
   description:
-    "Join Clockout’s free AI community for business owners in Rockford, Roscoe, Beloit and across the Stateline. Get practical templates and ask about your workflows.",
+    "Free for Stateline business owners: copy-paste templates, step-by-step AI lessons, new content weekly, and local owners to ask. No card, no technical experience needed.",
 };
 
 export const BENEFITS = [
@@ -88,26 +88,26 @@ export const FAQ: readonly FaqItemCopy[] = [
   {
     id: 'faq-free-catch',
     question: 'Is membership really free?',
-    answer: 'Yes. Whop offers free access to the community without a paid trial or a payment card. Hiring Clockout is optional.',
+    answer: 'Yes — $0, no paid trial, no payment card. You get the templates, lessons, and rooms right away, plus new content every week. Hiring Clockout later is optional.',
   },
   {
     id: 'faq-nontechnical',
     question: 'Do I need to know anything about AI?',
-    answer: 'No. Start with an everyday business task. The workflows explain the steps in plain English, and you can try them at your own pace.',
+    answer: 'No. Every workflow starts from an everyday task and explains the steps in plain English. Pick one, copy the template, and use it the same week — at your own pace.',
   },
   {
     id: 'faq-business-fit',
     question: 'Is this relevant to my business?',
-    answer: 'If your business handles customer inquiries, quotes, appointments, paperwork or repetitive office tasks, you’ll find starting points. The community is for local business owners and operators across the Stateline.',
+    answer: 'If inquiries, quotes, appointments, paperwork, or repetitive office tasks eat your week, yes — that is exactly what the templates and lessons are built for, for owners and operators across the Stateline.',
   },
   {
     id: 'faq-why-free',
     question: 'Why does Clockout host a free community?',
-    answer: 'Clockout helps local businesses improve their processes and put AI to work. The community gives owners a place to learn and try the workflows for themselves.',
+    answer: 'Because owners who fix one workflow usually find the next one. You get real templates and lessons free; Clockout gets to help local businesses get unstuck. Win either way.',
   },
   {
     id: 'faq-whop-signup',
     question: 'How do I join?',
-    answer: 'Open the Clockout Local Business Owners listing on Whop and select Join for free. Whop’s checkout asks for an email and phone verification. Once you’re in, open Start Here to pick a first workflow. Keep private customer and business information out of community posts and public AI tools.',
+    answer: 'Tap Get free access, join on Whop with an email and phone verification, then open Start Here and pick your first template. You can be using something within minutes of joining.',
   },
 ];

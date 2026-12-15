@@ -4,7 +4,7 @@ Start with [current state](docs/current-state.md) and the [workspace handoff](do
 
 ## Work in the right source
 
-Astro lives in `src/`, uses `public/` and builds to `dist/`. The active owner-machine checkout is `~/clockout-website`. Root export files and `serve.js` preserve the legacy site. Use the [workspace handoff](docs/workspace-handoff.md) for local dependencies and recovery context.
+Astro lives in `src/`, uses `public/` and builds to `dist/`. The owner-machine checkout is `~/clockout-website`; inspect it without modifying existing work and create an isolated worktree from verified `origin/main`. Root export files and `serve.js` preserve the legacy site. Use the [workspace handoff](docs/workspace-handoff.md) for local dependencies and recovery context.
 
 | Port | Purpose |
 | --- | --- |
@@ -20,9 +20,9 @@ Use the tracked [Superpowers entry skill](.ai/cezar/skills/superpowers/using-sup
 
 Use in-session work for a single task. Use cezar or another authorized agent runner for isolated, independent work when appropriate. Give each implementer a separate worktree. A cezar task cannot dispatch nested cezar tasks. See [agent tooling](docs/architecture.md#agent-tooling) for the workflow, skill exposure and optional runner dependencies.
 
-For source changes, run `npm run build`, identify the served `dist/` artifact, run `bash .ai/cezar/verify-site.sh`, and inspect the changed behavior in a browser. For documentation, check changed links, paths, claims and any affected technical verification. Report results and blockers separately. See [current state](docs/current-state.md#open-follow-up-shell-verification-gate) for the tracked shell-gate failure.
+For source changes, run `npm run build`, identify the served `dist/` artifact, run `bash .ai/cezar/verify-site.sh`, and inspect the changed behavior in a browser. For documentation, check changed links, paths, claims and any affected technical verification. Report results and blockers separately. See [current state](docs/current-state.md) and [operations](docs/operations.md) for the baseline, release rules and current blockers.
 
-For UI/CRO work, use the [combined audit](<UI ISSUES/AUDIT — combined findings.md>) for finding numbers and [current state](docs/current-state.md#ui-and-cro-follow-ups) for open status. Older rescue, redesign and remaining-work plans preserve the previous reasoning.
+For UI/CRO work, use the [combined audit](<UI ISSUES/AUDIT — combined findings.md>) for finding numbers and [operations](docs/operations.md) for open status. Older rescue, redesign and remaining-work plans preserve the previous reasoning.
 
 ## Changes and release
 

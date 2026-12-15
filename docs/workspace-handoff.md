@@ -1,7 +1,8 @@
 # Website and HQ workspace handoff
 
-Verified 2026-11-25 (America/Chicago). This record explains local topology and the
-recent migration; `docs/current-state.md` owns website release/UI status.
+Historical topology recorded 2026-11-25 (America/Chicago). For the current release use [current state](current-state.md).
+
+December 14: preserve both `~/clockout-website` and `~/clockout-final-recovery`, including dirty changes and stashes. Inspect status and fetch without switching either checkout. Start maintenance in an isolated branch/worktree from verified `origin/main`; do not use an old recovery commit as the base.
 
 ## Current layout
 

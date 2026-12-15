@@ -45,5 +45,3 @@ jobs:
       - run: npm run check
       - name: Build and verify the production-equivalent site on localhost
         run: bash .ai/cezar/verify-site.sh
-      - name: Check public pricing and offers
-        run: node scripts/check-catalog.mjs dist

@@ -4,6 +4,10 @@ December 14, 2026, America/Chicago. The workstream ledger below is the resume po
 
 ## Workstream ledger
 
+For integration troubleshooting, start with the relevant Codex plugin and use its read-only tools. If the plugin is unavailable or lacks the required view, record the gap and use the authorized provider dashboard, CLI, or browser. Provider writes and controlled tests require their own authorization.
+
+Continuation check on December 14, 2026: the Vercel plugin confirmed the READY production deployment and source revision listed below. The Sequenzy plugin confirmed `clockout.us` is verified and ready to send and `Newsletter Subscribers` exists with active subscribers. This establishes configuration and list availability. Pending state and confirmation delivery still require the controlled test. PostHog and Attio plugins appeared in the catalog but were unavailable in the current session. Existing provider evidence below remains dated to its original inspection.
+
 | Workstream | Status | Evidence and exact next action |
 | --- | --- | --- |
 | Production baseline | COMPLETE AND VERIFIED | GitHub main and the live Contact release marker both returned `6bee62cea67a1a8cb68b0eda165ea0edcfcb8500`; Vercel was READY on `dpl_BUhW6Cwr87vMdyJvi8rEgCeSGWNP`. No open PRs at start. Original checkouts and stashes preserved. |

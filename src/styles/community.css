@@ -50,16 +50,9 @@
 .community-hero { background: var(--wash); }
 .community-hero-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .community-hero-copy { display: grid; justify-items: start; gap: var(--space-4); }
-.community-hero-copy > p:not(.community-eyebrow) { max-width: 48ch; color: var(--ink2); }
+.community-hero-copy > p { max-width: 48ch; color: var(--ink2); }
 .community-hero-copy .community-lead { font-size: clamp(1.125rem, 2.2vw, 1.375rem); line-height: 1.4; }
-.community-eyebrow {
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  line-height: 1.5;
-  color: var(--ink2);
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
+.community-resource-name { font-size: var(--text-sm); font-weight: 650; color: var(--ink2); }
 .community-action { display: grid; justify-items: start; gap: var(--space-3); }
 .community-hero .community-action { margin-block: var(--space-2); }
 .community-microcopy,
@@ -106,7 +99,7 @@
   padding: 0;
 }
 .community-benefits li { border-block-start: 1px solid var(--line2); padding-block-start: var(--space-4); }
-.community-benefits p, .community-resource > p:not(.community-eyebrow) { margin-block-start: var(--space-3); color: var(--ink2); }
+.community-benefits p, .community-resource > p { margin-block-start: var(--space-3); color: var(--ink2); }
 
 .community-resources { background: var(--wash); }
 .community-resource-grid { display: grid; gap: var(--space-3); margin-block: var(--space-6); align-items: start; }
@@ -180,7 +173,7 @@ details[open] > summary .community-disclosure-icon::before { content: '−'; }
 .community-closing { text-align: center; background: var(--action-tint); }
 .community-closing .community-intro { margin-inline: auto; }
 .community-closing .community-action { justify-items: center; margin-block: var(--space-5); }
-.community-closing .community-eyebrow { text-wrap: balance; }
+.community-closing .community-microcopy { text-wrap: balance; }
 .community-sticky {
   position: fixed;
   z-index: 20;

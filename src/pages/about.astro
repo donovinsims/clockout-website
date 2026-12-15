@@ -54,7 +54,7 @@ const marks = [
   { label: 'Donovin Sims', sub: 'Founder, Clockout' },
   { label: 'College baseball', sub: 'Northern Illinois University' },
   { label: 'Roscoe, Illinois', sub: 'Winnebago County' },
-  { label: 'Strength Over Struggle', sub: 'Board member · Beloit, WI' },
+  { label: 'Strength Over Struggle', sub: 'Board member · Beloit, WI nonprofit', href: 'https://strength-over-struggle.com/' },
   { label: 'One-to-one', sub: 'You always reach the builder' },
 ];
 ---
@@ -68,7 +68,6 @@ const marks = [
     <div class="wrap">
       <div class="hero_in">
         <div class="hero_copy" style="padding-bottom:3rem">
-          <p class="tsl-mono" style="color:var(--muted)">About</p>
           <h1 class="h1">You work directly with <span class="dim">the person who maps and builds it.</span></h1>
           <p class="lead">
             I’m Donovin Sims, the person behind Clockout in Roscoe, Illinois. I help local business owners fix
@@ -107,9 +106,7 @@ const marks = [
 
   <section class="sec">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>Expectations</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">The deal</p></div>
         <div class="sec_body">
           <h2 class="h2">What you can expect <span class="dim">when we work together.</span></h2>
         </div>
@@ -132,9 +129,7 @@ const marks = [
 
   <section class="sec">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>Background</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Before this</p></div>
         <div class="sec_body">
           <h2 class="h2">Big-company experience.<br class="only-m" /> <span class="dim">Put to work in your business.</span></h2>
         </div>
@@ -155,9 +150,7 @@ const marks = [
 
   <section class="sec" style="background:var(--wash)">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>Your builder</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">No account manager</p></div>
         <div class="sec_body">
           <h2 class="h2">Meet your builder. <span class="dim">Not an account manager.</span></h2>
           <p class="lead">
@@ -177,7 +170,11 @@ const marks = [
             {
               marks.map((m) => (
                 <div class="builder_mark">
-                  <span class="builder_label">{m.label}</span>
+                  {m.href ? (
+                    <a class="builder_label builder_link" href={m.href} target="_blank" rel="noopener">{m.label} <span aria-hidden="true">↗</span></a>
+                  ) : (
+                    <span class="builder_label">{m.label}</span>
+                  )}
                   <span class="builder_sub">{m.sub}</span>
                 </div>
               ))
@@ -193,9 +190,7 @@ const marks = [
 
   <section class="sec">
     <div class="wrap sec_in">
-      <div class="sec_tab"><span>Where</span></div>
       <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Local</p></div>
         <div class="sec_body">
           <h2 class="h2">Based in Roscoe. <span class="dim">Built around your workday.</span></h2>
         </div>
@@ -288,11 +283,6 @@ const marks = [
   .builder_marks {
     height: 100%;
   }
-  .builder_mark:first-child {
-    box-shadow: 3px 3px 0 var(--action-primary);
-    position: relative;
-    z-index: 1;
-  }
   .hero_face {
     margin: 0;
     display: flex;
@@ -374,6 +364,11 @@ const marks = [
     font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: -0.01em;
+  }
+  .builder_link {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .builder_sub {
     font-size: 0.8125rem;

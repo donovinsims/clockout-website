@@ -197,46 +197,16 @@ a {
   padding-block: var(--section-y-tight);
 }
 
-/* ---------- section tab + head ---------- */
-
-.sec_tab {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 1.625rem;
-  margin-bottom: 0;
-  color: var(--faint);
-}
-.sec_tab::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-.sec_tab span {
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-variation-settings: 'wdth' 87.5;
-}
+/* ---------- section head ---------- */
 
 .sec_head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  padding: var(--space-5) 0 var(--space-7);
+  padding: 0 0 var(--space-7);
   align-items: start;
 }
 
-.sec_aside {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding-top: 0;
-  color: var(--ink2);
-}
 
 .sec_body {
   display: grid;
@@ -250,7 +220,7 @@ a {
   .sec_head {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-    padding: var(--space-4) 0 var(--space-6);
+    padding: 0 0 var(--space-6);
   }
 }
 
@@ -669,15 +639,6 @@ a.card:active {
 /* Faint is a light-background token; on the ink cards it needs the night tone. */
 .night .card_num {
   color: #b9b9c0;
-}
-.night .sec_tab {
-  color: #b9b9c0;
-}
-.night .sec_aside {
-  color: #b9b9c0;
-}
-.night .sec_tab::after {
-  background: rgba(255, 255, 255, 0.18);
 }
 .night .step {
   border-top-color: rgba(255, 255, 255, 0.18);

@@ -18,7 +18,7 @@
   /* Blue action ramp */
   --blue-700: hsl(235 82% 42.2%);       /* #1322C4 (was --blue2) */
   --blue-600: hsl(234 100% 50%);        /* no original; hover step only */
-  --blue-500: #2337ff;                 /* Clockout blue (was --blue) */
+  --blue-500: hsl(234 100% 56.5%);      /* #2337FF (was --blue) */
   --blue-400: hsl(234 100% 62%);        /* no original; unused */
   --blue-300: hsl(234 100% 67%);        /* #5767FF (was --blue3) */
 

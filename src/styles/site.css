@@ -197,46 +197,16 @@ a {
   padding-block: var(--section-y-tight);
 }
 
-/* ---------- section tab + head ---------- */
-
-.sec_tab {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 1.625rem;
-  margin-bottom: 0;
-  color: var(--faint);
-}
-.sec_tab::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-.sec_tab span {
-  font-family: var(--mono);
-  font-size: var(--text-xs);
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-variation-settings: 'wdth' 87.5;
-}
+/* ---------- section head ---------- */
 
 .sec_head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  padding: var(--space-5) 0 var(--space-7);
+  padding: 0 0 var(--space-7);
   align-items: start;
 }
 
-.sec_aside {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding-top: 0;
-  color: var(--ink2);
-}
 
 .sec_body {
   display: grid;
@@ -250,7 +220,7 @@ a {
   .sec_head {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-    padding: var(--space-4) 0 var(--space-6);
+    padding: 0 0 var(--space-6);
   }
 }
 
@@ -354,9 +324,11 @@ h4 {
   padding-bottom: 4.5rem;
 }
 
-/* `.note` further down also sets a margin, so this has to outrank it. */
-.note.hero_note {
+/* Plain microcopy under the hero CTA — no mono eyebrow treatment. */
+.hero_note {
   margin: calc(var(--space-2) * -1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
 }
 
 /* Keep the headline to a readable measure. */
@@ -418,6 +390,10 @@ h4 {
   .facts {
     grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* An odd final fact takes the full row instead of leaving an empty cell. */
+  .facts > div:last-child:nth-child(odd) {
+    grid-column: span 2;
   }
 }
 
@@ -563,20 +539,18 @@ a.card:active {
 }
 
 @media (max-width: 809px) {
+  /* No dead glyph column on small screens: number + full-width text,
+     so links align with the text column they belong to. */
   .row {
-    grid-template-columns: 2.5rem minmax(0, 1fr) 4.5rem;
-    gap: var(--space-5);
-    padding: 2.5rem 0;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: 2rem 0;
   }
   .row_glyph {
-    display: grid;
-    width: 4.5rem;
-    height: 2.8rem;
-    align-self: start;
+    display: none;
   }
-  .row_glyph svg {
-    width: 100%;
-    height: 100%;
+  .row_main {
+    max-width: none;
   }
 }
 
@@ -667,15 +641,6 @@ a.card:active {
 /* Faint is a light-background token; on the ink cards it needs the night tone. */
 .night .card_num {
   color: #b9b9c0;
-}
-.night .sec_tab {
-  color: #b9b9c0;
-}
-.night .sec_aside {
-  color: #b9b9c0;
-}
-.night .sec_tab::after {
-  background: rgba(255, 255, 255, 0.18);
 }
 .night .step {
   border-top-color: rgba(255, 255, 255, 0.18);
@@ -789,6 +754,10 @@ a.card:active {
 .plans.is-four {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* Two-card rows (care plans) fill the full width — no empty third cell. */
+.plans.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .plan {
   background: var(--paper);
   padding: 1.75rem 1.5rem 2rem;
@@ -884,9 +853,58 @@ a.card:active {
 .plan.is-featured .tsl-btn:focus-visible {
   outline-color: #fff;
 }
+/* AI Concierge is the core offer: brand blue card, white text (6.9:1 on
+   #2337FF), inverted white CTA so it stands out from white neighbours. */
+.plan.is-core {
+  background: var(--blue);
+}
+.plan.is-core .plan_name,
+.plan.is-core .plan_badge,
+.plan.is-core .plan_price,
+.plan.is-core .plan_unit,
+.plan.is-core .body,
+.plan.is-core li {
+  color: #fff;
+}
+.plan.is-core li::before {
+  background: #fff;
+}
+.plan.is-core .tsl-btn {
+  --face: #fff;
+  --fg: var(--blue-700);
+  --side: var(--blue-700);
+  --side-2: var(--blue-700);
+}
+.plan.is-core .tsl-btn:focus-visible {
+  outline-color: #fff;
+}
+.plan.is-core .plan_link {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+/* Same treatment where the concierge renders as a services card. */
+.card.is-core {
+  background: var(--blue);
+}
+.card.is-core .card_num,
+.card.is-core .h3,
+.card.is-core .body {
+  color: #fff;
+}
+@media (hover: hover) {
+  a.card.is-core:hover {
+    background: var(--blue);
+  }
+  a.card.is-core:hover .card_num:last-child,
+  a.card.is-core:hover .card_num span:last-child {
+    color: #fff;
+  }
+}
 @media (max-width: 900px) {
   .plans,
-  .plans.is-four {
+  .plans.is-four,
+  .plans.is-two {
     grid-template-columns: minmax(0, 1fr);
   }
   .plan {
@@ -899,9 +917,20 @@ a.card:active {
 .cta {
   display: grid;
   justify-items: center;
-  gap: var(--space-6);
+  gap: var(--space-5);
   text-align: center;
-  padding-block: var(--space-9);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+/* Closing CTA spacing: the section above already ends with section
+   padding, so don't stack a second full section gap on top of the
+   CTA's own padding (was up to 5.5rem + 4.5rem above the heading). */
+section.sec:has(+ section.sec > .wrap > .cta) > .sec_in {
+  padding-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+/* ai-assessment / ai-concierge wrap the CTA in .sec_in too — the CTA
+   padding alone carries the spacing there. */
+.sec_in:has(> .cta) {
+  padding-block: 0;
 }
 .cta h2 {
   max-width: 46rem;
@@ -1231,6 +1260,22 @@ a.card:active {
 
 /* ---------- notes list (blog index) ---------- */
 
+/* The lead story is the only place the old mono meta row survives. */
+.featured .post_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-variation-settings: 'wdth' 87.5;
+}
+.featured .post_meta .cat {
+  color: var(--blue);
+}
+
 .notes_title { font-family: var(--sans); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.25; margin: 1.5rem 0 0.75rem; }
 .notes { border-bottom: 1px solid var(--line); }
 .notes_group { display: contents; }
@@ -1261,6 +1306,48 @@ a.card:active {
     overflow: hidden;
   }
 }
+
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  margin-top: 1.5rem;
+}
+.featured > div {
+  background: var(--paper);
+  padding: 2rem;
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+}
+.featured .art {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  background-color: var(--wash);
+  background-image: repeating-linear-gradient(30deg, transparent 0 23px, rgba(11, 11, 13, 0.085) 23px 24px),
+    repeating-linear-gradient(150deg, transparent 0 23px, rgba(11, 11, 13, 0.085) 23px 24px);
+}
+.featured h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.22;
+}
+@media (max-width: 809px) {
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .featured .art {
+    order: -1;
+    min-height: 7rem;
+  }
+  .featured > div {
+    padding: 1.25rem;
+  }
+}
+
 /* ---------- newsletter band ---------- */
 
 .news {
@@ -1268,13 +1355,13 @@ a.card:active {
   grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
   gap: 2.5rem;
   align-items: start;
-  padding-block: 4rem;
+  padding-block: 2.5rem;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 @media (max-width: 809px) {
   .news {
-    padding-block: 2.5rem;
+    padding-block: 2rem;
   }
 }
 .news form {
@@ -1361,13 +1448,88 @@ a.card:active {
   }
 }
 
+/* ---------- footer ---------- */
+/* Plain navigation footer: brand, three link columns, one base row.
+   No newsletter box or closing pitch — pages carry their own single CTA
+   and the newsletter lives on the blog. */
+
+.footer {
+  border-top: 1px solid var(--line);
+}
+.footer_grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: 2.5rem;
+  padding-block: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.footer_brand {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+.footer_tag {
+  margin: 0;
+  max-width: 20rem;
+}
+.footer_meta {
+  margin: 0;
+  color: var(--muted);
+}
+.footer_meta a {
+  color: var(--blue);
+  text-decoration: none;
+}
+.footer_links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.footer_cell {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
 .footer_label {
+  margin: 0;
   font-family: var(--mono);
   font-size: var(--text-xs);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--faint);
   font-variation-settings: 'wdth' 87.5;
+}
+.footer_base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-variation-settings: 'wdth' 87.5;
+}
+.footer_base .end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+@media (max-width: 767px) {
+  .footer_grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+  .footer_links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 }
 
 /* ---------- shared polish ---------- */
@@ -1462,6 +1624,61 @@ a.card:active {
   gap: 1.5rem;
   text-align: center;
   padding-block: 6rem;
+}
+
+
+/* ---------- mobile CTA + spacing (batch 2) ---------- */
+
+@media (max-width: 767px) {
+  /* Primary/secondary buttons span the full content width, stacked,
+     with the wrap gutter as the consistent side padding. The 6px
+     subtraction leaves room for the button's offset edge. */
+  .btn_row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 0.75rem;
+  }
+  main .tsl-btn {
+    width: calc(100% - 6px);
+    justify-content: center;
+    min-height: 3.25rem;
+    text-align: center;
+  }
+  .plan .tsl-btn {
+    justify-self: stretch;
+  }
+  .cta {
+    justify-items: stretch;
+    text-align: center;
+    padding-block: 2rem;
+    gap: var(--space-5);
+  }
+  .cta h2,
+  .cta .lead {
+    margin-inline: auto;
+  }
+  .cta .btn_row {
+    justify-content: stretch;
+  }
+  /* Section rhythm: less dead air between stacked sections. */
+  .sec_in {
+    padding-block: clamp(2rem, 1.5rem + 3vw, 3rem);
+  }
+  .sec_head {
+    padding-bottom: var(--space-5);
+  }
+  /* Newsletter: full-width stack, no dead right half. */
+  .news {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
+  .news form,
+  .news .note {
+    width: 100%;
+    max-width: none;
+  }
 }
 
 /* ---------- motion ---------- */

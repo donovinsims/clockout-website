@@ -6,9 +6,7 @@ category: "Process"
 readTime: 2
 ---
 
-Bring a job you remember getting stuck. That’s enough to start.
-
-In about an hour, we’ll follow what happened, from the first inquiry to wherever it waited. You’ll keep a written list of the bottlenecks and what I’d fix first.
+Bring a job you remember getting stuck. In about an hour, we’ll follow it from first inquiry to final payment and look for where it waited. You’ll leave with a written list of bottlenecks and a recommendation for what to fix first.
 
 ## Start with the inquiry
 
@@ -28,6 +26,8 @@ How does a customer choose a time? Who confirms it? Who sends the reminder? If i
 
 You get the bottlenecks in writing, with my recommendation for what to fix first. Keep the list whether we work together or not. If a quick change will solve the first problem, I’ll tell you how to make it.
 
-You can stop there. If the next step needs a paid project, you’ll see the scope and price first.
+You can stop there. If the next step needs a paid project, you’ll see the scope and price first. Start with the Free Business Audit: [send one example of where the work gets stuck](/contact?originPage=%2Fblog%2Fthe-free-look). That’s enough.
 
-Bring one example. I’ll tell you what I’d fix first and put it in writing. [Free Business Audit](/contact?originPage=%2Fblog%2Fthe-free-look).
+Follow one real job with me. Keep the bottlenecks and fix-first recommendation in writing.
+
+[Free Business Audit](/contact?originPage=%2Fblog%2Fthe-free-look) · No obligation · Approve any paid work first

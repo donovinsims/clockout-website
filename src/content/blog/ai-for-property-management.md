@@ -6,9 +6,7 @@ category: "Practical AI"
 readTime: 12
 ---
 
-A tenant sends a repair request by text. The details get typed into another system, and the request waits because nobody owns the next step.
-
-Let AI sort the request, pull unit details, or draft an update. Keep decisions about housing, repair spending, and completion with the people responsible for them. Here are four places to start.
+A maintenance request arrives by text, gets retyped into a second system, and then sits waiting because nobody owns the next step. AI for property management helps most when it handles preparation work: sorting that request, pulling out the unit and the problem, drafting a reply, and summarising status from records you already hold. It should not decide who gets a home, what a repair may cost, or whether a job is finished. This guide gives property managers and small landlord-operators a decision framework for four narrow uses that fit, plus the housing decisions that must stay with a person.
 
 ## The core decision: preparation work or decision work
 
@@ -31,7 +29,7 @@ Use the matrix below to sort a proposed use before you talk to a vendor. Read ac
 | Tenant communication | Drafts an acknowledgment from wording you approved | Anything about rent, notice, or a dispute | A money or legal commitment goes out unread |
 | Record keeping | Pulls status from records you already hold | Whether the record is accurate enough to act on | A tidy summary hides a missing next step |
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 ## Count the rework before you price any tool
 
@@ -41,7 +39,7 @@ Pick one queue for one ordinary week and count four things: how many items arriv
 
 For illustration only, suppose an operator counts 20 maintenance requests in a week, finds each was retyped twice, and times that at 5 minutes per repeat. The diagnostic math is 20 requests × 2 repeats × 5 minutes = 200 minutes of retyping that week. If a draft assistant removed the repeats but added 60 minutes of review, the net change in this made-up example would be 140 minutes, before any tool cost. Use your counted numbers, not these, before drawing any conclusion.
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Find where the minutes sit. If the delay is vendors not replying, a drafting tool will not fix it.
 
@@ -153,4 +151,8 @@ Ask what the tool may read and change, where data is stored, how long it is kept
 
 **The next move:** Take last week's maintenance requests and, for each one, note how many times its details were retyped, who owned the next step, and whether its status is backed by evidence in the record. That one-page count shows which single queue, if any, is worth a draft-only test, and which problem is an ownership gap no tool will fix.
 
-Bring a maintenance ticket that sat too long. We’ll trace the next action and decide what could be prepared without handing off the decision. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-for-property-management).
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fai-for-property-management).
+
+Sort your property-management work into what AI can draft and what a person must decide. Keep the boundaries in writing.
+
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-for-property-management) · No obligation · Approve any paid work first

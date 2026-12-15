@@ -1,6 +1,7 @@
 import type { PostHog } from 'posthog-js';
-import { consentStorageKey, contactClick, eventNames, filterEvent, isTallySubmission, offerFrom, routePath } from './analytics';
+import { contactClick, eventNames, filterEvent, isTallySubmission, offerFrom, routePath } from './analytics';
 
+const preferenceKey = 'clockout-privacy-v1';
 const projectToken = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN ?? '';
 const requestedHost = import.meta.env.PUBLIC_POSTHOG_HOST ?? '';
 const regionHosts = new Set(['https://us.i.posthog.com', 'https://eu.i.posthog.com']);
@@ -12,7 +13,7 @@ const noConsent: Consent = { analytics: false, diagnostics: false };
 
 function readConsent(): Consent | null {
   try {
-    const value = JSON.parse(localStorage.getItem(consentStorageKey) ?? 'null');
+    const value = JSON.parse(localStorage.getItem(preferenceKey) ?? 'null');
     if (typeof value?.analytics !== 'boolean') return null;
     return { analytics: value.analytics, diagnostics: value.analytics && diagnosticsAvailable && value.diagnostics === true };
   } catch {
@@ -174,14 +175,12 @@ export function initPostHog() {
     stored = next;
     current = next;
     try {
-      localStorage.setItem(consentStorageKey, JSON.stringify(next));
+      localStorage.setItem(preferenceKey, JSON.stringify(next));
     } catch {
       // Continue to respect the choice on this page when browser storage is unavailable.
     }
     if (dialog?.open) dialog.close();
-    const focusWasInNotice = notice?.contains(document.activeElement);
     applyConsent();
-    if (focusWasInNotice) document.getElementById('main')?.focus();
   }
 
   document.addEventListener('click', (event) => {
@@ -238,7 +237,7 @@ export function initPostHog() {
   });
   dialog.querySelector('[data-privacy-cancel]')?.addEventListener('click', () => dialog.close());
   window.addEventListener('storage', (event) => {
-    if (event.key !== consentStorageKey && event.key !== null) return;
+    if (event.key !== preferenceKey && event.key !== null) return;
     stored = readConsent();
     current = stored ?? noConsent;
     if (dialog.open) syncDialog();

@@ -6,9 +6,7 @@ category: "Process"
 readTime: 12
 ---
 
-Ask two people how they do the same job. If they give you different answers, start with one page, not a full operations manual.
-
-Write down what starts the task, who owns it, and how they know it’s done. Use the template below on a real job, then watch someone follow it without calling you.
+When the owner steps away, the same job gets done three different ways and nobody can show which version is right. A small business SOP template fixes that by putting one task on one page: what starts it, who owns it, the steps in order, and what counts as finished. It is a short record of how this business does this task today. This guide gives you a copy-paste template, a step-by-step way to fill it in from real records, and a simple test to run before you file it. It is written for owners and office leads at small service businesses who need repeatable work to hold up without a phone call to the owner.
 
 ## What you will have when you finish
 
@@ -94,7 +92,7 @@ The table below shows one routine handoff in the shape the template produces: mo
 | If it breaks | Missing scope or deposit stops the handoff. The office lead calls the customer before any date is offered. |
 | Where the record lives | The job record, not an inbox |
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 The table does not promise the customer a date, and it does not let anyone quietly edit an approved scope. Those boundaries prevent the most common arguments in this handoff. Scheduling handoffs are often the best first SOP because a miss is easy to spot, and the [service business scheduling workflow](/blog/service-business-scheduling-workflow) guide covers the statuses that make the handoff easy to check.
 
@@ -156,4 +154,8 @@ Watch whether the task gets finished correctly the first time, without rework or
 
 **The next move:** Pick one task that caused confusion this week, pull three recent records for it, and fill in the template above for the version of the work people actually do. Leave any field you cannot answer blank. Each blank points at a decision the business has not made yet, and that list is your starting point.
 
-Bring a routine someone has to ask you about every time. We’ll find what needs to be written down first. [Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-sop-template).
+If you'd rather have someone inspect it with you, Clockout offers a bounded Free Business Audit at your business before proposing deeper work. [Request the Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-sop-template).
+
+Pick the one process that lives in somebody’s head and get it onto one page. Keep the tested version in writing.
+
+[Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-sop-template) · No obligation · Approve any paid work first

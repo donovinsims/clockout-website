@@ -6,9 +6,7 @@ category: "Practical AI"
 readTime: 13
 ---
 
-The job notes are in the truck. The prices are in a spreadsheet. The only person who can approve the quote is on another job.
-
-AI can turn site notes into a draft someone can check. It shouldn’t set prices or send anything to the customer. Use the field list and approval steps below to keep those decisions with your team.
+The quote sits unfinished because the site notes are in one place, the prices are in another, and the person who can approve the number is out on a job. AI estimate automation fixes that gap by turning job notes into a structured draft quote that a named person reviews before anything reaches the customer. It does not set your prices, and it does not send the quote on its own. This guide shows contractors and service-business owners how to set up that draft, review, and approval path for roofing, HVAC, plumbing, and remodeling work. You will leave with a field list, a setup sequence, a verification check, and clear rules for who holds the final say.
 
 ## What AI Estimate Automation Should Build
 
@@ -94,7 +92,7 @@ Use this table to assign each part of estimate workflow automation to a named pe
 | Approval | Named approver | Approval note on the draft | Approved or returned with a reason |
 | Send and follow-up | Office lead | Sent estimate and follow-up date | The customer receives it and a next date exists |
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 If any row has no named owner or no record where the result is kept, that row is where quotes will stall after automation just as they stall now.
 
@@ -118,7 +116,7 @@ The example below shows the shape of a reviewable draft. Every figure in it is h
 
 - Draft language (hypothetical): "Replace the existing water heater in the same location and remove the old unit. Venting, permit, and disposal items stay open until confirmed by the approver."
 
-*This is a sample service-business workflow, not a description of a Clockout client.*
+*This is an illustrative service-business workflow, not a description of a Clockout client.*
 
 Each number points back to a hypothetical price book line, each unknown is named, and the language promises only what the notes support.
 
@@ -190,6 +188,8 @@ That is a price book or scope problem, not a drafting problem. Have both estimat
 
 **The next move:** Take five estimates you sent recently and see whether a colleague could rebuild each number from the notes on file, the price book version named on it, and the approval record alone. Write down every fact you cannot find. That missing-fact list is your first field list fix, and it costs nothing but an hour at the desk.
 
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
+
 Turn one pile of job notes into a reviewable draft quote. Keep pricing in your price book and approval with a person.
 
-Bring an estimate that took too long to send. We’ll trace what the next quote needs before anyone can approve it. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-estimate-automation-service-business).
+[Free Business Audit](/contact?originPage=%2Fblog%2Fai-estimate-automation-service-business) · No obligation · Approve any paid work first

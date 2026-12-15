@@ -2,8 +2,9 @@
 //
 // The site ships static HTML, so this checks the built output rather than the
 // source: commercial dollar figures must match the approved v7 catalog,
-// every offer block on /pricing must repeat that offer's
-// own name, price, payment, timeline and availability, and no retired v3.0
+// every short card on /pricing must repeat that offer's own name and price
+// and link to its full scope on /pricing-scope, where payment, timeline and
+// availability must appear inside that offer's block, and no retired v3.0
 // wording may survive. Run it against dist/ after `npm run build`.
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -66,7 +67,6 @@ const allow = new Set(
 allow.add('$150');
 allow.add('$225');
 allow.add('$0'); // the free audit
-allow.add('$2,000'); // default output of the cost-of-inaction calculator
 
 const retired = [
   ['$2,495', 'v3.0 automation price'],
@@ -96,7 +96,7 @@ for (const [file, text] of commercialPages) {
 }
 checks.push({ name: 'every commercial dollar figure traceable to catalog v7', count: commercialPages.length });
 
-// 3. /pricing must repeat each offer's own commercial facts inside its block.
+// 3. /pricing cards carry name/price; /pricing-scope carries the terms.
 const pricingFile = findPage('/pricing/index.html', '/pricing.html');
 if (!pricingFile) {
   failures.push('dist/pricing.html is missing');
@@ -124,12 +124,12 @@ if (!pricingFile) {
       name: offer.name,
       price: offer.price,
       unit: offer.priceNote,
-      payment: offer.payment,
-      timeline: offer.timeline,
-      availability: offer.availability,
     };
     for (const [field, value] of Object.entries(required)) {
       if (!block.includes(value)) failures.push(`/pricing #${offer.id}: ${field} "${value}" missing`);
+    }
+    if (!offerHtml.includes(`href="/pricing-scope#${offer.id}"`)) {
+      failures.push(`/pricing #${offer.id}: missing full-scope link`);
     }
     const foreign = new Set(offers.map((o) => o.price).filter((p) => p !== offer.price));
     for (const price of foreign) {
@@ -141,14 +141,38 @@ if (!pricingFile) {
       failures.push(`/pricing: care plan ${plan.name} ${plan.price} missing`);
     }
   }
-  if (!pricing.includes(freeReview.name) || !pricing.toLowerCase().includes(freeReview.duration.toLowerCase())) {
+  if (!pricing.includes(freeReview.name) || !pricing.includes(freeReview.duration)) {
     failures.push(`/pricing: ${freeReview.name} or its duration missing`);
   }
-  const lanes = ['website-services', 'business-improvement', 'ongoing-partner'];
-  if (!lanes.every((id) => pricingHtml.includes('id="' + id + '"')) || /Seven offers/i.test(pricing)) {
-    failures.push('/pricing: expected the three buyer paths');
+  if (/four ways/i.test(pricing)) {
+    failures.push('/pricing: retired offer-count wording present');
   }
-  checks.push({ name: 'offer terms and inquiry links on /pricing', count: offers.length + carePlans.length });
+  checks.push({ name: 'short cards and inquiry links on /pricing', count: offers.length + carePlans.length });
+
+  const scopeFile = findPage('/pricing-scope/index.html', '/pricing-scope.html');
+  if (!scopeFile) {
+    failures.push('dist/pricing-scope.html is missing');
+  } else {
+    const scopeHtml = rawPages.get(scopeFile);
+    for (const offer of offers) {
+      const start = scopeHtml.indexOf(`id="${offer.id}"`);
+      if (start < 0) {
+        failures.push(`/pricing-scope: missing offer block #${offer.id}`);
+        continue;
+      }
+      const end = scopeHtml.indexOf('</article>', start);
+      const block = decode(scopeHtml.slice(start, end < 0 ? undefined : end));
+      const required = {
+        payment: offer.payment,
+        timeline: offer.timeline,
+        availability: offer.availability,
+      };
+      for (const [field, value] of Object.entries(required)) {
+        if (!block.includes(value)) failures.push(`/pricing-scope #${offer.id}: ${field} "${value}" missing`);
+      }
+    }
+    checks.push({ name: 'full terms on /pricing-scope', count: offers.length });
+  }
 }
 
 // 4. The free audit must still be described as about an hour, and the
@@ -172,7 +196,7 @@ if (!blueprintFile) {
 }
 checks.push({ name: 'free-audit duration and AI offer prerequisites', count: 3 });
 
-checks.push({ name: 'pricing shows three buyer paths without changing the catalog', count: 1 });
+checks.push({ name: 'offer-count copy matches the published catalog', count: 1 });
 
 for (const check of checks) console.log(`  ok    ${check.name} (${check.count})`);
 if (failures.length) {

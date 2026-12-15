@@ -7,7 +7,7 @@ import { TALLY_FORM_ID, TALLY_ORIGIN } from '../data/inquiry';
 import { SERVICE_AREA_TOWNS } from '../data/serviceArea';
 
 const originPages = [
-  '/', '/about', '/blog', '/contact', '/how-it-works', '/pricing', '/services',
+  '/', '/about', '/blog', '/contact', '/how-it-works', '/pricing', '/pricing-scope', '/services',
   '/services/ai-assessment', '/services/ai-concierge',
   ...(await getCollection('blog')).map((post) => '/blog/' + post.id.replace(/\.md$/, '')),
 ];
@@ -26,8 +26,8 @@ const faqs = [
     a: 'Nothing formal. A recent example helps: a call you missed, a quote you chased, or details you had to enter twice. Start with what you know.',
   },
   {
-    q: 'Do I need to buy new software?',
-    a: 'Not to start. We look at how the work gets done and what you already use. If I recommend a new tool, I’ll explain the reason and cost.',
+    q: 'Will you pitch me more software?',
+    a: 'I sell implementation, not software seats. We start with the process and your existing tools. If a new tool is worth adding, I’ll explain why and what it costs.',
   },
   {
     q: 'What if my problem is too small?',
@@ -35,60 +35,84 @@ const faqs = [
   },
 ];
 
+const details = [
+  {
+    h: 'Get a clear starting point',
+    p: 'Describe what keeps slipping or taking too long. I’ll reply personally, usually the same business day.',
+  },
+  {
+    h: 'Clockout · Roscoe, Illinois',
+    p: `Based in Roscoe. Working across Winnebago County and the Stateline region, including ${SERVICE_AREA_TOWNS.filter((town) => town !== 'Roscoe').join(', ')}. On-site visits are by appointment.`,
+  },
+  {
+    h: 'Taking new projects',
+    p: 'I work with a small number of businesses at a time. The person you speak to is the person building your setup.',
+  },
+];
 ---
 
 <Base
   title={`${freeReview.name} — Clockout`}
-  description="Tell Donovin where work gets stuck. Request a free one-hour review and keep the written findings, or ask about a specific Clockout offer."
+  description="Tell me about the missed call, late quote, or task you’re still doing after dinner. I reply personally, usually the same business day."
   path="/contact"
 >
-  <div class="journey">
-    <section class="contact_entry">
-      <div class="wrap">
-        <div class="contact_intro">
-          <h1 id="inquiry-title">{freeReview.name}</h1>
-          <p class="lead" id="inquiry-intro">Tell me where a job got stuck. We’ll walk through it together for about an hour. You’ll get the findings in writing, including what I’d fix first.</p>
-          <p class="journey-note inquiry-timing">The form takes about two minutes. I’ll reply to arrange a time.</p>
-          <ul class="contact-channels" aria-label="Other ways to reach Donovin">
-            <li><a href="tel:+16087131651">Call (608) 713-1651</a></li>
-            <li><a href="sms:+16087131651">Text Donovin</a></li>
-            <li><a href="mailto:donovin@clockout.us">Email Donovin</a></li>
-          </ul>
-        </div>
-
-        <div class="contact_layout" id="form">
-          <div class="contact_form" data-tally-inquiry={JSON.stringify({ originPages, offerLabels })}>
-            <p class="journey-note inquiry-privacy">Use one recent example and leave out sensitive customer details. <a href="/privacy">Privacy policy</a></p>
-            <p class="contact_help contact_fallback">
-              <a class="tsl-btn is-secondary" href={tallyFallback} data-tally-fallback>Open form on Tally <span aria-hidden="true">↗</span></a>
-            </p>
-            <div class="tally" data-tally>
-              <iframe
-                data-inquiry-src={tallyEmbed}
-                title={`Clockout — ${freeReview.name} request`}
-                loading="lazy"
-              ></iframe>
-            </div>
-            <noscript><style is:inline>.contact_form [data-tally] { display: none; }</style></noscript>
-          </div>
-
-          <aside class="contact_info journey-sample" aria-labelledby="contact-details">
-            <h2 id="contact-details">Before you send</h2>
-            <p>A sentence or two is enough to get started. I’ll ask for more detail if I need it.</p>
-            <p><a href="/#sample-audit">See an example of the written findings</a></p>
-            <p class="journey-note">Based in Roscoe, serving {SERVICE_AREA_TOWNS.join(', ')} and the Stateline region. On-site visits are by appointment.</p>
-          </aside>
-        </div>
+  <section class="contact_entry">
+    <div class="wrap">
+      <div class="contact_intro">
+        <h1 class="h1" id="inquiry-title">{freeReview.name}</h1>
+        <p class="lead" id="inquiry-intro">
+          Tell me where work gets stuck. In about an hour we’ll look at one real example,
+          and you’ll get written findings and what I’d fix first.
+        </p>
       </div>
-    </section>
 
-    <section class="journey-section journey-wash">
-      <div class="wrap journey-pair">
-        <h2>Questions before you send.</h2>
+      <div class="contact_layout" id="form">
+        <div class="contact_form" data-tally-inquiry={JSON.stringify({ originPages, offerLabels })}>
+          <p class="contact_help contact_fallback">
+            <a href={tallyFallback} data-tally-fallback>Open the form on Tally</a>
+          </p>
+          <div class="tally" data-tally>
+            <iframe
+              data-inquiry-src={tallyEmbed}
+              title={`Clockout — ${freeReview.name} request`}
+              loading="lazy"
+            ></iframe>
+          </div>
+          <noscript><style is:inline>.contact_form [data-tally] { display: none; }</style></noscript>
+          <p class="contact_help">
+            <a href="tel:+16087131651">Call (608) 713-1651</a>,
+            <a href="sms:+16087131651">send a text</a>, or
+            <a href="mailto:donovin@clockout.us">email donovin@clockout.us</a>.
+          </p>
+        </div>
+
+        <aside class="contact_info" aria-labelledby="contact-details">
+          <div class="details_panel">
+            <div class="details_head">
+              <h2 class="h4" id="contact-details">What to expect</h2>
+            </div>
+            {details.map((item) => (
+              <div class="contact_item">
+                <h3 class="h4">{item.h}</h3>
+                <p class="body">{item.p}</p>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact_faq">
+    <div class="wrap sec_in">
+      <div class="split">
+        <div>
+          <h2 class="h2">No perfect brief needed. <span class="dim">Just a place to start.</span></h2>
+        </div>
         <Faq items={faqs} top />
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>
 
 <script>
@@ -125,7 +149,7 @@ const faqs = [
       const heading = document.getElementById('inquiry-title');
       const intro = document.getElementById('inquiry-intro');
       if (heading) heading.textContent = 'Ask about the ' + offerLabel;
-      if (intro) intro.textContent = 'Tell me what you’d like to change and give me one recent example.';
+      if (intro) intro.textContent = 'Tell me what you need from this project. I’ll reply personally, usually the same business day.';
     }
 
     if (fallback) {
@@ -242,34 +266,4 @@ const faqs = [
       min-height: 90rem;
     }
   }
-</style>
-
-<style>
-  .journey .contact_intro { margin-bottom: var(--space-5); }
-  .journey .contact_layout { row-gap: var(--space-5); }
-  .journey .contact_info h2 { font-size: 1.5rem; }
-  .journey .contact_help { font-size: .9375rem; }
-  .contact_intro { max-width: 52rem; }
-  .journey .contact-channels {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    padding: 0;
-    margin: var(--space-3) 0 0;
-    list-style: none;
-  }
-  .journey .contact-channels a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: .25rem .75rem;
-    border: 1px solid var(--line);
-    color: var(--ink);
-    font-size: .9375rem;
-    font-weight: 650;
-    text-decoration: none;
-  }
-  .journey .contact-channels a:hover { color: var(--blue); border-color: var(--blue); text-decoration: underline; }
-  .journey .contact_fallback a { text-decoration: none; }
-  @media (min-width: 62rem) { .inquiry-timing { min-block-size: 2.5rem; } }
 </style>

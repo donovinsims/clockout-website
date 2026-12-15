@@ -55,23 +55,45 @@
 .community-resource-name { font-size: var(--text-sm); font-weight: 650; color: var(--ink2); }
 .community-action { display: grid; justify-items: start; gap: var(--space-3); }
 .community-hero .community-action { margin-block: var(--space-2); }
-.community-microcopy,
-.community-host-line { color: var(--ink2); font-size: var(--text-sm); }
-.community-host-line { display: flex; align-items: center; gap: var(--space-3); }
-.community-host-line img { flex: none; aspect-ratio: 1; object-fit: cover; }
+.community-microcopy { color: var(--ink2); font-size: var(--text-sm); }
 
-.community-hero-preview {
+.community-numbers {
   border: 1px solid var(--ink);
   border-block-start: 4px solid var(--action-primary);
   background: var(--paper);
   box-shadow: 5px 5px 0 var(--surface);
   padding: clamp(1.125rem, 3.5vw, 2.5rem);
 }
-.community-page .community-preview-title {
+.community-page .community-numbers-title {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 3vw, 2.125rem);
   line-height: 1.12;
-  margin-block: var(--space-3) var(--space-5);
+  margin-block-end: var(--space-4);
+}
+.community-numbers-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+}
+.community-numbers-grid li {
+  border-block-start: 1px solid var(--line2);
+  padding-block-start: var(--space-3);
+}
+.community-numbers-grid strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 380;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1;
+}
+.community-numbers-grid span { color: var(--ink2); font-size: var(--text-sm); }
+.community-page .community-numbers-note {
+  margin-block-start: var(--space-4);
+  color: var(--ink2);
+  font-size: var(--text-sm);
 }
 .community-excerpt { color: var(--ink2); font-size: var(--text-sm); }
 .community-excerpt > div {
@@ -81,15 +103,6 @@
   padding-block: var(--space-3);
 }
 .community-excerpt dt { color: var(--ink); font-weight: 650; }
-.community-preview-list {
-  margin: var(--space-2) 0 0;
-  padding-inline-start: 1.25rem;
-  padding-block-start: var(--space-3);
-  border-block-start: 1px solid var(--line2);
-  color: var(--ink2);
-  font-size: var(--text-sm);
-}
-.community-preview-list li + li { margin-block-start: var(--space-2); }
 
 .community-benefits {
   list-style: none;

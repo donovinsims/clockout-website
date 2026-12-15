@@ -65,21 +65,16 @@ const structuredData = {
             <JoinLink label={JOIN_LABEL} placement="hero" />
             <p class="community-microcopy">Free membership on Whop. No technical experience needed.</p>
           </div>
-          <div class="community-host-line">
-            <img src="/img/community/donovin-96.webp" width="40" height="40" alt="" decoding="async" />
-            <p>Hosted by Donovin Sims, founder of Clockout in Roscoe, Illinois.</p>
-          </div>
         </div>
-        <div class="community-hero-preview">
-          <p class="community-preview-title">{RESOURCES[0].name}</p>
-          <dl class="community-excerpt">
-            {RESOURCES[0].excerpt.map(({ term, text }) => (
-              <div><dt>{term}</dt><dd>{text}</dd></div>
-            ))}
-          </dl>
-          <ul class="community-preview-list">
-            {RESOURCES.slice(1).map(({ name }) => <li>{name}</li>)}
+        <div class="community-numbers">
+          <p class="community-numbers-title">What’s inside</p>
+          <ul class="community-numbers-grid" role="list">
+            <li><strong>6</strong><span>rooms</span></li>
+            <li><strong>30</strong><span>starter posts</span></li>
+            <li><strong>3</strong><span>ready-to-use templates</span></li>
+            <li><strong>$0</strong><span>free to join</span></li>
           </ul>
+          <p class="community-numbers-note">New resources added as we build it — early members help shape what’s next.</p>
         </div>
       </div>
     </section>

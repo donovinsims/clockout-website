@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
-import ServiceArea from '../components/ServiceArea.astro';
 import { offers, freeReview, carePlans } from '../data/catalog';
 
 const organization = {
@@ -73,23 +72,6 @@ const leaks = [
   },
 ];
 
-const math = [
-  {
-    h: 'One missed job a week',
-    p: 'Look at last month’s call log. One unanswered call is all it takes for a job to go quietly elsewhere.',
-    meta: 'The leak × 1',
-  },
-  {
-    h: 'Times your average job',
-    p: 'Whatever a typical job is worth to you — a repair, a cleanout, a roof. Use your number, not a national average. This is your math, not mine.',
-    meta: '× your average job',
-  },
-  {
-    h: 'Every month, quietly',
-    p: 'Multiply by four. That’s the leak’s monthly rent. The Free Business Audit finds where it starts, before you spend a dollar on fixing it.',
-    meta: '= the monthly leak',
-  },
-];
 
 const choices = [
   { tag: 'Improve operations', h: 'Fix the handoff. Then automate the repeat work.', foot: 'Blueprint, builds and ongoing help', href: '/pricing#business-improvement' },
@@ -173,10 +155,9 @@ const faqs = [
             <Btn href="/contact" arrow>{freeReview.cta}</Btn>
             <Btn href="/services" variant="secondary">Explore services</Btn>
           </div>
-          <p class="note hero_note">About an hour. Written findings. No obligation to hire me.</p>
+          <p class="hero_note">Free · about an hour · written findings · no obligation</p>
         </div>
       </div>
-      <ServiceArea />
     </div>
   </section>
 
@@ -365,43 +346,6 @@ const faqs = [
     </div>
   </section>
 
-  <section class="sec" style="background:var(--wash)">
-    <div class="wrap sec_in">
-      <div class="sec_head">
-        <div class="sec_body">
-          <h2 class="h2">What a week of leaks <span class="dim">actually costs.</span></h2>
-          <p class="lead">Don’t take my word for it. Run your own numbers: one leak, your average job, four weeks.</p>
-        </div>
-      </div>
-      <div class="cards c3">
-        {
-          math.map((item, i) => (
-            <div class="card">
-              <p class="card_num">{`0${i + 1} · ${item.meta}`}</p>
-              <h3 class="h3">{item.h}</h3>
-              <p class="body">{item.p}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      <div class="calc" data-calc>
-        <div class="calc_field">
-          <label for="calc-jobs">Missed jobs a week</label>
-          <input id="calc-jobs" data-calc-a type="number" min="0" step="1" value="1" inputmode="decimal" />
-        </div>
-        <div class="calc_field">
-          <label for="calc-value">Average job value</label>
-          <input id="calc-value" data-calc-b type="number" min="0" step="100" value="500" inputmode="decimal" />
-        </div>
-        <div class="calc_out">
-          <span class="tsl-mono">Monthly leak</span>
-          <span class="calc_value" data-calc-out aria-live="polite">$2,000</span>
-          <p class="calc_note">Example math. Four weeks. Your numbers, not a national average.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="sec">
     <div class="wrap sec_in">

@@ -67,7 +67,6 @@ const allow = new Set(
 allow.add('$150');
 allow.add('$225');
 allow.add('$0'); // the free audit
-allow.add('$2,000'); // default output of the cost-of-inaction calculator
 
 const retired = [
   ['$2,495', 'v3.0 automation price'],

@@ -324,9 +324,11 @@ h4 {
   padding-bottom: 4.5rem;
 }
 
-/* `.note` further down also sets a margin, so this has to outrank it. */
-.note.hero_note {
+/* Plain microcopy under the hero CTA — no mono eyebrow treatment. */
+.hero_note {
   margin: calc(var(--space-2) * -1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
 }
 
 /* Keep the headline to a readable measure. */

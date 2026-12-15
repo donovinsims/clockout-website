@@ -4,6 +4,15 @@ December 14, 2026, America/Chicago. The workstream ledger below is the resume po
 
 ## Workstream ledger
 
+### Controlled production verification checkpoint
+
+- **Commercial:** The Five-Page Website CTA opened the expected embedded form and fallback with `service=web-five` and `originPage=/pricing`. Analytics preferences were saved off. The marked inquiry was prepared and paused at reCAPTCHA. Submission, notification and downstream intake remain open.
+- **Newsletter:** One production request displayed the confirmation prompt. Sequenzy recorded one send and delivery, with zero active sequences, no list assignment and the pre-confirmation subscriber represented as `unsubscribed` by its API. The approved inbox requires sign-in. Open the existing message, then verify active status and list assignment. Exclude this test identity from acquisition counts. Keep the address and receipt outside Git.
+- **Community:** The listing showed $0. First-time membership and attribution remain open. Complete newsletter confirmation before activating the Whop test because both use the same approved identity.
+- **Reporting:** The authorized PostHog dashboard loaded with its funnel, pageview, offer and intent cards. Search Console showed zero search clicks and no field Core Web Vitals data. Tally aggregate evidence is dated to the earlier inspection below. Attio reporting remains unverified and the write restriction remains in force.
+- **Accessibility:** Native Safari exposed the targeted Contact fallback and attribution, Pricing link, Community navigation and labeled newsletter entry on the local candidate. Chrome exposed and saved the production privacy preferences. VoiceOver speech and a physical iPhone pass remain unverified.
+- **Release:** [Draft PR #33](https://github.com/donovinsims/clockout-website/pull/33) is the maintenance review and check record. The first published head passed GitHub Actions and Vercel Preview and was mergeable. Verify checks on the latest head before requesting merge approval.
+
 For integration troubleshooting, start with the relevant Codex plugin and use its read-only tools. If the plugin is unavailable or lacks the required view, record the gap and use the authorized provider dashboard, CLI, or browser. Provider writes and controlled tests require their own authorization.
 
 Continuation check on December 14, 2026: the Vercel plugin confirmed the READY production deployment and source revision listed below. The Sequenzy plugin confirmed `clockout.us` is verified and ready to send and `Newsletter Subscribers` exists with active subscribers. This establishes configuration and list availability. Pending state and confirmation delivery still require the controlled test. PostHog and Attio plugins appeared in the catalog but were unavailable in the current session. Existing provider evidence below remains dated to its original inspection.

@@ -20,6 +20,7 @@ const STACK = [
   { name: 'General Discussion', line: 'Ask a question here. Other Stateline owners can tell you how they handle the same problem in their business.' },
   { name: 'Wins & Lessons', line: 'Members post what they tried and how it went. Some of it works, some of it does not, and both are useful to read.' },
   { name: 'Start Here', line: 'A short guide for your first week. It tells you where to look first so you are not clicking around guessing.' },
+  { name: 'Ask Clockout', line: 'Post a specific problem from your business and get help working through it, one step at a time.' },
   { name: 'Announcements', line: 'New posts go up every week. This room is where you will see what was added.' },
 ];
 const FIT = [
@@ -93,9 +94,9 @@ const structuredData = {
         <div class="community-numbers">
           <p class="community-numbers-title">What is in there now</p>
           <ul class="community-numbers-grid" role="list">
-            <li><strong>6</strong><span>rooms</span></li>
+            <li><strong>7</strong><span>rooms</span></li>
             <li><strong>30</strong><span>posts</span></li>
-            <li><strong>3</strong><span>copy-paste templates</span></li>
+            <li><strong>12</strong><span>step-by-step workflows</span></li>
             <li><strong>$0</strong><span>to join</span></li>
           </ul>
           <p class="community-numbers-note">New posts go up every week. If there is something you want covered, ask and it may turn into a post.</p>
@@ -122,7 +123,7 @@ const structuredData = {
     <section id="inside" class="community-section community-inside" aria-labelledby="community-inside-heading">
       <div class="community-wrap">
         <h2 id="community-inside-heading">What you get when you join</h2>
-        <p class="community-intro">There are six rooms, plus a biweekly call. Here is what each one is for.</p>
+        <p class="community-intro">There are seven rooms, plus a biweekly call. Here is what each one is for.</p>
         <ul class="community-rooms" role="list">
           {STACK.map(({ name, line }) => (
             <li>

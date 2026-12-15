@@ -4,9 +4,9 @@ import Btn from '../components/Btn.astro';
 import { freeReview } from '../data/catalog';
 
 const operations = [
-  ['Inquiries and quotes', 'Give each call or quote one owner and one next step, even when you’re on a job.'],
-  ['Scheduling', 'Connect confirmations and reminders to the calendar you use. Give your team a clear way to handle changes.'],
-  ['Job records', 'Enter a detail once and make it available to the people who need it for the job, invoice or follow-up.'],
+  ['Inquiries and quotes', 'Give each call or quote an owner and a due date, so the office knows who needs a reply while you’re on a job.'],
+  ['Scheduling', 'Use the calendar your team already checks. Make it clear which visits are confirmed and who calls the customer if plans change.'],
+  ['Job records', 'Write it down once. Make sure the person doing the job, sending the invoice, or calling back can find the same detail.'],
 ];
 ---
 
@@ -16,8 +16,8 @@ const operations = [
       <div class="wrap journey-pair service-opening">
         <div>
           <p class="tsl-mono">Services</p>
-          <h1>Fix the step that keeps costing you work.</h1>
-          <p class="lead">Choose the problem you recognize. I work with your existing tools where they fit and agree on the scope before you pay.</p>
+          <h1>Fix how customers reach you, or what happens after.</h1>
+          <p class="lead">If customers can’t reach you, start with the website. If requests come in but go quiet, start with the handoff. I’ll use the tools you already have where they fit.</p>
           <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
         </div>
         <ul class="journey-route-links service-jumps" aria-label="Jump to a service">
@@ -37,7 +37,7 @@ const operations = [
           ))}
         </div>
         <div id="assessment">
-          <h3>Choose the help you need.</h3>
+          <h3>Do you need a plan, a build, or someone to work with?</h3>
           <ul class="journey-route-links">
             <li><a class="journey-link" href="/services/ai-assessment">Get a written plan with the Business &amp; AI Blueprint</a></li>
             <li><a class="journey-link" href="/pricing#system-build">Have one defined workflow built and handed over</a></li>
@@ -76,7 +76,7 @@ const operations = [
         <p>Work happens in accounts you own. You approve access, spending, and what goes to customers. I document the setup and show you how to run it or stop it.</p>
         <p><a class="journey-link" href="/how-it-works#safeguards">See the safeguards and handoff</a></p>
         <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
-        <p class="journey-note">If you’re unsure which service fits, bring one recent example. You’ll get the findings in writing.</p>
+        <p class="journey-note">Can’t tell whether it’s the site or the handoff? Bring one inquiry that got stuck. I’ll tell you what I’d fix first, in writing.</p>
       </div>
     </section>
   </div>

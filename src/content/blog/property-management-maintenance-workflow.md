@@ -6,7 +6,9 @@ category: "Operations"
 readTime: 12
 ---
 
-A maintenance ticket stalls most often after it arrives, when no named person owns the next step and no date brings it back for review. A property management maintenance workflow fixes that by giving every stage one owner, one review trigger, and a clear record of what counts as done. It runs from the tenant report to a repair that someone has checked before the ticket closes. This guide maps those stages, shows where tickets usually wait, and gives a one-page checklist you can copy. It is written for property managers and small landlord-operators who coordinate repairs themselves or through outside vendors.
+A tenant reported a leak. The ticket is marked open, but nobody knows who’s booking the repair or when anyone will check it again.
+
+Give every stage an owner, a date to check back, and a clear definition of done. Use the checklist below to trace one request from the first report through a repair someone has verified.
 
 ## What a property management maintenance workflow actually controls
 
@@ -137,8 +139,4 @@ If one person handles a handful of units and every repair personally, a shared l
 
 **The next move:** Open your current maintenance queue today and add two fields to every open ticket: the next action owner and the next review date or event. Any ticket you cannot fill in for either field is stalled right now, whatever its status says, and that short list is your real work queue for tomorrow morning.
 
-If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-maintenance-workflow). For a maintenance operation, that look means tracing a few real tickets with you, naming the stage where they wait, and agreeing on the smallest fix worth testing first.
-
-Follow one maintenance request from tenant report to verified repair. Keep the stages, owners, and gaps in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-maintenance-workflow) · No obligation · Approve any paid work first
+Bring one repair that stalled. We’ll find whose turn it was and what would have brought the ticket back into view. [Free Business Audit](/contact?originPage=%2Fblog%2Fproperty-management-maintenance-workflow).

@@ -6,7 +6,9 @@ category: "Operations"
 readTime: 14
 ---
 
-A homeowner lands on your site, cannot tell whether you serve their street or how booking works, and calls the next company on the list. A local service business website turns a visit into booked work when the first screen names the service, the area, and the next step in plain words. It also has to work after the click, because a request that sits unread in an inbox is not a lead the business has handled. This guide gives owners of local service businesses one test for judging their current site and any redesign quote: the first screen, the contact paths, trust signals, measurement, and a fix-versus-rebuild decision to make before signing anything.
+Open your website on your phone. Can a customer tell what you do, whether you serve their town, and how to reach you without hunting?
+
+Then follow the inquiry after they tap. If the message lands somewhere nobody checks, new colors won’t help. Use this walkthrough to decide whether a few changes will do or whether it’s time to rebuild.
 
 ## Start With the Decision, Not the Design
 
@@ -151,8 +153,4 @@ Fix the first screen so it states the service, the area, and the next step, then
 
 **The next move:** Open your site on your phone, place a test request the way a first-time customer would, and follow that request until a named person on your team has seen it. Note the first point where the path breaks, unclear wording, a blocked button, or a request sitting unread, and fix that point this week before discussing any redesign.
 
-If you’d like help with the next step, [compare website services](/pricing#website-services).
-
-Walk your website the way a customer does, from first screen to booked job. Keep the list of what blocks the call in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Flocal-service-business-website-conversion) · No obligation · Approve any paid work first
+Bring the page customers use to reach you. We’ll look at whether the site needs a fix, a rebuild, or a better way to receive the request. [Free Business Audit](/contact?originPage=%2Fblog%2Flocal-service-business-website-conversion).

@@ -6,7 +6,9 @@ category: "Practical AI"
 readTime: 13
 ---
 
-A vendor quote lands in your inbox with a monthly price and a confident promise, and you have no honest way to tell whether the work it replaces is worth more than the bill. AI automation ROI for small business is simply the comparison between the value of the time a tool gives back, after all its costs, and what you pay to get that time back. If the time value does not clear the full cost with room to spare, the quote is not a business case, whatever the demo showed. This guide gives owners of local service businesses a decision matrix and a worked model to copy with their own numbers before signing anything.
+A vendor gives you a monthly price. What’s harder to know is how many hours the tool would actually give back.
+
+Count what you do now, including the time it takes to check the work. Then compare the value of the time you could recover with the full cost of the tool. Use the worked example below with your own numbers.
 
 ## What AI automation ROI for small business actually measures
 
@@ -130,8 +132,4 @@ The recurring staff time for checking outputs and watching for errors, the one-t
 
 **The next move:** Pull last month's records for the one task a vendor wants to automate. Count how many times it happened, time how long a handful of real examples took from arrival to finished reply, and write both figures on paper. That page is the baseline every quote has to beat, and it costs you nothing but attention.
 
-If you’d like help with the next step, [see what you get in the Business & AI Blueprint](/services/ai-assessment). Bring the quote and your baseline page, and the math can be checked line by line before you sign.
-
-Run the payback math on the automation you are about to sign for, with your own numbers. Keep the full cost in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-roi-small-business) · No obligation · Approve any paid work first
+Bring the quote and whatever you know about how often the job comes up. We’ll note what’s worth measuring before you buy. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-roi-small-business).

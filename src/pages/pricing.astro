@@ -7,17 +7,17 @@ import { offerInquiryHref } from '../data/inquiry';
 const lanes = [
   {
     id: 'website-services', title: 'Websites',
-    intro: 'Fix the part that’s costing you inquiries, or choose a new site if a few fixes won’t do it.',
+    intro: 'Keep the site you have if a few fixes can make it easier to call or request a quote. Compare new sites if you need more than that.',
     ids: ['opt-sprint', 'web-founding', 'web-five', 'web-standard'],
   },
   {
     id: 'business-improvement', title: 'Workflow & AI Fixes',
-    intro: 'Get a plan if you’re still deciding, or go straight to a build if the work is clear.',
+    intro: 'Choose the Blueprint if you need to decide what to fix. If you already know which part of the job needs work, ask about a build.',
     ids: ['blueprint', 'system-build'],
   },
   {
     id: 'ongoing-partner', title: 'Ongoing Partner',
-    intro: 'Work on one priority together, or add optional care after a project.',
+    intro: 'Use Concierge to work on one priority with me. Choose care if you need support for an existing Clockout project.',
     ids: ['concierge'],
   },
 ];
@@ -66,7 +66,7 @@ const descriptions: Record<string, { fit: string; scope: string; terms: string }
     <section class="journey-compact pricing-hero">
       <div class="wrap">
         <h1>Clockout pricing.</h1>
-        <p class="lead">Compare websites, workflow fixes, and ongoing help. Start with a free look if you’re not sure what fits.</p>
+        <p class="lead">Compare what it costs to fix a website, improve a workflow, or get ongoing help. If you’re not sure which fits, start with a free look.</p>
         <ul class="journey-anchors">
           {lanes.map((lane) => <li><a href={`#${lane.id}`}>{lane.title}</a></li>)}
         </ul>
@@ -125,7 +125,7 @@ const descriptions: Record<string, { fit: string; scope: string; terms: string }
 
     <section class="journey-section" id="review">
       <div class="wrap">
-        <h2>Need help choosing?</h2>
+        <h2>Not sure which one you need?</h2>
         <p>A {freeReview.name} takes {freeReview.duration.toLowerCase()}. Bring one recent example and keep the written recommendation for what to fix first.</p>
         <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
       </div>

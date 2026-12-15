@@ -14,11 +14,11 @@ const inquiry = offerInquiryHref(offer.id, '/services/ai-concierge');
       <div class="wrap journey-pair offer-opening">
         <div>
         <h1>{offer.name}</h1>
-        <p class="lead">Work through one business priority together each month.</p>
+        <p class="lead">Work on one stubborn part of the business with me each month.</p>
         </div>
         <div class="offer-summary">
           <p><strong>{offer.price} {offer.priceNote.toLowerCase()}</strong> · Two 45-minute working sessions · Up to 60 minutes of support between sessions</p>
-        <p>For an owner who wants to stay involved in improving the way work gets done. Month to month. No assessment required.</p>
+        <p>Choose this if you want to work through changes alongside me, not hand off a build. Month to month. No assessment required.</p>
         <div class="btn_row journey-actions"><Btn href={inquiry} arrow>{offer.cta.label}</Btn><a href="/pricing#concierge">See the price and full scope</a></div>
         </div>
       </div>
@@ -28,7 +28,7 @@ const inquiry = offerInquiryHref(offer.id, '/services/ai-concierge');
       <div class="wrap journey-pair">
         <div>
           <h2>What a month looks like.</h2>
-          <p>We decide what done looks like for one priority, work on it in two sessions, and keep decisions and next steps in a shared workspace you own access to.</p>
+          <p>We pick one result to work toward. We use two sessions to make progress, and keep decisions and next steps in a shared workspace you can still access afterward.</p>
         </div>
         <div class="journey-sample">
           <p class="tsl-mono">Sample month: missed estimates</p>
@@ -43,7 +43,7 @@ const inquiry = offerInquiryHref(offer.id, '/services/ai-concierge');
 
     <section class="journey-section">
       <div class="wrap">
-        <h2>Is this the right kind of help?</h2>
+        <h2>Should we work together, or should I build it for you?</h2>
         <p>Concierge is working time with Donovin. Your team owns the decisions, the workspace and the work. Choose a <a href="/pricing#system-build">System Build</a> for done-for-you implementation, or <a href="/pricing#care">Optional Care</a> for support after eligible projects.</p>
         <details class="journey-details"><summary>What counts as one priority?</summary><p>One outcome we can agree to work on together, such as getting a reliable follow-up process in place. We move on when it’s done or deliberately parked.</p></details>
         <details class="journey-details"><summary>What if I need phone answering?</summary><p>A receptionist implementation has its own scope. Tell me how calls are handled so we can see what makes sense.</p></details>

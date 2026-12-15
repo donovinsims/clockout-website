@@ -6,7 +6,9 @@ category: "Process"
 readTime: 13
 ---
 
-Pick a quote that sat in a shared inbox or a work order that waited for approval. Walk it back until you can point to the step where nobody knew whose turn it was. A small business workflow audit is a short inspection of one process that traces real jobs from start to finish and marks the exact handoff where work waits. It answers where the delay lives and who should own that step, before you spend money on software to speed the route up. This guide walks owner-operators and office leads at local service businesses through the full audit, from picking a route to deciding what to fix first, using only records you already keep.
+Pick a quote that sat in a shared inbox or a work order that waited for approval. Find the point where nobody knew whose turn it was.
+
+That’s the job of a workflow audit: follow a few real examples, find where they waited, and decide what to fix before buying more software. Start with the records you already have.
 
 ## What a small business workflow audit covers
 
@@ -160,8 +162,4 @@ The audit follows jobs through records, not people through a shift. It compares 
 
 **The next move:** Pick the one route that frustrates you most, pull three jobs from last month, and write down the time each handoff happened, using only the records you already have. The longest gap you find is your starting point, and it costs nothing to find it today.
 
-If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-workflow-audit).
-
-Trace one real process with me, from first request to finished work. Keep the bottlenecks and the fix-first order in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-workflow-audit) · No obligation · Approve any paid work first
+Bring one job that got stuck. We’ll trace where it waited and write down what to change first. [Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-workflow-audit).

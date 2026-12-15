@@ -6,7 +6,9 @@ category: "Practical AI"
 readTime: 12
 ---
 
-The same inquiry gets read three times, typed into two systems, and still waits for a callback because nobody owns the next step. AI automation for small business helps when it takes over a repeated, predictable step that a person can check quickly. It does not help when it is dropped into a messy handoff, asked to make a judgment call, or left to send work nobody reviewed. This guide gives local service business owners a way to sort tasks into automate, assist, or keep manual, and to test one workflow before paying for more.
+An inquiry gets read three times, entered twice, and still waits for a callback. Automating the data entry might help. It won’t tell your team who should call.
+
+Sort the work into three groups: steps software can run, steps AI can assist with, and decisions someone on your team needs to make. Then test one task before paying for a bigger setup.
 
 ## The core tradeoff in AI automation for small business
 
@@ -159,8 +161,4 @@ Keep a person in charge of safety decisions, pricing and scope commitments, refu
 
 **The next move:** Take one step you are thinking of automating and time it on ten real examples from this week, including how long checking the output takes. Write down who owns the step and what a wrong output would cost. That page will tell you whether to automate it, let AI assist it, or keep it manual.
 
-If you’d like help with the next step, [see what you get in the Business & AI Blueprint](/services/ai-assessment).
-
-Find the one repeat task worth automating first, and the ones that stay manual. Keep the decision and its reasons in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-for-small-business) · No obligation · Approve any paid work first
+Bring one task you’re thinking of automating. We’ll look at whether the process needs fixing first. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-automation-for-small-business).

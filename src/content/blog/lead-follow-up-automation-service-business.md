@@ -6,7 +6,9 @@ category: "Operations"
 readTime: 13
 ---
 
-A new inquiry can sit untouched for hours while the person who should answer it is on a ladder, under a house, or driving between jobs. Lead follow-up automation for service businesses is a set of working rules in your record system: each inquiry becomes one record, one person owns the next action, and a clock starts when the request arrives. Done in the right order, automation handles routing, staff reminders, and record keeping, while people handle the conversation. This tutorial walks owners and dispatchers at HVAC, plumbing, electrical, and roofing companies through that setup in order. You will finish with an owner rule, a public response window, verification checks, and stop conditions.
+A new inquiry comes in while the person who should reply is on a ladder or driving between jobs. By the time someone checks the inbox, it’s not clear who owns it.
+
+Give the inquiry one record, one owner, and a response deadline. Let software route and remind; let your staff handle the conversation. The steps below show how to set that up and tell if it’s working.
 
 ## What you will have when this setup is finished
 
@@ -147,8 +149,6 @@ Stop when the customer books, declines, replies and a person takes over, asks yo
 
 **The next move:** Open last week's inquiries and, for ten of them, write down the owner, the time of the first staff action, and how the request ended. Any inquiry where you cannot fill in all three is a gap in intake, ownership, or closing, and you can fix it this week with a rule change rather than a purchase.
 
-If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
-
 Find who sees each new inquiry and how fast the reply goes out. Keep a written list of the gaps to fix first.
 
-[Free Business Audit](/contact?originPage=%2Fblog%2Flead-follow-up-automation-service-business) · No obligation · Approve any paid work first
+Bring one inquiry that sat unanswered. We’ll trace where it waited and write down what to fix first. [Free Business Audit](/contact?originPage=%2Fblog%2Flead-follow-up-automation-service-business).

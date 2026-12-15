@@ -6,7 +6,9 @@ category: "Practical AI"
 readTime: 12
 ---
 
-New estimate requests sit in the inbox overnight, get read twice in the morning, and still reach dispatch missing an address or a phone number. AI agents for small business work best when they do one narrow, supervised job like that: read a defined queue, check a record against a written rule, and draft the next task for a person to approve. They are not a replacement office, and they should not send, spend, or promise anything on their own in a first release. This guide shows a nontechnical owner how to build an AI agent for small business use in that order: write a job card, limit access, test on paper, run in shadow mode, and only then go live. It is written for owners of small service businesses who handle their own intake, scheduling, and follow-up and want a first step they can inspect.
+An estimate request reaches dispatch without an address. Two people already read it, and someone still has to call the customer back. That’s one job an AI agent can help with: check for missing details and draft the next task for someone to approve.
+
+Start with a job card, not a tool. Write down what the agent can read, what it must hand off, and which actions it can never take on its own. This guide shows how to test those rules before any customer depends on them.
 
 ## What AI agents for small business actually do
 
@@ -161,8 +163,4 @@ A chatbot tool is mainly a conversation surface, bought and configured. AI agent
 
 **The next move:** Take the one recurring paperwork job that annoys your office most, and write its job card on a single page today: trigger, input, output, must-not-do list, named owner, and fallback. If you cannot finish the card, you have found the real starting point.
 
-If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
-
-Design your first agent on one job card, with least access and written tests. Keep the shadow-mode results in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fai-agents-for-small-business) · No obligation · Approve any paid work first
+Bring one repetitive office task. We’ll work out what could be drafted and what still needs a person. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-agents-for-small-business).

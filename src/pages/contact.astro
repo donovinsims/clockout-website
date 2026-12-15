@@ -26,8 +26,8 @@ const faqs = [
     a: 'Nothing formal. A recent example helps: a call you missed, a quote you chased, or details you had to enter twice. Start with what you know.',
   },
   {
-    q: 'Will you pitch me more software?',
-    a: 'I sell implementation, not software seats. We start with the process and your existing tools. If a new tool is worth adding, I’ll explain why and what it costs.',
+    q: 'Do I need to buy new software?',
+    a: 'Not to start. We look at how the work gets done and what you already use. If I recommend a new tool, I’ll explain the reason and cost.',
   },
   {
     q: 'What if my problem is too small?',
@@ -47,8 +47,8 @@ const faqs = [
       <div class="wrap">
         <div class="contact_intro">
           <h1 id="inquiry-title">{freeReview.name}</h1>
-          <p class="lead" id="inquiry-intro">Bring one recent example. We’ll review it together for about an hour, and you’ll get written findings and what I’d fix first.</p>
-          <p class="journey-note inquiry-timing">About two minutes to send the request. Donovin will reply personally to arrange the next step.</p>
+          <p class="lead" id="inquiry-intro">Tell me where a job got stuck. We’ll walk through it together for about an hour. You’ll get the findings in writing, including what I’d fix first.</p>
+          <p class="journey-note inquiry-timing">The form takes about two minutes. I’ll reply to arrange a time.</p>
           <ul class="contact-channels" aria-label="Other ways to reach Donovin">
             <li><a href="tel:+16087131651">Call (608) 713-1651</a></li>
             <li><a href="sms:+16087131651">Text Donovin</a></li>
@@ -74,7 +74,7 @@ const faqs = [
 
           <aside class="contact_info journey-sample" aria-labelledby="contact-details">
             <h2 id="contact-details">Before you send</h2>
-            <p>Donovin uses the details you share to reply and work out the next step with you.</p>
+            <p>A sentence or two is enough to get started. I’ll ask for more detail if I need it.</p>
             <p><a href="/#sample-audit">See an example of the written findings</a></p>
             <p class="journey-note">Based in Roscoe, serving {SERVICE_AREA_TOWNS.join(', ')} and the Stateline region. On-site visits are by appointment.</p>
           </aside>
@@ -125,7 +125,7 @@ const faqs = [
       const heading = document.getElementById('inquiry-title');
       const intro = document.getElementById('inquiry-intro');
       if (heading) heading.textContent = 'Ask about the ' + offerLabel;
-      if (intro) intro.textContent = 'Tell me what you need from this project and share one recent example.';
+      if (intro) intro.textContent = 'Tell me what you’d like to change and give me one recent example.';
     }
 
     if (fallback) {

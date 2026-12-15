@@ -6,7 +6,9 @@ category: "Operations"
 readTime: 13
 ---
 
-Jobs go wrong before a technician leaves the shop, when work that is not ready gets placed on the calendar and treated as a promise. A service business scheduling workflow is the set of checks that decides whether a job is ready to book, whether a time is only proposed or truly confirmed, and who owns the next step when the plan shifts. Get those three decisions right, and the calendar you already own becomes far more reliable. This guide walks through the readiness gate, one workable status model, the handoff table, and the change sequence. It is written for owners, dispatchers, and schedulers at field service businesses who book the work and answer for it.
+A job makes it onto tomorrow’s calendar before anyone checks the address, parts, or access. The crew finds out what’s missing after they leave.
+
+Separate jobs that are ready to book from times you’ve only proposed and visits you’ve confirmed. The checklist below shows what to verify and who owns the next change.
 
 ## What a service business scheduling workflow controls
 
@@ -167,8 +169,4 @@ When the manual workflow runs cleanly and job volume makes the handoffs hard to 
 
 **The next move:** Print tomorrow's schedule and, for each job, check the record for the address, access notes, contact, duration, and required parts. Count the jobs that fail one check. That count is the size of your readiness problem.
 
-If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
-
-Map one week of scheduling from request to confirmed visit. Keep the readiness checks and the plan owner in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fservice-business-scheduling-workflow) · No obligation · Approve any paid work first
+Bring one visit that had to move. We’ll find the check that should have happened before you promised a date. [Free Business Audit](/contact?originPage=%2Fblog%2Fservice-business-scheduling-workflow).

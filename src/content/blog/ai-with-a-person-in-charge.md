@@ -6,7 +6,9 @@ category: "Practical AI"
 readTime: 2
 ---
 
-Can you trust AI near your customers? Not just because it produces a convincing draft. Before an assistant gets real work, it needs clear limits and a person checking the result. I start with three decisions.
+An AI draft can look ready to send and still be wrong. That’s why I decide who checks it before it gets anywhere near a customer.
+
+Start with three decisions: who approves spending, who signs off on customer messages, and what happens when the tool gets it wrong.
 
 ## Decide who approves spending
 
@@ -30,4 +32,4 @@ That’s the role I want AI to play in a small business: useful help with a defi
 
 Find the repeat task worth handing over, with clear access and approval rules. Keep your written starting point.
 
-[Free Business Audit](/contact?originPage=%2Fblog%2Fai-with-a-person-in-charge) · No obligation · Approve any paid work first
+Bring one repeat task you’re considering for AI. We’ll draw the line between what it can draft and what your team decides. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-with-a-person-in-charge).

@@ -31,15 +31,15 @@ export const SEO_COPY = {
 
 export const BENEFITS = [
   {
-    title: 'Ready-to-use resources',
-    description: 'Free community for Rockford and Stateline business owners: practical AI prompts, templates and workflows for everyday business tasks.',
+    title: 'Start with a template',
+    description: 'Adapt a follow-up text, write down your usual customer answers, or test whether a tool is worth keeping.',
   },
   {
-    title: 'Help with your own workflows',
-    description: 'Unsure where AI fits into your business? Bring a specific task to Ask Clockout and work through it one step at a time.',
+    title: 'Ask about a job you already do',
+    description: 'Bring one task to Ask Clockout. Start with the step that eats up the most time.',
   },
   {
-    title: 'Learn alongside local business owners',
+    title: 'See what other owners tried',
     description: 'Introduce yourself, compare notes in Wins & Lessons and share what happens when you try a workflow in your business.',
   },
 ];

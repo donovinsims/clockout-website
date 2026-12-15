@@ -6,7 +6,9 @@ category: "Practical AI"
 readTime: 13
 ---
 
-Questions arrive after the office closes, and nobody sees them until the next workday, by which point the caller has often contacted another company. An AI chatbot for small business is a website tool that replies to visitor questions from approved business information and, when set up for intake, records a service request for staff to handle. It helps only when it covers a gap you can point to, such as repeat questions at night or requests in an inbox nobody checks. This guide shows local service business owners how to pick one job, keep three kinds of work separate, hand every request to a named person, and judge the result by completed requests.
+A customer asks whether you serve their town after the office closes. That’s a fair question for a chatbot. Quoting an unusual job or promising a time is a different matter.
+
+Pick one job, approve the answers, and give every request a person to go to. This guide shows what to check before you pay for the bot or let it speak for your business.
 
 ## How to Choose an AI Chatbot for Small Business Without Buying Too Much Tool
 
@@ -203,8 +205,4 @@ Probably not yet. If submissions reach a named person quickly and nothing sits u
 
 **The next move:** Pull last month's calls, forms, and emails, group the questions by topic, and count the repeats. Then send one test request through your own website in the evening and check next morning whether it reached a named person with a timestamp and an ID. If it did not, fix that handoff before you pay for any chatbot.
 
-If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
-
-Give a chatbot one narrow job, approved answers, and a named handoff. Keep the checks that prove it is working in writing.
-
-[Free Business Audit](/contact?originPage=%2Fblog%2Fai-chatbot-small-business) · No obligation · Approve any paid work first
+Bring one question customers keep asking. We’ll look at whether it needs a better page, a clearer handoff, or a chatbot. [Free Business Audit](/contact?originPage=%2Fblog%2Fai-chatbot-small-business).

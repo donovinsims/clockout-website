@@ -754,6 +754,10 @@ a.card:active {
 .plans.is-four {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* Two-card rows (care plans) fill the full width — no empty third cell. */
+.plans.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .plan {
   background: var(--paper);
   padding: 1.75rem 1.5rem 2rem;
@@ -849,9 +853,58 @@ a.card:active {
 .plan.is-featured .tsl-btn:focus-visible {
   outline-color: #fff;
 }
+/* AI Concierge is the core offer: brand blue card, white text (6.9:1 on
+   #2337FF), inverted white CTA so it stands out from white neighbours. */
+.plan.is-core {
+  background: var(--blue);
+}
+.plan.is-core .plan_name,
+.plan.is-core .plan_badge,
+.plan.is-core .plan_price,
+.plan.is-core .plan_unit,
+.plan.is-core .body,
+.plan.is-core li {
+  color: #fff;
+}
+.plan.is-core li::before {
+  background: #fff;
+}
+.plan.is-core .tsl-btn {
+  --face: #fff;
+  --fg: var(--blue-700);
+  --side: var(--blue-700);
+  --side-2: var(--blue-700);
+}
+.plan.is-core .tsl-btn:focus-visible {
+  outline-color: #fff;
+}
+.plan.is-core .plan_link {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+/* Same treatment where the concierge renders as a services card. */
+.card.is-core {
+  background: var(--blue);
+}
+.card.is-core .card_num,
+.card.is-core .h3,
+.card.is-core .body {
+  color: #fff;
+}
+@media (hover: hover) {
+  a.card.is-core:hover {
+    background: var(--blue);
+  }
+  a.card.is-core:hover .card_num:last-child,
+  a.card.is-core:hover .card_num span:last-child {
+    color: #fff;
+  }
+}
 @media (max-width: 900px) {
   .plans,
-  .plans.is-four {
+  .plans.is-four,
+  .plans.is-two {
     grid-template-columns: minmax(0, 1fr);
   }
   .plan {

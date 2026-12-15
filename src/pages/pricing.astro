@@ -108,7 +108,7 @@ const faqs = [
         </div>
         <div class={group.gridClass}>
           {group.offers.map((offer) => (
-            <article class="plan" id={offer.id}>
+            <article class:list={['plan', offer.id === 'concierge' && 'is-core']} id={offer.id}>
               <div class="plan_head">
                 <span class="tsl-mono plan_name is-blue">{offer.name}</span>
                 <span class="tsl-mono plan_badge">{offer.badge}</span>
@@ -231,7 +231,8 @@ const faqs = [
     text-decoration: none;
     padding-block: 0.75rem;
   }
-  .plan.is-featured .pricing_scope {
+  .plan.is-featured .pricing_scope,
+  .plan.is-core .pricing_scope {
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 0.16em;

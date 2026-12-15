@@ -256,7 +256,7 @@ const faqs = [
       <div class="plans is-four">
         {
           homePlans.map((offer) => (
-            <div class="plan">
+            <div class:list={['plan', offer.id === 'concierge' && 'is-core']}>
               <div class="plan_head">
                 <span class="tsl-mono plan_name is-blue">{offer.name}</span>
                 <span class="tsl-mono plan_badge">{offer.badge}</span>
@@ -269,7 +269,7 @@ const faqs = [
               <ul>
                 {offer.summary.map((item) => <li>{item}</li>)}
               </ul>
-              <a class="tsl-mono tsl-tap" href={`/pricing#${offer.id}`} style="color:var(--blue);text-decoration:none">
+              <a class="tsl-mono tsl-tap plan_link" href={`/pricing#${offer.id}`} style={offer.id === 'concierge' ? undefined : 'color:var(--blue);text-decoration:none'}>
                 See what’s included →
               </a>
             </div>

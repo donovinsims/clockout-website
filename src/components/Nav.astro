@@ -14,83 +14,13 @@ const isCurrent = (href: string) => {
   return (href.replace(/\/+$/, '') || '/') === path;
 };
 
-const legacyGroups = [
-  {
-    id: 'services',
-    label: 'Services',
-    columns: [
-      {
-        label: 'Services',
-        links: [
-          {
-            href: '/services',
-            title: 'Services',
-            text: 'Find the handoff that’s losing you jobs.',
-            icon: '<path d="M8 2 14 5 8 8 2 5Z"/><path d="m2 8 6 3 6-3M2 11l6 3 6-3"/>',
-          },
-          {
-            href: '/services/ai-assessment',
-            title: 'AI Assessment',
-            text: 'Find out what to automate first. $995 once.',
-            icon: '<circle cx="8" cy="8" r="6"/><path d="M8 4.5v4l2.5 1.5"/>',
-          },
-          {
-            href: '/services/ai-concierge',
-            title: 'AI Concierge',
-            text: 'Work through one AI priority together. $1,000 a month.',
-            icon: '<path d="M2.5 3.5h11v8h-11z"/><path d="M5 7h6M5 9.5h3.5"/>',
-          },
-          {
-            href: '/pricing',
-            title: 'Pricing',
-            text: 'Published prices for every offer.',
-            icon: '<path d="M2 2h5l7 7-5 5-7-7z"/><circle cx="5" cy="5" r="1"/>',
-          },
-          {
-            href: '/how-it-works',
-            title: 'How it works',
-            text: 'Give every inquiry a clear next step.',
-            icon: '<rect x="2.5" y="2.5" width="4.5" height="4.5"/><rect x="9" y="2.5" width="4.5" height="4.5"/><rect x="2.5" y="9" width="4.5" height="4.5"/><rect x="9" y="9" width="4.5" height="4.5"/>',
-          },
-          {
-            href: '/how-it-works',
-            title: 'Working together',
-            text: 'Start free. Approve any paid work first.',
-            icon: '<path d="M2.5 11a5.5 5.5 0 0 1 11 0"/><path d="M8 11 10.5 7"/>',
-          },
-        ],
-      },
-    ],
-    feature: {
-      href: '/contact',
-      tag: 'Start here',
-      title: 'Find my bottleneck',
-      text: 'Keep your written fix-first list. No obligation.',
-    },
-  },
-  {
-    id: 'company',
-    label: 'Company',
-    columns: [
-      {
-        label: 'Company',
-        links: [
-          {
-            href: '/about',
-            title: 'About',
-            text: 'Meet the person who builds your fix.',
-            icon: '<circle cx="8" cy="4.5" r="2.5"/><path d="M2.5 13.5a5.5 5.5 0 0 1 11 0"/>',
-          },
-          {
-            href: '/contact',
-            title: 'Contact',
-            text: 'Talk directly to Donovin. Start with what’s stuck.',
-            icon: '<rect x="2" y="3.5" width="12" height="9"/><path d="m2 4 6 5 6-5"/>',
-          },
-        ],
-      },
-    ],
-  },
+const commercialPages = [
+  { href: '/services', title: 'Services' },
+  { href: '/pricing', title: 'Pricing' },
+  { href: '/how-it-works', title: 'How it works' },
+  { href: '/about', title: 'About' },
+];
+const groups = [
   {
     id: 'resources',
     label: 'Resources',
@@ -100,54 +30,20 @@ const legacyGroups = [
         links: [
           {
             href: '/blog',
-            title: 'Blog',
+            title: 'Guides',
             text: 'Fixes for missed calls, quiet quotes, and admin.',
             icon: '<path d="M3.5 2h6l3 3v9h-9z"/><path d="M9.5 2v3h3M6 8.5h4M6 11h3"/>',
           },
           {
             href: COMMUNITY_PATH,
-            title: 'Community',
+            title: 'Free local community',
             text: 'Free, practical AI guidance for Stateline business owners.',
             icon: '<circle cx="6" cy="5" r="2"/><path d="M2 13v-1a4 4 0 0 1 8 0v1M11 4a2 2 0 0 1 0 4m1 2a3 3 0 0 1 2 3"/>',
           },
         ],
       },
-      {
-        label: 'Start',
-        links: [
-          {
-            href: '/contact',
-            title: 'Free look',
-            text: 'Find the leak. Keep the written list.',
-            icon: '<circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.4M8 11.3v.2"/>',
-          },
-          {
-            href: '/how-it-works',
-            title: 'How it works',
-            text: 'See what’s included before you commit.',
-            icon: '<rect x="2" y="3" width="12" height="11"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/>',
-          },
-        ],
-      },
     ],
-    feature: {
-      href: '/blog',
-      tag: 'The blog',
-      title: 'Fixes you can use',
-      text: 'Missed inquiries, messy handoffs, and AI with limits.',
-    },
   },
-];
-
-const commercialPages = [
-  { href: '/services', title: 'Services' },
-  { href: '/pricing', title: 'Pricing' },
-  { href: '/how-it-works', title: 'How it works' },
-  { href: '/about', title: 'About' },
-];
-const resources = legacyGroups[2];
-const groups = [
-  { id: resources.id, label: resources.label, columns: [resources.columns[0]] },
 ];
 
 const cube = '<path d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.8 6.25V15.75L11 20.5V11M19.2 6.25V15.75L11 20.5" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/>';
@@ -182,16 +78,6 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
           ))}
         </nav>
 
-        <div class="tsl-nav_actions">
-          <a class="tsl-btn commercial_nav_cta" href="/contact">
-            {freeReview.cta}
-            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
-          </a>
-          <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
-            <span></span><span></span>
-          </button>
-        </div>
-
         <div class="tsl-dd_drop" data-dd-drop>
           <span class="tsl-dd_bridge"></span>
           <div class="tsl-dd_skin">
@@ -218,6 +104,16 @@ const arrow = '<path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-wi
               </div>
             ))}
           </div>
+        </div>
+
+        <div class="tsl-nav_actions">
+          <a class="tsl-btn commercial_nav_cta" href="/contact">
+            {freeReview.cta}
+            <svg class="tsl-btn_arrow" viewBox="0 0 11 11" fill="none" aria-hidden="true" set:html={arrow} />
+          </a>
+          <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
         </div>
       </div>
 

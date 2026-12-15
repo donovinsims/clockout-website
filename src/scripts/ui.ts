@@ -48,7 +48,6 @@ function nav() {
     const panel = panels.find((p) => p.dataset.panel === id);
     const btn = buttons.find((b) => b.dataset.item === id);
     if (!panel || !btn || !drop) return;
-    const wasOpen = open !== null && open !== id;
     open = id;
     for (const p of panels) {
       const on = p === panel;
@@ -74,7 +73,6 @@ function nav() {
       : 0;
     const maxX = row ? Math.max(0, row.clientWidth - width - 10) : 0;
     const x = Math.min(Math.max(0, triggerX), maxX);
-    drop.classList.toggle('is-glide', wasOpen);
     drop.style.transform = `translateX(${x}px)`;
     drop.classList.add('is-open');
     highlight(btn);
@@ -344,40 +342,6 @@ function toc() {
   for (const t of targets) io.observe(t.el);
 }
 
-/* ---------------- stack highlight ---------------- */
-
-function stack() {
-  const list = $<HTMLElement>('[data-stack]');
-  if (!list) return;
-  const items = $$<HTMLElement>('[data-stack-item]', list);
-  if (!items.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    for (const item of items) item.classList.add('is-active');
-    return;
-  }
-
-  const setActive = (n: number) => {
-    for (const [i, item] of items.entries()) item.classList.toggle('is-active', i === n);
-  };
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting);
-      // Between steps no item intersects the reading band; keep the last one
-      // active instead of clearing every number.
-      if (!visible.length) return;
-      const item = visible[visible.length - 1].target as HTMLElement;
-      setActive(items.indexOf(item));
-    },
-    { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
-  );
-  for (const item of items) io.observe(item);
-  // The first step is the resting state until the reader scrolls one into
-  // view; without it, the list has no active step at the top.
-  setActive(0);
-}
-
 /* ---------------- copy to clipboard ---------------- */
 
 function copyBlocks() {
@@ -402,28 +366,6 @@ function copyBlocks() {
       }, 1600);
     });
   }
-}
-
-/* ---------------- footer clock ---------------- */
-
-function clock() {
-  const el = $<HTMLElement>('[data-clock]');
-  if (!el) return;
-  const tick = () => {
-    try {
-      el.textContent = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Chicago',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      }).format(new Date());
-    } catch {
-      el.textContent = '';
-    }
-  };
-  tick();
-  setInterval(tick, 1000);
 }
 
 /* ---------------- article tables ---------------- */
@@ -468,9 +410,7 @@ function boot() {
   faq();
   newsletter();
   toc();
-  stack();
   tableScroll();
-  clock();
   mountCalc();
   copyBlocks();
 }

@@ -1,612 +1,129 @@
 ---
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
-import Faq from '../components/Faq.astro';
 import { aiOffers, websiteOffers, carePlans, freeReview } from '../data/catalog';
 import { offerInquiryHref } from '../data/inquiry';
 
-
-const offerGroups = [
-  { id: 'business-improvement', label: 'AI and business improvement', offers: aiOffers },
-  { id: 'website-services', label: 'Website services', offers: websiteOffers },
-];
-
-const faqs = [
-  {
-    q: 'What is the difference between the Free Business Audit and the $995 Blueprint?',
-    a: 'The Free Business Audit takes about an hour and gives you written bottleneck findings and a recommendation. The Blueprint is the paid, detailed assessment: a prioritized roadmap, tool, cost, and risk analysis, a written deliverable, and a 30-minute walkthrough. Implementation is sold separately.',
-  },
-  {
-    q: 'Is the AI Concierge an AI receptionist?',
-    a: 'No. It is a done-with-you working partnership: two 45-minute sessions a month, one active priority, a shared workspace, and up to 60 minutes of asynchronous support. It is not a phone-answering service or a maintenance subscription, and it does not require an assessment first.',
-  },
-  {
-    q: 'Why should I trust a newer business?',
-    a: 'You can see the actual work, the process, and the scope before you pay. For a website, you review the agreed pages and the contact path before the final payment. I won’t show a demonstration as if it were a paid client result.',
-  },
-  {
-    q: 'Why is the $695 sprint almost the same price as the $750 website?',
-    a: 'They solve different problems. The founding website is an introductory package for a business that needs a simple site. The sprint fixes specific problems in a site you already have, without replacing it. If a sprint can solve your problem, I’ll say so.',
-  },
-  {
-    q: 'Do I need ten pages?',
-    a: 'No. The standard website allows up to ten pages, but the structure should follow your real services and how customers choose. A tight five-page site is often the better answer.',
-  },
-  {
-    q: 'Will the website bring me more customers?',
-    a: 'The site is built to explain the business clearly and make contacting it easy. Whether that turns into work also depends on demand, competition, visibility, traffic, and how quickly you reply. I don’t guarantee leads, rankings, or revenue.',
-  },
-  {
-    q: 'Do you own my website?',
-    a: 'Your domain, content, and data stay yours, and the work is built in accounts you control where practical. The signed agreement sets out ownership of custom work, licensed assets, and the reusable systems I build with.',
-  },
-  {
-    q: 'Do I need a monthly subscription?',
-    a: 'No. Care plans start at $99 a month, but no one-time project requires one. Hosting, domain, and any third-party tools are separate unless we agree otherwise in writing.',
-  },
-  {
-    q: 'Can you automate everything?',
-    a: 'No. I automate one bounded process with agreed limits, human approval points, and integrations we’ve verified. If the access, testing, or recovery path isn’t there, the work doesn’t go live.',
-  },
+const websiteOrder = ['opt-sprint', 'web-five', 'web-standard', 'web-founding'];
+const groups = [
+  { id: 'business-improvement', title: 'AI and business improvement', offers: aiOffers },
+  { id: 'website-services', title: 'Website services', offers: [...websiteOffers].sort((a, b) => websiteOrder.indexOf(a.id) - websiteOrder.indexOf(b.id)) },
 ];
 ---
 
-<Base
-  title="Clockout Pricing — Published Prices"
-  description="Published prices for the free audit, the $995 Blueprint, builds from $2,995, the $1,000/month AI Concierge, website fixes from $695, and new websites from $750."
-  path="/pricing"
->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero_in">
-        <div class="hero_copy">
-          <p class="tsl-mono" style="color:var(--muted)">Pricing</p>
-          <h1 class="h1">See what each option costs.</h1>
-          <p class="lead">
-            Compare published prices for AI, business improvement and website work. If we work together,
-            you get a written scope, a payment schedule, and acceptance checks before anything starts.
-          </p>
-          <div class="btn_row">
-            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
-            <Btn href="#business-improvement" variant="secondary">AI and business improvement</Btn>
-            <Btn href="#website-services" variant="secondary">Website services</Btn>
-          </div>
-          <p class="note">Founding pricing is limited to the first three eligible paid website projects.</p>
-        </div>
+<Base title="Clockout Pricing — Published Prices" description="Compare Clockout’s published prices for business improvement, AI, and websites. See what’s included, how payment works, and how to request a free audit." path="/pricing">
+  <div class="journey">
+    <section class="journey-hero">
+      <div class="wrap">
+        <p class="tsl-mono">Pricing</p>
+        <h1>See what each option costs.</h1>
+        <p class="lead">Seven offers across operations and websites, plus optional care. You get a written scope, payment schedule and acceptance checks before paid work starts.</p>
+        <ul class="journey-anchors">
+          {groups.map((group) => <li><a href={`#${group.id}`}>{group.title}</a></li>)}
+          <li><a href="#care">Optional care</a></li>
+        </ul>
+        <p id="review"><a class="journey-link" href="/contact">{freeReview.cta}</a><br />
+          {freeReview.duration}. You keep the written findings.</p>
       </div>
+    </section>
 
-      <dl class="facts" style="margin-top:1rem">
-        <div><dt>First step</dt><dd>Free Business Audit · about an hour</dd></div>
-        <div><dt>Blueprint</dt><dd>$995</dd></div>
-        <div><dt>System build</dt><dd>From $2,995</dd></div>
-        <div><dt>AI Concierge</dt><dd>$1,000 / month</dd></div>
-        <div><dt>New websites</dt><dd>From $750</dd></div>
-        <div><dt>Website fixes</dt><dd>From $695</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec" id="review">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>01 · Free Business Audit</span></div>
-      <div class="review">
-        <div class="review_copy">
-          <p class="tsl-mono" style="margin:0;color:var(--blue)">{freeReview.name}</p>
-          <h2 class="h2">Get a Free Business Audit. <span class="dim">Keep the findings either way.</span></h2>
-          <p class="lead">{freeReview.promise}</p>
-          <p class="body">
-            The review looks at one meaningful operational or online problem. You get up to three verified
-            findings, a written bottleneck list, and one prioritized recommendation. If no paid project is
-            worthwhile, that recommendation is the whole answer — no pitch needed.
-          </p>
-          <div class="btn_row">
-            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
-          </div>
-        </div>
-        <dl class="offer_terms review_terms">
-          <div><dt>Time</dt><dd>{freeReview.duration}</dd></div>
-          <div><dt>You get</dt><dd>A written list you keep</dd></div>
-          <div><dt>Reply</dt><dd>Personally, usually the same business day</dd></div>
-          <div><dt>Cost</dt><dd>$0 · No obligation to buy</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="assessment-concierge">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>02 · Assessment & concierge</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Two AI offers</p></div>
-        <div class="sec_body">
-          <h2 class="h2">A written roadmap. <span class="dim">Or a working partnership.</span></h2>
-          <p class="lead">
-            Two standalone ways to move the business forward with AI. Neither requires the other, and
-            neither requires a website project.
-          </p>
-        </div>
-      </div>
-
-      <div class="cards c2">
-        <a class="card spotlight" href="/services/ai-assessment" style="text-decoration:none">
-          <p class="card_num">01 · Assessment</p>
-          <h3 class="h3">Business &amp; AI Blueprint</h3>
-          <div class="spot_price">$995 <span>one time</span></div>
-          <p class="body">
-            A detailed assessment of how the business runs, a prioritized roadmap, and tool, cost, and
-            risk analysis — in writing, with a 30-minute walkthrough.
-          </p>
-          <ul class="spot_list">
-            <li>Written assessment and roadmap</li>
-            <li>Implementation sold separately</li>
-            <li>No further purchase required</li>
-          </ul>
-          <p class="tsl-mono spot_go">See the Blueprint →</p>
-        </a>
-        <a class="card spotlight" href="/services/ai-concierge" style="text-decoration:none">
-          <p class="card_num">02 · Done with you</p>
-          <h3 class="h3">AI Concierge</h3>
-          <div class="spot_price">$1,000 <span>per month</span></div>
-          <p class="body">
-            Two 45-minute working sessions a month, one active priority, a shared workspace, and up to 60
-            minutes of async support. Month to month.
-          </p>
-          <ul class="spot_list">
-            <li>Standalone · no assessment required</li>
-            <li>Not an AI receptionist or maintenance plan</li>
-            <li>You keep the workspace and the work</li>
-          </ul>
-          <p class="tsl-mono spot_go">See the Concierge →</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="offers" style="background:var(--wash)">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>03 · The offers</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Seven offers</p></div>
-        <div class="sec_body">
-          <h2 class="h2">One price. <span class="dim">A written scope and a result you can check.</span></h2>
-          <p class="lead">
-            Each offer lists what you get, what you provide, what it costs, and what is not included. The
-            Free Business Audit tells us which one fits — or whether none of them do.
-          </p>
-        </div>
-      </div>
-
-      {offerGroups.map((group) => (
-        <section id={group.id} aria-label={group.label}>
-          <h3 class="h3" style="margin:2rem 0 1rem">{group.label}</h3>
-          <div class="offers">
-            {group.offers.map((offer) => (
-            <article class="offer" id={offer.id}>
-              <header class="offer_head">
-                <div class="offer_top">
+    <div id="offers">
+      {groups.map((group, index) => (
+        <section class:list={['journey-section', index === 0 && 'journey-wash']} id={group.id} aria-labelledby={`${group.id}-heading`}>
+          <div class="wrap">
+            <h2 id={`${group.id}-heading`}>{group.title}</h2>
+            {index === 0 && <p id="assessment-concierge">Choose a written plan, one scoped build, or a monthly working partnership. Each is available on its own.</p>}
+            {index === 1 && <p>Start with the fix sprint if your existing site has a specific, fixable problem.</p>}
+            <div class="journey-rows">
+              {group.offers.map((offer) => (
+                <article class="journey-row pricing-row" id={offer.id}>
+                  <header>
+                    <h3>{offer.name}</h3>
+                    <p class="pricing-amount">{offer.price} <span>{offer.priceNote}</span></p>
+                  </header>
                   <div>
-                    <p class="tsl-mono offer_tag">{offer.tag}</p>
-                    <h4 class="offer_name">{offer.name}</h4>
+                    <p><strong>{offer.headline}</strong></p>
+                    <p>{offer.who}</p>
+                    <p class="journey-note"><strong>Availability</strong> {offer.availability}</p>
+                    {offer.note && <p class="journey-note">{offer.note}</p>}
+                    <p><a class="journey-link" href={offerInquiryHref(offer.id, '/pricing')}>{offer.cta.label}</a></p>
+                    <details class="journey-details">
+                      <summary>Scope, payment and terms <span class="sr-only">for {offer.name}</span></summary>
+                      <p>{offer.outcome}</p>
+                      <h4>What you get</h4>
+                      <ul class="journey-list">{offer.includes.map((item) => <li>{item}</li>)}</ul>
+                      {offer.addons && <p>{offer.addons}</p>}
+                      {offer.bonuses.length > 0 && (
+                        <>
+                          <h4>Included at no extra cost</h4>
+                          <ul class="journey-list">
+                            {offer.bonuses.map((bonus) => <li><strong>{bonus.name}.</strong> {bonus.text}</li>)}
+                          </ul>
+                        </>
+                      )}
+                      <dl class="pricing-terms">
+                        <div><dt>Payment</dt><dd>{offer.payment}</dd></div>
+                        <div><dt>Timeline</dt><dd>{offer.timeline}</dd></div>
+                        <div><dt>You provide</dt><dd>{offer.owner.join(' · ')}</dd></div>
+                        <div><dt>Assurance</dt><dd>{offer.assurance}</dd></div>
+                      </dl>
+                      <h4>Not included</h4>
+                      <ul class="journey-list">{offer.exclusions.map((item) => <li>{item}</li>)}</ul>
+                    </details>
                   </div>
-                  <div class="offer_pricing">
-                    <div class="offer_price">{offer.price}</div>
-                    <div class="offer_unit">{offer.priceNote}</div>
-                  </div>
-                </div>
-                <p class="body offer_headline">{offer.headline}</p>
-              </header>
-
-              <div class="offer_grid">
-                <div class="offer_main">
-                  <div>
-                    <h3 class="offer_h">Who it’s for</h3>
-                    <p class="body">{offer.who}</p>
-                    <p class="body">{offer.outcome}</p>
-                  </div>
-
-                  <div>
-                    <h3 class="offer_h">What you get</h3>
-                    <ul class="offer_list">
-                      {offer.includes.map((item) => <li>{item}</li>)}
-                    </ul>
-                    {offer.addons && <p class="offer_note">{offer.addons}</p>}
-                  </div>
-
-                  {offer.bonuses.length > 0 && (
-                    <div>
-                      <h3 class="offer_h">Included at no extra cost</h3>
-                      <ul class="offer_bonuses">
-                        {offer.bonuses.map((bonus) => (
-                          <li><strong>{bonus.name}.</strong> {bonus.text}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-
-                <aside class="offer_side">
-                  <dl class="offer_terms">
-                    <div><dt>Price</dt><dd>{offer.price} {offer.priceNote}</dd></div>
-                    <div><dt>Payment</dt><dd>{offer.payment}</dd></div>
-                    <div><dt>Timeline</dt><dd>{offer.timeline}</dd></div>
-                    <div><dt>Availability</dt><dd>{offer.availability}</dd></div>
-                    <div><dt>You provide</dt><dd>{offer.owner.join(' · ')}</dd></div>
-                    <div><dt>Assurance</dt><dd>{offer.assurance}</dd></div>
-                  </dl>
-
-                  <div>
-                    <h3 class="offer_h">Not included</h3>
-                    <ul class="offer_list is-muted">
-                      {offer.exclusions.map((item) => <li>{item}</li>)}
-                    </ul>
-                  </div>
-                </aside>
-              </div>
-
-              {offer.note && <p class="offer_foot">{offer.note}</p>}
-
-              <div class="offer_cta">
-                <Btn href={offerInquiryHref(offer.id, '/pricing')} arrow>{offer.cta.label}</Btn>
-                <p class="tsl-mono offer_note">Scope and price confirmed in writing first</p>
-              </div>
-            </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       ))}
     </div>
-  </section>
 
-  <section class="sec" id="care">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>04 · Care plans</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Optional</p></div>
-        <div class="sec_body">
-          <h2 class="h2">Keep it running. <span class="dim">Only if you want the help.</span></h2>
-          <p class="lead">
-            Care plans are month to month, available after a completed project, and never required to keep the work you paid for.
-          </p>
-        </div>
-      </div>
-
-      <div class="plans">
-        {
-          carePlans.map((plan) => (
-            <div class="plan">
-              <div class="plan_head">
-                <span class="tsl-mono plan_name is-blue">{plan.name}</span>
-                <span class="tsl-mono plan_badge">Optional</span>
-              </div>
+    <section class="journey-section journey-wash" id="care">
+      <div class="wrap">
+        <h2>Optional care after a project.</h2>
+        <p>Both plans are month to month. You keep the work you paid for whether or not you add care.</p>
+        <div class="journey-rows">
+          {carePlans.map((plan) => (
+            <article class="journey-row" id={plan.id}>
+              <header><h3>{plan.name}</h3><p class="pricing-amount">{plan.price} <span>{plan.unit}</span></p></header>
               <div>
-                <div class="plan_price">{plan.price}</div>
-                <div class="plan_unit">{plan.unit}</div>
+                <p>{plan.text}</p>
+                <details class="journey-details">
+                  <summary>What {plan.name} covers</summary>
+                  <ul class="journey-list">{plan.includes.map((item) => <li>{item}</li>)}</ul>
+                </details>
               </div>
-              <p class="body">{plan.text}</p>
-              <ul>{plan.includes.map((item) => <li>{item}</li>)}</ul>
-            </div>
-          ))
-        }
-      </div>
-      <p class="tsl-mono" style="margin:1.25rem 0 0;color:var(--faint)">
-        Month to month · No one-time project requires a care plan
-      </p>
-      <p style="margin:1rem 0 0">
-        <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask whether a care plan fits →</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>05 · FAQ</span></div>
-      <div class="split faq_split" style="padding-top:2rem">
-        <div>
-          <h2 class="h2">The questions <span class="dim">behind the prices.</span></h2>
-          <p class="body" style="margin-top:1.25rem">
-            Straight answers, including the ones that are easier to avoid.
-          </p>
-          <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask yours on the Free Business Audit →</a>
-          </p>
-        </div>
-        <Faq items={faqs} top />
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="cta">
-        <h2 class="h2">Know what to fix first. <span class="dim">Then choose the price.</span></h2>
-        <p class="lead">
-          Tell me where work gets stuck. We’ll review one workflow together, and you’ll get a written list of what I’d fix first. Keep it. Hire me only if one of these offers makes sense.
-        </p>
-        <div class="btn_row" style="justify-content:center">
-          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
-          <Btn href="/how-it-works" variant="secondary">See the process</Btn>
+            </article>
+          ))}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="journey-section">
+      <div class="wrap">
+        <h2>Need help choosing?</h2>
+        <p>Bring one recent example. We’ll look at it together, and you’ll get a written recommendation for what to fix first.</p>
+        <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
+      </div>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .pricing_audit { margin-top: 1.25rem; }
-  .pricing_audit a { color: var(--blue); text-decoration: underline; text-underline-offset: .16em; }
-  .review {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 3.5rem;
-    align-items: start;
-    padding-top: 0.5rem;
-  }
-  .review_copy {
-    display: grid;
-    gap: 1.25rem;
-  }
-  .review_copy h2 {
-    margin: 0;
-  }
-  .review_copy .lead {
-    margin: 0;
-  }
-  .review_terms {
-    margin-top: 0.5rem;
-  }
-
-  .offers {
-    display: grid;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  .offer {
-    background: var(--paper);
-    padding: clamp(1.5rem, 3vw, 2.75rem);
-    display: grid;
-    gap: 2.25rem;
-  }
-  .offer_head {
-    display: grid;
-    gap: 1.5rem;
-  }
-  .offer_top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-  .offer_tag {
-    margin: 0 0 0.5rem;
-    color: var(--blue);
-  }
-  .offer_name {
-    margin: 0;
-    font-family: var(--serif);
-    font-weight: 360;
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .offer_pricing {
-    text-align: right;
-  }
-  .offer_price {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 3.2vw, 2.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+  .pricing-amount {
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(1.625rem, 3vw, 2.5rem);
     font-variant-numeric: tabular-nums;
+    line-height: 1.2;
   }
-  .offer_unit {
-    margin-top: var(--space-2);
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-  .offer_headline {
-    margin: 0;
-    max-width: 48rem;
-    color: var(--ink2);
-    font-size: 1.0625rem;
-  }
-  .offer_grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 2.25rem 3rem;
-    border-top: 1px solid var(--line);
-    padding-top: 2.25rem;
-  }
-  .offer_main,
-  .offer_side {
-    display: grid;
-    gap: 1.75rem;
-    align-content: start;
-  }
-  .offer_main .body,
-  .offer_main p {
-    margin: 0 0 1rem;
-  }
-  .offer_main p:last-child {
-    margin-bottom: 0;
-  }
-  .offer_h {
-    margin: 0 0 0.75rem;
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--blue);
-  }
-  .offer_list,
-  .offer_bonuses {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.5rem;
-  }
-  .offer_list li {
-    position: relative;
-    padding-left: 1.125rem;
-    font-size: var(--text-base);
-    line-height: 1.45;
-    color: var(--ink2);
-  }
-  .offer_list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 5px;
-    height: 5px;
-    background: var(--blue);
-  }
-  .offer_list.is-muted li {
-    color: var(--faint);
-  }
-  .offer_list.is-muted li::before {
-    background: var(--faint);
-  }
-  .offer_bonuses li {
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--line);
-    font-size: var(--text-base);
-    line-height: 1.45;
-    color: var(--ink2);
-  }
-  .offer_bonuses li:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-  }
-  .offer_bonuses strong {
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .offer_terms {
-    margin: 0;
-    display: grid;
-    border-top: 1px solid var(--line);
-  }
-  .offer_terms > div {
-    display: grid;
-    gap: 0.375rem;
-    padding-block: 1rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .offer_terms dt {
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-  .offer_terms dd {
-    margin: 0;
-    font-size: var(--text-base);
-    line-height: 1.5;
-    color: var(--ink);
-  }
-  .offer_note {
-    margin: 1rem 0 0;
-    font-size: var(--text-xs);
-    line-height: 1.55;
-    color: var(--faint);
-  }
-  .offer_foot {
-    margin: 0;
-    padding: 1rem 1.25rem;
-    background: var(--wash);
-    border-left: 2px solid var(--blue);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--ink2);
-    max-width: 52rem;
-  }
-  .offer_cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.5rem;
-  }
-  .offer_cta .offer_note {
-    margin: 0;
-  }
-
-  .spotlight {
-    gap: 1rem;
-  }
-  .spot_price {
-    font-family: var(--serif);
-    font-weight: 360;
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .spot_price span {
-    display: block;
-    margin-top: 0.35rem;
-    font-family: var(--mono);
-    font-size: var(--text-xs);
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-  .spot_list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.5rem;
-  }
-  .spot_list li {
-    position: relative;
-    padding-left: 1.125rem;
-    font-size: var(--text-base);
-    line-height: 1.45;
-    color: var(--ink2);
-  }
-  .spot_list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.55em;
-    width: 5px;
-    height: 5px;
-    background: var(--blue);
-  }
-  .spot_go {
-    margin: 0.25rem 0 0;
-    color: var(--blue);
-  }
-  .faq_split > div:first-child {
-    position: sticky;
-    top: 6rem;
-  }
-
-  @media (max-width: 991px) {
-    .faq_split > div:first-child {
-      position: static;
-    }
-    .review,
-    .offer_grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .offer_pricing {
-      text-align: left;
-    }
-  }
-  @media (max-width: 767px) {
-    .offer_bonuses li {
-      font-size: 0.9375rem;
-    }
+  .pricing-amount span { font: 1rem "Inter Tight", system-ui, sans-serif; color: var(--ink2); }
+  .pricing-row { scroll-margin-block-start: var(--space-4); }
+  .pricing-row header + div > p:first-child { margin-top: 0; }
+  .pricing-terms { display: grid; gap: var(--space-3); }
+  .pricing-terms dt { font-weight: 650; }
+  .pricing-terms dd { margin: 0; }
+  @media (max-width: 47.999rem) {
+    .pricing-row header + div > p:first-child { margin-top: var(--space-3); }
   }
 </style>

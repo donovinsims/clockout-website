@@ -1,216 +1,48 @@
 ---
-import { freeReview } from '../data/catalog';
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
-import Faq from '../components/Faq.astro';
-
-const steps = [
-  {
-    name: 'Free Business Audit',
-    badge: 'The first step',
-    price: '$0',
-    unit: 'to start',
-    text: 'A look at how your business actually runs, and where it leaks.',
-    items: ['We walk your workflow together', 'You get the bottleneck list', 'Plain-English summary', 'No obligation to hire me'],
-    cta: { href: '/contact', label: freeReview.cta },
-    featured: false,
-  },
-  {
-    name: 'Choose your offer',
-    badge: 'Fixed price',
-    price: 'From $695',
-    unit: 'published',
-    text: 'The Free Business Audit points to one of the published offers, each with a price and a written scope.',
-    items: ['Assessment: $995 Blueprint', 'Implementation: from $2,995', 'Concierge: $1,000 a month', 'New websites: from $750; website fixes from $695', 'Scope and acceptance agreed in writing'],
-    cta: { href: '/pricing', label: 'See the prices' },
-    featured: true,
-  },
-  {
-    name: 'Build and handoff',
-    badge: '',
-    price: 'Included',
-    unit: 'in the agreed price',
-    text: 'The agreed work is built, tested against the acceptance checks, and handed over to your team.',
-    items: ['Built in your accounts', 'Checks agreed before work starts', 'Documentation and training', 'Thirty days of defect correction'],
-    cta: { href: '/contact', label: 'Start with a Free Business Audit' },
-    featured: false,
-  },
-];
-
-const costs = [
-  ['My markup on tools', 'I don’t add a markup.', 'Pay the provider directly in your own account.'],
-  ['Who owns the accounts', 'Your domains, tools, and accounts stay in your name.', 'You keep access whether we keep working together or not.'],
-  ['AI usage costs', 'We estimate paid AI usage upfront and agree on limits.', 'You know what recurring costs to expect.'],
-  ['Surprise invoices', 'You get a new quote to approve first.', 'Nothing gets quietly added to the bill.'],
-];
-
-const faqs = [
-  {
-    q: 'What does a website cost?',
-    a: 'A founding website is $750 for up to five pages, limited to the first three eligible projects. A five-page website is $995, and a business website is $1,495 for up to ten pages. A sprint to fix an existing site is $695. These are one-time prices; most are split half to start and half at handoff, while the founding website is $500 to start and $250 after acceptance.',
-  },
-  {
-    q: 'How do you price automation?',
-    a: 'Done-for-you system builds start at $2,995. The final price depends on the process, the integrations, and the approvals it needs. I verify the APIs, access, and a recovery path before quoting.',
-  },
-  {
-    q: 'Will there be monthly costs?',
-    a: 'Only if you choose a care plan ($99 a month, or from $249 a month for a system) or the work needs a paid tool. Tool accounts stay in your name and you pay the provider directly. No one-time project requires a care plan.',
-  },
-  {
-    q: 'What if the setup doesn’t pass the checks?',
-    a: 'We agree on acceptance checks before building. If a step fails, we fix it or stop and agree on what happens next before moving on. In-scope defects are corrected for thirty days after completion.',
-  },
-  {
-    q: 'Do I have to buy the whole process?',
-    a: 'No. There’s no charge for the Free Business Audit. Choose an offer only when it makes sense, and approve the scope and price before work starts. You can stop after any step and keep what you’ve received.',
-  },
-  {
-    q: 'Do I need a subscription to keep the work?',
-    a: 'No. Care plans are optional and month to month. Your accounts, domain, and data stay yours, and the work is documented so your team can run it.',
-  },
-];
+import { freeReview } from '../data/catalog';
 ---
 
-<Base
-  title="How Working With Clockout Works"
-  description="Walk through one real job. You get a written bottleneck list. Every offer then has a published price and a scope you approve first."
-  path="/how-it-works"
->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero_in">
-        <div class="hero_copy" style="padding-bottom:3rem">
-          <p class="tsl-mono" style="color:var(--muted)">Working together</p>
-          <h1 class="h1">Start with a Free Business Audit. <span class="dim">Get the first fix in writing.</span></h1>
-          <p class="lead">
-            You shouldn’t have to buy a project to find out what’s wrong. We start by walking through your
-            business, so you leave with a written bottleneck list. Every offer then has a published price,
-            and you approve the scope before any paid work starts.
-          </p>
-          <div class="btn_row">
-            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
-            <Btn href="/services" variant="secondary">See the services</Btn>
-          </div>
+<Base title="How Working With Clockout Works" description="Start with a free audit. Approve a written scope before paid work. Keep your accounts, tools, and documentation when the work is complete." path="/how-it-works">
+  <div class="journey">
+    <section class="journey-hero">
+      <div class="wrap">
+        <p class="tsl-mono">How it works</p>
+        <h1>Get the first fix in writing.</h1>
+        <p class="lead">Bring one recent example of where work gets stuck. We follow it together for about an hour, and you keep the written findings and my recommendation.</p>
+        <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
+        <p class="journey-note">The audit is free. Any paid work starts with a written scope you approve.</p>
+      </div>
+    </section>
+    <section class="journey-section journey-wash" aria-labelledby="sequence">
+      <div class="wrap">
+        <h2 id="sequence">From audit to handoff.</h2>
+        <ol class="journey-list">
+          <li><strong>Walk through one job.</strong> We find where the work waits, gets entered twice, or depends on someone remembering. You get the findings in writing.</li>
+          <li><strong>Approve a scoped fix.</strong> If you want help, we agree on the work, the price and the checks up front. A clearly scoped build can be quoted directly.</li>
+          <li><strong>Test it and take it over.</strong> I build in your accounts, check the agreed outcomes with you, and document how to run, change or stop it. Implementation includes the handoff.</li>
+        </ol>
+        <p><a class="journey-link" href="/pricing">See published prices and terms</a></p>
+      </div>
+    </section>
+    <section class="journey-section" id="safeguards">
+      <div class="wrap">
+        <h2>You control the tools and the decisions.</h2>
+        <div class="journey-rows">
+          <div class="journey-row"><h3>Accounts and costs</h3><p>Your domain, accounts and data stay in your name. When a paid tool is worthwhile, you see the expected costs and usage limits first and pay the provider directly.</p></div>
+          <div class="journey-row"><h3>Access and approvals</h3><p>We agree on the minimum access. A person approves customer-facing work and spending before it happens.</p></div>
+          <div class="journey-row"><h3>Testing and fallback</h3><p>Activation follows agreed checks. You receive the instructions, training and fallback for the work we scope.</p></div>
         </div>
+        <p><a class="journey-link" href="/blog/ai-with-a-person-in-charge">Read the guide to keeping people in control</a></p>
       </div>
-
-      <dl class="facts" style="margin-top:1rem">
-        <div><dt>The first step</dt><dd>Is free</dd></div>
-        <div><dt>Every price</dt><dd>Published before work starts</dd></div>
-        <div><dt>You own</dt><dd>Your accounts, domain and data</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>01 · The steps</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Three steps</p></div>
-        <div class="sec_body">
-          <h2 class="h2">Three steps. <span class="dim">No commitment to all three.</span></h2>
-        </div>
+    </section>
+    <section class="journey-section journey-wash">
+      <div class="wrap">
+        <h2>Show me where it gets stuck.</h2>
+        <p>One example is enough. Keep the written list and use it however you want.</p>
+        <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
       </div>
-      <div class="plans">
-        {
-          steps.map((step) => (
-            <div class:list={['plan', step.featured && 'is-featured']}>
-              <div class="plan_head">
-                <span class="tsl-mono plan_name is-blue">{step.name}</span>
-              </div>
-              <div>
-                <div class="plan_price">{step.price}</div>
-              </div>
-              <p class="body">{step.text}</p>
-              <ul>{step.items.map((li) => <li>{li}</li>)}</ul>
-              {step.cta && <Btn href={step.cta.href} variant="secondary" arrow>{step.cta.label}</Btn>}
-            </div>
-          ))
-        }
-      </div>
-      <p class="tsl-mono" style="margin:1.25rem 0 0;color:var(--faint)">Every price is published. Nothing starts until you approve the scope.</p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>02 · Tool costs</span></div>
-      <div class="sec_head">
-        <div class="sec_aside"><p class="tsl-mono" style="margin:0">Separate</p></div>
-        <div class="sec_body">
-          <h2 class="h2">Tool costs stay separate. <span class="dim">You approve them first.</span></h2>
-          <p class="lead">
-            If the fix needs a paid tool, you’ll see the expected cost before signing up. The account is
-            yours, and you pay the provider directly.
-          </p>
-        </div>
-      </div>
-
-      <div class="cards c2">
-        {
-          costs.map(([label, key, text]) => (
-            <div class="card">
-              <p class="card_num">{label}</p>
-              <p class="body"><strong style="color:var(--ink)">{key}</strong> {text}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap sec_in">
-      <div class="sec_tab"><span>03 · FAQ</span></div>
-      <div class="split" style="padding-top:2rem">
-        <div>
-          <h2 class="h2">Clear answers. <span class="dim">Before any paid work.</span></h2>
-          <p class="body" style="margin-top:1.25rem">
-            Pricing questions come up first, so they are answered first. Anything that would spend money is
-            quoted and approved before it starts.
-          </p>
-          <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">{freeReview.cta} →</a>
-          </p>
-        </div>
-        <Faq items={faqs} top />
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="cta">
-        <h2 class="h2">Not sure where to start? <span class="dim">That’s what the Free Business Audit is for.</span></h2>
-        <p class="lead" style="max-width:var(--measure)">
-          One messy handoff or a whole office workflow. Tell me what’s happening. The first conversation is
-          free, you don’t need to know the fix, and one example is enough.
-        </p>
-        <div class="btn_row" style="justify-content:center">
-          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
-          <Btn href="/services" variant="secondary">See the services</Btn>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
-
-<style>
-  /* The shared 34.5rem measure is tuned for short hero lines. This headline is
-     two sentences, so let it use the full copy column on desktop and keep each
-     sentence on its own line. */
-  @media (min-width: 992px) {
-    .hero .hero_copy h1 {
-      max-width: 46rem;
-    }
-  }
-  /* At 992–1249 the two-tone FAQ headline shares a line between sentences.
-     Start the grey sentence on its own line; from 1250 it already breaks
-     there naturally. */
-  @media (min-width: 992px) and (max-width: 1249px) {
-    .split .h2 .dim {
-      display: block;
-    }
-  }
-</style>

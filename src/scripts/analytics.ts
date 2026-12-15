@@ -6,6 +6,8 @@ const mediums = new Set(['organic', 'local', 'email', 'social', 'referral', 'cpc
 const campaignIds = new Set((import.meta.env?.PUBLIC_POSTHOG_CAMPAIGNS ?? '').split(',').map((id: string) => id.trim().toLowerCase()).filter(Boolean));
 const referrers = new Set(['google.com', 'bing.com', 'duckduckgo.com', 'linkedin.com', 'facebook.com', 'instagram.com', 'chatgpt.com', 'perplexity.ai', 'claude.ai']);
 
+export const consentStorageKey = 'clockout-privacy-v1';
+
 export const eventNames = {
   cta: 'contact_cta_clicked',
   fallback: 'tally_link_clicked',

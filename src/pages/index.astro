@@ -81,7 +81,7 @@ const choices = [
 
 /* The home pricing row shows the three AI paths plus a grouped website entry;
    the detailed website offers live on /pricing. */
-const homePlans = ['blueprint', 'system-build', 'concierge'].map(
+const homePlans = ['blueprint', 'concierge', 'system-build'].map(
   (id) => offers.find((offer) => offer.id === id)!
 );
 const websitesFrom = offers.find((offer) => offer.id === 'web-founding')!;

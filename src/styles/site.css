@@ -847,8 +847,10 @@ a.card:active {
   background: #fff;
 }
 .plan.is-featured .tsl-btn {
-  --side: var(--blue-500);
-  --side-2: var(--blue-700);
+  --face: #fff;
+  --fg: #000;
+  --side: #fff;
+  --side-2: #e8e8e8;
 }
 .plan.is-featured .tsl-btn:focus-visible {
   outline-color: #fff;
@@ -871,9 +873,9 @@ a.card:active {
 }
 .plan.is-core .tsl-btn {
   --face: #fff;
-  --fg: var(--blue-700);
-  --side: var(--blue-700);
-  --side-2: var(--blue-700);
+  --fg: #000;
+  --side: #fff;
+  --side-2: #e8e8e8;
 }
 .plan.is-core .tsl-btn:focus-visible {
   outline-color: #fff;

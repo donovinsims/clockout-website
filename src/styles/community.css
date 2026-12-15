@@ -44,7 +44,6 @@
 .community-header .tsl-logo,
 .community-footer .tsl-logo { flex: none; }
 .community-header .community-join { min-height: 44px; padding-inline: var(--space-4); }
-.community-join.tsl-btn { margin-inline-end: 6px; }
 .community-page .community-join { min-height: 52px; gap: var(--space-3); }
 
 .community-hero { background: var(--wash); }

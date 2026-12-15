@@ -13,23 +13,20 @@ const groups = [
 
 <Base title="Clockout Pricing — Published Prices" description="Compare Clockout’s published prices for business improvement, AI, and websites. See what’s included, how payment works, and how to request a free audit." path="/pricing">
   <div class="journey">
-    <section class="journey-hero">
+    <section class="journey-compact pricing-hero">
       <div class="wrap">
-        <p class="tsl-mono">Pricing</p>
-        <h1>See what each option costs.</h1>
-        <p class="lead">Seven offers across operations and websites, plus optional care. You get a written scope, payment schedule and acceptance checks before paid work starts.</p>
+        <h1>Clockout pricing.</h1>
+        <p class="lead">Seven offers for business improvements, AI and website work.</p>
         <ul class="journey-anchors">
           {groups.map((group) => <li><a href={`#${group.id}`}>{group.title}</a></li>)}
           <li><a href="#care">Optional care</a></li>
         </ul>
-        <p id="review"><a class="journey-link" href="/contact">{freeReview.cta}</a><br />
-          {freeReview.duration}. You keep the written findings.</p>
       </div>
     </section>
 
     <div id="offers">
       {groups.map((group, index) => (
-        <section class:list={['journey-section', index === 0 && 'journey-wash']} id={group.id} aria-labelledby={`${group.id}-heading`}>
+        <section class:list={['journey-compact', index === 0 && 'journey-wash']} id={group.id} aria-labelledby={`${group.id}-heading`}>
           <div class="wrap">
             <h2 id={`${group.id}-heading`}>{group.title}</h2>
             {index === 0 && <p id="assessment-concierge">Choose a written plan, one scoped build, or a monthly working partnership. Each is available on its own.</p>}
@@ -44,11 +41,12 @@ const groups = [
                   <div>
                     <p><strong>{offer.headline}</strong></p>
                     <p>{offer.who}</p>
-                    <p class="journey-note"><strong>Availability</strong> {offer.availability}</p>
+                    <p class="journey-note">{offer.availability}</p>
+                    <p class="journey-note"><strong>Payment:</strong> {offer.payment}</p>
                     {offer.note && <p class="journey-note">{offer.note}</p>}
-                    <p><a class="journey-link" href={offerInquiryHref(offer.id, '/pricing')}>{offer.cta.label}</a></p>
+                    <p><a class="journey-link" data-inquiry-cta href={offerInquiryHref(offer.id, '/pricing')}>{offer.cta.label}</a></p>
                     <details class="journey-details">
-                      <summary>Scope, payment and terms <span class="sr-only">for {offer.name}</span></summary>
+                      <summary>Scope and terms <span class="sr-only">for {offer.name}</span></summary>
                       <p>{offer.outcome}</p>
                       <h4>What you get</h4>
                       <ul class="journey-list">{offer.includes.map((item) => <li>{item}</li>)}</ul>
@@ -62,7 +60,6 @@ const groups = [
                         </>
                       )}
                       <dl class="pricing-terms">
-                        <div><dt>Payment</dt><dd>{offer.payment}</dd></div>
                         <div><dt>Timeline</dt><dd>{offer.timeline}</dd></div>
                         <div><dt>You provide</dt><dd>{offer.owner.join(' · ')}</dd></div>
                         <div><dt>Assurance</dt><dd>{offer.assurance}</dd></div>
@@ -100,10 +97,10 @@ const groups = [
       </div>
     </section>
 
-    <section class="journey-section">
+    <section class="journey-section" id="review">
       <div class="wrap">
         <h2>Need help choosing?</h2>
-        <p>Bring one recent example. We’ll look at it together, and you’ll get a written recommendation for what to fix first.</p>
+        <p>{freeReview.duration}. Bring one recent example and keep the written recommendation for what to fix first.</p>
         <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
       </div>
     </section>
@@ -111,6 +108,7 @@ const groups = [
 </Base>
 
 <style>
+  .pricing-hero .journey-anchors { margin-top: var(--space-3); }
   .pricing-amount {
     font-family: Fraunces, Georgia, serif;
     font-size: clamp(1.625rem, 3vw, 2.5rem);

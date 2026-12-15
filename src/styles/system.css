@@ -5,24 +5,19 @@ a.tsl-mono{display:inline-flex;align-items:center;min-height:44px;min-width:44px
    `is-tight` widens a short label into the gutter, so the text does not move. */
 .tsl-tap{display:inline-flex;align-items:center;min-height:2.75rem}
 .tsl-tap.is-tight{padding-inline:.5rem;margin-inline:-.5rem}
-.tsl-btn{--d:6px;--face:var(--action-primary);--fg:#FFFFFF;--side:var(--action-active);--side-2:var(--action-active);--edge:var(--text-primary);
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.75rem;padding-inline:1.125rem;margin:0 6px 6px 0;box-sizing:border-box;
-  font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;font-size:var(--text-base);line-height:100%;font-weight:500;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;
-  background:var(--face);color:var(--fg);border:1px solid var(--edge);border-radius:0;cursor:pointer;
-  transform:translate(calc(6px - var(--d)),calc(6px - var(--d)));transition:--d .15s cubic-bezier(.2,.7,.1,1),background-color .2s,color .2s,transform .15s}
-.tsl-btn::before,.tsl-btn::after{content:"";position:absolute;border:1px solid var(--edge);pointer-events:none;box-sizing:border-box}
-.tsl-btn::before{top:-1px;left:calc(100% + 1px);width:calc(var(--d) + 1px);height:calc(100% + 2px);background:var(--side-2);border-left:0;transform-origin:0 0;transform:skewY(45deg)}
-.tsl-btn::after{left:-1px;top:calc(100% + 1px);width:calc(100% + 2px);height:calc(var(--d) + 1px);background:var(--side);border-top:0;transform-origin:0 0;transform:skewX(45deg)}
-@media (hover:hover){.tsl-btn:hover{--d:8px}}
-.tsl-btn:active{--d:0px;transform:translate(calc(6px - var(--d)),calc(6px - var(--d))) scale(.98)}
+.tsl-btn{--face:var(--action-primary);--fg:#fff;--edge:var(--action-primary);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding-inline:1.125rem;box-sizing:border-box;
+  font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--text-base);line-height:1.15;font-weight:500;letter-spacing:-.01em;text-decoration:none;
+  background:var(--face);color:var(--fg);border:1px solid var(--edge);border-radius:2px;cursor:pointer;
+  transition:background-color .15s,color .15s,border-color .15s}
+@media (hover:hover){.tsl-btn:hover{--face:var(--action-active);--edge:var(--action-active)}}
 a.card:active{transform:scale(.99)}
 .tsl-btn:focus-visible{outline:2px solid var(--action-primary);outline-offset:3px}
-.tsl-btn_arrow{width:.6875rem;height:.6875rem;transition:transform .35s cubic-bezier(.2,.7,.1,1);flex:none}
-@media (hover:hover){.tsl-btn:hover .tsl-btn_arrow{transform:translate(2px,-2px)}}
-.tsl-btn.is-secondary{--face:var(--bg-primary);--fg:var(--text-primary);--side:#F0F0EE;--side-2:#DFDFDB}
-@media (hover:hover){.tsl-btn.is-secondary:hover{--side:var(--action-primary);--side-2:var(--action-active)}}
-.tsl-btn.is-full{width:calc(100% - 6px)}
-@media (prefers-reduced-motion:reduce){.tsl-btn,.tsl-btn_arrow{transition-duration:.01ms!important}}
+.tsl-btn_arrow{width:.6875rem;height:.6875rem;flex:none}
+.tsl-btn.is-secondary{--face:var(--bg-primary);--fg:var(--text-primary);--edge:var(--border-default)}
+@media (hover:hover){.tsl-btn.is-secondary:hover{--face:var(--bg-secondary);--edge:var(--text-primary)}}
+.tsl-btn.is-full{width:100%}
+@media (prefers-reduced-motion:reduce){.tsl-btn{transition:none}}
 @property --tsl-d{syntax:"<length>";inherits:true;initial-value:0px}
 .tsl-nav{position:relative;z-index:100;container-type:inline-size;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(11,11,13,.085);font-family:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;color:var(--text-primary)}
 .tsl-nav_wrap{padding-inline:clamp(1rem,2.6cqw,2.5rem)}

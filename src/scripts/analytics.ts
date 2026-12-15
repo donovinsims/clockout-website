@@ -38,7 +38,7 @@ export function contactClick(anchor: HTMLAnchorElement, page: URL): { name: Site
     return { name: eventNames.fallback, offer: offerFrom(url) };
   }
   if (url.origin !== page.origin || routePath(url.pathname) !== '/contact') return null;
-  if (!anchor.matches('.tsl-btn') && !anchor.closest('header, nav, footer')) return null;
+  if (!anchor.matches('.tsl-btn') && !anchor.matches('[data-inquiry-cta]') && !anchor.closest('header, nav, footer')) return null;
   return { name: eventNames.cta, offer: offerFrom(url) };
 }
 

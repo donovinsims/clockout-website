@@ -49,15 +49,43 @@ test('the free audit and care plans stay on the published terms', () => {
   assert.deepEqual(carePlans.map((plan) => plan.price).sort(), ['$99', 'From $249']);
 });
 
-test('the homepage makes proof and both buyer paths available before the final invitation', () => {
+test('the homepage makes both buyer paths visible before the audit example', () => {
   const home = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
   const proof = home.indexOf('id="sample-audit"');
   const operations = home.indexOf('href="/services#operations"');
   const websites = home.indexOf('href="/services#websites"');
   const close = home.indexOf('id="stack"');
-  assert.ok(proof > 0 && proof < operations && operations < websites && websites < close);
+  assert.ok(operations > 0 && operations < websites && websites < proof && proof < close);
   assert.match(home, /href="\/pricing">See published pricing/);
   assert.doesNotMatch(home, /\$\d{3,}/);
+  assert.match(home, /href="\/how-it-works#audit-example"/);
+  assert.match(home, /href="\/community">Explore the free community/);
+  const process = readFileSync(new URL('../src/pages/how-it-works.astro', import.meta.url), 'utf8');
+  assert.match(process, /id="audit-example"/);
+});
+
+test('pricing comparison precedes the audit invitation and payment is not hidden', () => {
+  const p = readFileSync(new URL('../src/pages/pricing.astro', import.meta.url), 'utf8');
+  assert.ok(p.indexOf('id="offers"') < p.indexOf('id="review"'));
+  assert.ok(p.indexOf('{offer.payment}') < p.indexOf('<details class="journey-details">'));
+});
+
+test('shared buttons are flat and internal arrows do not indicate external navigation', () => {
+  const css = readFileSync(new URL('../src/styles/system.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /\.tsl-btn::(?:before|after)/);
+  const button = readFileSync(new URL('../src/components/Btn.astro', import.meta.url), 'utf8');
+  assert.match(button, /d=\{external \?/);
+});
+
+test('quiet pricing inquiry links retain consented CTA attribution without capturing arbitrary links', async () => {
+  const { contactClick } = await import('../src/scripts/analytics.ts');
+  const pricing = readFileSync(new URL('../src/pages/pricing.astro', import.meta.url), 'utf8');
+  const page = new URL('https://clockout.us/pricing');
+  const href = new URL(offerInquiryHref('web-five', '/pricing'), page).href;
+  const anchor = (marked) => ({ href, matches: (selector) => marked && selector.includes('[data-inquiry-cta]'), closest: () => null });
+  assert.deepEqual(contactClick(anchor(true), page), {name: 'contact_cta_clicked', offer: 'web-five'});
+  assert.equal(contactClick(anchor(false), page), null);
+  assert.match(pricing, /data-inquiry-cta href=\{offerInquiryHref/);
 });
 
 test('only approved offer ids pass the inquiry allowlist', () => {

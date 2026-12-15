@@ -26,7 +26,7 @@ export const JOIN_LABEL = 'Get free access';
 export const SEO_COPY = {
   title: 'Free AI Community for Rockford & Stateline Business Owners | Clockout',
   description:
-    "Free for Stateline business owners: copy-paste templates, step-by-step AI lessons, new content weekly, and local owners to ask. No card, no technical experience needed.",
+    "Free community for Stateline business owners: copy-paste templates, plain-English AI lessons, weekly calls, and local owners to ask. $0 to join, no card.",
 };
 
 export const BENEFITS = [
@@ -88,26 +88,26 @@ export const FAQ: readonly FaqItemCopy[] = [
   {
     id: 'faq-free-catch',
     question: 'Is membership really free?',
-    answer: 'Yes — $0, no paid trial, no payment card. You get the templates, lessons, and rooms right away, plus new content every week. Hiring Clockout later is optional.',
+    answer: 'Yes. $0, no paid trial, no payment card. Hiring Clockout later is optional and always your call.',
   },
   {
     id: 'faq-nontechnical',
     question: 'Do I need to know anything about AI?',
-    answer: 'No. Every workflow starts from an everyday task and explains the steps in plain English. Pick one, copy the template, and use it the same week — at your own pace.',
+    answer: 'No. If you can copy and paste a text message, you can use everything inside. Steps are written in plain English, at your pace.',
   },
   {
-    id: 'faq-business-fit',
-    question: 'Is this relevant to my business?',
-    answer: 'If inquiries, quotes, appointments, paperwork, or repetitive office tasks eat your week, yes — that is exactly what the templates and lessons are built for, for owners and operators across the Stateline.',
+    id: 'faq-time',
+    question: 'How much time does this take?',
+    answer: 'As little as you want. Most members grab one template, use it, and check in when they get stuck. The weekly call is there when you want it, not homework when you do not.',
   },
   {
     id: 'faq-why-free',
     question: 'Why does Clockout host a free community?',
-    answer: 'Because owners who fix one workflow usually find the next one. You get real templates and lessons free; Clockout gets to help local businesses get unstuck. Win either way.',
+    answer: 'Owners who fix one workflow usually find the next one, and some hire Clockout for that. You get real help free either way. Win either way.',
   },
   {
     id: 'faq-whop-signup',
     question: 'How do I join?',
-    answer: 'Tap Get free access, join on Whop with an email and phone verification, then open Start Here and pick your first template. You can be using something within minutes of joining.',
+    answer: 'Tap Get free access and join on Whop with an email and phone verification. Then open Start Here. Your first fix is minutes away.',
   },
 ];

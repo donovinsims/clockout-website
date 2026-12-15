@@ -184,6 +184,10 @@ details[open] > summary .community-disclosure-icon::before { content: '−'; }
 .community-faq-item p { color: var(--ink2); padding-block-end: var(--space-4); max-width: 61ch; }
 
 .community-closing { text-align: center; background: var(--action-tint); }
+/* Closing CTA runs tighter than a content section, and the FAQ above
+   doesn't stack its full section padding on top of it. */
+.community-section.community-closing { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.community-faq:has(+ .community-closing) { padding-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
 .community-closing .community-intro { margin-inline: auto; }
 .community-closing .community-action { justify-items: center; margin-block: var(--space-5); }
 .community-closing .community-microcopy { text-wrap: balance; }

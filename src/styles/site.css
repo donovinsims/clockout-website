@@ -919,7 +919,18 @@ a.card:active {
   justify-items: center;
   gap: var(--space-5);
   text-align: center;
-  padding-block: clamp(3rem, 2rem + 3vw, 4.5rem);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+/* Closing CTA spacing: the section above already ends with section
+   padding, so don't stack a second full section gap on top of the
+   CTA's own padding (was up to 5.5rem + 4.5rem above the heading). */
+section.sec:has(+ section.sec > .wrap > .cta) > .sec_in {
+  padding-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+/* ai-assessment / ai-concierge wrap the CTA in .sec_in too — the CTA
+   padding alone carries the spacing there. */
+.sec_in:has(> .cta) {
+  padding-block: 0;
 }
 .cta h2 {
   max-width: 46rem;
@@ -1344,13 +1355,13 @@ a.card:active {
   grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
   gap: 2.5rem;
   align-items: start;
-  padding-block: 4rem;
+  padding-block: 2.5rem;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 @media (max-width: 809px) {
   .news {
-    padding-block: 2.5rem;
+    padding-block: 2rem;
   }
 }
 .news form {
@@ -1640,7 +1651,7 @@ a.card:active {
   .cta {
     justify-items: stretch;
     text-align: center;
-    padding-block: 2.5rem;
+    padding-block: 2rem;
     gap: var(--space-5);
   }
   .cta h2,

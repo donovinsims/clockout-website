@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Btn from '../../components/Btn.astro';
+import { freeReview } from '../../data/catalog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -147,6 +149,17 @@ const iso = new Date(date).toISOString().slice(0, 10);
               ))}
             </div>
           </section>
+
+          <section class="post_cta" aria-labelledby="post-cta-heading">
+            <h2 class="h3" id="post-cta-heading">Want this fixed in your business?</h2>
+            <p class="body">
+              Start with a Free Business Audit — about an hour, written findings, no obligation to hire me.
+            </p>
+            <div class="btn_row">
+              <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+              <Btn href="/community" variant="secondary">Join the free community</Btn>
+            </div>
+          </section>
         </div>
       </div>
     </div>
@@ -154,6 +167,18 @@ const iso = new Date(date).toISOString().slice(0, 10);
 </Base>
 
 <style>
+  .post_cta {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: 2.5rem;
+    padding: clamp(1.5rem, 1.25rem + 1.5vw, 2rem);
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .post_cta h2,
+  .post_cta p {
+    margin: 0;
+  }
   .article_head .tsl-mono {
     font-size: 0.75rem;
   }

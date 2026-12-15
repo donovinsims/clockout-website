@@ -29,7 +29,7 @@ Use the matrix below to sort a proposed use before you talk to a vendor. Read ac
 | Tenant communication | Drafts an acknowledgment from wording you approved | Anything about rent, notice, or a dispute | A money or legal commitment goes out unread |
 | Record keeping | Pulls status from records you already hold | Whether the record is accurate enough to act on | A tidy summary hides a missing next step |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 ## Count the rework before you price any tool
 
@@ -39,7 +39,7 @@ Pick one queue for one ordinary week and count four things: how many items arriv
 
 For illustration only, suppose an operator counts 20 maintenance requests in a week, finds each was retyped twice, and times that at 5 minutes per repeat. The diagnostic math is 20 requests × 2 repeats × 5 minutes = 200 minutes of retyping that week. If a draft assistant removed the repeats but added 60 minutes of review, the net change in this made-up example would be 140 minutes, before any tool cost. Use your counted numbers, not these, before drawing any conclusion.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Find where the minutes sit. If the delay is vendors not replying, a drafting tool will not fix it.
 

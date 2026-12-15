@@ -77,7 +77,7 @@ Put the repeat checks on a simple routine.
 | Website link | Open it on a phone | The number is visible and the page matches the service | Monthly |
 | Test inquiry | Submit one inquiry labelled as a test | It arrives in the inbox or system someone monitors | Quarterly or after a form change |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 If a check fails, fix that setting before doing any other profile work. A failed phone or address check outweighs every later improvement on this list.
 

@@ -2,50 +2,14 @@
 import { freeReview } from '../data/catalog';
 import { COMMUNITY_PATH } from '../data/community/release';
 
-// Ported from the site's own tsl-nav markup. The dropdowns are presentational
-// data only; behaviour lives in scripts/ui.ts.
-const chev = 'M1.5 3 4 5.5 6.5 3';
-
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
-/* Only exact pages are "current": /services#how is an in-page anchor, and a
-   hash link should never claim the reader is already on that page. */
-const isCurrent = (href: string) => {
-  if (href.includes('#')) return false;
-  return (href.replace(/\/+$/, '') || '/') === path;
-};
-
-const commercialPages = [
+const isContact = path === '/contact';
+const pages = [
   { href: '/services', title: 'Services' },
   { href: '/pricing', title: 'Pricing' },
-  { href: '/how-it-works', title: 'How it works' },
+  { href: COMMUNITY_PATH, title: 'Community' },
   { href: '/about', title: 'About' },
 ];
-const groups = [
-  {
-    id: 'resources',
-    label: 'Resources',
-    columns: [
-      {
-        label: 'Read',
-        links: [
-          {
-            href: '/blog',
-            title: 'Guides',
-            text: 'Fixes for missed calls, quiet quotes, and admin.',
-            icon: '<path d="M3.5 2h6l3 3v9h-9z"/><path d="M9.5 2v3h3M6 8.5h4M6 11h3"/>',
-          },
-          {
-            href: COMMUNITY_PATH,
-            title: 'Free local community',
-            text: 'Free, practical AI guidance for Stateline business owners.',
-            icon: '<circle cx="6" cy="5" r="2"/><path d="M2 13v-1a4 4 0 0 1 8 0v1M11 4a2 2 0 0 1 0 4m1 2a3 3 0 0 1 2 3"/>',
-          },
-        ],
-      },
-    ],
-  },
-];
-
 const cube = '<path d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.8 6.25V15.75L11 20.5V11M19.2 6.25V15.75L11 20.5" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/>';
 ---
 
@@ -53,104 +17,39 @@ const cube = '<path d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke=
   <div class="tsl-nav_wrap">
     <div class="tsl-nav_container">
       <div class="tsl-nav_inner">
-        <a class="tsl-logo" href="/" aria-label="Clockout home" aria-current={isCurrent('/') ? 'page' : undefined}>
+        <a class="tsl-logo" href="/" aria-label="Clockout home" aria-current={path === '/' ? 'page' : undefined}>
           <svg viewBox="0 0 22 22" fill="none" aria-hidden="true" set:html={cube} />
           clockout
         </a>
 
-        <nav class="tsl-dd" aria-label="Primary" data-dd>
-          <span class="tsl-dd_hl" aria-hidden="true"></span>
-          {commercialPages.map(({ href, title }) => (
-            <a class="tsl-dd_item commercial_nav_link" href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{title}</a>
-          ))}
-          {groups.map((g) => (
-            <button
-              type="button"
-              class="tsl-dd_item"
-              data-item={g.id}
-              aria-expanded="false"
-              aria-controls={`dd-${g.id}`}
-            >
-              {g.label}
-              <svg class="tsl-dd_chev" viewBox="0 0 8 8" aria-hidden="true"><path d={chev} fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-            </button>
+        <nav class="tsl-dd" aria-label="Primary">
+          {pages.map(({ href, title }) => (
+            <a class="tsl-dd_item commercial_nav_link" href={href} aria-current={href === path ? 'page' : undefined}>{title}</a>
           ))}
         </nav>
 
-        <div class="tsl-dd_drop" data-dd-drop>
-          <span class="tsl-dd_bridge"></span>
-          <div class="tsl-dd_skin">
-            {groups.map((g) => (
-              <div class="tsl-dd_panel" data-panel={g.id} id={`dd-${g.id}`} aria-hidden="true">
-                {g.columns.map((col) => (
-                  <div class="tsl-dd_col">
-                    <div class="tsl-dd_label">
-                      {col.label}
-                    </div>
-                    {col.links.map((l) => (
-                      <a class="tsl-dd_link" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
-                        <span class="tsl-dd_tile">
-                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
-                        </span>
-                        <span class="tsl-dd_copy">
-                          <span class="tsl-dd_title">{l.title}</span>
-                          <span class="tsl-dd_text">{l.text}</span>
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div class="tsl-nav_actions">
-          <a class="tsl-btn is-secondary commercial_nav_cta" href="/contact">
-            {freeReview.cta}
-          </a>
+          {!isContact && <a class="tsl-btn is-secondary commercial_nav_cta" href="/contact">{freeReview.cta}</a>}
           <button class="tsl-nav_toggle" aria-expanded="false" aria-controls="tslNavPanel" aria-label="Open menu">
             <span></span><span></span>
           </button>
         </div>
       </div>
 
-      <div class="tsl-nav_panel" id="tslNavPanel">
-        <div>
-          <div class="tsl-nav_panel-inner">
-            <a class="tsl-btn" href="/contact">
-              {freeReview.cta}
-            </a>
-            {commercialPages.map(({ href, title }) => (
-              <a class="tsl-dd_mrow commercial_nav_link" href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{title}</a>
-            ))}
-            {groups.map((g) => (
-              <>
-                <button type="button" class="tsl-dd_mrow" aria-expanded="false">
-                  {g.label}
-                  <svg class="tsl-dd_chev" viewBox="0 0 8 8" aria-hidden="true"><path d={chev} fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-                </button>
-                <div class="tsl-dd_mlist" aria-hidden="true">
-                  <div>
-                    <div class="tsl-dd_mgrid">
-                      {g.columns.flatMap((c) =>
-                        c.links.map((l) => (
-                          <a class="tsl-dd_mlink" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
-                            <span class="tsl-dd_tile">
-                              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" set:html={l.icon} />
-                            </span>
-                            <span>{l.title}</span>
-                          </a>
-                        ))
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </>
-            ))}
-          </div>
+      <nav class="tsl-nav_panel" id="tslNavPanel" aria-label="Mobile" aria-hidden="true" inert>
+        <div class="tsl-nav_panel-inner">
+          {!isContact && <a class="tsl-btn" href="/contact">{freeReview.cta}</a>}
+          {pages.map(({ href, title }) => (
+            <a class="tsl-dd_mrow commercial_nav_link" href={href} aria-current={href === path ? 'page' : undefined}>{title}</a>
+          ))}
         </div>
-      </div>
+      </nav>
+      <noscript>
+        <nav class="commercial_nav_fallback" aria-label="Quick links">
+          {pages.map(({ href, title }) => <a href={href}>{title}</a>)}
+          {!isContact && <a href="/contact">{freeReview.cta}</a>}
+        </nav>
+      </noscript>
     </div>
   </div>
 </header>
@@ -161,6 +60,9 @@ const cube = '<path d="M11 1.5 19.2 6.25 11 11 2.8 6.25Z" fill="#2337FF" stroke=
       display: none;
     }
   }
+  .commercial_nav_fallback { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding-block: .25rem; }
+  .commercial_nav_fallback a { display: inline-flex; min-height: 44px; align-items: center; }
+  .commercial_nav_cta { white-space: nowrap; }
   .commercial_nav_link {
     white-space: nowrap;
     text-decoration: none;

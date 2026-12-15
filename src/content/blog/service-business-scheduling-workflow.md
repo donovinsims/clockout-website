@@ -37,7 +37,7 @@ A job changes hands several times between the first call and the closed work ord
 | Dispatched to changed | The customer or the crew raises a change | Dispatcher | Change note on the job | The customer accepts the new window and the crew sees it |
 | Changed to closed | Work is complete | Crew lead | Completion notes and photos | The invoice matches the approved scope |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Read the table as a chain. A job cannot skip the readiness check and land in dispatch, and a proposed slot cannot be treated as confirmed because the day is busy. If your board lets jobs jump stages, close that jump first.
 
@@ -109,7 +109,7 @@ A short sequence keeps that ownership real:
 
 Picture a small crew on a wet morning. One technician is out, one job needs a part that is not on the truck, and one customer sends a new gate code by text. With a named change owner, the gate code goes onto the job record, the parts problem moves that job to follow-up required with a new customer call, and the confirmed jobs get called with verified options. Without one, the three updates sit in three text threads, and each person assumes someone else handled it.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 None of that requires new software: a record that holds the current truth, statuses that mean one thing each, and a name attached to the change.
 

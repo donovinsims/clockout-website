@@ -11,12 +11,16 @@ const inquiry = offerInquiryHref(offer.id, '/services/ai-assessment');
 <Base title="Business & AI Blueprint — Clockout" description="A standalone written assessment and prioritized roadmap with tool, cost and risk analysis. See what the Clockout Blueprint includes." path="/services/ai-assessment">
   <div class="journey">
     <section class="journey-hero">
-      <div class="wrap">
+      <div class="wrap journey-pair offer-opening">
+        <div>
         <h1>{offer.name}</h1>
         <p class="lead">Get a written plan for what to fix, in what order, and what it will take.</p>
-        <p><strong>{offer.price} {offer.priceNote.toLowerCase()}</strong> · Written roadmap and a 30-minute walkthrough</p>
+        </div>
+        <div class="offer-summary">
+          <p><strong>{offer.price} {offer.priceNote.toLowerCase()}</strong> · Written roadmap and a 30-minute walkthrough</p>
         <p>For owners who need to choose the right work before paying for tools or a build.</p>
         <div class="btn_row journey-actions"><Btn href={inquiry} arrow>{offer.cta.label}</Btn><a href="/pricing#blueprint">See the price and full scope</a></div>
+        </div>
       </div>
     </section>
 
@@ -27,7 +31,7 @@ const inquiry = offerInquiryHref(offer.id, '/services/ai-assessment');
           <p>We walk through a real job with the people who do the work. You get an ordered assessment with the tools, costs, dependencies, and risks spelled out.</p>
         </div>
         <div class="journey-sample">
-          <p class="tsl-mono">Illustrative roadmap excerpt</p>
+          <p class="tsl-mono">Sample roadmap excerpt</p>
           <h3>Priority 1 · Give open estimates an owner.</h3>
           <dl>
             <dt>Before the change</dt><dd>Decide who covers the office inbox when the owner is on a job.</dd>
@@ -42,7 +46,7 @@ const inquiry = offerInquiryHref(offer.id, '/services/ai-assessment');
       <div class="wrap">
         <h2>Choose the depth you need.</h2>
         <div class="journey-rows">
-          <div class="journey-row"><h3>{freeReview.name}</h3><p>About an hour on one problem, with written findings and a first recommendation. <a href="/contact">Request the free audit</a>.</p></div>
+          <div class="journey-row"><h3>{freeReview.name}</h3><p>About an hour on one problem, with written findings and a first recommendation. <a class="journey-link" href="/contact" data-inquiry-cta>Request the free audit</a></p></div>
           <div class="journey-row"><h3>{offer.name}</h3><p>A prioritized implementation plan with tool, cost and risk analysis you can use yourself or take to another provider. Implementation is sold separately.</p></div>
         </div>
         <details class="journey-details">
@@ -51,10 +55,15 @@ const inquiry = offerInquiryHref(offer.id, '/services/ai-assessment');
         </details>
         <details class="journey-details">
           <summary>Can I go directly to a build?</summary>
-          <p>Yes. A clearly scoped workflow can be quoted directly. <a href="/pricing#system-build">See the System Build</a>.</p>
+          <p>Yes. A clearly scoped workflow can be quoted directly. <a class="journey-link" href="/pricing#system-build">See the System Build</a></p>
         </details>
         <div class="btn_row journey-actions"><Btn href={inquiry} arrow>{offer.cta.label}</Btn></div>
       </div>
     </section>
   </div>
 </Base>
+
+<style>
+  .offer-opening { align-items: center; }
+  .offer-summary { border-top: 1px solid var(--line2); }
+</style>

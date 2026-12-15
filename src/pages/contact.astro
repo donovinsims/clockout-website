@@ -49,18 +49,18 @@ const faqs = [
           <h1 id="inquiry-title">{freeReview.name}</h1>
           <p class="lead" id="inquiry-intro">Bring one recent example. We’ll review it together for about an hour, and you’ll get written findings and what I’d fix first.</p>
           <p class="journey-note inquiry-timing">About two minutes to send the request. Donovin will reply personally to arrange the next step.</p>
-          <p class="journey-note contact-channels">
-            <a href="tel:+16087131651">Call (608) 713-1651</a>,
-            <a href="sms:+16087131651">send a text</a>, or
-            <a href="mailto:donovin@clockout.us">email Donovin</a>.
-          </p>
+          <ul class="contact-channels" aria-label="Other ways to reach Donovin">
+            <li><a href="tel:+16087131651">Call (608) 713-1651</a></li>
+            <li><a href="sms:+16087131651">Text Donovin</a></li>
+            <li><a href="mailto:donovin@clockout.us">Email Donovin</a></li>
+          </ul>
         </div>
 
         <div class="contact_layout" id="form">
           <div class="contact_form" data-tally-inquiry={JSON.stringify({ originPages, offerLabels })}>
             <p class="journey-note inquiry-privacy">Use one recent example and leave out sensitive customer details. <a href="/privacy">Privacy policy</a></p>
             <p class="contact_help contact_fallback">
-              <a href={tallyFallback} data-tally-fallback>Open the form on Tally</a>
+              <a class="tsl-btn is-secondary" href={tallyFallback} data-tally-fallback>Open form on Tally <span aria-hidden="true">↗</span></a>
             </p>
             <div class="tally" data-tally>
               <iframe
@@ -249,10 +249,27 @@ const faqs = [
   .journey .contact_layout { row-gap: var(--space-5); }
   .journey .contact_info h2 { font-size: 1.5rem; }
   .journey .contact_help { font-size: .9375rem; }
-  .journey .contact_fallback a, .journey .contact-channels a {
+  .contact_intro { max-width: 52rem; }
+  .journey .contact-channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    list-style: none;
+  }
+  .journey .contact-channels a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: .25rem .75rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: .9375rem;
+    font-weight: 650;
+    text-decoration: none;
   }
+  .journey .contact-channels a:hover { color: var(--blue); border-color: var(--blue); text-decoration: underline; }
+  .journey .contact_fallback a { text-decoration: none; }
   @media (min-width: 62rem) { .inquiry-timing { min-block-size: 2.5rem; } }
 </style>

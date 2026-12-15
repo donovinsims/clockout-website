@@ -63,7 +63,7 @@ A status should answer two questions at a glance: where does this lead stand, an
 | Booked | Work is on the calendar | Hand the confirmed time to scheduling | The job record is created |
 | Closed | There is no active next step | Record the reason | A new request opens a new record |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Every stage ends on an event, not on someone remembering to clean up a list. When a lead books, hand the confirmed time into your calendar process, covered as its own handoff in the guide to a [service business scheduling workflow](/blog/service-business-scheduling-workflow).
 

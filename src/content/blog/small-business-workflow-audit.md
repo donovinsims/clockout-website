@@ -44,7 +44,7 @@ Use a simple table. One row per stage, with the trigger, the owner, the record, 
 | Completed | The crew finishes | Crew lead | Job record | The work and its evidence are recorded |
 | Invoiced | Completion is verified | Office or finance | Invoice | The invoice is sent and a follow-up date exists |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Read the table by looking at the spaces between rows. A stage can be marked complete while the next stage has not started. The time between one owner finishing and the next owner first touching the job is the wait, and that wait is what the customer experiences.
 
@@ -60,7 +60,7 @@ Consider a routine pattern as a test of the method. A request arrives after hour
 | Completed | Day 4 | Until the invoice is prepared | Cash flow |
 | Invoiced | Following week | Payment terms | Cash flow |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 ## Step 3: Name the kind of stall you found
 

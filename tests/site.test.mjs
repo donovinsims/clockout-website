@@ -43,7 +43,7 @@ test('the commercial catalog exposes exactly the seven approved offers', () => {
 
 test('the free audit and care plans stay on the published terms', () => {
   assert.equal(freeReview.name, 'Free Business Audit');
-  assert.equal(freeReview.cta, 'Request a Free Business Audit');
+  assert.equal(freeReview.cta, 'Request a Free 1-Hour Look');
   assert.equal(freeReview.duration, 'About an hour');
   assert.equal(carePlans.length, 2);
   assert.deepEqual(carePlans.map((plan) => plan.price).sort(), ['$99', 'From $249']);
@@ -57,9 +57,11 @@ test('the homepage makes both buyer paths visible before the audit example', () 
   const close = home.indexOf('id="stack"');
   assert.ok(operations > 0 && operations < websites && websites < proof && proof < close);
   assert.match(home, /href="\/pricing">See published pricing/);
-  assert.doesNotMatch(home, /\$\d{3,}/);
+  assert.match(home, /price\('web-founding'\)/);
   assert.match(home, /href="\/how-it-works#audit-example"/);
   assert.match(home, /href="\/community">Explore the free community/);
+  assert.match(home, /href="tel:\+16087131651"/);
+  assert.match(home, /href="sms:\+16087131651"/);
   const process = readFileSync(new URL('../src/pages/how-it-works.astro', import.meta.url), 'utf8');
   assert.match(process, /id="audit-example"/);
 });
@@ -67,6 +69,8 @@ test('the homepage makes both buyer paths visible before the audit example', () 
 test('pricing comparison precedes the audit invitation and payment is not hidden', () => {
   const p = readFileSync(new URL('../src/pages/pricing.astro', import.meta.url), 'utf8');
   assert.ok(p.indexOf('id="offers"') < p.indexOf('id="review"'));
+  for (const lane of ['website-services', 'business-improvement', 'ongoing-partner']) assert.ok(p.includes(lane));
+  assert.doesNotMatch(p, /Seven offers/);
   assert.ok(p.indexOf('{offer.payment}') < p.indexOf('<details class="journey-details">'));
 });
 
@@ -124,6 +128,24 @@ test('origin attribution accepts allowlisted paths and same-origin fallback only
   );
   assert.equal(attributed.get('service'), 'web-founding');
   assert.equal(attributed.get('email'), null);
+});
+
+test('primary navigation exposes Community and does not duplicate the inquiry CTA on Contact', () => {
+  const nav = readFileSync(new URL('../src/components/Nav.astro', import.meta.url), 'utf8');
+  assert.match(nav, /href: COMMUNITY_PATH, title: 'Community'/);
+  assert.doesNotMatch(nav, /Resources|href: '\/how-it-works'/);
+  assert.match(nav, /const isContact = path === '\/contact'/);
+  assert.equal([...nav.matchAll(/!isContact && <a/g)].length, 3);
+  assert.match(nav, /white-space: nowrap/);
+});
+
+test('Contact offers independent 44-pixel call, text and email actions', () => {
+  const source = readFileSync(new URL('../src/pages/contact.astro', import.meta.url), 'utf8');
+  const list = source.match(/<ul class="contact-channels"[\s\S]+?<\/ul>/)?.[0] ?? '';
+  assert.equal([...list.matchAll(/<li><a /g)].length, 3);
+  for (const scheme of ['tel:', 'sms:', 'mailto:']) assert.ok(list.includes('href="' + scheme));
+  assert.doesNotMatch(list, /<\/a>[,.]/);
+  assert.match(source, /\.journey \.contact-channels a \{[^}]+min-height: 44px/);
 });
 
 test('the standalone Tally link comes before the embed in keyboard and reading order', () => {
@@ -189,7 +211,7 @@ test('every article ends with a working audit link carrying its origin', () => {
   }
 });
 
-test('promised tables exist before their illustrative disclaimer', () => {
+test('promised tables exist before their sample disclaimer', () => {
   const promises = [
     /Use this table/i,
     /Use this matrix/i,
@@ -214,7 +236,7 @@ test('article disclaimers do not sit under an unexplained table promise', () => 
   for (const article of articles) {
     const lines = article.text.split('\n');
     lines.forEach((line, index) => {
-      if (!line.startsWith('*This is an illustrative')) return;
+      if (!line.startsWith('*This is a sample')) return;
       const previous = [...lines.slice(0, index)].reverse().find((entry) => entry.trim());
       assert.ok(previous, `${article.slug}:${index + 1} disclaimer has no preceding content`);
       assert.ok(

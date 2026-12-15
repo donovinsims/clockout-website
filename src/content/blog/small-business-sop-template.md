@@ -92,7 +92,7 @@ The table below shows one routine handoff in the shape the template produces: mo
 | If it breaks | Missing scope or deposit stops the handoff. The office lead calls the customer before any date is offered. |
 | Where the record lives | The job record, not an inbox |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 The table does not promise the customer a date, and it does not let anyone quietly edit an approved scope. Those boundaries prevent the most common arguments in this handoff. Scheduling handoffs are often the best first SOP because a miss is easy to spot, and the [service business scheduling workflow](/blog/service-business-scheduling-workflow) guide covers the statuses that make the handoff easy to check.
 

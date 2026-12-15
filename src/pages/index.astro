@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Btn from '../components/Btn.astro';
-import { freeReview } from '../data/catalog';
+import { freeReview, offers } from '../data/catalog';
 
+const price = (id: string) => offers.find((offer) => offer.id === id)!.price;
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -22,75 +23,123 @@ const organization = {
   path="/"
 >
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(organization).replace(/</g, '\\u003c')} />
-  <div class="journey">
+  <div class="journey home-journey">
     <section class="journey-hero">
-      <div class="wrap">
-        <h1>Fix the work that keeps slipping through the cracks.</h1>
-        <p class="lead">From Roscoe, I help Stateline business owners fix missed inquiries, slow follow-up, repetitive admin and websites that make it hard to get in touch.</p>
-        <div class="btn_row journey-actions">
-          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+      <div class="wrap home-hero">
+        <div>
+          <h1>Fix the work that keeps slipping through the cracks.</h1>
+          <p class="lead">From Roscoe, I help Stateline service business owners fix missed calls, slow quote follow-up, repetitive admin, and websites that make it hard to get in touch.</p>
+          <div class="btn_row journey-actions">
+            <Btn href="/contact" arrow>{freeReview.cta}</Btn>
+            <a href="/pricing">See published pricing</a>
+          </div>
+          <p class="journey-note">Free. About an hour. You keep the written list of what to fix first.</p>
         </div>
-        <p class="journey-note">About an hour. You keep the written findings. No obligation to hire me.</p>
+        <figure>
+          <img src="/img/founder-photo-800.webp" srcset="/img/founder-photo-160.webp 160w, /img/founder-photo-800.webp 800w" sizes="(min-width: 960px) 400px, 64px" width="800" height="800" alt="Donovin Sims" decoding="async" />
+          <figcaption>Donovin Sims, founder<br />Roscoe, Illinois · Serving the Stateline</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="journey-section journey-compact" aria-labelledby="paths-heading">
+    <section class="journey-section" aria-labelledby="paths-heading">
       <div class="wrap">
-        <h2 id="paths-heading">What needs fixing?</h2>
-        <div class="journey-rows">
-          <div class="journey-row">
-            <h3><a href="/services#operations">Fix missed inquiries and busywork</a></h3>
-            <p>Give missed inquiries a next step, follow up on open quotes, or put job details where your team can find them.</p>
+        <h2 id="paths-heading">Two ways I help local businesses get time back.</h2>
+        <div class="journey-choice-grid">
+          <div class="journey-choice">
+            <h3>Fix missed inquiries and busywork</h3>
+            <p>Give missed calls a clear next step, follow up on open quotes, and put job details where your team can find them. We start with the tools you already use.</p>
+            <p class="journey-note">Blueprint {price('blueprint')} · Custom builds {price('system-build').toLowerCase()}</p>
+            <a class="journey-link" href="/services#operations">Explore operations and AI</a>
           </div>
-          <div class="journey-row">
-            <h3><a href="/services#websites">Fix or build a website</a></h3>
-            <p>Make it easier for customers to understand what you do, see where you work, and request a quote.</p>
+          <div class="journey-choice">
+            <h3>Fix or build a website</h3>
+            <p>Make it clear what you do, where you work, and how to call or request a quote from a phone. If a few fixes can do the job, you don’t need a rebuild. If you’re starting from scratch, I’ll help decide which pages customers need before they reach out.</p>
+            <p class="journey-note">Website Fix Sprint {price('opt-sprint')} · Eligible new sites from {price('web-founding')}</p>
+            <a class="journey-link" href="/services#websites">Explore website services</a>
           </div>
         </div>
-        <p><a class="journey-link" href="/pricing">See published pricing</a></p>
       </div>
     </section>
 
-    <section class="journey-section journey-compact journey-wash" id="sample-audit" aria-labelledby="sample-heading">
+    <section class="journey-section journey-wash" id="sample-audit" aria-labelledby="sample-heading">
       <div class="wrap journey-pair">
         <div>
-          <h2 id="sample-heading">See what you get from the audit.</h2>
-          <p>We look at one real example from your business. You leave with a written finding, the first fix I’d make, and a way to check it.</p>
-          <div class="journey-person">
-            <img src="/img/founder-photo.jpg" width="56" height="56" alt="" decoding="async" />
-            <div><a class="journey-link" href="/about">Meet Donovin Sims, founder</a></div>
-          </div>
+          <h2 id="sample-heading">See what you leave the 1-hour look with.</h2>
+          <p>Bring one real job: a missed call, a quiet quote, or a task you enter twice. We’ll walk through it together. You leave with the bottleneck in writing, the first fix I’d make, and a way to tell whether it worked.</p>
+          <p>For example, you might make one person responsible for the open quotes before you pay for another app.</p>
+          <p><a class="journey-link" href="/how-it-works#audit-example">See the full sample and how we work together</a></p>
         </div>
         <div class="journey-sample">
-          <p class="tsl-mono">Illustrative audit example</p>
-          <h3>Quotes go out without a follow-up date</h3>
+          <p class="tsl-mono">Sample audit finding</p>
+          <h3>Quotes go out without a follow-up date.</h3>
           <dl>
-            <dt>What we found</dt>
+            <dt>What the audit might find</dt>
             <dd>No one owns the next step when a quote goes quiet.</dd>
             <dt>What to fix first</dt>
             <dd>Give every open quote an owner and a follow-up date.</dd>
             <dt>How to check it</dt>
             <dd>At the end of the week, check which quotes are overdue.</dd>
           </dl>
-          <p><a class="journey-link" href="/how-it-works#audit-example">See the full audit example</a></p>
         </div>
+      </div>
+    </section>
+
+    <section class="journey-section home-founder" aria-labelledby="founder-heading">
+      <div class="wrap">
+        <h2 id="founder-heading">One builder, start to finish.</h2>
+        <p>I’m Donovin. The person who walks through the problem with you is the person who builds the fix and shows your team how to run it.</p>
+        <dl class="home-trust">
+          <div><dt>Local roots</dt><dd>I went to Hononegah, played baseball at NIU, and spent summers with the Winnebago County Highway Department.</dd></div>
+          <div><dt>Operations experience</dt><dd>At Uber and Walgreens, I worked on what happens between the customer asking for something and the team getting it done.</dd></div>
+          <div><dt>You keep the keys</dt><dd>I work in your accounts and hand over written instructions and training. I don’t mark up tools.</dd></div>
+        </dl>
+        <a class="journey-link" href="/about">Meet Donovin Sims</a>
+      </div>
+    </section>
+
+    <section class="journey-section" aria-labelledby="community-heading">
+      <div class="wrap journey-pair home-community">
+        <div>
+          <h2 id="community-heading">Learn alongside other Stateline owners.</h2>
+          <p>The free Clockout community on Whop has quote follow-up templates, plain-English AI guides, and a place to ask questions. It’s there if you’d rather try something on your own first.</p>
+        </div>
+        <a class="tsl-btn is-secondary" href="/community">Explore the free community</a>
       </div>
     </section>
 
     <section class="journey-section journey-wash" id="stack" aria-labelledby="start-heading">
       <div class="wrap">
         <h2 id="start-heading">Start with one real job.</h2>
-        <p>A missed call, a late quote or a task you enter twice is enough.</p>
-        <div class="btn_row journey-actions">
-          <Btn href="/contact" arrow>{freeReview.cta}</Btn>
-          <a href="/how-it-works">See how we work together</a>
-        </div>
+        <p>A missed call, a quiet quote, or a task you enter twice is enough. You keep the written findings whether or not we work together afterward.</p>
+        <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
+        <p class="journey-note journey-contact-line">Prefer to talk first? <a href="tel:+16087131651">Call (608) 713-1651</a><a href="sms:+16087131651">Text Donovin</a></p>
       </div>
     </section>
-    <aside class="journey-compact" aria-label="Free local community">
-      <div class="wrap">
-        <p>Prefer to learn at your own pace? <a class="journey-link" href="/community">Explore the free community</a> for Stateline business owners.</p>
-      </div>
-    </aside>
   </div>
 </Base>
+
+<style>
+  .home-hero { display: grid; align-items: center; gap: var(--space-5) clamp(2rem, 6vw, 6rem); }
+  .home-hero figure { display: grid; gap: .75rem; margin: 0; }
+  .home-hero img { display: block; width: min(100%, 25rem); height: auto; }
+  .home-hero figcaption { font-size: .9375rem; line-height: 1.4; color: var(--ink2); }
+  .home-founder { background: var(--ink); color: #f3f3f1; }
+  .home-founder h2, .home-founder .journey-link { color: inherit; }
+  .home-founder .journey-link:hover { color: #fff; }
+  .home-founder .journey-link:focus-visible { outline-color: #fff; }
+  .home-trust { display: grid; gap: var(--space-5); margin: var(--space-5) 0 var(--space-3); }
+  .home-trust dt { font-weight: 700; }
+  .home-trust dd { margin: .35rem 0 0; max-width: 38ch; }
+  .home-community { align-items: center; }
+  .home-community > a { justify-self: start; }
+  @media (min-width: 48rem) { .home-trust { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) {
+    .home-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .home-hero figure { justify-self: end; width: min(100%, 25rem); }
+    .home-hero h1 { font-size: clamp(3rem, 5.2vw, 4.5rem); }
+  }
+  @media (max-width: 59.999rem) {
+    .home-hero figure { grid-template-columns: 4rem auto; align-items: center; }
+  }
+</style>

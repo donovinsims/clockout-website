@@ -92,7 +92,7 @@ Use this table to assign each part of estimate workflow automation to a named pe
 | Approval | Named approver | Approval note on the draft | Approved or returned with a reason |
 | Send and follow-up | Office lead | Sent estimate and follow-up date | The customer receives it and a next date exists |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 If any row has no named owner or no record where the result is kept, that row is where quotes will stall after automation just as they stall now.
 
@@ -116,7 +116,7 @@ The example below shows the shape of a reviewable draft. Every figure in it is h
 
 - Draft language (hypothetical): "Replace the existing water heater in the same location and remove the old unit. Venting, permit, and disposal items stay open until confirmed by the approver."
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Each number points back to a hypothetical price book line, each unknown is named, and the language promises only what the notes support.
 

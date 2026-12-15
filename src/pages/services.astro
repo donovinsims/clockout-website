@@ -13,13 +13,16 @@ const operations = [
 <Base title="Business Process & Automation Services" description="Fix slow follow-ups, scheduling and job handoffs, or make your local service website easier to use. Founder-led help from Clockout in Roscoe, Illinois." path="/services">
   <div class="journey">
     <section class="journey-hero">
-      <div class="wrap">
-        <p class="tsl-mono">Services</p>
-        <h1>Fix the step that keeps costing you work.</h1>
-        <p class="lead">Choose the problem you recognize. I work with your existing tools where they fit and agree on the scope before you pay.</p>
-        <ul class="journey-anchors">
-          <li><a href="#operations">Fix how work moves</a></li>
-          <li><a href="#websites">Fix or build a website</a></li>
+      <div class="wrap journey-pair service-opening">
+        <div>
+          <p class="tsl-mono">Services</p>
+          <h1>Fix the step that keeps costing you work.</h1>
+          <p class="lead">Choose the problem you recognize. I work with your existing tools where they fit and agree on the scope before you pay.</p>
+          <div class="btn_row journey-actions"><Btn href="/contact" arrow>{freeReview.cta}</Btn></div>
+        </div>
+        <ul class="journey-route-links service-jumps" aria-label="Jump to a service">
+          <li><a class="journey-link" href="#operations">Fix how work moves</a></li>
+          <li><a class="journey-link" href="#websites">Fix or build a website</a></li>
         </ul>
       </div>
     </section>
@@ -27,10 +30,20 @@ const operations = [
     <section class="journey-section journey-wash" id="operations" aria-labelledby="operations-heading">
       <div class="wrap">
         <h2 id="operations-heading">Fix how work moves through your business.</h2>
+        <div class="journey-pair operations-layout">
         <div class="journey-rows">
           {operations.map(([title, description]) => (
             <div class="journey-row"><h3>{title}</h3><p>{description}</p></div>
           ))}
+        </div>
+        <div id="assessment">
+          <h3>Choose the help you need.</h3>
+          <ul class="journey-route-links">
+            <li><a class="journey-link" href="/services/ai-assessment">Get a written plan with the Business &amp; AI Blueprint</a></li>
+            <li><a class="journey-link" href="/pricing#system-build">Have one defined workflow built and handed over</a></li>
+            <li><a class="journey-link" href="/services/ai-concierge">Work through one priority with AI Concierge</a></li>
+          </ul>
+        </div>
         </div>
         <div class="journey-pair journey-compact" id="trace">
           <div id="how">
@@ -42,14 +55,6 @@ const operations = [
             <p><strong>You review the draft.</strong> Once you approve it and the customer confirms, the visit and original request go on your calendar.</p>
           </div>
         </div>
-        <div id="assessment">
-          <h3>Choose the help you need.</h3>
-          <ul class="journey-list">
-            <li><a href="/services/ai-assessment">Get a written plan with the Business &amp; AI Blueprint</a></li>
-            <li><a href="/pricing#system-build">Have one defined workflow built and handed over</a></li>
-            <li><a href="/services/ai-concierge">Work through one priority with AI Concierge</a></li>
-          </ul>
-        </div>
         <p><a class="journey-link" href="/blog/lead-follow-up-automation-service-business">Read the guide to giving every inquiry an owner</a></p>
       </div>
     </section>
@@ -57,9 +62,9 @@ const operations = [
     <section class="journey-section" id="websites" aria-labelledby="websites-heading">
       <div class="wrap">
         <h2 id="websites-heading">Fix or build a website customers can use.</h2>
-        <div class="journey-rows" id="pricing">
-          <div class="journey-row"><h3>Fix an existing site</h3><p>Use a scoped sprint when people struggle to find the right service, tap to call, or complete an inquiry. <a href="/pricing#opt-sprint">See the Website Fix Sprint</a>.</p></div>
-          <div class="journey-row"><h3>Build a new site</h3><p>Choose a new site when you need clear service pages, a credible local presence, and an obvious way to get in touch. <a href="/pricing#website-services">Compare website packages</a>.</p></div>
+        <div class="journey-choice-grid" id="pricing">
+          <div class="journey-choice"><h3>Fix an existing site</h3><p>Use a scoped sprint when people struggle to find the right service, tap to call, or complete an inquiry.</p><a class="journey-link" href="/pricing#opt-sprint">See the Website Fix Sprint</a></div>
+          <div class="journey-choice"><h3>Build a new site</h3><p>Choose a new site when you need clear service pages, a credible local presence, and an obvious way to get in touch.</p><a class="journey-link" href="/pricing#website-services">Compare website packages</a></div>
         </div>
         <p><a class="journey-link" href="/blog/local-service-business-website-conversion">Use the fix-or-rebuild guide</a></p>
       </div>
@@ -76,3 +81,12 @@ const operations = [
     </section>
   </div>
 </Base>
+
+<style>
+  .service-opening { align-items: center; }
+  .service-jumps { margin: 0; }
+  .service-jumps li:last-child { border-bottom: 1px solid var(--line2); }
+  .operations-layout { margin-top: var(--space-5); }
+  .operations-layout .journey-rows { margin-top: 0; }
+  .operations-layout .journey-row { display: block; }
+</style>

@@ -74,7 +74,7 @@ Run the build in this order:
 
 5. Promote a field to automatic saving only after the log shows it coming through right, review after review.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Propose mode comes first because other people schedule, quote, and call from this record, so a wrong field quickly becomes a callback to the wrong number or a quote built on a request the customer never made. Reviewing at entry costs far less than repairing work the crew has already done from a bad record.
 
@@ -119,7 +119,7 @@ A workable starting boundary for an AI CRM for small business use looks like thi
 | Message a customer | Draft the reply | Send it, until the drafts are trusted and the stop conditions are tested |
 | Set the next action | Suggest an owner and a date | Confirm the owner and the date |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Three actions stay human-only in almost every small business setup. Merging records is one, because a wrong merge tangles history, tasks, and contact details in ways that are hard to pull apart. Deleting records is another. Sending a message to a customer in the business name is the third, until you have reviewed enough drafts to trust the wording and the stop conditions are tested. The tool can propose each of these. A person carries them out.
 

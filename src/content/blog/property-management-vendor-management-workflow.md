@@ -52,7 +52,7 @@ Property management vendor coordination works when each stage has a trigger, a n
 | Verified | A person checks the evidence | Manager or qualified checker | The status moves to verified |
 | Invoice matched | The invoice arrives | Office or finance | The four invoice checks pass and payment is approved |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Eligibility proves standing permission to be considered, not permission to spend on a specific job. Acceptance proves the vendor committed to that scope and timing, not that the resident confirmed the appointment. A completion report proves the vendor says the work is done, not that anyone checked it. If one proof is missing, the job is not closed.
 

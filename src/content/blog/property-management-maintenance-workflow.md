@@ -43,7 +43,7 @@ A handoff is any point where work passes from one person to another, or from a p
 | Verified | Completion recorded | Coordinator | Tenant confirms and the invoice matches the scope |
 | Closed | Verification passes | Coordinator | Ticket closes only with evidence attached |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Read the Owner column first when you adapt this map. If two stages list a role nobody currently fills, that gap is your first fix, before any software change. Read the Done When column second. A stage that ends on a feeling, such as "handled," will produce tickets that close early and reopen later.
 

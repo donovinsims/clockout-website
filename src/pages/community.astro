@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { freeReview } from '../data/catalog';
 import FaqItem from '../components/community/FaqItem.astro';
 import JoinLink from '../components/community/JoinLink.astro';
 import { WHOP_COMMUNITY_URL } from '../data/community/config';
@@ -177,7 +178,7 @@ const structuredData = {
         clockout
       </a>
       <nav aria-label="Footer">
-        <a href="/contact">Contact</a>
+        <a href="/contact" data-inquiry-cta>Prefer one-on-one help? {freeReview.cta}</a>
         <a href="tel:+16087131651">(608) 713-1651</a>
         <a href="/privacy">Privacy</a>
         <a href="/privacy#website-analytics" data-privacy-open>Privacy preferences</a>

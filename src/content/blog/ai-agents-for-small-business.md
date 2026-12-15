@@ -54,7 +54,7 @@ Here is a filled card for a closeout checker, as an example to copy and change:
 
 - **Fallback:** The paper closeout checklist already in use
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Read the card out loud to the person who does the job today. They will spot the missing exception fast. Add it now, while changing the plan costs nothing.
 
@@ -86,7 +86,7 @@ Do not judge an agent by a vendor demo or by three tries on a quiet afternoon. W
 
 Include ordinary cases, incomplete cases, and cases designed to push the agent outside its job, with the expected result written next to each one. Then add two hard fail lines that stop the launch on their own: the agent changed or shared a record it had no right to touch, or it invented a fact that was not in the input.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Keep a simple record for each run: input, expected result, actual result, reviewer, and what you changed. That log is your evidence when a rule breaks in week three.
 
@@ -103,7 +103,7 @@ Shadow running shows you things a demo cannot: whether the agent reads the notes
 | Failure drill | Stops when a connection or form changes | Confirms the manual fallback still works | How quickly the office recovered |
 | Live release decision | Starts in draft mode | Approves the listed actions one at a time | The signed test set and the named owner |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Move to live mode only when the test set passes, the hard fail lines have never been crossed in shadow running, and review time is low enough that a person will keep doing it. Live mode still starts with drafts a person approves. Sending or updating on its own is a separate decision, with its own test run.
 

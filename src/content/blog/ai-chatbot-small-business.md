@@ -33,7 +33,7 @@ Use this matrix before you talk price with anyone. It compares realistic choices
 | Lead-intake chatbot | Collects a complete request and creates a record | A missing or duplicate record | Check the queue every day |
 | Action-taking assistant | Books, changes, or sends on its own | A wrong record or promise reaches a customer | Daily oversight and a tested off switch |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Read the upkeep column twice. The purchase takes one afternoon; the upkeep runs every week after that.
 
@@ -95,7 +95,7 @@ Choose the destination for each captured request before go-live: your CRM, a tic
 
 The confirmation a customer sees should come from the system that stored the request, not from the chat window. When the save fails, show the visitor a phone number and say plainly that the request did not go through, rather than claiming it did. If requests already go missing after they reach your office, fix that path first with the process in the guide to [lead follow-up automation for service businesses](/blog/lead-follow-up-automation-service-business).
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 A transcript saved in a system nobody opens is still a lost lead. The record itself has to be usable, the subject of the guide to [AI CRM automation for small business records and follow-up](/blog/ai-crm-automation-small-business).
 
@@ -143,7 +143,7 @@ Common traps to avoid:
 
 Judge any option against the time your office spends now on repeat questions and retyping requests. A simple worksheet helps: repeat questions per week times minutes per answer, plus incomplete requests per week times minutes spent chasing details. Fill it in with your counts from step one. The result shows the work a bot must absorb to be worth its upkeep.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 ## When a Chatbot Helps and When It Does Not
 

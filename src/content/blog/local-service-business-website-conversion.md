@@ -87,7 +87,7 @@ Use this table when a redesign quote is on the desk. Read each row against evide
 | Speed and mobile | Slow images or a layout that breaks on a phone | The platform cannot be tuned or moved |
 | Access | Someone on your side can edit the copy | Nobody can reach the domain, hosting, or content |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 When most rows land in the middle column, buy the fix: rewrite the first screen, repair the form and its routing, assign an owner to new requests, correct the service pages, and remove anything that blocks a phone user.
 
@@ -101,7 +101,7 @@ Before you sign either quote, run one piece of diagnostic math with counts from 
 
 For illustration only: if a shop counts 6 unanswered requests in a month and its average booked job is worth $450, the fault costs $2,700 a month, and a $1,800 form-and-routing fix pays for itself if it holds one month. Your counts will differ.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 ## Measure Booked Work, Not Just Visits
 

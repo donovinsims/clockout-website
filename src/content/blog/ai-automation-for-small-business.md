@@ -41,7 +41,7 @@ Use this table as a first sort, not a final ruling. Read each row by asking who 
 | Drafting a reply, quote, or internal note | AI assist | Approve before it reaches a customer | The person whose name is on it |
 | Judgment, exception, or a promise about money, safety, or timing | Keep manual | Decide each case | The owner or named approver |
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 The best early uses of AI are rarely full automation. They are drafts, summaries, and sorting help, checked by a person before they reach a customer or a schedule. Full automation belongs on the rule-based steps at the top, which do not need a language model and can often be connected with tools already in use.
 
@@ -97,7 +97,7 @@ Owners often compare only minutes by hand with minutes for a tool to run. That l
 
 Now add setup. If setup and testing took an assumed 6 hours, the assumed weekly difference would need about six weeks to match it, and only if corrections stayed low. If checking took 5 minutes instead of 2, the weekly total would be 120 minutes, the same as by hand, and setup would never be repaid.
 
-*This is an illustrative service-business workflow, not a description of a Clockout client.*
+*This is a sample service-business workflow, not a description of a Clockout client.*
 
 Use your own counts instead of those assumed figures: time ten real examples and record how many drafts needed correction. For a fuller method, see how to work through [AI automation ROI for a small business before you commit](/blog/ai-automation-roi-small-business).
 

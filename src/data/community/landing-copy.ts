@@ -21,12 +21,12 @@ export const ASSESSMENT_COPY = {
   ] as const,
 } as const;
 
-export const JOIN_LABEL = 'Get free access';
+export const JOIN_LABEL = 'Join free';
 
 export const SEO_COPY = {
   title: 'Free AI Community for Rockford & Stateline Business Owners | Clockout',
   description:
-    "Free community for Stateline business owners: copy-paste templates, plain-English AI lessons, weekly calls, and local owners to ask. $0 to join, no card.",
+    "Free community for Stateline business owners. Templates, lessons, and a weekly call about following up on quotes, answering customer questions, and cutting down admin. $0 to join, no card.",
 };
 
 export const BENEFITS = [
@@ -50,7 +50,7 @@ export const RESOURCES = [
     id: 'estimate-follow-up',
     title: 'Follow up on open quotes',
     name: 'Estimate follow-up templates (copy-paste)',
-    description: 'Use ready-to-send texts to ask about timing, close the loop or leave the door open after a no.',
+    description: 'Texts you can copy, edit, and send when a quote has gone quiet.',
     excerpt: [
       { term: 'Day 3', text: 'Offer to hold a day or time window. Ask if the customer’s timing is flexible.' },
       { term: 'Day 7', text: 'Ask whether to hold schedule space or close the estimate for now.' },
@@ -88,26 +88,26 @@ export const FAQ: readonly FaqItemCopy[] = [
   {
     id: 'faq-free-catch',
     question: 'Is membership really free?',
-    answer: 'Yes. $0, no paid trial, no payment card. Hiring Clockout later is optional and always your call.',
+    answer: 'Yes. It is $0 and joining does not ask for a payment card. There is no trial that turns into a charge later.',
   },
   {
     id: 'faq-nontechnical',
     question: 'Do I need to know anything about AI?',
-    answer: 'No. If you can copy and paste a text message, you can use everything inside. Steps are written in plain English, at your pace.',
+    answer: 'No. Most of what is in there is templates you copy and paste, with the steps written out. If you get stuck, you can ask in the discussion room or on the weekly call.',
   },
   {
     id: 'faq-time',
     question: 'How much time does this take?',
-    answer: 'As little as you want. Most members grab one template, use it, and check in when they get stuck. The weekly call is there when you want it, not homework when you do not.',
+    answer: 'That is up to you. You could read one post, try one template, and not come back for a month. The weekly call is there if you want it. Nobody is checking attendance.',
   },
   {
     id: 'faq-why-free',
     question: 'Why does Clockout host a free community?',
-    answer: 'Owners who fix one workflow usually find the next one, and some hire Clockout for that. You get real help free either way. Win either way.',
+    answer: 'Clockout sells help with this kind of work, and some members end up hiring us. Plenty will not, and that is fine. The community is free either way.',
   },
   {
     id: 'faq-whop-signup',
     question: 'How do I join?',
-    answer: 'Tap Get free access and join on Whop with an email and phone verification. Then open Start Here. Your first fix is minutes away.',
+    answer: 'Click the join button and sign up on Whop with an email address and phone verification. After that, open the Start Here room. It walks you through your first week.',
   },
 ];

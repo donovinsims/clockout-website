@@ -8,28 +8,28 @@ import { COMMUNITY_INDEXABLE, COMMUNITY_PATH } from '../data/community/release';
 import '../styles/community.css';
 
 const PAINS = [
-  { title: 'The quote just sits there', line: 'You sent the estimate days ago. No reply, no follow-up, and the job quietly goes to whoever called back first.' },
-  { title: 'The same questions, every day', line: 'Hours, prices, service area, how booking works. You type the same answers while real work waits.' },
-  { title: 'Follow-ups live in your head', line: 'Who needed a callback? Which invoice is still open? If you forget it, it does not happen.' },
-  { title: 'Admin eats the evening', line: 'The crew goes home. You stay up doing paperwork that should have taken minutes.' },
+  { title: 'Quotes go unanswered', line: 'You send an estimate and hear nothing back. A week later you still have not followed up, mostly because the day got away from you.' },
+  { title: 'You answer the same questions all day', line: 'Hours, prices, service area, how booking works. The answers rarely change, but you still type them out one customer at a time.' },
+  { title: 'Callbacks depend on your memory', line: 'Someone needs a call back, an invoice is still open, and both are sitting in your head next to everything else.' },
+  { title: 'Paperwork runs into the evening', line: 'The workday ends and the admin starts. Invoices, messages, scheduling. It adds up to hours you did not plan on.' },
 ];
 const STACK = [
-  { name: 'Workflows & Resources', line: 'Copy-paste templates for real weekly tasks: follow-up texts for open quotes, a one-page answer sheet, an AI tool scorecard. Plus step-by-step lessons in plain English.' },
-  { name: 'Weekly calls, answers live', line: 'Bring the task you are stuck on and get an answer live on the weekly call, hosted by Donovin. No searching alone at midnight.' },
-  { name: 'Introductions', line: 'Meet Stateline owners running businesses like yours. Say who you are and the one thing you want to fix first.' },
-  { name: 'General Discussion', line: 'Ask the question, get answers from owners who already solved it in their own shop or crew.' },
-  { name: 'Wins & Lessons', line: 'See what actually worked for businesses like yours, so you skip the trial and error.' },
-  { name: 'Start Here', line: 'A first-week guide that points you at your first fix in minutes. No wandering, no overwhelm.' },
-  { name: 'Announcements', line: 'Fresh templates and lessons land here, shaped by what members ask for.' },
+  { name: 'Workflows & Resources', line: 'This is where the templates and lessons live. Right now that includes follow-up texts for open quotes, a one-page sheet for common customer answers, and a scorecard for checking whether an AI tool is worth paying for.' },
+  { name: 'Weekly calls', line: 'Donovin hosts a call every week. Bring a task you are stuck on and talk it through while you are on the call.' },
+  { name: 'Introductions', line: 'New members post who they are, what their business does, and what they want help with. It is a simple way to see who else is in the area.' },
+  { name: 'General Discussion', line: 'Ask a question here. Other Stateline owners can tell you how they handle the same problem in their business.' },
+  { name: 'Wins & Lessons', line: 'Members post what they tried and how it went. Some of it works, some of it does not, and both are useful to read.' },
+  { name: 'Start Here', line: 'A short guide for your first week. It tells you where to look first so you are not clicking around guessing.' },
+  { name: 'Announcements', line: 'New posts go up every week. This room is where you will see what was added.' },
 ];
 const FIT = [
-  { title: 'You will fit right in if', line: 'You run a service crew, shop, property management business, or local office in the Stateline, and the same tasks repeat every week.' },
-  { title: 'Skip it if', line: 'You want someone to build it all for you. That is what a Free Business Audit is for. This community is where you learn to fix it yourself, with help.' },
+  { title: 'This is probably for you if', line: 'You run a business in the Stateline area and a few of the same tasks eat up your week. Service crews, shops, property managers, and local offices are the kinds of businesses this was built for.' },
+  { title: 'It is probably not for you if', line: 'You would rather have someone come in and set everything up for you. That is a different service. In here, you do the work yourself and ask questions when you need to.' },
 ];
 const STEPS = [
-  { title: 'Join free on Whop', line: 'Email and phone verification. Done in minutes.' },
-  { title: 'Introduce yourself', line: 'Your business, and the one thing you want to fix first.' },
-  { title: 'Fix one thing first', line: 'Pick the task that wastes the most time. Use the template. Report back what it saved you.' },
+  { title: 'Join on Whop', line: 'It is free and it does not ask for a payment card. You will need an email address and a phone number for verification.' },
+  { title: 'Say hello', line: 'Post a short intro in the Introductions room. Your name, your business, and what you are hoping to fix.' },
+  { title: 'Pick one task', line: 'Start with whatever wastes the most of your time. Grab the template or lesson that fits and try it that week.' },
 ];
 
 const site = Astro.site!;
@@ -83,30 +83,30 @@ const structuredData = {
     <section class="community-hero community-section" aria-labelledby="community-heading">
       <div class="community-wrap community-hero-grid">
         <div class="community-hero-copy">
-          <h1 id="community-heading">Fix the busywork eating your week. Free.</h1>
-          <p class="community-lead">A free community for Stateline business owners who want AI to actually help, without becoming tech experts.</p>
+          <h1 id="community-heading">A free community for Stateline business owners</h1>
+          <p class="community-lead">We share templates, lessons, and weekly calls about the repetitive work that comes with running a local business: following up on quotes, answering the same questions, keeping up with admin. You do not need to know much about AI to use any of it.</p>
           <div id="hero-cta-sentinel" class="community-action">
             <JoinLink label={JOIN_LABEL} placement="hero" />
             <p class="community-microcopy">Free on Whop. No payment card.</p>
           </div>
         </div>
         <div class="community-numbers">
-          <p class="community-numbers-title">What’s inside</p>
+          <p class="community-numbers-title">What is in there now</p>
           <ul class="community-numbers-grid" role="list">
             <li><strong>6</strong><span>rooms</span></li>
-            <li><strong>30</strong><span>posts ready day one</span></li>
+            <li><strong>30</strong><span>posts</span></li>
             <li><strong>3</strong><span>copy-paste templates</span></li>
             <li><strong>$0</strong><span>to join</span></li>
           </ul>
-          <p class="community-numbers-note">New content added weekly. Early members help shape what gets built next.</p>
+          <p class="community-numbers-note">New posts go up every week. If there is something you want covered, ask and it may turn into a post.</p>
         </div>
       </div>
     </section>
 
     <section id="problem" class="community-section" aria-labelledby="community-problem-heading">
       <div class="community-wrap">
-        <h2 id="community-problem-heading">Sound familiar?</h2>
-        <p class="community-intro">Most owners do not lose work because they are bad at the job. They lose it in the gaps between jobs.</p>
+        <h2 id="community-problem-heading">The work that piles up</h2>
+        <p class="community-intro">Most owners are good at the actual work. The trouble is everything around it.</p>
         <ul class="community-rooms community-value" role="list">
           {PAINS.map(({ title, line }) => (
             <li>
@@ -115,14 +115,14 @@ const structuredData = {
             </li>
           ))}
         </ul>
-        <p class="community-intro">Every week that stays unfixed costs you quotes, hours, and evenings. You do not need another app. You need the fix, in plain English, from people doing the same work.</p>
+        <p class="community-intro">None of that is hard to fix once somebody shows you a decent way to handle it. That is most of what gets shared in the community.</p>
       </div>
     </section>
 
     <section id="inside" class="community-section community-inside" aria-labelledby="community-inside-heading">
       <div class="community-wrap">
-        <h2 id="community-inside-heading">What you get when you join.</h2>
-        <p class="community-intro">One community, built around the tasks that repeat every week.</p>
+        <h2 id="community-inside-heading">What you get when you join</h2>
+        <p class="community-intro">There are six rooms, plus a weekly call. Here is what each one is for.</p>
         <ul class="community-rooms" role="list">
           {STACK.map(({ name, line }) => (
             <li>
@@ -139,7 +139,7 @@ const structuredData = {
 
     <section id="how" class="community-section" aria-labelledby="community-how-heading">
       <div class="community-wrap">
-        <h2 id="community-how-heading">How it works.</h2>
+        <h2 id="community-how-heading">How joining works</h2>
         <ol class="community-steps" role="list">
           {STEPS.map(({ title, line }, index) => (
             <li>
@@ -156,7 +156,7 @@ const structuredData = {
 
     <section id="who-its-for" class="community-section" aria-labelledby="community-fit-heading">
       <div class="community-wrap">
-        <h2 id="community-fit-heading">Built for owners like you.</h2>
+        <h2 id="community-fit-heading">Who this is for</h2>
         <ul class="community-rooms community-value" role="list">
           {FIT.map(({ title, line }) => (
             <li>
@@ -170,7 +170,7 @@ const structuredData = {
 
     <section id="faq" class="community-section community-faq" aria-labelledby="community-faq-heading">
       <div class="community-wrap community-faq-grid">
-        <h2 id="community-faq-heading" tabindex="-1">Before you join.</h2>
+        <h2 id="community-faq-heading" tabindex="-1">Common questions</h2>
         <div>
           {FAQ.map((item) => <FaqItem item={item} />)}
         </div>
@@ -179,8 +179,8 @@ const structuredData = {
 
     <section id="final-cta" class="community-section community-closing" aria-labelledby="community-closing-heading">
       <div class="community-wrap">
-        <h2 id="community-closing-heading">It is free. The only cost is staying stuck.</h2>
-        <p class="community-intro">Join free, pick the task that wastes the most time, and fix that one first.</p>
+        <h2 id="community-closing-heading">Join the community</h2>
+        <p class="community-intro">It costs nothing to join. Start with one task, see if the templates help, and go from there.</p>
         <div class="community-action">
           <JoinLink label={JOIN_LABEL} placement="final" />
           <p class="community-microcopy">Free on Whop. No payment card.</p>

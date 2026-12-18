@@ -21,6 +21,6 @@ The [full gate](../.ai/cezar/verify-site.sh) builds, previews, and checks routes
 
 ## Agent tooling
 
-The clean clone has the [tracked Superpowers mirror](../.ai/cezar/skills/superpowers/) and [53 pinned marketing skills](../.agents/skills/README.md). The owner’s larger installed library, `.claude/`, `node_modules/` and `dist/` have separate local or generated lifecycles. Restore only required tools.
+The clean clone has the [tracked Superpowers mirror](../.ai/cezar/skills/superpowers/). The 53 vendored marketing skills under `.agents/skills/` were removed Dec 18, 2026; Boring Marketing Skills is the first-priority marketing source. The owner’s larger installed library, `.claude/`, `node_modules/` and `dist/` have separate local or generated lifecycles. Restore only required tools.
 
 Optional cezar execution requires an installed runner and an authorized provider. The [fix-and-verify workflow](../.ai/cezar/workflows/fix-and-verify.yaml) uses the full gate. A parallel runner needs a separate branch and worktree per task. Historical OpenCode launch, review-package and skill visibility procedures are available in the [previous agent instructions](https://github.com/donovinsims/clockout-website/blob/d9dfabec937de329d00189cd4778fc426dc75968/AGENTS.md). Use [curation](../scripts/curate-skills.mjs) and [project overlays](../scripts/apply-skill-overrides.mjs) only when the task changes the installed skill surface.

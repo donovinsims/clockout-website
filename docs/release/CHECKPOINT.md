@@ -1,5 +1,7 @@
 # Recovery checkpoint
 
+> **Historical, December 14, 2026.** Superseded by the Dec 15 restore and PR #37; see [current state](../current-state.md) and the [Dec 15–17 handoff](../handoff-2026-12-15-to-17.md). Do not act on the approval gate below as written.
+
 Updated December 14, 2026 · integrated release [PR #30](https://github.com/donovinsims/clockout-website/pull/30). Stop at the owner approval gate; do not merge, deploy, close source PRs or submit live provider tests without authorization.
 
 - Mac-only recovery: both original worktrees inspected and left intact; 48 unstaged tracked and six untracked recovery files accounted for from a private backup. Isolated candidate based on fetched PR head `577a79e`; `34b12e1`, `63932b3` and `3de5558` are preserved as ancestors.

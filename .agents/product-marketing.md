@@ -20,7 +20,7 @@ On service pages, make the action clear: ask about the Blueprint, a defined Syst
 
 Write in Donovin’s first person for public site copy. Use plain language about calls, quotes, customers and daily work. Be specific about the problem, the deliverable, who owns the tools, costs and where approval is needed. Distinguish an illustrative scenario from an observed result. Use the [Clockout voice guide](https://github.com/donovinsims/clockouthq/blob/main/SEO%20Articles/BRAND-VOICE-GUIDE.md) for voice rules.
 
-Use named client proof only when substantiated and permitted. Treat calculator defaults and example workflows as examples. The [proof requirements](../docs/cro/proof-requirements.md) and [measurement policy](../docs/cro/measurement.md) govern testimonials and event semantics. Traffic, conversion, demand, capacity, verified results and newsletter delivery require current evidence. A Tally submission is an inquiry.
+Use named client proof only when substantiated and permitted. The home calculator and illustrative audit were removed Dec 15; treat any remaining example workflows as examples. The [proof requirements](../docs/cro/proof-requirements.md) and [measurement policy](../docs/cro/measurement.md) govern testimonials and event semantics. Traffic, conversion, demand, capacity, verified results and newsletter delivery require current evidence. A Tally submission is an inquiry.
 
 ## Historical research
 

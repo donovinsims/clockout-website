@@ -1,6 +1,6 @@
 # Clockout website agent instructions
 
-Start with [current state](docs/current-state.md) and the [workspace handoff](docs/workspace-handoff.md). Confirm the checkout, branch, working changes and relevant PR state. Load [architecture](docs/architecture.md) or [marketing context](.agents/product-marketing.md) only when relevant. ClockoutHQ owns business policy, private operations and customer commitments. This repository owns the website and [public catalog](src/data/catalog.ts).
+Start with [current state](docs/current-state.md), the [Dec 15–17 handoff](docs/handoff-2026-12-15-to-17.md), and the [workspace handoff](docs/workspace-handoff.md). Production was restored to the Dec 14 version on Dec 15 and fixed in batches; do not re-apply the superseded PR #35/#36 redesign. Confirm the checkout, branch, working changes and relevant PR state. Load [architecture](docs/architecture.md) or [marketing context](.agents/product-marketing.md) only when relevant. ClockoutHQ owns business policy, private operations and customer commitments. This repository owns the website and [public catalog](src/data/catalog.ts).
 
 ## Work in the right source
 
@@ -22,7 +22,9 @@ Use in-session work for a single task. Use cezar or another authorized agent run
 
 For source changes, run `npm run build`, identify the served `dist/` artifact, run `bash .ai/cezar/verify-site.sh`, and inspect the changed behavior in a browser. For documentation, check changed links, paths, claims and any affected technical verification. Report results and blockers separately. See [current state](docs/current-state.md) and [operations](docs/operations.md) for the baseline, release rules and current blockers.
 
-For UI/CRO work, use the [combined audit](<UI ISSUES/AUDIT — combined findings.md>) for finding numbers and [operations](docs/operations.md) for open status. Older rescue, redesign and remaining-work plans preserve the previous reasoning.
+For UI/CRO work, use [current state](docs/current-state.md) and the [Dec 15–17 handoff](docs/handoff-2026-12-15-to-17.md) for what is live and why; the [combined audit](<UI ISSUES/AUDIT — combined findings.md>) is historical finding numbers only. Older rescue, redesign and remaining-work plans preserve previous reasoning, not current instructions.
+
+Hard rules: conversions first; CTA blue `#2337FF`; original fonts only; no off-white; same house, different rooms; never invent proof/testimonials/metrics; samples labeled; blog article bodies untouched; public email `donovin@clockout.us` only; pricing cards and social proof are Donovin's decisions; public posts, purchases, prospect contact, deletions and production changes need Donovin's explicit approval; Donovin handles outreach.
 
 ## Changes and release
 

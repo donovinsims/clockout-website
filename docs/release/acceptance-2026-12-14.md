@@ -1,5 +1,7 @@
 # Release acceptance: commercial website and free Community
 
+> **Historical release evidence, December 14, 2026.** Production has since been restored and fixed (PR #37, main `084e2b8`); see [current state](../current-state.md). Do not rewrite this record.
+
 December 14, 2026 · [Draft PR #30](https://github.com/donovinsims/clockout-website/pull/30) · branch `release/clockout-final-recovery` · measured source `f91618b20e5e1374ca58c5d5b905fdc964a1630b`. Subsequent documentation, evidence and verification-only commits do not change the deployed source. Use the PR for the current head, not this document.
 
 ## Local reconciliation and scope

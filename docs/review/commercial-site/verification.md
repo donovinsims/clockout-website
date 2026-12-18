@@ -1,5 +1,7 @@
 # Commercial website review
 
+> **Historical verification, December 14, 2026.** Superseded by Dec 15–17 changes; see [current state](../../current-state.md) and the [Dec 15–17 handoff](../../handoff-2026-12-15-to-17.md).
+
 December 14, 2026 · Local Astro preview · Commercial work only
 
 ## Verification results

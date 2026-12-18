@@ -2,68 +2,12 @@
 /dist/
 /.astro/
 
-# installed agent skills (523 skills, ~320 MB) — restored with `npx skills add`
-# Exception: the 53 marketing skills under .agents/skills/ are tracked (see .agents/skills/README.md)
+# installed agent skills — restored with `npx skills add`
+# The 53 vendored marketing skills under .agents/skills/ were removed Dec 18, 2026.
+# Boring Marketing Skills is the first-priority marketing source.
 .agents/*
 # Exception: the product marketing context doc is tracked so cloud sessions inherit it
 !.agents/product-marketing.md
-!.agents/skills/
-.agents/skills/*
-!.agents/skills/README.md
-# per-folder negations: only these marketing skills enter git
-!.agents/skills/ab-testing/
-!.agents/skills/ad-creative/
-!.agents/skills/ads/
-!.agents/skills/ai-seo/
-!.agents/skills/analytics/
-!.agents/skills/aso/
-!.agents/skills/attribution/
-!.agents/skills/churn-prevention/
-!.agents/skills/co-marketing/
-!.agents/skills/cold-email/
-!.agents/skills/community-marketing/
-!.agents/skills/competitor-profiling/
-!.agents/skills/competitors/
-!.agents/skills/content-strategy/
-!.agents/skills/conversion-tracking/
-!.agents/skills/copy-editing/
-!.agents/skills/copywriting/
-!.agents/skills/cro/
-!.agents/skills/customer-research/
-!.agents/skills/directory-submissions/
-!.agents/skills/emails/
-!.agents/skills/events/
-!.agents/skills/free-tools/
-!.agents/skills/image/
-!.agents/skills/influencer-marketing/
-!.agents/skills/launch/
-!.agents/skills/lead-magnets/
-!.agents/skills/link-building/
-!.agents/skills/marketing-council/
-!.agents/skills/marketing-ideas/
-!.agents/skills/marketing-loops/
-!.agents/skills/marketing-plan/
-!.agents/skills/marketing-psychology/
-!.agents/skills/offers/
-!.agents/skills/onboarding/
-!.agents/skills/paywalls/
-!.agents/skills/popups/
-!.agents/skills/pricing/
-!.agents/skills/product-marketing/
-!.agents/skills/programmatic-seo/
-!.agents/skills/prospecting/
-!.agents/skills/public-relations/
-!.agents/skills/referrals/
-!.agents/skills/reverse-engineer-marketing/
-!.agents/skills/revops/
-!.agents/skills/sales-enablement/
-!.agents/skills/schema/
-!.agents/skills/seo-audit/
-!.agents/skills/signup/
-!.agents/skills/site-architecture/
-!.agents/skills/sms/
-!.agents/skills/social/
-!.agents/skills/video/
 .claude/
 
 # local review/tooling output

@@ -1,6 +1,6 @@
 # Website operations closeout and runbook
 
-December 14, 2026, America/Chicago. **Baseline superseded Dec 15–17:** production was restored to Dec 14 `ac305cb`, fixed via PR #37 and direct-to-main commits to `084e2b8`; see [current state](current-state.md) and the [Dec 15–17 handoff](handoff-2026-12-15-to-17.md). The ledger below is Dec 14 evidence, not the resume point. Update the status and evidence here as verification happens; do not rerun historical audits or put identities, receipts, phone numbers, credentials, or raw events in Git.
+December 14, 2026, America/Chicago. **Baseline superseded Dec 15–17:** production was restored to Dec 14 `ac305cb`, fixed via PR #37 and direct-to-main commits to `084e2b8` (last site-content commit), then docs-only to current `main`/production `c7f3aa71`; see [current state](current-state.md) and the [Dec 15–17 handoff](handoff-2026-12-15-to-17.md). The ledger below is Dec 14 evidence, not the resume point. Update the status and evidence here as verification happens; do not rerun historical audits or put identities, receipts, phone numbers, credentials, or raw events in Git.
 
 ## Workstream ledger
 

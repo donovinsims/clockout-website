@@ -28,6 +28,6 @@ Hard rules: conversions first; CTA blue `#2337FF`; original fonts only; no off-w
 
 ## Changes and release
 
-Preserve unrelated changes. Stage only reviewed paths. Keep credentials, private evidence, exports and local tool state outside Git. The [tracked marketing subset](.agents/skills/README.md), [marketing context](.agents/product-marketing.md) and tracked Superpowers mirror travel with the checkout. Keep the wider installed skill library and dependencies out of unrelated changes.
+Preserve unrelated changes. Stage only reviewed paths. Keep credentials, private evidence, exports and local tool state outside Git. The [marketing context](.agents/product-marketing.md) and tracked Superpowers mirror travel with the checkout. The 53 vendored marketing skills under `.agents/skills/` were removed Dec 18, 2026; Boring Marketing Skills is the first-priority marketing source. Keep the wider installed skill library and dependencies out of unrelated changes.
 
 Commit, push, open a PR or deploy under the applicable authorization. A website branch push can trigger Vercel Preview, and main can trigger production. Verify the release effect and authorization before either. Work from isolated review branches and preserve QA and customer-action boundaries.

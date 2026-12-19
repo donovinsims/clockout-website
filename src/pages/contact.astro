@@ -50,7 +50,8 @@ const details = [
   },
   {
     h: 'Done-for-You System Build',
-    p: 'One bounded workflow implemented in your tools. <a href="/services/system-build" style="color:var(--blue)">View the scope and what\'s included →</a>',
+    p: 'One bounded workflow implemented in your tools.',
+    href: '/services/system-build',
   },
 ];
 ---
@@ -98,7 +99,10 @@ const details = [
             {details.map((item) => (
               <div class="contact_item">
                 <h3 class="h4">{item.h}</h3>
-                <p class="body">{item.p}</p>
+                <p class="body">
+                  {item.p}
+                  {item.href && <a href={item.href}>View the System Build scope →</a>}
+                </p>
               </div>
             ))}
           </div>

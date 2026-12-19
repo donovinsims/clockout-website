@@ -4,10 +4,10 @@
 // catalog v7 (2026-11-24), which supersedes v3.0; change them only with a new
 // founder decision.
 
-import { offerIds } from './inquiry.ts';
+import { offerIds, type PaidOfferId } from './inquiry.ts';
 
 export interface Offer {
-  id: string;
+  id: PaidOfferId;
   /** Which pricing group the offer belongs to. */
   group?: 'ai' | 'website';
   tag: string;

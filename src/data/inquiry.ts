@@ -8,6 +8,8 @@ export const offerIds = {
   websiteFixSprint: 'opt-sprint',
 } as const;
 
+export type PaidOfferId = typeof offerIds[keyof typeof offerIds];
+
 export const TALLY_ORIGIN = 'https://tally.so';
 export const TALLY_FORM_ID = 'e5QDAO';
 
@@ -18,7 +20,7 @@ export function selectedService(params: URLSearchParams): string | undefined {
   return service && paidOfferIds.has(service) ? service : undefined;
 }
 
-export function offerInquiryHref(service: string, originPage: string): string {
+export function offerInquiryHref(service: PaidOfferId, originPage: string): string {
   const params = new URLSearchParams({ service, originPage });
   return '/contact?' + params;
 }

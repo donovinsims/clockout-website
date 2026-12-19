@@ -17,6 +17,18 @@ const { Content, headings } = await render(post);
 const { title, description, date, category, readTime } = post.data;
 
 const slug = post.id.replace(/\.md$/, '');
+const relatedOffer = {
+  'ai-estimate-automation-service-business': {
+    name: 'Done-for-You System Build',
+    description: 'Have one defined workflow built, tested, and handed over in the tools your team uses.',
+    href: '/services/system-build',
+  },
+  'small-business-workflow-audit': {
+    name: 'Business & AI Blueprint',
+    description: 'Get a written assessment, a prioritized roadmap, and a walkthrough before you build.',
+    href: '/services/ai-assessment',
+  },
+}[slug];
 const all = (await getCollection('blog')).filter((p) => p.id !== post.id);
 const related = [
   ...all.filter((p) => p.data.category === category),
@@ -109,6 +121,13 @@ const iso = new Date(date).toISOString().slice(0, 10);
             <Content />
           </div>
 
+          {relatedOffer && (
+            <aside class="post_cta" aria-labelledby="related-offer-heading">
+              <h2 class="h3" id="related-offer-heading">{relatedOffer.name}</h2>
+              <p class="body">{relatedOffer.description}</p>
+              <Btn href={relatedOffer.href} variant="secondary" arrow>See what’s included</Btn>
+            </aside>
+          )}
           <div class="author" style="margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;gap:1rem;align-items:flex-start">
             <span class="avatar" style="width:4rem;height:4rem">
               <img src="/img/founder-photo.jpg" alt="Donovin Sims" width="64" height="64" loading="lazy" />

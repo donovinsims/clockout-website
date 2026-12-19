@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { freeReview } from '../data/catalog';
-import { offerInquiryHref } from '../data/inquiry';
+import { offerIds, offerInquiryHref } from '../data/inquiry';
 
 const faqs = [
   {
@@ -60,35 +60,35 @@ const offerComparison = [
     price: '$995 one time',
     scope: 'Written assessment · Prioritized roadmap · Tool, cost, risk analysis · 30-min walkthrough · Implementation sold separately',
     cta: 'Ask about the Blueprint',
-    href: offerInquiryHref('blueprint', '/faq'),
+    href: offerInquiryHref(offerIds.blueprint, '/faq'),
   },
   {
     name: 'AI Concierge',
     price: '$1,000 / month',
     scope: 'Two 45-min sessions · One active priority · Shared workspace · Up to 60 min async support · Month to month · No assessment required',
     cta: 'Start with the Concierge',
-    href: offerInquiryHref('concierge', '/faq'),
+    href: offerInquiryHref(offerIds.concierge, '/faq'),
   },
   {
     name: 'Done-for-You System Build',
     price: 'From $2,995 one time',
     scope: 'Bounded workflow in your tools · Testing & safeguards · Handoff docs & training · 30-day corrections · No Blueprint required',
     cta: 'Ask about a build',
-    href: offerInquiryHref('systemBuild', '/faq'),
+    href: offerInquiryHref(offerIds.systemBuild, '/faq'),
   },
   {
     name: 'Website Fix Sprint',
     price: '$695 one time',
     scope: 'Up to 3 fixes in your existing site · Your approval before changes · Before-and-after proof · Not a redesign',
     cta: 'Ask for a website check',
-    href: offerInquiryHref('websiteFixSprint', '/faq'),
+    href: offerInquiryHref(offerIds.websiteFixSprint, '/faq'),
   },
   {
     name: 'Founding Website Launch',
     price: '$750 one time',
     scope: 'Up to 5 pages · Copy from your business · Contact path tested · Limited to first 3 eligible projects',
     cta: 'Ask about the Founding Website Launch',
-    href: offerInquiryHref('foundingWebsite', '/faq'),
+    href: offerInquiryHref(offerIds.foundingWebsite, '/faq'),
   },
 ];
 ---

@@ -289,3 +289,49 @@ test('analytics events stay on the allowlist and drop unconsented or unknown dat
   assert.equal(community.properties.placement, 'header');
   assert.equal(community.properties.area, '/community');
 });
+
+test('AI visits normalize public source aliases and submission events only retain recognized AI labels', async () => {
+  const { aiVisitSource, eventNames, filterEvent } = await import('../src/scripts/analytics.ts');
+  const landing = new URL('https://clockout.us/services/ai-concierge?utm_source=chatgpt.com');
+  const contact = new URL('https://clockout.us/contact');
+  assert.equal(aiVisitSource(landing, ''), 'chatgpt');
+  assert.equal(aiVisitSource(new URL('https://clockout.us/?utm_source=openai'), ''), 'chatgpt');
+  assert.equal(aiVisitSource(contact, 'https://chatgpt.com/c/private-id'), 'chatgpt');
+  assert.equal(aiVisitSource(contact, landing.href), undefined);
+  assert.equal(aiVisitSource(contact, 'https://chatgpt.com.example.org/'), undefined);
+  assert.equal(aiVisitSource(new URL('https://clockout.us/?utm_source=other'), 'https://chatgpt.com/'), undefined);
+  const hit = filterEvent({
+    event: eventNames.enquiry,
+    properties: { offer: 'concierge', ai_source: 'chatgpt', answer: 'private' },
+  }, contact, contact, landing.href, false);
+  assert.equal(hit?.properties?.ai_source, 'chatgpt');
+  assert.equal(hit?.properties?.offer, 'concierge');
+  assert.equal(hit?.properties?.answer, undefined);
+  const unknown = filterEvent({
+    event: eventNames.enquiry,
+    properties: { ai_source: 'https://example.com/private' },
+  }, contact, contact, '', false);
+  assert.equal(unknown?.properties?.ai_source, undefined);
+  const tagged = filterEvent({ event: '$pageview', properties: {} }, landing, landing, '', false);
+  assert.equal(tagged?.properties?.utm_source, 'chatgpt');
+});
+
+test('AI attribution persists across internal navigation only with consent and clears on withdrawal', async () => {
+  const { rememberAiVisit } = await import('../src/scripts/analytics.ts');
+  const landing = new URL('https://clockout.us/services/ai-concierge?utm_source=chatgpt.com');
+  const contact = new URL('https://clockout.us/contact?service=concierge');
+  const values = new Map();
+  const storage = () => ({
+    getItem: (key) => values.get(key),
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+  });
+  assert.equal(rememberAiVisit(landing, '', false, storage), undefined);
+  assert.equal(values.size, 0);
+  assert.equal(rememberAiVisit(landing, '', true, storage), 'chatgpt');
+  assert.equal(rememberAiVisit(contact, landing.href, true, storage), 'chatgpt');
+  assert.equal(rememberAiVisit(contact, landing.href, false, storage), undefined);
+  assert.equal(values.size, 0);
+  assert.equal(rememberAiVisit(contact, landing.href, true, storage), undefined);
+  assert.equal(rememberAiVisit(landing, '', true, () => { throw Error('blocked'); }), 'chatgpt');
+});

@@ -156,17 +156,11 @@ Audit the route where delay costs you a customer: usually inquiry to booked job 
 
 The audit follows jobs through records, not people through a shift. It compares times and handoffs across three jobs to find where work waits between steps. That keeps the discussion on the route and the record, which you can change, rather than on effort, which is rarely the problem.
 
-## Want a written roadmap with cost and risk analysis?
-
-The Free Business Audit gives you a starting point. The **Business & AI Blueprint** gives you the detailed written assessment, a prioritized implementation roadmap, tool and cost analysis for each step, and a 30-minute walkthrough — all in a document you keep. Implementation is sold separately.
-
-[Ask about the Blueprint →](/services/ai-assessment)
-
 ## The Next Move
 
 **The next move:** Pick the one route that frustrates you most, pull three jobs from last month, and write down the time each handoff happened, using only the records you already have. The longest gap you find is your starting point, and it costs nothing to find it today.
 
-If you'd like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-workflow-audit).
+If you’d like help with the next step, [request a Free Business Audit](/contact?originPage=%2Fblog%2Fsmall-business-workflow-audit).
 
 Trace one real process with me, from first request to finished work. Keep the bottlenecks and the fix-first order in writing.
 

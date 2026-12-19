@@ -7,9 +7,9 @@ import Faq from '../components/Faq.astro';
 import CategoryGlyph from '../components/CategoryGlyph.astro';
 
 const steps = [
-  { n: '01', h: 'Inquiry', p: 'A customer reaches out by phone, form, or message. Their next step should be clear, even when you’re busy.' },
-  { n: '02', h: 'Capture', p: 'Save the customer’s details in one shared place, so an inquiry doesn’t get lost in someone’s inbox.' },
-  { n: '03', h: 'Answer', p: 'Send a reply you’ve approved in advance. Let customers know they’ve been heard, even after hours.' },
+  { n: '01', h: 'Inquiry', p: 'A customer reaches out by phone, form, or message. Their next step should be clear, even when you\'re busy.' },
+  { n: '02', h: 'Capture', p: 'Save the customer\'s details in one shared place, so an inquiry doesn\'t get lost in someone\'s inbox.' },
+  { n: '03', h: 'Answer', p: 'Send a reply you\'ve approved in advance. Let customers know they\'ve been heard, even after hours.' },
   { n: '04', h: 'Book', p: 'Connect booking to your calendar, with confirmations and reminders that cut the back-and-forth.' },
   { n: '05', h: 'Record', p: 'Keep the conversation, booking, and next step in the job file. Your team can pick up without asking you.' },
 ];
@@ -21,7 +21,7 @@ const ways = [
   },
   {
     h: 'A next step for every inquiry',
-    p: 'Capture calls, forms, and messages in one place. Set up replies and follow-up so a busy afternoon doesn’t turn a new lead into a lost one.',
+    p: 'Capture calls, forms, and messages in one place. Set up replies and follow-up so a busy afternoon doesn\'t turn a new lead into a lost one.',
   },
   {
     h: 'Booking without the phone tag',
@@ -45,7 +45,7 @@ const guardrails = [
   {
     n: 'Guardrail 02',
     h: 'Limited access',
-    p: 'Give the assistant access to the systems it needs, not every system you use. Read-only access comes first where that’s enough.',
+    p: 'Give the assistant access to the systems it needs, not every system you use. Read-only access comes first where that\'s enough.',
     value: 'Only what is on the list',
   },
   {
@@ -63,7 +63,6 @@ const guardrails = [
 ];
 
 
-
 const cells = [
   {
     tag: 'Accounts',
@@ -78,7 +77,7 @@ const cells = [
   {
     tag: 'Handoff',
     h: 'Documented and trained',
-    p: 'You get the instructions and training to run what’s built, make changes, or turn it off. The handoff is part of the job.',
+    p: 'You get the instructions and training to run what\'s built, make changes, or turn it off. The handoff is part of the job.',
   },
   {
     tag: 'Support',
@@ -93,12 +92,12 @@ const faqs = [
     a: 'Not unless the job needs one. I start with your website, email, calendar, CRM, and invoicing. A new tool has to solve a clear problem before it gets added.',
   },
   {
-    q: 'What if I’m not technical?',
-    a: 'You don’t need to be. I build the setup, explain how it works, and train your team. The goal is less work to manage, not more software homework.',
+    q: 'What if I\'m not technical?',
+    a: 'You don\'t need to be. I build the setup, explain how it works, and train your team. The goal is less work to manage, not more software homework.',
   },
   {
     q: 'How do you keep AI under control?',
-    a: 'We agree on its access, spending rules, and approval steps first. A person approves customer-facing work, and actions are recorded so you can review them. Limits reduce risk; they don’t remove the need to check the work.',
+    a: 'We agree on its access, spending rules, and approval steps first. A person approves customer-facing work, and actions are recorded so you can review them. Limits reduce risk; they don\'t remove the need to check the work.',
   },
   {
     q: 'Can I change or stop the setup later?',
@@ -122,8 +121,8 @@ const faqs = [
         <div class="hero_copy" style="padding-bottom:3rem">
           <h1 class="h1">Less chasing. <span class="dim">Start with the step that slows you down.</span></h1>
           <p class="lead">
-            A better website won’t fix a missed inquiry. Automation won’t fix a broken process. I find the
-            handoff that’s costing you, simplify it, and build the right fix using your existing tools where they make sense.
+            A better website won't fix a missed inquiry. Automation won't fix a broken process. I find the
+            handoff that's costing you, simplify it, and build the right fix using your existing tools where they make sense.
           </p>
           <p class="body">
             Based in Roscoe, Illinois. I work with businesses across the
@@ -177,15 +176,16 @@ const faqs = [
     <div class="wrap sec_in">
       <div class="sec_head">
         <div class="sec_body">
-          <h2 class="h2">A written plan, <span class="dim">or a working partnership.</span></h2>
+          <h2 class="h2">A written plan, <span class="dim">a working partnership, or a build.</span></h2>
           <p class="lead">
             The Business &amp; AI Blueprint is a $995 written assessment and roadmap. The AI Concierge is a
-            standalone $1,000-a-month working partnership. Neither one requires the other.
+            standalone $1,000-a-month working partnership. The Done-for-You System Build starts at $2,995.
+            Each one stands on its own.
           </p>
         </div>
       </div>
 
-      <div class="cards c2">
+      <div class="cards c3">
         <a class="card" href="/services/ai-assessment" style="text-decoration:none">
           <p class="card_num">01 · Assessment</p>
           <h3 class="h3">Business &amp; AI Blueprint</h3>
@@ -210,6 +210,18 @@ const faqs = [
             <span aria-hidden="true">↗</span>
           </p>
         </a>
+        <a class="card" href="/services/system-build" style="text-decoration:none">
+          <p class="card_num">03 · Done for you</p>
+          <h3 class="h3">System Build</h3>
+          <p class="body">
+            One bounded workflow implemented in your tools, tested, with safeguards and a documented handoff.
+            No mandatory assessment purchase.
+          </p>
+          <p class="card_num" style="display:flex;justify-content:space-between;gap:1rem;margin-top:.5rem">
+            <span>From $2,995 one time</span>
+            <span aria-hidden="true">↗</span>
+          </p>
+        </a>
       </div>
     </div>
   </section>
@@ -231,7 +243,7 @@ const faqs = [
                 <h3 class="h3">{w.h}</h3>
                 <p class="body">{w.p}</p>
                 <p style="margin:0;text-align:right">
-                  <a class="tsl-mono tsl-tap" href="/contact#form" style="color:var(--blue);text-decoration:none">Start with this →</a>
+                  <a class="tsl-mono tsl-tap" href="/contact#form?originPage=%2Fservices" style="color:var(--blue);text-decoration:none">Start with this →</a>
                 </p>
               </div>
               <span class="row_glyph"><CategoryGlyph kind={wayGlyph[i]} size={56} /></span>
@@ -280,7 +292,7 @@ const faqs = [
         <div style="display:grid;gap:1.5rem;align-content:center">
           <h2 class="h2 h2-guardrails">Let AI help. <span class="dim">Keep a person in charge.</span></h2>
           <p class="lead">
-            AI can help with the repeat work. It shouldn’t take over your business. Before anything goes
+            AI can help with the repeat work. It shouldn't take over your business. Before anything goes
             live, we agree on spending rules, access, and who approves its work.
           </p>
           <p style="margin:0">

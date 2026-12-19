@@ -88,6 +88,34 @@ const steps = [
   { n: '03', h: '30-minute walkthrough', p: 'You get the deliverable and a walkthrough of the roadmap, so the first step is clear.' },
   { n: '04', h: 'You decide', p: 'Implement it yourself, bring it to another provider, or ask me to build it. Nothing further is required.' },
 ];
+
+// Sample Blueprint excerpt from the draft
+const samplePage = [
+  {
+    item: 'Current handoff',
+    detail: 'Where the estimate is sent, where its status lives, and who currently remembers to follow up.',
+  },
+  {
+    item: 'Baseline',
+    detail: 'Count quotes sent, open quotes, follow-up delays and the staff time spent checking status. Record the period, source and gaps.',
+  },
+  {
+    item: 'First fix',
+    detail: 'Give one person a clear follow-up queue in the existing job system. Agree when a quote becomes due for a follow-up.',
+  },
+  {
+    item: 'Automation option',
+    detail: 'Prepare the next follow-up for review. Stop it on a customer reply, acceptance, or opt-out. Confirm how the existing apps support this before quoting a build.',
+  },
+  {
+    item: 'Cost and risk',
+    detail: 'Identify subscriptions, staff time, implementation estimate, access needed, risks and the simplest manual fallback.',
+  },
+  {
+    item: 'Owner and test',
+    detail: 'Name the person who owns the queue. Test with a small group of quotes before rolling it out more broadly.',
+  },
+];
 ---
 
 <Base
@@ -181,6 +209,44 @@ const steps = [
     <div class="wrap sec_in">
       <div class="sec_head">
         <div class="sec_body">
+          <h2 class="h2">Sample page · Estimate follow-up</h2>
+          <p class="lead">
+            This is an illustrative page from a Business &amp; AI Blueprint. A real Blueprint reflects your
+            tools, numbers, and staff roles.
+          </p>
+        </div>
+      </div>
+
+      <div class="compare" style="grid-template-columns: 1fr;">
+        <div class="compare_card" style="background:var(--paper);border:1px solid var(--line)">
+          <table style="width:100%;border-collapse:collapse">
+            <thead>
+              <tr style="border-bottom:1px solid var(--line)">
+                <th style="text-align:left;padding:.75rem 1rem;font-weight:600">Item</th>
+                <th style="text-align:left;padding:.75rem 1rem;font-weight:600">What the written plan would show</th>
+              </tr>
+            </thead>
+            <tbody>
+              {samplePage.map((row) => (
+                <tr style="border-bottom:1px solid var(--line)">
+                  <td style="padding:.75rem 1rem;font-weight:500;vertical-align:top">{row.item}</td>
+                  <td style="padding:.75rem 1rem;vertical-align:top">{row.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="body" style="margin-top:1rem;font-size:.9rem;color:var(--ink2)">
+            This is an illustrative page. A real Blueprint reflects your tools, numbers, and staff roles.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_head">
+        <div class="sec_body">
           <h2 class="h2">One session, <span class="dim">then the written plan.</span></h2>
         </div>
       </div>
@@ -205,7 +271,7 @@ const steps = [
             Straight answers about scope, price, and what happens after the walkthrough.
           </p>
           <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask about the Blueprint →</a>
+            <a class="tsl-mono tsl-tap" href={offerInquiryHref(blueprint.id, '/services/ai-assessment')} style="color:var(--blue);text-decoration:none">Ask about the Blueprint →</a>
           </p>
         </div>
         <Faq items={faqs} top />

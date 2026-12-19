@@ -188,7 +188,7 @@ That is a price book or scope problem, not a drafting problem. Have both estimat
 
 **The next move:** Take five estimates you sent recently and see whether a colleague could rebuild each number from the notes on file, the price book version named on it, and the approval record alone. Write down every fact you cannot find. That missing-fact list is your first field list fix, and it costs nothing but an hour at the desk.
 
-If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/pricing#system-build).
+If you’d like help with the next step, [see what’s included in a Done-for-You System Build](/services/system-build).
 
 Turn one pile of job notes into a reviewable draft quote. Keep pricing in your price book and approval with a person.
 

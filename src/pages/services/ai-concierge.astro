@@ -49,7 +49,7 @@ const notList = [
 ];
 
 const months = [
-  { n: '01', h: 'Kickoff', p: 'We agree on the first priority and what “done” looks like for it.' },
+  { n: '01', h: 'Kickoff', p: 'We agree on the first priority and what "done" looks like for it.' },
   { n: '02', h: 'Work the priority', p: 'Two working sessions a month, with the decisions and the next step written down in the shared workspace.' },
   { n: '03', h: 'Questions between sessions', p: 'Up to 60 minutes of asynchronous support each month, so small blockers do not wait for the next call.' },
   { n: '04', h: 'Review and choose', p: 'At the end of the month you decide whether to continue and what the next priority is.' },
@@ -113,6 +113,49 @@ const faqs = [
         <div><dt>Support</dt><dd>Up to 60 minutes async</dd></div>
         <div><dt>Focus</dt><dd>One active priority</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">What a month can look like</h2>
+          <p class="lead">
+            <strong>Illustrative example · Quote requests get stuck in the owner's inbox</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step_n">01</span>
+          <h3>Trace the stall</h3>
+          <p>
+            Bring a recent request. We trace what happened from the customer's message to the point it
+            stopped moving. We agree who owns the next step and what a successful handoff should look like.
+          </p>
+        </div>
+        <div class="step">
+          <span class="step_n">02</span>
+          <h3>Try a simpler handoff</h3>
+          <p>
+            You try a simpler handoff in your existing tools. In our second session we review what happened,
+            adjust the steps, and write down who does what when the next request arrives.
+          </p>
+        </div>
+      </div>
+
+      <p class="body" style="margin-top:1.5rem">
+        You keep the shared workspace and the decisions we document. You can ask questions between sessions,
+        with up to 60 minutes of asynchronous support each month. The service is month to month, and you can
+        start directly.
+      </p>
+
+      <p class="body" style="margin-top:1rem">
+        If you need an integration installed and tested for your team, ask about a scoped System Build. Phone
+        answering and booking automation can be discussed as separate projects.
+      </p>
     </div>
   </section>
 
@@ -188,7 +231,7 @@ const faqs = [
             Scope, price, and what happens at the end of a month.
           </p>
           <p style="margin:1rem 0 0">
-            <a class="tsl-mono tsl-tap" href="/contact" style="color:var(--blue);text-decoration:none">Ask about the Concierge →</a>
+            <a class="tsl-mono tsl-tap" href={offerInquiryHref(concierge.id, '/services/ai-concierge')} style="color:var(--blue);text-decoration:none">Ask about the Concierge →</a>
           </p>
         </div>
         <Faq items={faqs} top />

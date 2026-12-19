@@ -1,0 +1,189 @@
+---
+import Base from '../../layouts/Base.astro';
+import Btn from '../../components/Btn.astro';
+import Faq from '../../components/Faq.astro';
+import { freeReview, offers } from '../../data/catalog';
+import { offerInquiryHref } from '../../data/inquiry';
+
+const systemBuild = offers.find((offer) => offer.id === 'system-build')!;
+
+const exampleBuild = {
+  intro: 'A quote request comes in through your website. The setup creates or updates the record in your existing job tracker, tells the office who owns the next step, and prepares the reply for a person to review when the workflow calls for approval.',
+  exceptions: 'Before handoff, we agree how the setup should behave when a customer submits twice, a required detail is missing, or the job tracker stops accepting updates. Your team sees how to handle those exceptions and keeps the setup instructions and its accounts.',
+};
+
+const approvalItems = [
+  'The one workflow we are changing and the apps involved.',
+  'The test cases we will use and who signs off.',
+  'The approval steps, handover, fallback, estimated tool costs, and separate support terms, if needed.',
+];
+
+const faqs = [
+  {
+    q: 'Do I need a Blueprint before a System Build?',
+    a: 'No. A Blueprint is not required to start. For a clearly scoped workflow, the build can be quoted directly.',
+  },
+  {
+    q: 'What does "from $2,995" mean?',
+    a: 'The price depends on the number of integrations, the complexity of exception handling, and whether approval steps are needed. We agree the exact scope and price before any work starts.',
+  },
+  {
+    q: 'Which tools do you work with?',
+    a: 'We build in the tools your team already uses — your CRM, job tracker, calendar, email, forms, and the like — where those tools can support the workflow. We do not sell software seats.',
+  },
+  {
+    q: 'What happens if an integration fails after launch?',
+    a: 'We design exception handling and a manual fallback before go-live. The handoff includes documentation and owner training so your team can run, monitor, pause, or stop the workflow.',
+  },
+  {
+    q: 'Can you build phone answering or booking automation?',
+    a: 'Phone answering and booking automation are scoped as separate projects. Start with the Free Business Audit or ask about a System Build for a specific workflow.',
+  },
+];
+
+const steps = [
+  { n: '01', h: 'Scope and agree', p: 'We define the exact workflow, the tools involved, the test cases, and the acceptance criteria. Price and timeline are fixed before work starts.' },
+  { n: '02', h: 'Build and test', p: 'We implement the workflow in your accounts, add exception handling, and run the agreed tests with your team.' },
+  { n: '03', h: 'Handover and train', p: 'You get the documentation, the exception map, the fallback procedure, and owner training. Nothing goes live until you accept it.' },
+  { n: '04', h: 'Thirty days of corrections', p: 'In-scope defects are corrected at no charge for thirty days after acceptance. After that, optional care plans are available.' },
+];
+---
+
+<Base
+  title="Done-for-You System Build — Clockout"
+  description="Done-for-You Workflow Automation for Service Businesses. From $2,995. We map, build, test, and hand over one defined process in your tools."
+  path="/services/system-build"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero_in">
+        <div class="hero_copy" style="padding-bottom:3rem">
+          <p class="tsl-mono" style="color:var(--muted)">System Build · Done for you</p>
+          <h1 class="h1">The fix, built and handed over. <span class="dim">One workflow. Your tools. No mystery.</span></h1>
+          <p class="lead">
+            Clockout maps, builds, tests, and hands over one defined business process in the tools your team uses,
+            where those tools can support it. System Builds start at $2,995. We agree to the scope and price before work starts.
+          </p>
+          <div class="btn_row">
+            <Btn href={offerInquiryHref(systemBuild.id, '/services/system-build')} arrow>{systemBuild.cta.label}</Btn>
+            <Btn href="/contact" variant="secondary">{freeReview.cta}</Btn>
+          </div>
+          <p class="note">From $2,995 one time · Written scope approval · 30-day defect correction · No mandatory assessment</p>
+        </div>
+      </div>
+
+      <dl class="facts" style="margin-top:1rem">
+        <div><dt>Price</dt><dd>From $2,995 one time</dd></div>
+        <div><dt>You get</dt><dd>A working workflow in your tools</dd></div>
+        <div><dt>Handoff</dt><dd>Documentation, training, fallback</dd></div>
+        <div><dt>Warranty</dt><dd>30 days in-scope corrections</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">Example build · From a website inquiry to a job record</h2>
+          <p class="lead">{exampleBuild.intro}</p>
+          <p class="body" style="margin-top:1rem">{exampleBuild.exceptions}</p>
+        </div>
+      </div>
+
+      <div class="cards c2" style="margin-top:2rem">
+        <div class="card">
+          <p class="card_num">Included</p>
+          <h3 class="h3">Before-and-After Workflow Blueprint</h3>
+          <p class="body">The original process and the improved workflow, in plain English.</p>
+        </div>
+        <div class="card">
+          <p class="card_num">Included</p>
+          <h3 class="h3">Exception &amp; Escalation Map</h3>
+          <p class="body">What happens when information is missing, something errors, or a person needs to decide.</p>
+        </div>
+        <div class="card">
+          <p class="card_num">Included</p>
+          <h3 class="h3">Owner Control Guide</h3>
+          <p class="body">How to monitor, pause, review, or stop the workflow.</p>
+        </div>
+        <div class="card">
+          <p class="card_num">Included</p>
+          <h3 class="h3">Manual Fallback Procedure</h3>
+          <p class="body">How to keep the essential process running when the automation is unavailable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--wash)">
+    <div class="wrap sec_in">
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">What you approve before we start</h2>
+        </div>
+      </div>
+
+      <ul style="list-style:none;padding:0;display:grid;gap:.75rem">
+        {approvalItems.map((item) => (
+          <li style="position:relative;padding-left:1.5rem">
+            <span style="position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--blue);border-radius:50%"></span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">One workflow. <span class="dim">Built, tested, handed over.</span></h2>
+        </div>
+      </div>
+      <div class="steps">
+        {steps.map((step) => (
+          <div class="step">
+            <span class="step_n">{step.n}</span>
+            <h3>{step.h}</h3>
+            <p>{step.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="split" style="padding-top:2rem">
+        <div>
+          <h2 class="h2">Before you <span class="dim">request a build.</span></h2>
+          <p class="body" style="margin-top:1.25rem">
+            Scope, price, and what happens at handoff.
+          </p>
+          <p style="margin:1rem 0 0">
+            <a class="tsl-mono tsl-tap" href={offerInquiryHref(systemBuild.id, '/services/system-build')} style="color:var(--blue);text-decoration:none">Ask about a System Build →</a>
+          </p>
+        </div>
+        <Faq items={faqs} top />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="cta">
+        <h2 class="h2">Start with the Free Business Audit. <span class="dim">Or go straight to a build.</span></h2>
+        <p class="lead">
+          Bring a recent inquiry that your team had to enter or chase twice. We'll review it and tell you whether a
+          System Build fits — or whether the Blueprint or Concierge is the better starting point.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <Btn href={offerInquiryHref(systemBuild.id, '/services/system-build')} arrow>Ask about a System Build</Btn>
+          <Btn href="/pricing" variant="secondary">See every price</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

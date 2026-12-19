@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { freeReview } from '../data/catalog';
+import { offerIds, offerInquiryHref } from '../data/inquiry';
+
+const faqs = [
+  {
+    q: 'Which offers can I start directly, without an assessment first?',
+    a: 'You can start the AI Concierge ($1,000/month) or a Done-for-You System Build (from $2,995) directly. The Business & AI Blueprint ($995) is also standalone — implementation is sold separately. The Free Business Audit is always the first step if you\'re not sure which fits.',
+  },
+  {
+    q: 'What is the difference between the Free Business Audit and the $995 Blueprint?',
+    a: 'The Free Business Audit takes about an hour and gives you written bottleneck findings and a recommendation on what to fix first. The Blueprint is the deeper paid assessment: a detailed written roadmap, tool and cost analysis, a 30-minute walkthrough, and a deliverable you keep. Implementation is sold separately.',
+  },
+  {
+    q: 'Is the AI Concierge an AI receptionist or answering service?',
+    a: 'No. The AI Concierge is a done-with-you working partnership: two 45-minute sessions per month, one active priority, a shared workspace, and up to 60 minutes of asynchronous support. It is not a phone-answering, message-taking, or maintenance service. Phone answering and booking automation are scoped as separate projects.',
+  },
+  {
+    q: 'Why is the Website Fix Sprint $695 when the Founding Website Launch is $750?',
+    a: 'They solve different problems. The Founding Website Launch is an introductory package for a business that needs its first credible website (up to five pages, copy drafted from your business). The Website Fix Sprint fixes up to three specific, bounded problems in a site you already have — without replacing it. If a sprint can solve your problem, I\'ll say so.',
+  },
+  {
+    q: 'What does "from $2,995" mean for a System Build?',
+    a: 'The price depends on the number of integrations, the complexity of exception handling, and whether approval steps are needed. We agree the exact scope and price in writing before any work starts. A Blueprint is not required for a clearly scoped build.',
+  },
+  {
+    q: 'Do I need to buy a monthly care plan?',
+    a: 'No. Care plans start at $99/month (Website Care) and $249/month (System Care), but no one-time project requires one. Hosting, domains, and third-party tools are separate unless agreed in writing. The work you paid for keeps working without a subscription.',
+  },
+  {
+    q: 'Who owns the website and the automation after you build it?',
+    a: 'Your domain, content, and data stay yours. The work is built in accounts you control where practical. The signed agreement sets out ownership of custom work, licensed assets, and the reusable systems I build with.',
+  },
+  {
+    q: 'Do you work with businesses outside the Stateline region?',
+    a: 'Clockout is based in Roscoe, Illinois, serving owner-led businesses across Winnebago County and the Stateline region (Rockford, Rockton, Loves Park, Machesney Park, South Beloit). On-site visits are by appointment. Remote work is possible for clearly scoped projects.',
+  },
+  {
+    q: 'How do I know if Clockout is the right fit for my business?',
+    a: 'Start with the Free Business Audit. We\'ll walk through one real job together, and you\'ll get a written bottleneck list and my recommendation. If none of the paid offers fit, I\'ll say so. No obligation to buy anything.',
+  },
+  {
+    q: 'What is the Roscoe/Stateline business identity?',
+    a: 'Clockout is a sole proprietorship operated by Donovin Sims, based in Roscoe, Illinois. The business serves owner-led service businesses across the Stateline region (Winnebago County, IL and surrounding communities). It is not affiliated with any similarly named businesses in other states or categories.',
+  },
+];
+
+const offerComparison = [
+  {
+    name: 'Free Business Audit',
+    price: '$0',
+    scope: 'About an hour · Written bottleneck list · One prioritized recommendation',
+    cta: freeReview.cta,
+    href: '/contact',
+  },
+  {
+    name: 'Business & AI Blueprint',
+    price: '$995 one time',
+    scope: 'Written assessment · Prioritized roadmap · Tool, cost, risk analysis · 30-min walkthrough · Implementation sold separately',
+    cta: 'Ask about the Blueprint',
+    href: offerInquiryHref(offerIds.blueprint, '/faq'),
+  },
+  {
+    name: 'AI Concierge',
+    price: '$1,000 / month',
+    scope: 'Two 45-min sessions · One active priority · Shared workspace · Up to 60 min async support · Month to month · No assessment required',
+    cta: 'Start with the Concierge',
+    href: offerInquiryHref(offerIds.concierge, '/faq'),
+  },
+  {
+    name: 'Done-for-You System Build',
+    price: 'From $2,995 one time',
+    scope: 'Bounded workflow in your tools · Testing & safeguards · Handoff docs & training · 30-day corrections · No Blueprint required',
+    cta: 'Ask about a build',
+    href: offerInquiryHref(offerIds.systemBuild, '/faq'),
+  },
+  {
+    name: 'Website Fix Sprint',
+    price: '$695 one time',
+    scope: 'Up to 3 fixes in your existing site · Your approval before changes · Before-and-after proof · Not a redesign',
+    cta: 'Ask for a website check',
+    href: offerInquiryHref(offerIds.websiteFixSprint, '/faq'),
+  },
+  {
+    name: 'Founding Website Launch',
+    price: '$750 one time',
+    scope: 'Up to 5 pages · Copy from your business · Contact path tested · Limited to first 3 eligible projects',
+    cta: 'Ask about the Founding Website Launch',
+    href: offerInquiryHref(offerIds.foundingWebsite, '/faq'),
+  },
+];
+---
+
+<Base
+  title="FAQ — Clockout"
+  description="Straight answers about the Free Business Audit, the $995 Blueprint, the $1,000/month AI Concierge, System Builds from $2,995, website fixes from $695, and new sites from $750."
+  path="/faq"
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero_in">
+        <div class="hero_copy" style="padding-bottom:3rem">
+          <h1 class="h1">Questions. <span class="dim">Straight answers.</span></h1>
+          <p class="lead">
+            Every offer has a published price and a written scope. If something here doesn't cover it,
+            <a href="/contact" style="color:var(--blue)">ask directly</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="sec_head">
+        <div class="sec_body">
+          <h2 class="h2">Which offer fits? <span class="dim">Start here.</span></h2>
+        </div>
+      </div>
+
+      <div class="compare" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        {offerComparison.map((offer) => (
+          <div class="compare_card" style="background:var(--paper);border:1px solid var(--line);padding:1.5rem;display:grid;gap:.75rem">
+            <div class="compare_head">
+              <h3 class="h3" style="margin:0">{offer.name}</h3>
+              <div class="compare_price" style="font-family:var(--serif);font-size:1.5rem;font-weight:360">{offer.price}</div>
+            </div>
+            <p class="body" style="margin:0;color:var(--ink2)">{offer.scope}</p>
+            <a class="tsl-mono tsl-tap" href={offer.href} style="color:var(--blue);text-decoration:none;justify-self:start">{offer.cta} →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--wash)">
+    <div class="wrap sec_in">
+      <Faq items={faqs} top />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap sec_in">
+      <div class="cta">
+        <h2 class="h2">Didn't find your answer? <span class="dim">Ask directly.</span></h2>
+        <p class="lead">
+          The Free Business Audit takes about an hour. You get a written bottleneck list and my recommendation,
+          with no obligation to buy anything.
+        </p>
+        <div class="btn_row" style="justify-content:center">
+          <a class="tsl-btn" href="/contact?originPage=%2Ffaq" style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none">
+            Request a Free Business Audit
+            <svg viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M1 10 10 1M3.5 1H10v6.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .compare {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .compare_card {
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .compare_head {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .compare_price {
+    font-family: var(--serif);
+    font-weight: 360;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .compare_card h3 {
+    margin: 0;
+  }
+</style>

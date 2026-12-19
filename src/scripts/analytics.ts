@@ -2,9 +2,16 @@ import type { CaptureResult } from 'posthog-js';
 
 import { selectedService, TALLY_FORM_ID, TALLY_ORIGIN } from '../data/inquiry.ts';
 const sources = new Set(['google', 'google-business-profile', 'bing', 'newsletter', 'sequenzy', 'linkedin', 'facebook', 'instagram', 'chatgpt', 'perplexity', 'claude', 'qr']);
+const aiSources = new Map([
+  ['chatgpt', 'chatgpt'], ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'], ['openai', 'chatgpt'],
+  ['perplexity', 'perplexity'], ['perplexity.ai', 'perplexity'],
+  ['claude', 'claude'], ['claude.ai', 'claude'],
+  ['gemini', 'gemini'], ['gemini.google.com', 'gemini'],
+  ['copilot', 'copilot'], ['copilot.microsoft.com', 'copilot'],
+]);
 const mediums = new Set(['organic', 'local', 'email', 'social', 'referral', 'cpc', 'paid-social', 'qr']);
 const campaignIds = new Set((import.meta.env?.PUBLIC_POSTHOG_CAMPAIGNS ?? '').split(',').map((id: string) => id.trim().toLowerCase()).filter(Boolean));
-const referrers = new Set(['google.com', 'bing.com', 'duckduckgo.com', 'linkedin.com', 'facebook.com', 'instagram.com', 'chatgpt.com', 'perplexity.ai', 'claude.ai']);
+const referrers = new Set(['google.com', 'bing.com', 'duckduckgo.com', 'linkedin.com', 'facebook.com', 'instagram.com', 'chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com']);
 
 export const eventNames = {
   cta: 'contact_cta_clicked',
@@ -65,14 +72,56 @@ const siteEvents = new Set<string>(Object.values(eventNames));
 const pageEvents = new Set(['$pageview', '$pageleave', '$web_vitals']);
 const vitalNames = ['LCP', 'INP', 'CLS', 'FCP'];
 
+export function normalizeAiSource(value: string | null | undefined): string | undefined {
+  return aiSources.get(value?.trim().toLowerCase() ?? '');
+}
+
+export function aiVisitSource(page: URL, referrer: string): string | undefined {
+  const campaign = page.searchParams.get('utm_source');
+  if (campaign) return normalizeAiSource(campaign);
+  if (!referrer) return;
+  try {
+    const ref = new URL(referrer);
+    if (ref.origin !== page.origin) return normalizeAiSource(ref.hostname.replace(/^www\./, ''));
+  } catch {
+    // If the browser omits or obscures the referrer, rely on self-report.
+  }
+}
+
+export function rememberAiVisit(
+  page: URL,
+  referrer: string,
+  allowed: boolean,
+  storage: () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> = () => sessionStorage,
+): string | undefined {
+  const key = 'clockout-ai-visit-v1';
+  const source = allowed ? aiVisitSource(page, referrer) : undefined;
+  try {
+    const visit = storage();
+    if (source) {
+      visit.setItem(key, source);
+    } else if (allowed && referrer && new URL(referrer).origin === page.origin && !page.searchParams.has('utm_source')) {
+      return normalizeAiSource(visit.getItem(key));
+    } else {
+      visit.removeItem(key);
+    }
+  } catch {
+    // A page with a recognized source is still attributable when storage is unavailable.
+  }
+  return source;
+}
+
 function attribution(page: URL, referrer: string): Record<string, string> {
   const data: Record<string, string> = {};
   for (const [key, allowed] of [['utm_source', sources], ['utm_medium', mediums], ['utm_campaign', campaignIds]] as const) {
     const value = page.searchParams.get(key)?.toLowerCase();
-    if (value && allowed.has(value)) data[key] = value;
+    const normalized = key === 'utm_source' ? normalizeAiSource(value) : undefined;
+    if (normalized) data[key] = normalized;
+    else if (value && allowed.has(value)) data[key] = value;
   }
   if (!referrer) return data;
-  const ref = new URL(referrer);
+  let ref: URL;
+  try { ref = new URL(referrer); } catch { return data; }
   const host = ref.hostname.replace(/^www\./, '');
   if (ref.origin === page.origin) return data;
   if (referrers.has(host)) {
@@ -105,6 +154,10 @@ export function filterEvent(event: CaptureResult, canonical: URL, page: URL, ref
     for (const key of ['offer', 'placement', 'area']) {
       if (typeof properties[key] === 'string') clean[key] = properties[key];
     }
+  }
+  if (event.event === eventNames.enquiry) {
+    const source = normalizeAiSource(typeof properties.ai_source === 'string' ? properties.ai_source : null);
+    if (source) clean.ai_source = source;
   }
   if (event.event === '$pageleave') {
     clean.$prev_pageview_pathname = canonical.pathname;

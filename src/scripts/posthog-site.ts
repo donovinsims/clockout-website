@@ -1,5 +1,5 @@
 import type { PostHog } from 'posthog-js';
-import { contactClick, eventNames, filterEvent, isTallySubmission, offerFrom, routePath } from './analytics';
+import { rememberAiVisit, contactClick, eventNames, filterEvent, isTallySubmission, offerFrom, routePath } from './analytics';
 
 const preferenceKey = 'clockout-privacy-v1';
 const projectToken = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN ?? '';
@@ -60,6 +60,11 @@ export function initPostHog() {
   let client: PostHog | undefined;
   let starting = false;
   let submitted = false;
+  let enquiryAiSource: string | undefined;
+
+  function updateAiVisit() {
+    enquiryAiSource = rememberAiVisit(page, referrer, current.analytics && navigator.doNotTrack !== '1');
+  }
   const mayRecord = () => current.diagnostics && eligibleForDiagnostics && !location.hash && !location.search;
 
   const showNotice = () => { notice.hidden = stored !== null; };
@@ -153,6 +158,7 @@ export function initPostHog() {
 
   function applyConsent() {
     showNotice();
+    updateAiVisit();
     if (!client) {
       void start();
       return;
@@ -254,7 +260,10 @@ export function initPostHog() {
     window.addEventListener('message', (event) => {
       if (!current.analytics || !client || submitted || !isTallySubmission(event, tallyFrame)) return;
       submitted = true;
-      client.capture(eventNames.enquiry, { offer: offerFrom(new URL(tallyFrame.src)) });
+      client.capture(eventNames.enquiry, {
+        offer: offerFrom(new URL(tallyFrame.src)),
+        ai_source: enquiryAiSource,
+      });
     });
   }
   document.addEventListener('clockout:newsletter-requested', () => {

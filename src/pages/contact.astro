@@ -8,7 +8,7 @@ import { SERVICE_AREA_TOWNS } from '../data/serviceArea';
 
 const originPages = [
   '/', '/about', '/blog', '/contact', '/how-it-works', '/pricing', '/pricing-scope', '/services',
-  '/services/ai-assessment', '/services/ai-concierge',
+  '/services/ai-assessment', '/services/ai-concierge', '/services/system-build', '/faq',
   ...(await getCollection('blog')).map((post) => '/blog/' + post.id.replace(/\.md$/, '')),
 ];
 const offerLabels = Object.fromEntries(offers.map(({ id, name }) => [id, name]));
@@ -19,7 +19,7 @@ const tallyFallback = TALLY_ORIGIN + '/r/' + TALLY_FORM_ID + '?originPage=%2Fcon
 const faqs = [
   {
     q: 'What does the Free Business Audit cost?',
-    a: 'There’s no charge. You get a written bottleneck list and my recommendation for what to fix first, with no obligation to buy anything.',
+    a: 'There\'s no charge. You get a written bottleneck list and my recommendation for what to fix first, with no obligation to buy anything.',
   },
   {
     q: 'What should I prepare?',
@@ -27,18 +27,18 @@ const faqs = [
   },
   {
     q: 'Will you pitch me more software?',
-    a: 'I sell implementation, not software seats. We start with the process and your existing tools. If a new tool is worth adding, I’ll explain why and what it costs.',
+    a: 'I sell implementation, not software seats. We start with the process and your existing tools. If a new tool is worth adding, I\'ll explain why and what it costs.',
   },
   {
     q: 'What if my problem is too small?',
-    a: 'Send it anyway. If it’s a quick fix you can make yourself, I’ll tell you. You don’t need a big project to start a conversation.',
+    a: 'Send it anyway. If it\'s a quick fix you can make yourself, I\'ll tell you. You don\'t need a big project to start a conversation.',
   },
 ];
 
 const details = [
   {
     h: 'Get a clear starting point',
-    p: 'Describe what keeps slipping or taking too long. I’ll reply personally, usually the same business day.',
+    p: 'Describe what keeps slipping or taking too long. I\'ll reply personally, usually the same business day.',
   },
   {
     h: 'Clockout · Roscoe, Illinois',
@@ -48,12 +48,17 @@ const details = [
     h: 'Taking new projects',
     p: 'I work with a small number of businesses at a time. The person you speak to is the person building your setup.',
   },
+  {
+    h: 'Done-for-You System Build',
+    p: 'One bounded workflow implemented in your tools.',
+    href: '/services/system-build',
+  },
 ];
 ---
 
 <Base
   title={`${freeReview.name} — Clockout`}
-  description="Tell me about the missed call, late quote, or task you’re still doing after dinner. I reply personally, usually the same business day."
+  description="Tell me about the missed call, late quote, or task you're still doing after dinner. I reply personally, usually the same business day."
   path="/contact"
 >
   <section class="contact_entry">
@@ -61,8 +66,8 @@ const details = [
       <div class="contact_intro">
         <h1 class="h1" id="inquiry-title">{freeReview.name}</h1>
         <p class="lead" id="inquiry-intro">
-          Tell me where work gets stuck. In about an hour we’ll look at one real example,
-          and you’ll get written findings and what I’d fix first.
+          Tell me where work gets stuck. In about an hour we'll look at one real example,
+          and you'll get written findings and what I'd fix first.
         </p>
       </div>
 
@@ -94,7 +99,10 @@ const details = [
             {details.map((item) => (
               <div class="contact_item">
                 <h3 class="h4">{item.h}</h3>
-                <p class="body">{item.p}</p>
+                <p class="body">
+                  {item.p}
+                  {item.href && <a href={item.href}>View the System Build scope →</a>}
+                </p>
               </div>
             ))}
           </div>
@@ -149,7 +157,7 @@ const details = [
       const heading = document.getElementById('inquiry-title');
       const intro = document.getElementById('inquiry-intro');
       if (heading) heading.textContent = 'Ask about the ' + offerLabel;
-      if (intro) intro.textContent = 'Tell me what you need from this project. I’ll reply personally, usually the same business day.';
+      if (intro) intro.textContent = 'Tell me what you need from this project. I\'ll reply personally, usually the same business day.';
     }
 
     if (fallback) {
@@ -213,15 +221,10 @@ const details = [
   .contact_help {
     margin: .75rem 0 0;
     max-width: none;
-    font-size: .875rem;
+    font-size: .875rem
     line-height: 1.55;
     color: var(--ink2);
-    text-wrap: pretty;
-  }
-  .contact_help a {
-    color: var(--blue);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+    text-wrap: pretty.
   }
   .contact_fallback {
     margin: 0 0 .75rem;
